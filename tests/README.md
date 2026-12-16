@@ -1,7 +1,7 @@
 # Testes
 
-- `regras.test.mjs`: 37 verificações das regras do Firestore no emulador (mestre, jogador aprovado, jogador pendente, visitante).
-- `e2e.test.mjs`: fluxo completo em dois navegadores (mestre assume a mesa, jogador pede para entrar, aprovação, NPC oculto, NPC liberado só para um jogador, combate ao vivo, ficha e rolagem).
+- `regras.test.mjs`: 51 verificações das regras do Firestore no emulador (mestre, jogador aprovado, jogador pendente, visitante).
+- `e2e.test.mjs`: fluxo completo em dois navegadores (mestre assume a mesa, jogador pede para entrar, aprovação, NPC oculto, NPC liberado só para um jogador, combate ao vivo, ficha, retrato e rolagem, imagens ocultas bloqueadas).
 
 Rodar as regras (precisa de Node e Java):
 

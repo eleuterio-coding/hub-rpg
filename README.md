@@ -5,6 +5,7 @@ Mesa virtual em português para mestre e jogadores: campanhas, aventuras, sessõ
 - O **mestre** vê e edita tudo. Cada item nasce oculto e pode ser liberado para todos ou só para jogadores escolhidos. As notas do mestre nunca são liberadas.
 - Os **jogadores** criam conta, pedem para entrar e só veem a mesa depois que o mestre aprova. Cada um edita as próprias fichas e rolagens.
 - As permissões são garantidas pelas regras do Firestore (`firestore.rules`), não só pela tela. Veja os testes em `tests/`.
+- **Imagens** (retratos, mapas, ilustrações) ficam guardadas dentro da própria mesa, no Firestore: o navegador reduz e comprime cada imagem (WebP) antes de enviar e a divide em pedaços de até 700 KB. Cada imagem tem a mesma visibilidade do item a que pertence. Isso evita o Storage, que exige o plano pago.
 - Sistema de regras provisório: d20 genérico (6 atributos, PV, CA, iniciativa).
 
 Custo zero: usa só o plano gratuito (Spark) do Firebase: Authentication, Firestore e Hosting. Nada aqui exige o plano Blaze.
@@ -28,8 +29,8 @@ Precisa de Node.js instalado no computador.
 - `index.html`: o aplicativo inteiro (HTML, CSS e JavaScript, sem etapa de build).
 - `config.js`: configuração web do Firebase (pública por natureza).
 - `firestore.rules`: quem pode ler e escrever o quê.
-- Coleções: `hub_config` (quem é o mestre), `hub_access` (jogadores aprovados), `hub_members` (pedidos), `hub_gm` (tudo do mestre), `hub_pub` (liberado a todos), `hub_whispers/{uid}` (liberado a um jogador), `hub_live` (combate e mensagem), `hub_chars`, `hub_rolls`, `hub_names`.
+- Coleções: `hub_config` (quem é o mestre), `hub_access` (jogadores aprovados), `hub_members` (pedidos), `hub_gm` (tudo do mestre), `hub_pub` (liberado a todos), `hub_whispers/{uid}` (liberado a um jogador), `hub_live` (combate e mensagem), `hub_chars`, `hub_rolls`, `hub_names`, `hub_img` (pedaços das imagens).
 
 ## Limites do plano gratuito
 
-50 mil leituras e 20 mil gravações por dia no Firestore, e 10 GB de transferência por mês no Hosting. Para um grupo de mesa isso sobra com folga.
+50 mil leituras e 20 mil gravações por dia no Firestore, e 10 GB de transferência por mês no Hosting. O Firestore gratuito guarda 1 GB: com imagens comprimidas (em geral de 100 a 600 KB cada), cabem milhares. Para um grupo de mesa isso sobra com folga.

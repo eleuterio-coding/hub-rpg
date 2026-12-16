@@ -18,21 +18,23 @@ await gm.goto(U+'#jogadores');await w(2500);
 await click(gm,'[data-a=approve]');await w(3000);
 // NPC secreto + NPC liberado
 await gm.goto(U+'#npcs');await w(2000);
-await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Mordrek');await gm.type('textarea[name=secret]','É o assassino');await gm.click('[data-a=saveit]');await w(1200);
-await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Brina, a taverneira');await gm.type('textarea[name=summary]','Sabe de tudo que acontece na cidade.');await gm.type('textarea[name=secret]','Espiã da rainha');
-await gm.click('input[name=rv][value=some]');await gm.click('input[name=rvp]');await gm.click('[data-a=saveit]');await w(2000);
+await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Mordrek');await gm.type('textarea[name=secret]','É o assassino');await (await gm.$('#imgIn')).uploadFile('/tmp/rt/a.png');await gm.click('[data-a=saveit]');await w(3000);
+await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Brina, a taverneira');await gm.type('textarea[name=summary]','Sabe de tudo que acontece na cidade.');await gm.type('textarea[name=secret]','Espiã da rainha');await (await gm.$('#imgIn')).uploadFile('/tmp/rt/b.png');
+await gm.click('input[name=rv][value=some]');await gm.click('input[name=rvp]');await gm.click('[data-a=saveit]');await w(3500);
 // combate
 await gm.goto(U+'#encontros');await w(1500);
-await click(gm,'[data-a=new][data-t=encounter]');await gm.type('input[name=name]','Emboscada na estrada');await gm.click('[data-a=saveit]');await w(1200);
+await click(gm,'[data-a=new][data-t=encounter]');await gm.type('input[name=name]','Emboscada na estrada');await gm.click('[data-a=saveit]');await w(3000);
 await click(gm,'[data-a=openenc]');await w(800);
 await gm.select('#addN',await gm.$eval('#addN option:nth-child(2)',o=>o.value));await gm.click('[data-a=addnpc]');await w(800);
 await click(gm,'[data-a=rollall]');await w(800);await click(gm,'[data-a=start]');await w(2500);
 await pl.goto(U+'#visao');await w(3000);
 // jogador cria ficha e rola
-await pl.goto(U+'#personagens');await w(2000);await click(pl,'[data-a=newc]');await pl.type('input[name=name]','Kael');await pl.type('input[name=concept]','Elfo ranger');await pl.click('[data-a=savec]');await w(1500);
+await pl.goto(U+'#personagens');await w(2000);await click(pl,'[data-a=newc]');await pl.type('input[name=name]','Kael');await pl.type('input[name=concept]','Elfo ranger');await (await pl.$('#imgIn')).uploadFile('/tmp/rt/c.png');await pl.click('[data-a=savec]');await w(3500);
 await click(pl,'.at[data-k=DES]');await w(1500);
 await pl.goto(U+'#npcs');await w(2500);
 const plNpc=await pl.evaluate(()=>document.querySelector('main').innerText);
+const plImgs=await pl.evaluate(()=>[...document.querySelectorAll('main img')].map(i=>(i.alt||'?')+':'+(i.src?'carregou '+Math.round(i.src.length/1024)+'KB':'sem src')));
+const plHidden=await pl.evaluate(async()=>{const s=await firebase.firestore().collection('hub_img').where('allow','==','none').get().then(()=>'LEU!').catch(e=>e.code);return s});
 const plSnap=await pl.evaluate(async()=>{try{await firebase.firestore().collection('hub_gm').get();return 'LEU hub_gm!'}catch(e){return e.code}});
 await pl.screenshot({path:'/tmp/rt/player-npcs.png'});
 await pl.goto(U+'#visao');await w(2500);await pl.screenshot({path:'/tmp/rt/player.png'});
@@ -41,5 +43,6 @@ await gm.goto(U+'#encontros');await w(1500);await click(gm,'[data-a=openenc]');a
 console.log('PENDENTE VIU:',plText1.includes('Aguardando')?'aguardando aprovação':plText1.slice(0,200));
 console.log('NPCs DO JOGADOR:',plNpc.replace(/\n+/g,' | '));
 console.log('JOGADOR LENDO hub_gm DIRETO:',plSnap);
+console.log('IMAGENS NA TELA DO JOGADOR (NPCs):',plImgs.join(', '));console.log('JOGADOR LENDO IMAGENS OCULTAS:',plHidden);
 console.log('ERROS:',errs.join('\n')||'nenhum');
 await b.close();
