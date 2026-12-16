@@ -10,3 +10,4 @@ npm i firebase-tools @firebase/rules-unit-testing
 cp ../firestore.rules test.rules
 npx firebase emulators:exec --only firestore --project demo-hub "node regras.test.mjs"
 ```
+- `fluxos.test.mjs`: roda depois do e2e e passa por biblioteca, sessões, combate, dados secretos, visão de jogador, troca e exclusão de campanha, e tela de celular.

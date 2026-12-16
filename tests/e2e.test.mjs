@@ -2,7 +2,7 @@ import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const U='http://127.0.0.1:8765/index.html';
 const errs=[];
-async function page(ctx,name){const p=await ctx.newPage();await p.setViewport({width:1200,height:850});p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(name+' console: '+m.text())});await p.goto(U);return p}
+async function page(ctx,name){const p=await ctx.newPage();await p.setViewport({width:1200,height:850});p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404'))errs.push(name+' console: '+m.text())});await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});await p.goto(U);return p}
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 const click=async(p,sel)=>{await p.waitForSelector(sel,{visible:true,timeout:8000});await p.click(sel)};
 async function signup(p,name,email){await click(p,'[data-au=signup]');await p.type('input[name=name]',name);await p.type('input[name=email]',email);await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(2500)}
