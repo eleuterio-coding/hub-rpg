@@ -32,7 +32,7 @@ await click(gm,'[data-a=rollall]');await w(800);await click(gm,'[data-a=start]')
 await pl.goto(U+'#visao');await w(3000);
 // jogador cria ficha e rola
 await pl.goto(U+'#personagens');await w(2000);await click(pl,'[data-a=newc]');await pl.type('input[name=name]','Kael');await pl.type('input[name=concept]','Elfo ranger');await (await pl.$('#imgIn')).uploadFile('/tmp/rt/c.png');await pl.click('[data-a=savec]');await w(3500);
-await click(pl,'.pcard');await w(800);await click(pl,'.at[data-k=DES]');await w(800);await pl.keyboard.press('Escape');await w(1500);
+await click(pl,'.pc');await w(800);await click(pl,'.at[data-k=DES]');await w(800);await pl.keyboard.press('Escape');await w(1500);
 await pl.goto(U+'#npcs');await w(2500);
 const plNpc=await pl.evaluate(()=>document.querySelector('main').innerText);
 const plImgs=await pl.evaluate(()=>[...document.querySelectorAll('main img')].map(i=>(i.alt||'?')+':'+(i.src?'carregou '+Math.round(i.src.length/1024)+'KB':'sem src')));
