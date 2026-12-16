@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const errs=[],log=[];
+async function pg(){const p=await (await b.createBrowserContext()).newPage();await p.setViewport({width:1672,height:941});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});await p.goto(U);await w(1800);return p}
+const step=async(n,f)=>{try{await f();log.push('OK   '+n)}catch(e){log.push('FALHA '+n+': '+e.message.split('\n')[0])}};
+const gm=await pg();await gm.type('input[name=email]','mestre@teste.com');await gm.type('input[name=pass]','segredo123');await gm.click('#auth button[type=submit]');await w(3000);
+// a new account created while open, to test the join screen after closing
+const bia=await pg();await bia.click('[data-au=signup]');await bia.type('input[name=name]','Bia');await bia.type('input[name=email]','bia@teste.com');await bia.type('input[name=pass]','segredo123');await bia.click('#auth button[type=submit]');await w(3500);
+await step('Usuários mostra cadastros abertos',async()=>{await gm.goto(U+'#jogadores');await w(1500);const t=await gm.evaluate(()=>document.body.innerText);if(!t.includes('Cadastros abertos'))throw Error('sem painel')});
+await step('mestre fecha cadastros',async()=>{await gm.click('[data-a=signup]');await w(1500);const t=await gm.evaluate(()=>document.body.innerText);if(!t.includes('Cadastros fechados'))throw Error('não fechou');await gm.screenshot({path:'/tmp/rt/su-gm.png'})});
+await step('visitante não vê Criar conta',async()=>{const v=await pg();await w(800);const has=await v.$('[data-au=signup]');if(has)throw Error('botão ainda aparece');await v.screenshot({path:'/tmp/rt/su-login.png'})});
+await step('conta nova não consegue pedir para entrar',async()=>{await bia.reload();await w(3500);const t=await bia.evaluate(()=>document.body.innerText);if(await bia.$('#join'))throw Error('botão de pedido aparece');if(!t.includes('fechou os cadastros'))throw Error(t.slice(0,200))});
+await step('Configurações também tem o interruptor; reabrir funciona',async()=>{await gm.goto(U+'#config');await w(1500);await gm.click('[data-a=signup]');await w(1500);await bia.reload();await w(3500);await bia.click('#join');await w(2000);const t=await bia.evaluate(()=>document.body.innerText);if(!t.includes('Aguardando'))throw Error(t.slice(0,200))});
+await step('mestre recusa o pedido',async()=>{await gm.goto(U+'#jogadores');await w(1500);const t=await gm.evaluate(()=>document.body.innerText);if(!t.includes('Bia'))throw Error('pedido não aparece');await gm.click('.grid3 [data-a=kick]');await gm.click('.grid3 [data-a=kick]');await w(1500);if((await gm.evaluate(()=>document.querySelector('main').innerText)).includes('Pedidos para entrar'))throw Error('ficou')});
+console.log(log.join('\n'));console.log('ERROS:',errs.join('\n')||'nenhum');await b.close();
