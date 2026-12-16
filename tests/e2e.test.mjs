@@ -10,12 +10,14 @@ const A=await b.createBrowserContext(),B=await b.createBrowserContext();
 const gm=await page(A,'GM');await w(1500);await signup(gm,'Rafael','mestre@teste.com');
 await click(gm,'#claim');await w(2500);
 await click(gm,'[data-a=new][data-t=campaign]');await gm.type('input[name=name]','A Coroa Partida');await gm.type('textarea[name=summary]','Um reino dividido após a morte do rei.');await gm.type('textarea[name=secret]','O rei não morreu.');await gm.click('[data-a=saveit]');await w(1500);
-await click(gm,'[data-a=rev]');await w(1000);
+await gm.goto(U+'#campanhas');await w(1500);await click(gm,'[data-a=rev]');await w(1000);
 const pl=await page(B,'Jogador');await w(1500);await signup(pl,'Ana','ana@teste.com');
 await click(pl,'#join');await w(2000);
 const plText1=await pl.evaluate(()=>document.body.innerText);
 await gm.goto(U+'#jogadores');await w(2500);
 await click(gm,'[data-a=approve]');await w(3000);
+await gm.goto(U+'#aventuras');await w(1500);await click(gm,'[data-a=new][data-t=adventure]');await gm.type('input[name=name]','Aventura 1 · O Cerco');await gm.select('select[name=status]','Em andamento');await gm.click('input[name=rv][value=all]');await (await gm.$('#imgIn')).uploadFile('/tmp/rt/b.png');await gm.click('[data-a=saveit]');await w(3000);
+await gm.goto(U+'#sessoes');await w(1500);await click(gm,'[data-a=new][data-t=session]');await gm.type('input[name=name]','Sessão 1 · Nos Portões');await gm.select('select[name=status]','Em andamento');await gm.click('input[name=rv][value=all]');await gm.click('[data-a=saveit]');await w(2000);
 // NPC secreto + NPC liberado
 await gm.goto(U+'#npcs');await w(2000);
 await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Mordrek');await gm.type('textarea[name=secret]','É o assassino');await (await gm.$('#imgIn')).uploadFile('/tmp/rt/a.png');await gm.click('[data-a=saveit]');await w(3000);
@@ -30,7 +32,7 @@ await click(gm,'[data-a=rollall]');await w(800);await click(gm,'[data-a=start]')
 await pl.goto(U+'#visao');await w(3000);
 // jogador cria ficha e rola
 await pl.goto(U+'#personagens');await w(2000);await click(pl,'[data-a=newc]');await pl.type('input[name=name]','Kael');await pl.type('input[name=concept]','Elfo ranger');await (await pl.$('#imgIn')).uploadFile('/tmp/rt/c.png');await pl.click('[data-a=savec]');await w(3500);
-await click(pl,'.at[data-k=DES]');await w(1500);
+await click(pl,'.pcard');await w(800);await click(pl,'.at[data-k=DES]');await w(800);await pl.keyboard.press('Escape');await w(1500);
 await pl.goto(U+'#npcs');await w(2500);
 const plNpc=await pl.evaluate(()=>document.querySelector('main').innerText);
 const plImgs=await pl.evaluate(()=>[...document.querySelectorAll('main img')].map(i=>(i.alt||'?')+':'+(i.src?'carregou '+Math.round(i.src.length/1024)+'KB':'sem src')));
@@ -38,7 +40,7 @@ const plHidden=await pl.evaluate(async()=>{const s=await firebase.firestore().co
 const plSnap=await pl.evaluate(async()=>{try{await firebase.firestore().collection('hub_gm').get();return 'LEU hub_gm!'}catch(e){return e.code}});
 await pl.screenshot({path:'/tmp/rt/player-npcs.png'});
 await pl.goto(U+'#visao');await w(2500);await pl.screenshot({path:'/tmp/rt/player.png'});
-await gm.goto(U+'#visao');await w(2500);await gm.screenshot({path:'/tmp/rt/gm.png'});
+for(const t of ['visao','campanhas','aventuras','sessoes','personagens','npcs','biblioteca','jogadores']){await gm.goto(U+'#'+t);await w(1500);await gm.screenshot({path:'/tmp/rt/gm-'+t+'.png'})}
 await gm.goto(U+'#encontros');await w(1500);await click(gm,'[data-a=openenc]');await w(1000);await gm.screenshot({path:'/tmp/rt/gm-enc.png',fullPage:true});
 console.log('PENDENTE VIU:',plText1.includes('Aguardando')?'aguardando aprovação':plText1.slice(0,200));
 console.log('NPCs DO JOGADOR:',plNpc.replace(/\n+/g,' | '));

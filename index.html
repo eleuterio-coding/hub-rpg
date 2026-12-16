@@ -8,104 +8,192 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#14111b);--panel:light-dark(#f2eff7,#1f1a2a);--line:light-dark(#ddd6e8,#352d45);
---ink:light-dark(#1c1726,#ece8f3);--mute:light-dark(#5d5670,#a69fb8);
---band:#2a1f3d;--bandink:#f4effa;--acc:light-dark(#b8233a,#ff5d70);--sup:light-dark(#127a74,#52c4ba);--warn:light-dark(#8a5a00,#f0c060)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1120;--side:#0c1424;--panel:#111b2e;--panel2:#152238;--line:#22324d;--ink:#e7edf6;--mute:#8d9cb5;
+--gold:#d9a845;--gold2:#f0cf7a;--blue:#2f9bff;--green:#3ecf8e;--red:#ef5a5f;--violet:#9b7bff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0}
-h1{font-size:clamp(24px,4vw,36px)}h2{font-size:22px;margin:4px 0 12px}h3{font-size:17px}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;color:var(--ink)}
+h2{font-size:20px}h3{font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+input,select,textarea{font-size:16px;background:#0b1426;border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;color:var(--ink)}
 textarea{min-height:90px;resize:vertical}
-:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600}
-button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:9px 14px;min-height:42px;font-weight:600;color:var(--ink)}
+button:hover{border-color:#36507a}
+button.p{background:var(--blue);border-color:var(--blue);color:#fff}
+button.g{background:linear-gradient(#2a2415,#1b170e);border-color:var(--gold);color:var(--gold2)}
+button.d{background:transparent;border-color:#7a2b33;color:#ff8a8f}
 button.s{background:transparent;border-color:transparent;color:var(--mute);padding:6px 10px}
-button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+button.sm{min-height:34px;padding:4px 12px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
-label{display:block;font-size:14px;color:var(--mute);font-weight:600}
-label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
-header{background:var(--band);color:var(--bandink)}
-.top{max-width:1240px;margin:auto;padding:16px;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
-.top h1{flex:1 1 220px}
-.top button{background:#3a2d52;color:#fff;border-color:#55456f}
-.pc .row{flex-wrap:nowrap}.pc .row button{min-height:32px;padding:2px 8px}
-.thumb{max-height:72px;border-radius:8px;cursor:zoom-in}.pic{width:100%;max-height:260px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:var(--line)}.tok img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-#zoom{max-width:100%;max-height:85vh;display:block;margin:auto;border-radius:10px}
-.top select{background:#3a2d52;color:#fff;border-color:#55456f;width:auto;max-width:100%}
-.role{font-size:13px;background:#ffffff1f;padding:4px 10px;border-radius:99px}
-nav{max-width:1240px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
-nav a{color:#d9cfe8;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;font-size:15px}
-nav a.on{color:#fff;border-color:var(--acc)}
-main{max-width:1240px;margin:auto;padding:20px 16px 60px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.bar h2{flex:1;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.card .meta{font-size:13px;color:var(--mute)}
-.card p{margin:0;white-space:pre-wrap}
-.secret{font-size:14px;border-left:3px solid var(--acc);padding-left:8px;color:var(--mute);white-space:pre-wrap}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
-.tag.vis{color:var(--sup);border-color:var(--sup)}.tag.hid{color:var(--mute)}.tag.wh{color:var(--warn);border-color:var(--warn)}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.hero{background:var(--panel);border-radius:14px;padding:18px;border:1px solid var(--line)}
-.party{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
-.pc{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
-.tok{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:Cinzel,serif;font-size:18px}
-.hpbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}.hpbar i{display:block;height:100%;background:var(--sup)}
-.init{display:flex;flex-direction:column;gap:6px}
-.ini{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.ini.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
-.ini .n{font-weight:700;font-size:20px;text-align:center;font-family:Cinzel,serif}
-.msg{background:color-mix(in srgb,var(--sup) 14%,var(--bg));border:1px solid var(--sup);border-radius:12px;padding:12px 14px;margin-bottom:16px;white-space:pre-wrap}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+a{color:var(--blue)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.logo b{font-family:Cinzel,serif;color:var(--gold2);font-size:18px;letter-spacing:.02em;display:block}
+.logo small{color:var(--mute);font-size:12px}
+#nav{display:flex;flex-direction:column;gap:2px;padding:12px 10px}
+#nav a{display:flex;align-items:center;gap:12px;color:#c9d4e6;text-decoration:none;padding:9px 12px;border-radius:8px;border:1px solid transparent;font-weight:600;font-size:15px}
+#nav a svg{width:18px;height:18px;flex:none;color:var(--gold)}
+#nav a:hover{background:#121d33}
+#nav a.on{background:linear-gradient(90deg,#1b2a45,#142036);border-color:#2c4673;color:#fff}
+#nav hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.scene{margin-top:auto;height:220px;overflow:hidden;opacity:.95}
+.scene svg{width:100%;height:100%;display:block}
+.col{display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 24px;border-bottom:1px solid var(--line);background:#0b1322;position:sticky;top:0;z-index:5}
+.crumb{flex:1;color:var(--mute);font-size:14px}.crumb b{color:var(--ink)}
+.topbar select{width:auto;max-width:220px;min-height:36px;padding:6px 10px}
+.badge{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.me{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 4px;background:var(--panel)}
+.me .tok{width:30px;height:30px;font-size:14px}
+.me small{display:block;color:var(--mute);font-size:11px;line-height:1}.me b{font-size:13px}
+main{padding:22px 24px 60px;max-width:1400px;width:100%}
+.ph{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:150px;display:flex;align-items:flex-end;margin-bottom:18px;background:#0d1830}
+.ph>svg,.ph>img.phbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1120 0%,#0a1120cc 38%,#0a112000 75%)}
+.ph .in{position:relative;z-index:1;padding:22px 24px;display:flex;gap:14px;align-items:center;width:100%;flex-wrap:wrap}
+.ph .ico{width:52px;height:52px;border-radius:12px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);background:#0d1424cc;flex:none}
+.ph .ico svg{width:26px;height:26px}
+.ph h1{font-size:clamp(26px,3.4vw,40px);color:#fff}
+.ph .orn{display:block;width:150px;height:8px;margin:6px 0}
+.ph p{margin:0;color:#c3cde0;max-width:60ch}
+.ph .act{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:22px}
+.st{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#16233b;color:var(--c,var(--blue));flex:none}
+.st i svg{width:22px;height:22px}
+.st b{font-size:22px;display:block;line-height:1}.st small{color:var(--mute);font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:1100px){.lay{grid-template-columns:minmax(0,1fr)}}
+.sec{display:flex;align-items:center;gap:10px;margin:22px 0 12px}.sec h2{flex:1}.sec:first-child{margin-top:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.box h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px}.box h3 a{margin-left:auto;font:600 13px Inter,sans-serif;text-decoration:none}
+.box h3 svg{width:18px;height:18px;color:var(--gold)}
+.ctx{display:flex;gap:12px}.ctx .im{width:96px;height:96px;border-radius:10px;flex:none;overflow:hidden;background:#16233b;display:grid;place-items:center;color:var(--mute)}
+.ctx .im img,.wide .im img,.row2 .im img{width:100%;height:100%;object-fit:cover}
+.ctx .im svg{width:34px;height:34px}
+.ctx b{display:block;font-size:16px}.ctx small{color:var(--mute);display:block}
+.li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a2740}.li:last-child{border:0}
+.li .im{width:38px;height:38px;border-radius:8px;overflow:hidden;background:#16233b;flex:none;display:grid;place-items:center;color:var(--mute)}
+.li .im img{width:100%;height:100%;object-fit:cover}.li .im svg{width:18px;height:18px}
+.li div{flex:1}.li b{display:block;font-size:14px}.li small{color:var(--mute);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.on{color:var(--green);border-color:#1f6b4c;background:#0f2a20}.pill.next{color:#7cc0ff;border-color:#24548a;background:#0f2038}.pill.done{color:#aab6c9;background:#1a2335}
+.pill.vis{color:var(--green);border-color:#1f6b4c}.pill.wh{color:var(--gold2);border-color:#6b5520}.pill.hid{color:var(--mute)}
+.pill.r1{color:#c4b0ff;border-color:#4f3d8f;background:#1d1636}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;min-height:84px;font-size:13px;background:#101a2d}
+.quick svg{width:24px;height:24px;color:var(--violet)}
+.wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.wide.hl{border-color:#2f6fc0;box-shadow:0 0 0 1px #2f6fc0,0 0 24px #2f9bff33}
+.wide .im{min-height:200px;max-height:300px;overflow:hidden;background:#16233b;display:grid;place-items:center;color:#3a4d6e}.wide .im svg{width:56px;height:56px}
+.wide .tx{padding:16px;display:flex;flex-direction:column;gap:10px}
+.wide h2{font-size:22px}
+@media(max-width:700px){.wide{grid-template-columns:minmax(0,1fr)}}
+.grp{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0e1729;margin-bottom:16px}
+.grp>.gh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.grp>.gh h2{flex:1;font-size:18px}.grp>.gh svg{width:22px;height:22px;color:var(--blue)}
+.row2{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);margin-bottom:10px}
+.row2 .im{width:110px;height:72px;border-radius:8px;overflow:hidden;background:#16233b;display:grid;place-items:center;color:#3a4d6e}
+.row2 .im svg{width:28px;height:28px}
+.row2 h3{font-size:17px;margin-bottom:4px}.row2 small{color:var(--mute);display:block}
+.row2 .bt{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+@media(max-width:640px){.row2{grid-template-columns:72px minmax(0,1fr)}.row2 .im{width:72px;height:72px}.row2 .bt{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.pcard{position:relative;border-radius:12px;overflow:hidden;border:1px solid #3a3320;background:#121a2b;cursor:pointer;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:0;font-weight:400}
+.pcard:hover{border-color:var(--gold)}
+.pcard .im{position:absolute;inset:0;display:grid;place-items:center;font:700 54px Cinzel,serif;color:#ffffff30}
+.pcard .im img{width:100%;height:100%;object-fit:cover}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0a1120f2 82%)}
+.pcard .tx{position:relative;z-index:1;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.pcard b{font-family:Cinzel,serif;font-size:17px;color:#fff}.pcard small{color:#c3cde0;font-size:12px}
+.pcard .lv{align-self:flex-start;font-size:11px;font-weight:700;color:var(--gold2);border:1px solid #6b5520;border-radius:99px;padding:1px 8px;background:#0a1120cc}
+.pcard .hpbar{margin-top:2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:20px}
+.cat{border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#18243b,#0f1828);padding:18px 14px;text-align:left;min-height:120px;display:flex;flex-direction:column;gap:6px;font-weight:400}
+.cat svg{width:30px;height:30px;color:var(--gold)}.cat b{font-family:Cinzel,serif;font-size:17px}.cat small{color:var(--mute)}
+.cat.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+.filters label{flex:1 1 180px}
+.msg{background:linear-gradient(90deg,#2a2210,#15130d);border:1px solid #6b5520;border-radius:12px;padding:12px 14px;margin-bottom:16px;white-space:pre-wrap;color:#f3e3b8}
 .empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.note{font-size:13px;color:var(--mute)}
+.secret{font-size:14px;border-left:3px solid var(--red);padding-left:8px;color:#d7a3a6;white-space:pre-wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.bar h2{flex:1;margin:0}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.tag.vis{color:var(--green);border-color:#1f6b4c}
+.party{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.pc{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.pc .row{flex-wrap:nowrap}.pc .row button{min-height:30px;padding:2px 8px}
+.tok{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:Cinzel,serif;font-size:18px;overflow:hidden;border:1px solid var(--gold)}
+.tok img{width:100%;height:100%;object-fit:cover}
+.hpbar{height:5px;background:#24324b;border-radius:3px;overflow:hidden;margin-top:4px}.hpbar i{display:block;height:100%;background:var(--green)}
+.init{display:flex;flex-direction:column;gap:6px}
+.ini{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#0e1729;border:1px solid var(--line)}
+.ini.cur{border-color:var(--gold);background:#1d1a10}
+.ini .n{font-weight:700;font-size:20px;text-align:center;font-family:Cinzel,serif;color:var(--gold2)}
 .feed{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
-.rl{display:flex;gap:10px;align-items:baseline;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
-.rl b{font-size:22px;font-family:Cinzel,serif;min-width:2.2em;text-align:center}
-.rl .crit{color:var(--sup)}.rl .fum{color:var(--acc)}
+.rl{display:flex;gap:10px;align-items:baseline;padding:8px 10px;background:#0e1729;border:1px solid var(--line);border-radius:8px}
+.rl b{font-size:22px;font-family:Cinzel,serif;min-width:2.2em;text-align:center;color:var(--gold2)}
+.rl .crit{color:var(--green)}.rl .fum{color:var(--red)}
 .rl small{color:var(--mute);display:block}
 .dice{display:flex;gap:6px;flex-wrap:wrap}
 .attrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 @media(max-width:520px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.at{text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 2px;cursor:pointer}
-.at small{display:block;font-size:12px;color:var(--mute);font-weight:700}.at b{font-size:18px}.at span{display:block;font-size:13px;color:var(--sup)}
+.at{text-align:center;background:#0e1729;border:1px solid var(--line);border-radius:8px;padding:6px 2px;cursor:pointer}
+.at:hover{border-color:var(--gold)}
+.at small{display:block;font-size:12px;color:var(--mute);font-weight:700}.at b{font-size:18px}.at span{display:block;font-size:13px;color:var(--gold2)}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
 .full{grid-column:1/-1}
-#ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:9;overflow:auto}
+.thumb{max-height:72px;border-radius:8px;cursor:zoom-in}
+.pic{width:100%;max-height:320px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#16233b}
+#zoom{max-width:100%;max-height:85vh;display:block;margin:auto;border-radius:10px}
+#ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow:auto}
 #ov.on{display:flex}
-#md{background:var(--bg);border-radius:14px;width:min(760px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10;max-width:90vw}
+#md{background:var(--panel);border-radius:14px;width:min(780px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid #2c4673}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b2a45;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90vw}
 .cb{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);min-height:36px}.cb input{width:auto}
-table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+thead{background:#0e1729}
 td input{padding:6px;min-width:56px}
 .scroll{overflow-x:auto}
-.note{font-size:13px;color:var(--mute)}
-@media(prefers-reduced-motion:no-preference){.ini{transition:background .2s}}
-#auth{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
+#auth{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto}.scene{display:none}#nav{flex-direction:row;overflow-x:auto;padding:8px}#nav a{white-space:nowrap}#nav hr{display:none}.logo{padding:12px 16px}main{padding:16px}.topbar{padding:10px 16px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pcard,.ini{transition:border-color .2s}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 </head>
 <body>
-<header>
-<div class="top">
-<h1>Hub de RPG</h1>
+<div class="app">
+<aside>
+<div class="logo"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#d9a845" stroke-width="1.6"><circle cx="20" cy="20" r="15"/><path d="M20 2v36M2 20h36M20 8l4 12-4 12-4-12z" /><circle cx="20" cy="20" r="3" fill="#d9a845"/></svg><div><b>HUB DE RPG</b><small>Mesa de campanha</small></div></div>
+<nav id="nav" aria-label="Seções"></nav>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 232 220" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a4a"/><stop offset=".6" stop-color="#7a4a3a"/><stop offset="1" stop-color="#d98b4a"/></linearGradient></defs><rect width="232" height="220" fill="url(#sk)"/><circle cx="170" cy="70" r="16" fill="#f3d79a" opacity=".8"/><path d="M0 170 40 150 80 162 120 140 170 158 232 136V220H0Z" fill="#2a2440"/><path d="M60 220V120h8v-14h6v14h10V92h-4l10-22 10 22h-4v28h10v-14h6v14h8v100Z" fill="#130f1f"/><path d="M0 220v-30l30-10 40 14 50-6 60 10 52-8v30Z" fill="#0c0a14"/><path d="M180 200v-34l4-10 4 10v34" fill="#0c0a14"/></svg></div>
+</aside>
+<div class="col">
+<header class="topbar">
+<div class="crumb" id="crumb">Início</div>
 <select id="camp" aria-label="Campanha"></select>
-<span class="role" id="role">Carregando…</span>
+<span class="badge" id="role">Carregando…</span>
 <button class="sm" id="prev" hidden>Ver como jogador</button>
+<div class="me" id="me" hidden></div>
 <button class="sm" id="out" hidden>Sair</button>
-</div>
-<nav id="nav"></nav>
 </header>
 <main id="main"><div class="empty">Abrindo a mesa…</div></main>
+</div>
+</div>
 <div id="ov"><div id="md" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 <script>
@@ -119,7 +207,6 @@ const sg=n=>(n>=0?'+':'')+n;
 const STATUS=['Planejada','Em andamento','Concluída'];
 const COLORS=['#b8233a','#127a74','#6a3fb5','#b0631a','#2c5fb3','#7a7a1a','#a8327f','#3d7a2f'];
 const col=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
-const TABS=[['visao','Visão geral'],['aventuras','Aventuras e sessões'],['personagens','Personagens'],['npcs','NPCs'],['encontros','Encontros'],['mundo','Mundo e regras'],['dados','Dados'],['jogadores','Jogadores']];
 const TYPES={
  campaign:{n:'Campanha',f:[['name','Nome','text'],['summary','Descrição (o que os jogadores veem)','area'],['secret','Notas do mestre (nunca liberadas)','area']]},
  adventure:{n:'Aventura',f:[['name','Nome','text'],['status','Status','status'],['summary','Descrição para jogadores','area'],['secret','Notas do mestre','area']]},
@@ -218,100 +305,179 @@ async function takeImg(cur,allow,owner,max){
  return out}
 
 /* ---------- render ---------- */
+const IC={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+castle:'<path d="M3 21V9h3v3h3V9h2V4l1-1 1 1v5h2v3h3V9h3v12H3zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/>',
+mask:'<path d="M4 5c5 2 11 2 16 0v6c0 5-4 9-8 9s-8-4-8-9z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',
+book:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zM12 5v16"/>',
+swords:'<path d="M4 4l10 10M4 4v4M4 4h4M20 4L10 14M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M8 14l2 2M16 14l-2 2"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7M9 9h6M9 13h6"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+play:'<path d="M7 5l12 7-12 7z"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const ic=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${s}>${IC[n]||''}</svg>`;
+const ORN='<svg class="orn" viewBox="0 0 150 8"><path d="M0 4h62M88 4h62" stroke="#d9a845" stroke-width="1"/><path d="M75 0l5 4-5 4-5-4z" fill="#d9a845"/></svg>';
+const SKY='<svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14233f"/><stop offset=".7" stop-color="#3b3350"/><stop offset="1" stop-color="#8a5a48"/></linearGradient></defs><rect width="1200" height="220" fill="url(#g1)"/><circle cx="1040" cy="60" r="26" fill="#f3e2b0" opacity=".85"/><path d="M500 220l120-60 90 30 110-70 120 50 100-40 160 60v30z" fill="#2a2945"/><path d="M760 220V120h14v-26h10v26h18V70h-8l18-40 18 40h-8v50h18v-30h10v30h14v-50h-6l12-26 12 26h-6v50h12v100z" fill="#121726"/><path d="M600 220v-40l60-14 70 18 140-10 170 16 160-12v42z" fill="#0b0f1b"/></svg>';
+const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['encontros','Encontros','swords'],['biblioteca','Biblioteca','book'],['dados','Dados','dice'],['jogadores','Usuários','shield']];
+const pillSt=s=>s==='Em andamento'?`<span class="pill on">${ic('play','width="11" height="11"')} Em andamento</span>`:s==='Concluída'?'<span class="pill done">Concluída</span>':`<span class="pill next">${s==='Planejada'||!s?'Próxima':h(s)}</span>`;
+function pageHead(title,sub,icon,extra){const c=items()[S.camp]||{};
+ return`<div class="ph">${c.img&&c.imgN?`<img class="phbg" data-img="${h(c.img)}" data-n="${h(c.imgN)}" alt="">`:SKY}<div class="in"><div class="ico">${ic(icon)}</div><div><h1>${title}</h1>${ORN}<p>${sub}</p></div>${extra?`<div class="act">${extra}</div>`:''}</div></div>`}
+const stats=a=>`<div class="stats">${a.map(([i,n,l,c])=>`<div class="st" style="--c:${c||'var(--blue)'}"><i>${ic(i)}</i><div><b>${h(n)}</b><small>${l}</small></div></div>`).join('')}</div>`;
+const imBox=(it,icon)=>it&&it.img&&it.imgN?`<img data-img="${h(it.img)}" data-n="${h(it.imgN)}" alt="${h(it.name||'')}">`:ic(icon);
+function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="pill vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="pill wh">Só: ${h(r.map(nm).join(', '))}</span>`;return'<span class="pill hid">Oculto</span>'}
+const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
+const advName=id=>(items()[id]||{}).name||'';
+const campName=id=>(items()[id]||{}).name||'';
+function newBtn(type,cls='p sm'){return asGM()?`<button class="${cls}" data-a="new" data-t="${type}">+ ${TYPES[type].n==='Regra ou documento'?'Documento':TYPES[type].n}</button>`:''}
+function statLine(s){if(!s||!Object.keys(s).length)return'';return`<div class="note">CA ${h(s.ca||'–')} · PV ${h(s.hp||'–')} · Inic. ${h(sg(+s.init||0))}${s.atk?' · '+h(s.atk):''}</div><div class="note">${ATTR.map(a=>a+' '+h(s[a]||10)+' ('+sg(mod(s[a]))+')').join(' · ')}</div>`}
+function gmBtns(it){return asGM()?`<button class="sm" data-a="edit" data-id="${h(it.id)}">Editar</button><button class="sm" data-a="rev" data-id="${h(it.id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}
+function card(it,extra=''){
+ return`<div class="box" style="display:flex;flex-direction:column;gap:8px">${imgTag(it,'pic')}<div class="row"><h3 style="flex:1;margin:0">${h(it.name||'Sem nome')}</h3>${visTag(it)}</div>
+ <div class="note">${h([it.role,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure)].filter(Boolean).join(' · '))}</div>
+ ${it.summary?`<p style="margin:0;white-space:pre-wrap">${h(it.summary)}</p>`:''}${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}
+ ${it.stats?statLine(it.stats):''}${extra}<div class="row">${gmBtns(it)}</div></div>`}
+function detail(id){const it={id,...items()[id]};if(!it.type)return;
+ open(`${imgTag(it,'pic')}<div class="row"><h2 style="flex:1">${h(it.name||'Sem nome')}</h2>${it.status?pillSt(it.status):''}${visTag(it)}</div>
+ <div class="note">${h([TYPES[it.type]?.n,it.role,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure),campName(it.campaign)].filter(Boolean).join(' · '))}</div>
+ ${it.summary?`<p style="margin:0;white-space:pre-wrap">${h(it.summary)}</p>`:'<p class="note">Sem descrição.</p>'}${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}${it.stats?statLine(it.stats):''}
+ <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button>`:''}<button data-a="close">Fechar</button></div>`)}
+
 function render(){
  const a=document.activeElement;
  if(a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
  S.dirty=false;
- $('#role').textContent=!S.ok?(S.me?'Sem acesso':'Visitante'):S.gm?(S.preview?'Mestre (vendo como jogador)':'Mestre'):'Jogador';
+ $('#role').textContent=!S.ok?(S.me?'Sem acesso':'Visitante'):S.gm?(S.preview?'Mestre · vendo como jogador':'Mestre'):'Jogador';
  const pb=$('#prev');pb.hidden=!S.gm;pb.textContent=S.preview?'Voltar à visão do mestre':'Ver como jogador';
+ const me=$('#me');if(S.me&&S.ok){me.hidden=false;me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><small>Meu perfil</small><b>${h(nm(S.me))}</b></div>`}
  const camps=list('campaign');
  if(!camps.find(c=>c.id===S.camp))S.camp=camps[0]?.id||null;
  $('#camp').innerHTML=camps.length?camps.map(c=>`<option value="${h(c.id)}"${c.id===S.camp?' selected':''}>${h(c.name||'Sem nome')}</option>`).join(''):'<option>Nenhuma campanha</option>';
- $('#nav').innerHTML=TABS.filter(t=>t[0]!=='jogadores'||asGM()).map(([k,n])=>`<a href="#${k}" class="${S.tab===k?'on':''}">${n}</a>`).join('');
+ $('#camp').hidden=!S.ok;
+ const tabs=TABS.filter(t=>t[0]!=='jogadores'||asGM());
+ $('#nav').innerHTML=tabs.map(([k,n,i],x)=>(x===6?'<hr>':'')+`<a href="#${k}" class="${S.tab===k?'on':''}">${ic(i)}${n}</a>`).join('');
+ const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':`Início / <b>${t[1]}</b>`;
  const m=$('#main');
  if(!S.ok){m.innerHTML=S.err||'<div class="empty">Abrindo a mesa…</div>';return}
  let html='';
  if(S.live.msg)html+=`<div class="msg"><b>Mestre:</b> ${h(S.live.msg)}</div>`;
- if(!camps.length&&S.tab!=='dados'&&S.tab!=='personagens'&&S.tab!=='jogadores'){
-  m.innerHTML=html+(asGM()?`<div class="hero"><h2>Comece pela sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs, locais e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><button class="p" data-a="new" data-t="campaign">Criar campanha</button></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`);return}
- html+=({visao:vVisao,aventuras:vAventuras,personagens:vPersonagens,npcs:()=>vSimple('npc','NPCs'),encontros:vEncontros,mundo:vMundo,dados:vDados,jogadores:vJogadores}[S.tab]||vVisao)();
+ if(!camps.length&&!['dados','personagens','jogadores'].includes(S.tab)){
+  m.innerHTML=html+pageHead('Hub de RPG','Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.','castle')+(asGM()?`<div class="wide"><div class="im">${ic('castle')}</div><div class="tx"><h2>Comece pela sua primeira campanha</h2><p style="margin:0">Campanhas guardam aventuras, sessões, NPCs, locais e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><div class="row"><button class="p" data-a="new" data-t="campaign">Criar campanha</button></div></div></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`);hydrate(m);return}
+ html+=({visao:vVisao,campanhas:vCampanhas,aventuras:vAventuras,sessoes:vSessoes,personagens:vPersonagens,npcs:vNpcs,encontros:vEncontros,biblioteca:vBiblioteca,dados:vDados,jogadores:vJogadores}[S.tab]||vVisao)();
  m.innerHTML=html;hydrate(m);
 }
-function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="tag vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="tag wh">Visível a: ${h(r.map(nm).join(', '))}</span>`;return'<span class="tag hid">Oculto</span>'}
-function card(it,extra=''){
- const t=TYPES[it.type];
- return`<div class="card">${imgTag(it,'pic')}<div class="row"><h3 style="flex:1">${h(it.name||'Sem nome')}</h3>${visTag(it)}</div>
- <div class="meta">${h([it.role,it.status,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure)].filter(Boolean).join(' · '))}</div>
- ${it.summary?`<p>${h(it.summary)}</p>`:''}
- ${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}
- ${it.stats&&(asGM()||it.type==='npc')?statLine(it.stats):''}
- ${extra}
- ${asGM()?`<div class="row" style="margin-top:4px"><button class="sm" data-a="edit" data-id="${h(it.id)}">Editar</button><button class="sm" data-a="rev" data-id="${h(it.id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button></div>`:''}</div>`}
-function statLine(s){if(!s||!Object.keys(s).length)return'';return`<div class="meta">CA ${h(s.ca||'–')} · PV ${h(s.hp||'–')} · Inic. ${h(sg(+s.init||0))}${s.atk?' · '+h(s.atk):''}</div><div class="meta">${ATTR.map(a=>a+' '+h(s[a]||10)+' ('+sg(mod(s[a]))+')').join(' · ')}</div>`}
-const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
-const advName=id=>(items()[id]||{}).name||'';
-function newBtn(type){return asGM()?`<button class="p sm" data-a="new" data-t="${type}">+ ${TYPES[type].n}</button>`:''}
-
 function partyHtml(){
  const cs=allChars().filter(c=>c.campaign===S.camp);
  if(!cs.length)return'<div class="empty">Nenhum personagem nesta campanha ainda.</div>';
  return`<div class="party">${cs.map(c=>{const p=Math.max(0,Math.min(100,(+c.hp||0)/(+c.hpMax||1)*100));const mine=c.owner===S.me||asGM();
- return`<div class="pc"><div class="tok" style="background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><b>${h(c.name||'Sem nome')}</b><div class="meta" style="font-size:13px;color:var(--mute)">${h(c.concept||'')} · ${h(nm(c.owner))}</div>
- <div class="row" style="font-size:14px">PV ${h(c.hp)}/${h(c.hpMax)} · CA ${h(c.ca)}${mine&&S.canW!==false?` <button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="-1" aria-label="Menos 1 PV">−</button><button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="1" aria-label="Mais 1 PV">+</button>`:''}</div><div class="hpbar"><i style="width:${p}%"></i></div></div></div>`}).join('')}</div>`}
+ return`<div class="pc"><div class="tok" style="background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><b>${h(c.name||'Sem nome')}</b><div class="note">${h(c.concept||'')} · ${h(nm(c.owner))}</div>
+ <div class="row" style="font-size:14px">PV ${h(c.hp)}/${h(c.hpMax)} · CA ${h(c.ca)}${mine&&S.canW?` <button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="-1" aria-label="Menos 1 PV">−</button><button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="1" aria-label="Mais 1 PV">+</button>`:''}</div><div class="hpbar"><i style="width:${p}%"></i></div></div></div>`}).join('')}</div>`}
 function hpLabel(hp,max){const r=(+hp)/(+max||1);return hp<=0?'Caído':r>=1?'Ileso':r>.5?'Ferido':'Muito ferido'}
 function liveHtml(){
  const c=S.live.combat;if(!c||c.camp!==S.camp)return'';
- return`<div class="hero"><div class="row"><h2 style="flex:1;margin:0">${h(c.name)}</h2><span class="tag vis">Rodada ${h(c.round)}</span></div><div class="init" style="margin-top:10px">${(c.list||[]).map((x,i)=>{
+ return`<div class="box"><h3>${ic('swords')}${h(c.name)} <span class="pill on" style="margin-left:auto">Rodada ${h(c.round)}</span></h3><div class="init">${(c.list||[]).map((x,i)=>{
   let hp=x.hl||'';if(x.k==='pc'){const ch=allChars().find(z=>z.id===x.ch);if(ch)hp=`PV ${ch.hp}/${ch.hpMax}`}else if(x.hp!=null)hp=`PV ${x.hp}/${x.max}`;
-  return`<div class="ini${i===c.turn?' cur':''}"><div class="n">${h(x.i)}</div><div><b>${h(x.n)}</b>${x.c?`<div class="note">${h(x.c)}</div>`:''}</div><span class="tag">${h(hp)}</span></div>`}).join('')}</div>${c.turn>=0&&c.list[c.turn]?`<p class="note">Vez de <b>${h(c.list[c.turn].n)}</b></p>`:''}</div>`}
+  return`<div class="ini${i===c.turn?' cur':''}"><div class="n">${h(x.i)}</div><div><b>${h(x.n)}</b>${x.c?`<div class="note">${h(x.c)}</div>`:''}</div><span class="pill">${h(hp)}</span></div>`}).join('')}</div>${c.turn>=0&&c.list[c.turn]?`<p class="note" style="margin:8px 0 0">Vez de <b>${h(c.list[c.turn].n)}</b></p>`:''}</div>`}
 function feedHtml(n=12){
  const all=[];for(const[o,d]of Object.entries(S.rolls))for(const r of d.list||[])all.push({...r,o});
  for(const r of S.localRolls)all.push({...r,o:S.me});
  all.sort((a,b)=>b.at-a.at);
  if(!all.length)return'<div class="empty">Nenhuma rolagem ainda.</div>';
- return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="tag">só você vê</span>':''}${r.m?` <span class="tag">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
-function vVisao(){
- const c=items()[S.camp]||{};
- const ses=list('session');const act=ses.find(s=>s.status==='Em andamento')||ses.filter(s=>s.status!=='Concluída').sort((a,b)=>String(a.date).localeCompare(b.date))[0];
- return`<div class="two"><div>
- <div class="hero">${imgTag(c,'pic')}<div class="row"><h2 style="flex:1;margin:0">${h(c.name||'')}</h2>${visTag({...c})}</div>${c.summary?`<p style="white-space:pre-wrap">${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}${asGM()?`<div class="row"><button class="sm" data-a="edit" data-id="${h(S.camp)}">Editar campanha</button><button class="sm" data-a="rev" data-id="${h(S.camp)}">${c.reveal==='all'?'Ocultar campanha':'Liberar campanha a todos'}</button><button class="sm" data-a="new" data-t="campaign">Nova campanha</button></div>`:''}</div>
- <h2 style="margin-top:20px">Grupo</h2>${partyHtml()}
- ${liveHtml()?'<h2 style="margin-top:20px">Combate em andamento</h2>'+liveHtml():''}
- </div><div>
- ${act?`<h2>${act.status==='Em andamento'?'Sessão de hoje':'Próxima sessão'}</h2>${card(act)}`:''}
- ${asGM()?`<h2 style="margin-top:20px">Mensagem para a mesa</h2><textarea id="msgIn" placeholder="Aparece no topo para todos os jogadores">${h(S.live.msg||'')}</textarea><div class="row" style="margin-top:6px"><button class="sm p" data-a="msg">Enviar</button><button class="sm" data-a="msgclr">Limpar</button></div>`:''}
- <h2 style="margin-top:20px">Últimas rolagens</h2>${diceBox()}${feedHtml(8)}
- </div></div>`}
+ return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="pill">só você vê</span>':''}${r.m?` <span class="pill">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
 function diceBox(){return`<div class="row" style="margin-bottom:8px"><input id="dx" placeholder="1d20+3" style="flex:1 1 120px" aria-label="Expressão de dados"><button class="p sm" data-a="roll">Rolar</button></div><div class="dice" style="margin-bottom:10px">${['d4','d6','d8','d10','d12','d20','d100'].map(d=>`<button class="sm" data-a="q" data-e="1${d}">${d}</button>`).join('')}<button class="sm" data-a="q" data-e="1d20" data-m="v">d20 vant.</button><button class="sm" data-a="q" data-e="1d20" data-m="d">d20 desv.</button>${asGM()?'<label class="cb"><input type="checkbox" id="sec"> Rolagem secreta</label>':''}</div>`}
+function curAdv(){const a=list('adventure');return a.find(x=>x.status==='Em andamento')||a.filter(x=>x.status!=='Concluída')[0]||a[a.length-1]}
+function curSes(){const s=list('session');return s.find(x=>x.status==='Em andamento')||s.filter(x=>x.status!=='Concluída').sort((a,b)=>String(a.date).localeCompare(b.date))[0]}
+function ctxCard(title,icon,it,tab,label,sub){return`<div class="box"><h3>${ic(icon)}${title}</h3>${it?`<div class="ctx"><div class="im">${imBox(it,icon)}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><b>${h(it.name||'Sem nome')}</b><small>${h(sub||'')}</small><div>${pillSt(it.status)}</div><div class="row" style="margin-top:auto;justify-content:flex-end"><a href="#${tab}"><button class="p sm" tabindex="-1">${label}</button></a></div></div></div>`:'<div class="empty">Nada por aqui ainda.</div>'}</div>`}
+function miniList(title,icon,arr,tab,type,subf){return`<div class="box"><h3>${ic(icon)}${title}<a href="#${tab}">Ver todas</a></h3>${arr.length?arr.slice(0,4).map(x=>`<div class="li" role="button" tabindex="0" data-a="det" data-id="${h(x.id)}" style="cursor:pointer"><div class="im">${imBox(x,icon)}</div><div><b>${h(x.name||'Sem nome')}</b><small>${h(subf(x))}</small></div>${pillSt(x.status)}</div>`).join(''):'<div class="note" style="padding:8px 0">Nada ainda.</div>'}${newBtn(type,'sm')?`<div style="margin-top:8px">${newBtn(type,'sm')}</div>`:''}</div>`}
+function quickBox(){const q=asGM()?[['users','Novo personagem','newc'],['mask','Novo NPC','new','npc'],['map','Nova aventura','new','adventure'],['cal','Nova sessão','new','session']]:S.canW?[['users','Novo personagem','newc'],['dice','Rolar dados','go','dados']]:[];
+ return q.length?`<div class="box"><h3>${ic('bolt')}Acessos rápidos</h3><div class="quick">${q.map(([i,l,a,t])=>`<button data-a="${a}" ${t?`data-t="${t}"`:''}>${ic(i)}${l}</button>`).join('')}</div></div>`:''}
+function vVisao(){
+ const c={id:S.camp,...items()[S.camp]},adv=curAdv(),ses=curSes();const lib=list('place').length+list('lore').length;
+ return pageHead('Hub de RPG','Visão geral. Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.','castle')+
+ stats([['castle',list('campaign').length,'Campanhas'],['map',list('adventure').length,'Aventuras','#7cc0ff'],['swords',list('session').length,'Sessões','var(--red)'],['users',allChars().filter(x=>x.campaign===S.camp).length,'Personagens','var(--violet)'],['mask',list('npc').length,'NPCs','#ff8fb1'],['book',lib,'Itens na biblioteca','var(--gold)']])+
+ `<div class="lay"><div>
+ <div class="sec"><h2>Contexto atual</h2></div>
+ <div class="grid3">${ctxCard('Campanha atual','flag',c,'campanhas','Abrir campanha',[asGM()&&visTag(c)?'':''].join(''))}${ctxCard('Aventura atual','map',adv,'aventuras','Abrir aventura',adv?'Campanha: '+campName(adv.campaign):'')}${ctxCard('Sessão atual','cal',ses,'sessoes','Abrir sessão',ses?[ses.adventure&&'Aventura: '+advName(ses.adventure),ses.date&&fmtDate(ses.date)].filter(Boolean).join(' · '):'')}</div>
+ ${liveHtml()?'<div class="sec"><h2>Combate em andamento</h2></div>'+liveHtml():''}
+ <div class="sec"><h2>Grupo</h2></div>${partyHtml()}
+ <div class="sec"><h2>Painel de navegação</h2></div>
+ <div class="grid3">${miniList('Campanhas','flag',list('campaign'),'campanhas','campaign',x=>x.summary?x.summary.slice(0,40):'')}${miniList('Aventuras','map',list('adventure'),'aventuras','adventure',x=>'Campanha: '+campName(x.campaign))}${miniList('Sessões','cal',list('session').sort((a,b)=>String(b.date).localeCompare(a.date)),'sessoes','session',x=>[x.adventure&&advName(x.adventure),x.date&&fmtDate(x.date)].filter(Boolean).join(' · '))}</div>
+ </div><div style="display:flex;flex-direction:column;gap:14px">
+ ${asGM()?`<div class="box"><h3>${ic('scroll')}Mensagem para a mesa</h3><textarea id="msgIn" placeholder="Aparece no topo para todos os jogadores">${h(S.live.msg||'')}</textarea><div class="row" style="margin-top:8px"><button class="sm p" data-a="msg">Enviar</button><button class="sm" data-a="msgclr">Limpar</button></div></div>`:''}
+ ${quickBox()}
+ <div class="box"><h3>${ic('dice')}Últimas rolagens<a href="#dados">Ver todas</a></h3>${diceBox()}${feedHtml(6)}</div>
+ </div></div>`}
+function vCampanhas(){
+ const cs=list('campaign'),c={id:S.camp,...items()[S.camp]};const advN=list('adventure').length,sesN=list('session').length;
+ return pageHead('Campanhas','Gerencie suas campanhas, aventuras e sessões em um só lugar.','castle',newBtn('campaign','g'))+
+ stats([['castle',cs.length,'Campanhas no total'],['play',cs.filter(x=>x.status==='Em andamento').length,'Em andamento','var(--green)'],['map',advN,'Aventuras nesta campanha','#7cc0ff'],['cal',sesN,'Sessões nesta campanha','var(--gold)']])+
+ `<div class="wide hl"><div class="im">${imBox(c,'castle')}</div><div class="tx"><div class="row"><h2 style="flex:1">${h(c.name||'')}</h2>${c.status?pillSt(c.status):''}${visTag(c)}</div>
+ ${c.summary?`<p style="margin:0;white-space:pre-wrap;color:#c3cde0">${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}
+ <div class="stats" style="margin:0">${[['map',advN,'Aventuras'],['cal',sesN,'Sessões']].map(([i,n,l])=>`<div class="st"><i>${ic(i)}</i><div><b>${n}</b><small>${l}</small></div></div>`).join('')}</div>
+ <div class="row"><a href="#visao"><button class="p" tabindex="-1">Abrir campanha</button></a>${asGM()?`<button data-a="edit" data-id="${h(c.id)}">Gerenciar</button><button data-a="rev" data-id="${h(c.id)}">${c.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}</div></div></div>
+ ${cs.length>1?`<div class="sec"><h2>Outras campanhas</h2></div><div class="grid3">${cs.filter(x=>x.id!==S.camp).map(x=>`<div class="box ctx" role="button" tabindex="0" data-a="pick" data-id="${h(x.id)}" style="cursor:pointer"><div class="im">${imBox(x,'castle')}</div><div><b>${h(x.name)}</b><small>${h((x.summary||'').slice(0,80))}</small>${visTag(x)}</div></div>`).join('')}</div>`:''}`}
+function advCard(a,first){const n=list('session').filter(s=>s.adventure===a.id).length;
+ return`<div class="wide${first?' hl':''}"><div class="im">${imBox(a,'map')}</div><div class="tx"><h2>${h(a.name||'Sem nome')}</h2><div class="row"><span class="pill next">Campanha: ${h(campName(a.campaign))}</span>${pillSt(a.status)}${visTag(a)}</div>
+ ${a.summary?`<p style="margin:0;color:#c3cde0;white-space:pre-wrap">${h(a.summary)}</p>`:''}${asGM()&&a.secret?`<div class="secret">${h(a.secret)}</div>`:''}
+ <div class="row note">${ic('cal','width="16" height="16"')} <b style="color:var(--ink)">${n}</b> ${n===1?'sessão':'sessões'}</div>
+ <div class="row"><button class="p sm" data-a="det" data-id="${h(a.id)}">Abrir</button>${gmBtns(a)}</div></div></div>`}
 function vAventuras(){
- const advs=list('adventure'),ses=list('session');
- const loose=ses.filter(s=>!advs.find(a=>a.id===s.adventure));
- return`<div class="bar"><h2>Aventuras e sessões</h2>${newBtn('adventure')}${newBtn('session')}</div>
- ${!advs.length&&!ses.length?'<div class="empty">Nada por aqui ainda.</div>':''}
- ${advs.map(a=>`<div style="margin-bottom:22px">${card(a)}<div class="grid" style="margin:10px 0 0 16px">${ses.filter(s=>s.adventure===a.id).sort((x,y)=>String(x.date).localeCompare(y.date)).map(s=>card(s)).join('')}</div></div>`).join('')}
- ${loose.length?`<h3 style="margin:10px 0">Sessões avulsas</h3><div class="grid">${loose.map(s=>card(s)).join('')}</div>`:''}`}
-function vSimple(type,title){const l=list(type);return`<div class="bar"><h2>${title}</h2>${newBtn(type)}</div>${l.length?`<div class="grid">${l.map(i=>card(i)).join('')}</div>`:'<div class="empty">Nada por aqui ainda.</div>'}`}
-function vMundo(){return vSimple('place','Locais')+'<div style="height:24px"></div>'+vSimple('lore','Regras e documentos')+`<div class="hero" style="margin-top:24px"><h3>Sistema de regras (genérico d20)</h3><p class="note">Atributos de 3 a 20, modificador = (valor − 10) ÷ 2, arredondado para baixo. Teste: 1d20 + modificador contra uma dificuldade definida pelo mestre. Ataque: 1d20 + bônus contra a CA do alvo. Iniciativa: 1d20 + modificador de DES. Natural 20 é crítico, natural 1 é falha. Esse é um sistema provisório: as fichas serão adaptadas ao sistema da mesa.</p></div>`}
+ let advs=list('adventure');if(S.fSt)advs=advs.filter(a=>(a.status||'Planejada')===S.fSt);
+ return pageHead('Aventuras','Lista de aventuras da campanha.','map',newBtn('adventure','g'))+
+ `<div class="filters"><label>Filtrar por status<select id="fSt"><option value="">Todos os status</option>${STATUS.map(s=>`<option${S.fSt===s?' selected':''}>${s}</option>`).join('')}</select></label></div>
+ <div class="grp"><div class="gh">${ic('castle')}<h2>Campanha: ${h(campName(S.camp))}</h2><span class="pill">${advs.length} ${advs.length===1?'aventura':'aventuras'}</span></div>
+ ${advs.length?`<div style="display:flex;flex-direction:column;gap:12px">${advs.map((a,i)=>advCard(a,i===0)).join('')}</div>`:'<div class="empty">Nenhuma aventura aqui ainda.</div>'}</div>`}
+function sesRow(s){return`<div class="row2"><div class="im">${imBox(s,'cal')}</div><div><h3>${h(s.name||'Sem nome')}</h3><small>${h([s.adventure&&'Aventura: '+advName(s.adventure),'Campanha: '+campName(s.campaign)].filter(Boolean).join(' · '))}</small><small>${h(s.date?fmtDate(s.date):'Sem data')}</small>${asGM()&&s.secret?`<div class="secret" style="margin-top:6px">${h(s.secret.slice(0,140))}</div>`:''}</div>
+ <div class="bt">${pillSt(s.status)}${visTag(s)}<div class="row"><button class="sm ${s.status==='Em andamento'?'g':''}" data-a="det" data-id="${h(s.id)}">${s.status==='Concluída'?'Ver detalhes':'Abrir sessão'}</button>${asGM()?`<button class="sm" data-a="edit" data-id="${h(s.id)}">Editar</button>`:''}</div></div></div>`}
+function vSessoes(){
+ const all=list('session').sort((a,b)=>String(a.date).localeCompare(b.date));
+ const g=[['Em andamento','clock',all.filter(s=>s.status==='Em andamento')],['Próximas sessões','cal',all.filter(s=>!s.status||s.status==='Planejada')],['Concluídas','check',all.filter(s=>s.status==='Concluída').reverse()]];
+ return pageHead('Sessões','Gerencie, acompanhe e registre os encontros da sua campanha.','cal',newBtn('session','g'))+
+ (all.length?g.filter(x=>x[2].length).map(([t,i,l])=>`<div class="grp"><div class="gh">${ic(i)}<h2>${t}</h2><span class="pill">${l.length} ${l.length===1?'sessão':'sessões'}</span></div>${l.map(sesRow).join('')}</div>`).join(''):'<div class="empty">Nenhuma sessão ainda.</div>')}
+function pcard(x,act,lv,sub,extra){return`<button class="pcard" data-a="${act}" data-id="${h(x.id)}" ${x.owner?`data-o="${h(x.owner)}"`:''} data-name="${h((x.name||'').toLowerCase())}"><div class="im" style="background:${col(x.id)}">${x.img&&x.imgN?`<img data-img="${h(x.img)}" data-n="${h(x.imgN)}" alt="">`:h((x.name||'?')[0].toUpperCase())}</div><div class="tx"><b>${h(x.name||'Sem nome')}</b><small>${h(sub)}</small>${lv}${extra||''}</div></button>`}
 function vPersonagens(){
- const cs=allChars();const mineN=cs.filter(c=>c.owner===S.me).length;
- const here=cs.filter(c=>c.campaign===S.camp),other=cs.filter(c=>c.campaign!==S.camp&&(c.owner===S.me||asGM()));
- const can=S.canW;
- return`<div class="bar"><h2>Personagens</h2>${can?'<button class="p sm" data-a="newc">+ Personagem</button>':''}</div>
- <p class="note">Fichas são visíveis para toda a mesa. Cada jogador edita as próprias; o mestre edita todas.</p>
- ${here.length?`<div class="grid">${here.map(charCard).join('')}</div>`:'<div class="empty">Nenhum personagem nesta campanha.</div>'}
- ${other.length?`<h3 style="margin:20px 0 10px">Em outras campanhas ou sem campanha</h3><div class="grid">${other.map(charCard).join('')}</div>`:''}`}
-function charCard(c){const ed=(c.owner===S.me||asGM())&&S.canW!==false;
- return`<div class="card"><div class="row"><div class="tok" style="background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><h3>${h(c.name||'Sem nome')}</h3><div class="meta">${h(c.concept||'')} · Nível ${h(c.level||1)} · ${h(nm(c.owner))}</div></div></div>
- <div class="row" style="font-size:15px"><b>PV ${h(c.hp)}/${h(c.hpMax)}</b> · CA ${h(c.ca)} · Inic. ${h(sg(mod(c.DES)+(+c.initB||0)))}</div>
+ const cs=allChars(),here=cs.filter(c=>c.campaign===S.camp),other=cs.filter(c=>c.campaign!==S.camp&&(c.owner===S.me||asGM()));
+ const pc=c=>pcard(c,'detc',`<span class="lv">Nível ${h(c.level||1)}</span>`,`${c.concept||''} · ${nm(c.owner)}`,`<div class="hpbar"><i style="width:${Math.max(0,Math.min(100,(+c.hp||0)/(+c.hpMax||1)*100))}%"></i></div>`);
+ return pageHead('Personagens','Gerencie fichas, acompanhe evoluções e veja os vínculos com suas campanhas.','users',S.canW?'<button class="g" data-a="newc">+ Criar personagem</button>':'')+
+ stats([['users',cs.length,'Personagens'],['shield',new Set(cs.map(c=>c.owner)).size,'Jogadores','var(--gold)'],['castle',here.length,'Nesta campanha','var(--green)']])+
+ `<div class="filters"><label>Buscar personagem<input id="q" placeholder="Nome…" autocomplete="off"></label></div>
+ ${here.length?`<div class="pgrid">${here.map(pc).join('')}</div>`:'<div class="empty">Nenhum personagem nesta campanha.</div>'}
+ ${other.length?`<div class="sec"><h2>Em outras campanhas ou sem campanha</h2></div><div class="pgrid">${other.map(pc).join('')}</div>`:''}
+ <p class="note">Fichas são visíveis para toda a mesa. Cada jogador edita as próprias; o mestre edita todas. Clique num personagem para abrir a ficha.</p>`}
+function charSheet(owner,id){const c={...((S.chars[owner]||{}).list||[]).find(x=>x.id===id),owner};if(!c.id)return;const ed=(c.owner===S.me||asGM())&&S.canW;
+ open(`<div class="row" style="gap:14px;align-items:flex-start"><div class="tok" style="width:96px;height:96px;font-size:40px;background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><h2>${h(c.name||'Sem nome')}</h2><div class="note">${h(c.concept||'')} · Nível ${h(c.level||1)} · ${h(nm(c.owner))}${c.campaign?' · '+h(campName(c.campaign)):''}</div>
+ <div class="row" style="margin-top:8px"><span class="pill on">PV ${h(c.hp)}/${h(c.hpMax)}</span><span class="pill">CA ${h(c.ca)}</span><span class="pill">Inic. ${h(sg(mod(c.DES)+(+c.initB||0)))}</span></div></div></div>
  <div class="attrs">${ATTR.map(a=>`<div class="at" role="button" tabindex="0" data-a="ra" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-k="${a}"><small>${a}</small><b>${h(c[a]||10)}</b><span>${sg(mod(c[a]))}</span></div>`).join('')}</div>
- ${c.skills?`<div class="meta"><b>Perícias:</b> ${h(c.skills)}</div>`:''}${c.inv?`<div class="meta"><b>Itens:</b> ${h(c.inv)}</div>`:''}${c.notes?`<p class="meta">${h(c.notes)}</p>`:''}
- <div class="row"><button class="sm" data-a="ri" data-o="${h(c.owner)}" data-id="${h(c.id)}">Rolar iniciativa</button>${ed?`<button class="sm" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">Editar ficha</button>`:''}</div></div>`}
-function vDados(){return`<div class="two"><div><h2>Rolar dados</h2>${diceBox()}<p class="note">Aceita expressões como 1d20+5, 2d6+1d4+2 ou 4d6-1. Clique num atributo de uma ficha para rolar o teste dele.</p></div><div><h2>Histórico da mesa</h2>${feedHtml(40)}</div></div>`}
+ ${c.skills?`<div><b>Perícias:</b> ${h(c.skills)}</div>`:''}${c.inv?`<div style="white-space:pre-wrap"><b>Itens:</b> ${h(c.inv)}</div>`:''}${c.notes?`<p style="margin:0;white-space:pre-wrap;color:#c3cde0">${h(c.notes)}</p>`:''}
+ <div class="row"><button data-a="ri" data-o="${h(c.owner)}" data-id="${h(c.id)}">Rolar iniciativa</button>${ed?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">Editar ficha</button>`:''}<button data-a="close">Fechar</button></div><p class="note" style="margin:0">Clique num atributo para rolar o teste.</p>`)}
+function vNpcs(){
+ const l=list('npc');const roles=[...new Set(l.map(n=>n.role).filter(Boolean))];
+ return pageHead('NPCs','Gerencie os NPCs do seu universo, com fichas e participações nas aventuras.','mask',newBtn('npc','g'))+
+ stats([['mask',l.length,'NPCs'],['map',new Set(l.map(n=>n.adventure).filter(Boolean)).size,'Aventuras com NPCs','#7cc0ff'],['shield',l.filter(n=>n.stats&&Object.keys(n.stats).length).length,'Com ficha','var(--gold)']].concat(asGM()?[['eye',l.filter(n=>n.reveal&&n.reveal!=='none').length,'Liberados','var(--green)']]:[]))+
+ `<div class="filters"><label>Buscar NPC<input id="q" placeholder="Nome…" autocomplete="off"></label></div>
+ ${l.length?`<div class="pgrid">${l.map(n=>pcard(n,'det',n.role?`<span class="lv" style="color:#c4b0ff;border-color:#4f3d8f">${h(n.role)}</span>`:'',n.adventure?advName(n.adventure):'',asGM()?`<div>${visTag(n)}</div>`:'')).join('')}</div>`:'<div class="empty">Nenhum NPC ainda.</div>'}`}
+const CATS=[['place','Locais','pin','Cidades, masmorras, mapas e regiões'],['lore','Regras e documentos','scroll','Regras da casa, cartas, pistas e handouts'],['rules','Sistema de regras','dice','Resumo do sistema d20 usado nas fichas']];
+function vBiblioteca(){
+ const cat=S.lib||'place';
+ return pageHead('Biblioteca','Repositório de locais, regras, documentos e outros conteúdos para suas campanhas.','book')+
+ `<div class="cats">${CATS.map(([k,n,i,d])=>`<button class="cat${cat===k?' on':''}" data-a="lib" data-t="${k}">${ic(i)}<b>${n}</b><small>${k==='rules'?d:list(k).length+' itens · '+d}</small></button>`).join('')}</div>`+
+ (cat==='rules'?`<div class="box"><h3>${ic('dice')}Sistema de regras (d20 genérico)</h3><p style="margin:0;color:#c3cde0">Atributos de 3 a 20, modificador = (valor − 10) ÷ 2, arredondado para baixo. Teste: 1d20 + modificador contra uma dificuldade definida pelo mestre. Ataque: 1d20 + bônus contra a CA do alvo. Iniciativa: 1d20 + modificador de DES. Natural 20 é crítico, natural 1 é falha.</p><p class="note">Sistema provisório: as fichas serão adaptadas ao sistema da mesa.</p></div>`
+ :`<div class="bar"><h2>${CATS.find(c=>c[0]===cat)[1]}</h2>${newBtn(cat)}</div>${list(cat).length?`<div class="grid3">${list(cat).map(i=>card(i)).join('')}</div>`:'<div class="empty">Nada por aqui ainda.</div>'}`)}
+function vDados(){return pageHead('Dados','Role dados e acompanhe o histórico da mesa em tempo real.','dice')+`<div class="lay"><div class="box"><h3>${ic('dice')}Rolar dados</h3>${diceBox()}<p class="note">Aceita expressões como 1d20+5, 2d6+1d4+2 ou 4d6-1. Clique num atributo de uma ficha para rolar o teste dele.</p></div><div class="box"><h3>${ic('clock')}Histórico da mesa</h3>${feedHtml(40)}</div></div>`}
 function vEncontros(){
  const l=list('encounter');
- let html=`<div class="bar"><h2>Encontros</h2>${newBtn('encounter')}</div>`;
- if(!asGM()){html+=liveHtml()||'<div class="empty">Nenhum combate em andamento agora.</div>';if(l.length)html+=`<h3 style="margin:20px 0 10px">Encontros conhecidos</h3><div class="grid">${l.map(i=>card(i)).join('')}</div>`;return html}
- html+=l.length?`<div class="grid">${l.map(e=>card(e,`<button class="sm ${S.openEnc===e.id?'p':''}" data-a="openenc" data-id="${h(e.id)}">${e.active?'Combate ativo: abrir':'Preparar combate'}</button>`)).join('')}</div>`:'<div class="empty">Crie um encontro para montar a iniciativa.</div>';
+ let html=pageHead('Encontros','Batalhas, iniciativa e combate ao vivo para toda a mesa.','swords',newBtn('encounter','g'));
+ if(!asGM()){html+=liveHtml()||'<div class="empty">Nenhum combate em andamento agora.</div>';if(l.length)html+=`<div class="sec"><h2>Encontros conhecidos</h2></div><div class="grid3">${l.map(i=>card(i)).join('')}</div>`;return html}
+ html+=l.length?`<div class="grid3">${l.map(e=>card(e,`<button class="sm ${S.openEnc===e.id?'p':e.active?'g':''}" data-a="openenc" data-id="${h(e.id)}">${e.active?'Combate ativo: abrir':'Preparar combate'}</button>`)).join('')}</div>`:'<div class="empty">Crie um encontro para montar a iniciativa.</div>';
  const e=S.openEnc&&S.gmI[S.openEnc];if(e)html+=combatHtml(S.openEnc,e);
  return html}
 function sorted(e){return(e.cbt||[]).slice().sort((a,b)=>(+b.init||0)-(+a.init||0)||(a.o||0)-(b.o||0))}
@@ -336,13 +502,16 @@ function combatHtml(id,e){
  <p class="note">Inimigos aparecem para os jogadores como Ileso, Ferido, Muito ferido ou Caído, a menos que o encontro mostre os PV exatos. Combatentes ocultos (emboscadas) só aparecem quando você desmarcar.</p></div>`}
 function vJogadores(){
  const ms=players(),pend=Object.keys(S.members).filter(id=>!S.access[id]&&id!==S.me);
- return`<div class="bar"><h2>Jogadores</h2></div>
- <div class="hero" style="margin-bottom:16px"><p style="margin:0">Para convidar alguém, mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.</p></div>
- ${pend.length?`<h3 style="margin:0 0 10px">Pedidos para entrar</h3><div class="grid" style="margin-bottom:20px">${pend.map(id=>`<div class="card"><b>${h(S.members[id].name||'Sem nome')}</b><div class="meta">Pediu em ${h(new Date(S.members[id].joined||0).toLocaleString('pt-BR'))}</div><div class="row"><button class="p sm" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div>`:''}
- <h3 style="margin:0 0 10px">Na mesa</h3>
- ${ms.length?`<div class="scroll"><table class="stack"><thead><tr><th>Jogador</th><th>Personagens</th><th>Itens liberados só para ele</th><th></th></tr></thead><tbody>${ms.map(id=>{
-  const cs=allChars().filter(c=>c.owner===id);const n=Object.values(S.gmI).filter(i=>Array.isArray(i.reveal)&&i.reveal.includes(id)).length;
-  return`<tr><td><b>${h(nm(id))}</b></td><td>${h(cs.map(c=>c.name).join(', ')||'—')}</td><td>${n}</td><td><button class="sm s" data-a="kick" data-id="${h(id)}">Remover da mesa</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum jogador aprovado ainda.</div>'}
+ return pageHead('Usuários','Perfis e permissões de acesso à mesa.','shield')+
+ `<div class="box" style="margin-bottom:16px"><div class="row"><div class="tok" style="width:52px;height:52px;background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div style="flex:1"><h3 style="margin:0">Meu perfil · ${h(nm(S.me))}</h3><div class="note">Mestre</div></div></div></div>
+ <div class="box" style="margin-bottom:16px"><p style="margin:0">Para convidar alguém, mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.</p></div>
+ ${pend.length?`<div class="sec"><h2>Pedidos para entrar</h2><span class="pill wh">${pend.length}</span></div><div class="grid3" style="margin-bottom:20px">${pend.map(id=>`<div class="box"><b>${h(S.members[id].name||'Sem nome')}</b><div class="note">Pediu em ${h(new Date(S.members[id].joined||0).toLocaleString('pt-BR'))}</div><div class="row" style="margin-top:8px"><button class="p sm" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm d" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div>`:''}
+ <div class="box"><h3>${ic('users')}Usuários da mesa <span class="pill next">${ms.length+1} usuários</span></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Usuário</th><th>Papel</th><th>Personagens</th><th>Liberações individuais</th><th></th></tr></thead><tbody>
+ <tr><td><b>${h(nm(S.me))}</b></td><td><span class="pill r1">Mestre</span></td><td>${h(allChars().filter(c=>c.owner===S.me).map(c=>c.name).join(', ')||'—')}</td><td>—</td><td></td></tr>
+ ${ms.map(id=>{const cs=allChars().filter(c=>c.owner===id);const n=Object.values(S.gmI).filter(i=>Array.isArray(i.reveal)&&i.reveal.includes(id)).length;
+  return`<tr><td><b>${h(nm(id))}</b></td><td><span class="pill next">Jogador</span></td><td>${h(cs.map(c=>c.name).join(', ')||'—')}</td><td>${n}</td><td><button class="sm d" data-a="kick" data-id="${h(id)}">Remover da mesa</button></td></tr>`}).join('')}
+ </tbody></table></div></div>
  <p class="note">Remover da mesa corta o acesso na hora e desfaz as liberações individuais. As fichas da pessoa continuam guardadas.</p>`}
 
 /* ---------- modais ---------- */
@@ -439,6 +608,11 @@ document.addEventListener('click',ev=>{
  if(a==='new')itemForm(null,el.dataset.t);
  else if(a==='edit')itemForm(el.dataset.id);
  else if(a==='close')close();
+ else if(a==='det')detail(el.dataset.id);
+ else if(a==='detc')charSheet(el.dataset.o,el.dataset.id);
+ else if(a==='pick'){S.camp=el.dataset.id;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}render()}
+ else if(a==='lib'){S.lib=el.dataset.t;render()}
+ else if(a==='go'){location.hash=el.dataset.t}
  else if(a==='zoom'&&el.src){open(`<img id="zoom" alt=""><div class="row"><button data-a="close">Fechar</button></div>`);$('#zoom').src=el.src}
  else if(a==='saveit')saveItem();
  else if(a==='delit'){if(!S.form.del){S.form.del=true;el.textContent='Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];if(old&&old.img)delImg(old.img,old.imgN);delete S.gmI[id];put('hub_gm/'+id,null);if(S.openEnc===id)S.openEnc=null;syncReveal();close();render()}
@@ -459,15 +633,16 @@ document.addEventListener('click',ev=>{
  else if(a==='openenc'){S.openEnc=S.openEnc===el.dataset.id?null:el.dataset.id;render()}
  else if(['addnpc','addpc','addx','rollall','rm','dmg','heal','start','next','end'].includes(a))encAct(a,el);
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ov').classList.contains('on'))close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
-document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.c&&el.dataset.x)encField(el)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ov').classList.contains('on'))close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at,[role=button]')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){const q=ev.target.value.trim().toLowerCase();for(const c of document.querySelectorAll('.pcard'))c.hidden=!!q&&!c.dataset.name.includes(q)}});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='fSt'){S.fSt=el.value;el.blur();S.dirty=false;render();return}if(el.dataset.c&&el.dataset.x)encField(el)});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.dirty&&!$('#main').contains(document.activeElement))render()},0));
 $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')close()});
 $('#camp').addEventListener('change',ev=>{S.camp=ev.target.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}render()});
 $('#out').addEventListener('click',async()=>{try{await firebase.auth().signOut()}catch(e){}location.reload()});
 $('#prev').addEventListener('click',()=>{S.preview=!S.preview;if(S.preview&&S.tab==='jogadores')S.tab='visao';render()});
 function myChar(){const c=allChars().find(c=>c.owner===S.me&&c.campaign===S.camp);return c?c.name:''}
-function route(){const t=location.hash.slice(1);S.tab=TABS.some(x=>x[0]===t)?t:'visao';render()}
+function route(){let t=location.hash.slice(1);if(t==='mundo')t='biblioteca';S.tab=TABS.some(x=>x[0]===t)?t:'visao';render()}
 addEventListener('hashchange',route);route();
 
 /* ---------- conexão (Firebase) ---------- */
