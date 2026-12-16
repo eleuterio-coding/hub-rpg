@@ -165,6 +165,14 @@ main{position:relative;z-index:1;padding:4px 18px 40px 28px;width:100%}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:1.5px solid #2a3c52;border-radius:9px;padding:12px 16px;background:linear-gradient(180deg,#0b1824,#08131d);margin-bottom:10px}
 .row2.wi{grid-template-columns:120px minmax(0,1fr) auto}.row2 .im{width:120px;height:76px;border-radius:6px;overflow:hidden}.row2 .im img{width:100%;height:100%;object-fit:cover}
 .row2 h3{font:700 21px var(--serif);margin-bottom:2px}.row2 small{color:var(--ink2);display:block;font-size:14px}.row2 .bt{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--ink2);font-size:14.5px}.meta svg{width:16px;height:16px;color:var(--gold);flex:none}.meta span{margin-right:8px}
+.clamp{margin:0;color:var(--ink2);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slist{border:1px solid #1d2c3c;border-radius:8px;background:#07111a}
+.sl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #1d2c3c;cursor:pointer}.sl:first-child{border:0}.sl:hover{background:#0d1d2c}.sl>svg{width:18px;height:18px;color:var(--gold);flex:none}.sl>div{flex:1;min-width:0}.sl b{display:block;font-size:15px;font-weight:600}.sl small{color:var(--ink2);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #2a3c52;background:#0d1d2c;color:var(--ink);border-radius:999px;padding:3px 11px;font-size:13.5px;cursor:pointer;min-height:0}.chip svg{width:14px;height:14px;color:var(--gold)}.chip.on{border-color:#3fae5a}.chip.add{border-style:dashed;color:var(--ink2)}
+.tree{display:flex;flex-direction:column;gap:12px}.tree .ta{border:1.5px solid #2a3c52;border-radius:9px;padding:12px 14px;background:linear-gradient(180deg,#0b1824,#08131d)}.tree .ta>.row h3{flex:1;font:700 20px var(--serif);margin:0;cursor:pointer}
+.grp>.gh .note{flex:none}
+.tree .ta>.row>svg{width:20px;height:20px;color:var(--gold);flex:none}
 .grp{margin:0}.grp>.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.grp>.gh h2{flex:1;font:700 22px var(--serif)}.grp>.gh svg{width:22px;height:22px;color:var(--gold)}
 .li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #1d2c3c}.li:first-of-type{border:0}
 .li .im{width:42px;height:42px;border-radius:6px;overflow:hidden;flex:none}.li .im img{width:100%;height:100%;object-fit:cover}
@@ -272,10 +280,10 @@ const COLORS=['#b8233a','#127a74','#6a3fb5','#b0631a','#2c5fb3','#7a7a1a','#a832
 const col=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
 const TYPES={
  campaign:{n:'Campanha',f:[['name','Nome','text'],['status','Status','status'],['summary','Descrição (o que os jogadores veem)','area'],['secret','Notas do mestre (nunca liberadas)','area']]},
- adventure:{n:'Aventura',f:[['name','Nome','text'],['status','Status','status'],['summary','Descrição para jogadores','area'],['secret','Notas do mestre','area']]},
- session:{n:'Sessão',f:[['name','Título','text'],['adventure','Aventura','adv'],['date','Data','date'],['status','Status','status'],['summary','Resumo / recap para jogadores','area'],['secret','Roteiro do mestre','area']]},
+ adventure:{n:'Aventura',f:[['name','Nome','text'],['campaign','Campanha (opcional)','camp'],['status','Status','status'],['summary','Descrição para jogadores','area'],['secret','Notas do mestre','area']]},
+ session:{n:'Sessão',f:[['name','Título','text'],['campaign','Campanha (opcional)','camp'],['adventure','Aventura (opcional; a sessão passa a usar a campanha dela)','adv'],['date','Data','date'],['status','Status','status'],['summary','Resumo / recap para jogadores','area'],['secret','Roteiro do mestre','area']]},
  npc:{n:'NPC',f:[['name','Nome','text'],['race','Raça','text'],['role','Papel','role'],['faction','Facção','text'],['campaign','Campanha','camp'],['adventure','Aventura','adv'],['summary','O que os jogadores sabem','area'],['secret','Segredos do mestre','area'],['stats','Ficha','stats'],['showStats','Liberar a ficha junto com o NPC','check']]},
- encounter:{n:'Encontro',f:[['name','Nome','text'],['adventure','Aventura','adv'],['summary','Descrição','area'],['secret','Notas do mestre (táticas, tesouro)','area'],['showHp','Mostrar PV exatos dos inimigos aos jogadores','check']]},
+ encounter:{n:'Encontro',f:[['name','Nome','text'],['session','Sessão (obrigatória)','ses'],['summary','Descrição','area'],['secret','Notas do mestre (táticas, tesouro)','area'],['showHp','Mostrar PV exatos dos inimigos aos jogadores','check']]},
  place:{n:'Local',f:[['name','Nome','text'],['adventure','Aventura','adv'],['summary','Descrição para jogadores','area'],['secret','Segredos do mestre','area']]},
  lib:{n:'Conteúdo',f:[['name','Nome','text'],['cat','Categoria','cat'],['mod','Módulo ou livro (ex.: Livro do Jogador)','text'],['summary','Texto para jogadores','area'],['secret','Notas do mestre','area']]},
  lore:{n:'Regra ou documento',f:[['name','Título','text'],['summary','Texto','area'],['secret','Notas do mestre','area']]}
@@ -294,7 +302,7 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='bl
 
 /* ---------- visibilidade ---------- */
 const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-function proj(it){const p={type:it.type,name:it.name||'',campaign:it.campaign||'',adventure:it.adventure||'',summary:it.summary||'',status:it.status||'',date:it.date||'',role:it.role||'',order:it.order||0,race:it.race||'',faction:it.faction||'',cat:it.cat||'',mod:it.mod||'',upd:it.upd||0};if(it.img){p.img=it.img;p.imgN=it.imgN}if(it.type==='npc'&&it.showStats)p.stats=it.stats||{};return p}
+function proj(it){const p={type:it.type,name:it.name||'',campaign:it.campaign||'',adventure:it.adventure||'',session:it.session||'',summary:it.summary||'',status:it.status||'',date:it.date||'',role:it.role||'',order:it.order||0,race:it.race||'',faction:it.faction||'',cat:it.cat||'',mod:it.mod||'',upd:it.upd||0};if(it.img){p.img=it.img;p.imgN=it.imgN}if(it.type==='npc'&&it.showStats)p.stats=it.stats||{};return p}
 function syncReveal(){
  if(!S.gm)return;
  syncImgs();
@@ -420,7 +428,7 @@ puzzle:'<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 
 out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H4"/>'};
 const ic=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${s}>${IC[n]||''}</svg>`;
 const ORN2='<span class="orn2" aria-hidden="true"><i></i><b></b><i></i></span>';
-const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['encontros','Encontros','swords'],['dados','Dados','dice'],['jogadores','Usuários','shield'],['config','Configurações','gear'],['ajuda','Ajuda','help']];
+const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['encontros','Encontros','swords'],['jogadores','Usuários','shield'],['config','Configurações','gear'],['ajuda','Ajuda','help']];
 const GMONLY=['jogadores','config'];
 const LIBCATS=[['Antecedentes','scroll'],['Armaduras','shield'],['Armas','sword'],['Bugigangas','diamond'],['Classes','chart'],['Comércio e Despesas','tag'],['Equipamentos de Aventura','folder'],['Ferramentas','gear'],['Idiomas','file'],['Itens Mágicos','diamond'],['Maestrias de Arma','swords'],['Magias','book'],['Monstros','mask'],['Montarias e Veículos','map'],['Raças','user'],['Regras','scroll'],['Subclasses','layers'],['Talentos','star']];
 const ROLES=[['Aliado','#2f9e5c','star'],['Mentor','#7b5cd6','star'],['Comerciante','#d6a536','star'],['Informante','#2f8ff5','star'],['Vilão','#d9434f','star'],['Antagonista','#c0392b','star'],['Neutro','#7d8794','user']];
@@ -454,6 +462,13 @@ const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`
 const advName=id=>(items()[id]||{}).name||'';
 const campName=id=>(items()[id]||{}).name||'';
 const allOf=type=>Object.entries(items()).filter(([,i])=>i.type===type).map(([id,i])=>({id,...i}));
+const inCamp=(x,c)=>!c||(c==='_none'?!x.campaign:x.campaign===c);
+const pageCampOpts=()=>[['','Todas as campanhas'],['_none','Sem campanha'],...list('campaign').map(c=>[c.id,c.name||'Sem nome'])];
+const inF=type=>allOf(type).filter(x=>inCamp(x,fl().camp)).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name));
+const sesName=id=>(items()[id]||{}).name||'';
+const sesOf=sid=>allOf('encounter').filter(e=>e.session===sid).sort((a,b)=>(a.order||0)-(b.order||0));
+const sesSub=s=>[s.date&&fmtDate(s.date),s.adventure&&advName(s.adventure),s.campaign?campName(s.campaign):'Sem campanha'].filter(Boolean).join(' · ');
+const sesSorted=()=>allOf('session').sort((a,b)=>String(b.date||'').localeCompare(a.date||'')||(b.order||0)-(a.order||0));
 const campOpts=(all='Todas')=>[['',all],...list('campaign').map(c=>[c.id,c.name||'Sem nome'])];
 const advOpts=(camp,all='Todas')=>[['',all],...allOf('adventure').filter(a=>!camp||a.campaign===camp).map(a=>[a.id,a.name||'Sem nome'])];
 function newBtn(type,cls='p sm'){return asGM()?`<button class="${cls}" data-a="new" data-t="${type}">+ ${TYPES[type].n}</button>`:''}
@@ -467,10 +482,11 @@ function card(it,extra=''){
 function relHtml(aid){const ses=list('session').filter(x=>x.adventure===aid),np=allOf('npc').filter(x=>x.adventure===aid),pl=list('place').filter(x=>x.adventure===aid),en=list('encounter').filter(x=>x.adventure===aid);
  const blk=(t,a)=>a.length?`<div><div class="note" style="font-weight:700;margin-bottom:4px">${t}</div>${a.map(x=>`<div class="li">${mono(x,'im')}<div><b>${h(x.name||'Sem nome')}</b><small>${h([x.role,x.date&&fmtDate(x.date)].filter(Boolean).join(' · '))}</small></div>${x.status?pillSt(x.status):visTag(x)}</div>`).join('')}</div>`:'';
  return blk('Sessões',ses)+blk('NPCs',np)+blk('Locais',pl)+blk('Encontros',en)}
+function sesDet(id){const en=sesOf(id);return`<div><div class="note" style="font-weight:700;margin-bottom:4px">Encontros desta sessão</div>${en.length?en.map(e=>`<div class="li">${mono(e,'im')}<div><b>${h(e.name||'Encontro')}</b><small>${e.active?'Em combate':h((e.summary||'').slice(0,60))}</small></div>${visTag(e)}<button class="sm" data-a="goenc" data-id="${h(e.id)}">${asGM()?'Preparar combate':'Ver'}</button></div>`).join(''):'<p class="note">Nenhum encontro ainda.</p>'}${asGM()?`<div class="row" style="margin-top:8px"><button class="sm" data-a="new" data-t="encounter" data-ses="${h(id)}">+ Encontro nesta sessão</button></div>`:''}</div>`}
 function detail(id){const it={id,...items()[id]};if(!it.type)return;
  open(`${imgTag(it,'pic')}<div class="row"><h2 style="flex:1">${h(it.name||'Sem nome')}</h2>${it.status?pillSt(it.status):''}${it.type==='npc'&&it.role?`<span class="rp" style="--rc:${roleOf(it.role)[1]}">${h(it.role)}</span>`:''}${visTag(it)}</div>
  <div class="note">${h([TYPES[it.type]?.n,it.race,it.faction,it.cat,it.mod,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure),campName(it.campaign)].filter(Boolean).join(' · '))}</div>
- ${it.summary?`<p style="margin:0;white-space:pre-wrap">${h(it.summary)}</p>`:'<p class="note">Sem descrição.</p>'}${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}${it.stats?statLine(it.stats):''}${it.type==='adventure'?relHtml(id):''}
+ ${it.summary?`<p style="margin:0;white-space:pre-wrap">${h(it.summary)}</p>`:'<p class="note">Sem descrição.</p>'}${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}${it.stats?statLine(it.stats):''}${it.type==='adventure'?relHtml(id):''}${it.type==='session'?sesDet(id):''}
  <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
 function layImg(slot){const v=slot.split('.').reduce((o,k)=>o&&o[k],lay());return hasImg(v)?v:null}
 
@@ -497,10 +513,10 @@ function renderNow(){
  if(!S.ok){m.innerHTML=`<div class="gate"><div class="brand"><b>HUB DE RPG</b><small>Mesa de campanha em tempo real</small></div>${S.err||'<p class="note" style="text-align:center">Abrindo a mesa…</p>'}${S.me?'<div class="row"><button class="s sm" id="out2">Sair desta conta</button></div>':''}</div>`;return}
  let html='';
  if(S.live.msg)html+=`<div class="msg" style="margin-bottom:12px"><b>Mestre:</b> ${h(S.live.msg)}</div>`;
- const needCamp=['visao','aventuras','sessoes','encontros'];
+ const needCamp=['visao'];
  if(!camps.length&&needCamp.includes(S.tab)){
   m.innerHTML=html+`<div class="vstack">${pageHead(t[1],'Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.',t[2])}`+(asGM()?`<div class="hero"><div class="tx"><div class="eb">Primeiro passo</div><h2>Crie sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><div class="row"><button class="g" data-a="new" data-t="campaign">+ Criar campanha</button></div></div></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`)+'</div>';hydrate(m);return}
- html+=({visao:vVisao,campanhas:vCampanhas,aventuras:vAventuras,sessoes:vSessoes,personagens:vPersonagens,npcs:vNpcs,encontros:vEncontros,biblioteca:vBiblioteca,dados:vDados,jogadores:vJogadores,config:vConfig,ajuda:vAjuda}[S.tab]||vVisao)();
+ html+=({visao:vVisao,campanhas:vCampanhas,aventuras:vAventuras,sessoes:vSessoes,personagens:vPersonagens,npcs:vNpcs,encontros:vEncontros,biblioteca:vBiblioteca,jogadores:vJogadores,config:vConfig,ajuda:vAjuda}[S.tab]||vVisao)();
  m.innerHTML=html;hydrate(m);hydrate($('aside'));hydrate($('#banner'));
 }
 const campSel=()=>selI('camp','Campanha',list('campaign').map(c=>[c.id,c.name||'Sem nome']),S.camp,260);
@@ -512,7 +528,7 @@ function partyHtml(){
  <div class="row" style="font-size:14px">PV ${h(c.hp)}/${h(c.hpMax)} · CA ${h(c.ca)}${mine&&S.canW?` <button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="-1" aria-label="Menos 1 PV">−</button><button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="1" aria-label="Mais 1 PV">+</button>`:''}</div><div class="hpbar"><i style="width:${p}%"></i></div></div></div>`}).join('')}</div>`}
 function hpLabel(hp,max){const r=(+hp)/(+max||1);return hp<=0?'Caído':r>=1?'Ileso':r>.5?'Ferido':'Muito ferido'}
 function liveHtml(){
- const c=S.live.combat;if(!c||c.camp!==S.camp)return'';
+ const c=S.live.combat;if(!c)return'';
  return`<div class="box"><h3>${ic('swords')}${h(c.name)} <span class="pill on" style="margin-left:auto">Rodada ${h(c.round)}</span></h3><div class="init">${(c.list||[]).map((x,i)=>{
   let hp=x.hl||'';if(x.k==='pc'){const ch=allChars().find(z=>z.id===x.ch);if(ch)hp=`PV ${ch.hp}/${ch.hpMax}`}else if(x.hp!=null)hp=`PV ${x.hp}/${x.max}`;
   return`<div class="ini${i===c.turn?' cur':''}"><div class="n">${h(x.i)}</div><div><b>${h(x.n)}</b>${x.c?`<div class="note">${h(x.c)}</div>`:''}</div><span class="pill">${h(hp)}</span></div>`}).join('')}</div>${c.turn>=0&&c.list[c.turn]?`<p class="note" style="margin:8px 0 0">Vez de <b>${h(c.list[c.turn].n)}</b></p>`:''}</div>`}
@@ -522,7 +538,6 @@ function feedHtml(n=12){
  all.sort((a,b)=>b.at-a.at);
  if(!all.length)return'<div class="empty">Nenhuma rolagem ainda.</div>';
  return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="pill">só você vê</span>':''}${r.m?` <span class="pill">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
-function diceBox(){return`<div class="row" style="margin-bottom:8px"><input id="dx" placeholder="1d20+3" style="flex:1 1 120px" aria-label="Expressão de dados"><button class="p sm" data-a="roll">Rolar</button></div><div class="dice" style="margin-bottom:10px">${['d4','d6','d8','d10','d12','d20','d100'].map(d=>`<button class="sm" data-a="q" data-e="1${d}">${d}</button>`).join('')}<button class="sm" data-a="q" data-e="1d20" data-m="v">d20 vant.</button><button class="sm" data-a="q" data-e="1d20" data-m="d">d20 desv.</button>${asGM()?'<label class="cb"><input type="checkbox" id="sec"> Rolagem secreta</label>':''}</div>`}
 function curAdv(){const a=list('adventure');return a.find(x=>x.status==='Em andamento')||a.filter(x=>x.status!=='Concluída')[0]||a[a.length-1]}
 function curSes(){const s=list('session');return s.find(x=>x.status==='Em andamento')||s.filter(x=>x.status!=='Concluída').sort((a,b)=>String(a.date).localeCompare(b.date))[0]}
 function ctxCard(title,icon,it,tab,label,sub){return`<div class="box"><h3>${ic(icon)}${title}<a href="#${tab}">Ver todas</a></h3>${it?`<div class="ctx">${imCol(it)}<b>${h(it.name||'Sem nome')}</b>${sub?`<small>${h(sub)}</small>`:''}<div class="row">${it.status?pillSt(it.status):''}${visTag(it)}</div>${it.summary?`<p class="note" style="margin:0">${h(it.summary.slice(0,160))}${it.summary.length>160?'…':''}</p>`:''}<div class="go"><button class="sm" data-a="det" data-id="${h(it.id)}">${label}</button></div></div>`:`<div class="empty">Nada por aqui ainda.</div>`}</div>`}
@@ -538,14 +553,14 @@ function vVisao(){
  <div class="flt">${campSel()}</div>
  <div class="hero"><div class="tx"><div class="eb">Campanha atual</div><h2>${h(c.name||'Sem nome')}</h2><div class="row">${c.status?pillSt(c.status):''}${visTag(c)}</div>${c.summary?`<p>${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}${asGM()?`<div class="row"><button class="sm" data-a="edit" data-id="${h(c.id)}">Editar campanha</button><button class="sm" data-a="rev" data-id="${h(c.id)}">${c.reveal==='all'?'Ocultar dos jogadores':'Liberar aos jogadores'}</button></div>`:''}</div>${imCol(c)}</div>
  ${live?'<div class="sec"><h2>Combate em andamento</h2></div>'+live:''}
- <div class="grid3">${ctxCard('Aventura atual','map',adv,'aventuras','Ver aventura','')}${ctxCard('Próxima sessão','cal',ses,'sessoes','Ver sessão',ses?[ses.adventure&&advName(ses.adventure),ses.date&&fmtDate(ses.date)].filter(Boolean).join(' · '):'')}</div>
+ <div class="grid3">${ctxCard('Aventura atual','map',adv,'aventuras','Ver aventura','')}${ctxCard('Próxima sessão','cal',ses,'sessoes','Ver sessão',ses?[ses.adventure&&advName(ses.adventure),ses.date&&fmtDate(ses.date)].filter(Boolean).join(' · '):'')}${ses?`<div class="box"><h3>${ic('swords')}Encontros da sessão<a href="#encontros">Ver todos</a></h3>${sesOf(ses.id).length?sesOf(ses.id).map(e=>`<div class="li" role="button" tabindex="0" data-a="goenc" data-id="${h(e.id)}" style="cursor:pointer">${mono(e,'im')}<div><b>${h(e.name||'Encontro')}</b><small>${e.active?'Em combate':(e.cbt||[]).length+' combatentes'}</small></div>${visTag(e)}</div>`).join(''):'<div class="note">Nenhum encontro nesta sessão.</div>'}</div>`:''}</div>
  <div class="sec"><h2>Grupo</h2></div>${partyHtml()}
- <div class="grid3">${miniList('Aventuras','map',list('adventure'),'aventuras','adventure',x=>x.summary?x.summary.slice(0,50):'')}${miniList('Sessões','cal',list('session').sort((a,b)=>String(b.date).localeCompare(a.date)),'sessoes','session',x=>[x.adventure&&advName(x.adventure),x.date&&fmtDate(x.date)].filter(Boolean).join(' · '))}</div>
+ <div class="grid3">${miniList('Aventuras','map',list('adventure'),'aventuras','adventure',x=>x.summary?x.summary.slice(0,50):'')}${miniList('Sessões','cal',list('session').sort((a,b)=>String(b.date).localeCompare(a.date)),'sessoes','session',x=>[x.adventure&&advName(x.adventure),x.date&&fmtDate(x.date)].filter(Boolean).join(' · '))}${miniList('NPCs','mask',list('npc').sort((a,b)=>(b.upd||0)-(a.upd||0)),'npcs','npc',x=>[x.race,x.role].filter(Boolean).join(' · '))}</div>
  </div><div class="rcol">
  ${asGM()?cta('Nova sessão','data-a="new" data-t="session"'):S.canW?cta('Criar personagem','data-a="newc"'):''}
- ${quickPanel('Acessos rápidos','bolt',(asGM()?[qb('mask','Novo NPC','data-a="new" data-t="npc"'),qb('map','Nova aventura','data-a="new" data-t="adventure"'),qb('swords','Novo encontro','data-a="new" data-t="encounter"')]:[]).concat([qb('users','Personagens','data-a="go" data-t="personagens"'),qb('dice','Rolar dados','data-a="go" data-t="dados"')]))}
+ ${quickPanel('Acessos rápidos','bolt',(asGM()?[qb('mask','Novo NPC','data-a="new" data-t="npc"'),qb('map','Nova aventura','data-a="new" data-t="adventure"'),qb('swords','Novo encontro','data-a="new" data-t="encounter"'+(ses?` data-ses="${h(ses.id)}"`:''))]:[]).concat([qb('users','Personagens','data-a="go" data-t="personagens"'),qb('swords','Encontros','data-a="go" data-t="encontros"')]))}
  ${asGM()?`<div class="pn"><h3>${ic('scroll')}Mensagem para a mesa</h3><textarea id="msgIn" placeholder="Aparece no topo para todos os jogadores">${h(S.live.msg||'')}</textarea><div class="row" style="margin-top:8px"><button class="sm p" data-a="msg">Enviar</button><button class="sm" data-a="msgclr">Limpar</button></div></div>`:''}
- <div class="pn"><h3>${ic('dice')}Dados<a href="#dados">Histórico</a></h3>${diceBox()}${feedHtml(5)}</div>
+ 
  </div></div></div>`}
 /* ----- Campanhas ----- */
 function vCampanhas(){
@@ -556,36 +571,45 @@ function vCampanhas(){
  ${c.summary?`<p style="margin:0;white-space:pre-wrap;color:var(--ink2)">${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}
  <div class="row note">${advN} ${advN===1?'aventura':'aventuras'} · ${sesN} ${sesN===1?'sessão':'sessões'} · ${list('npc').length} NPCs</div>
  <div class="row"><button class="p" data-a="go" data-t="visao">Abrir painel da campanha</button>${asGM()?`<button data-a="edit" data-id="${h(c.id)}">Gerenciar</button><button data-a="rev" data-id="${h(c.id)}">${c.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}</div></div></div>`:'<div class="empty">Nenhuma campanha ainda.</div>'}
+ ${cs.length?campTree(c.id):''}
  ${cs.length>1?`<div class="sec"><h2>Outras campanhas</h2></div><div class="grid3">${cs.filter(x=>x.id!==S.camp).map(x=>`<div class="box ctx" role="button" tabindex="0" data-a="pick" data-id="${h(x.id)}" style="cursor:pointer">${hasImg(x)?`<div class="im">${imgEl(x)}</div>`:''}<b>${h(x.name)}</b><small>${h((x.summary||'').slice(0,100))}</small><div class="row">${x.status?pillSt(x.status):''}${visTag(x)}</div><div class="go note">Clique para tornar esta a campanha atual</div></div>`).join('')}</div>`:''}
  </div><div class="rcol">${asGM()?cta('Criar campanha','data-a="new" data-t="campaign"'):''}
  ${quickPanel('Acessos rápidos','bolt',[qb('map','Aventuras','data-a="go" data-t="aventuras"'),qb('cal','Sessões','data-a="go" data-t="sessoes"'),qb('mask','NPCs','data-a="go" data-t="npcs"')])}
  ${donut(countBy(cs,x=>x.status||'Planejada'),cs.length,'Campanhas').replace('<div class="donut">','<div class="pn"><h3>'+ic('pie')+'Campanhas por status</h3><div class="donut">')+'</div>'}
  </div></div></div>`}
+function campTree(cid){const advs=allOf('adventure').filter(a=>a.campaign===cid).sort((a,b)=>(a.order||0)-(b.order||0));const loose=allOf('session').filter(s=>s.campaign===cid&&!s.adventure).sort((a,b)=>String(a.date||'').localeCompare(b.date||''));
+ const ta=(title,icon,id,ses,btn)=>`<div class="ta"><div class="row">${ic(icon)}<h3 ${id?`data-a="det" data-id="${h(id)}" role="button" tabindex="0"`:''}>${h(title)}</h3>${id?pillSt(items()[id].status)+visTag({id,...items()[id]}):''}${btn}</div>${ses.length?`<div class="slist" style="margin-top:10px">${ses.map(s=>sesLine(s,1)).join('')}</div>`:'<div class="note" style="margin-top:6px">Nenhuma sessão.</div>'}</div>`;
+ return`<div class="sec"><h2>Estrutura da campanha</h2></div><div class="tree">${advs.map(a=>ta(a.name||'Sem nome','map',a.id,allOf('session').filter(s=>s.adventure===a.id).sort((x,y)=>String(x.date||'').localeCompare(y.date||'')),asGM()?`<button class="sm" data-a="new" data-t="session" data-adv="${h(a.id)}" data-camp="${h(cid)}">+ Sessão</button>`:'')).join('')}${loose.length?ta('Sessões sem aventura','cal','',loose,''):''}${!advs.length&&!loose.length?`<div class="empty">Nenhuma aventura ou sessão nesta campanha.${asGM()?` <button class="sm" data-a="new" data-t="adventure" data-camp="${h(cid)}">+ Aventura</button>`:''}</div>`:''}</div>`}
 /* ----- Aventuras ----- */
-function advCard(a,first){const n=list('session').filter(s=>s.adventure===a.id).length;
- return`<div class="wide${first?' hl':''}${hasImg(a)?' wi':''}">${imCol(a)}<div class="tx"><h2>${h(a.name||'Sem nome')}</h2><div class="row"><span class="pill next">Campanha: ${h(campName(a.campaign))}</span>${pillSt(a.status)}${visTag(a)}</div>
- ${a.summary?`<p style="margin:0;color:var(--ink2);white-space:pre-wrap">${h(a.summary)}</p>`:''}${asGM()&&a.secret?`<div class="secret">${h(a.secret)}</div>`:''}
- <div class="row note">${n} ${n===1?'sessão':'sessões'}</div>
- <div class="row"><button class="p sm" data-a="det" data-id="${h(a.id)}">Abrir</button>${gmBtns(a)}</div></div></div>`}
+function sesLine(s,compact){const en=sesOf(s.id);return`<div class="sl" role="button" tabindex="0" data-a="det" data-id="${h(s.id)}">${ic('cal')}<div><b>${h(s.name||'Sem nome')}</b><small>${h(s.date?fmtDate(s.date):'Sem data')}${en.length?' · '+en.length+(en.length===1?' encontro':' encontros'):''}</small></div>${pillSt(s.status)}${compact?'':visTag(s)}</div>`}
+function advCard(a,first){const ses=allOf('session').filter(s=>s.adventure===a.id).sort((x,y)=>String(x.date||'').localeCompare(y.date||''));const np=allOf('npc').filter(n=>n.adventure===a.id).length,en=allOf('encounter').filter(e=>e.adventure===a.id).length;
+ return`<div class="wide${first?' hl':''}${hasImg(a)?' wi':''}">${imCol(a)}<div class="tx"><div class="row"><h2 style="flex:1">${h(a.name||'Sem nome')}</h2>${pillSt(a.status)}${visTag(a)}</div>
+ <div class="meta">${ic('castle')}<span>${a.campaign?h(campName(a.campaign)):'Sem campanha'}</span>${ic('cal')}<span>${ses.length} ${ses.length===1?'sessão':'sessões'}</span>${ic('swords')}<span>${en} ${en===1?'encontro':'encontros'}</span>${ic('mask')}<span>${np} NPCs</span></div>
+ ${a.summary?`<p class="clamp">${h(a.summary)}</p>`:''}${asGM()&&a.secret?`<div class="secret">${h(a.secret)}</div>`:''}
+ ${ses.length?`<div class="slist">${ses.map(s=>sesLine(s,1)).join('')}</div>`:''}
+ <div class="row"><button class="p sm" data-a="det" data-id="${h(a.id)}">Abrir</button>${asGM()?`<button class="sm" data-a="new" data-t="session" data-adv="${h(a.id)}" data-camp="${h(a.campaign||'')}">+ Sessão</button>`:''}${gmBtns(a)}</div></div></div>`}
 function vAventuras(){
- const all=list('adventure');let advs=all;const f=fl();if(f.st)advs=advs.filter(a=>(a.status||'Planejada')===f.st);
- return`<div class="vstack">${pageHead('Aventuras','Lista de aventuras da campanha, com status, sessões e personagens envolvidos.','map')}
+ const all=inF('adventure');let advs=all;const f=fl();if(f.st)advs=advs.filter(a=>(a.status||'Planejada')===f.st);
+ const order=['Em andamento','Planejada','Concluída'];const g=order.map(st=>[st,advs.filter(a=>(a.status||'Planejada')===st)]).filter(x=>x[1].length);
+ return`<div class="vstack">${pageHead('Aventuras','Aventuras com ou sem campanha, com as sessões e os encontros de cada uma.','map')}
  <div class="with"><div class="vstack">${stats([['map',all.length,'Aventuras'],['play',all.filter(a=>a.status==='Em andamento').length,'Em andamento'],['cal',all.filter(a=>!a.status||a.status==='Planejada').length,'Planejadas'],['check',all.filter(a=>a.status==='Concluída').length,'Concluídas']])}
- <div class="flt box">${campSel()}${selI('st','Status',[['','Todos'],...STATUS.map(s=>[s,s])],f.st,220)}</div>
- ${advs.length?`<div class="vstack" style="gap:14px">${advs.map((a,i)=>advCard(a,i===0)).join('')}</div>`:'<div class="empty">Nenhuma aventura aqui ainda.</div>'}
+ <div class="flt box">${selI('camp','Campanha',pageCampOpts(),f.camp,310)}${selI('st','Status',[['','Todos'],...STATUS.map(s=>[s,s])],f.st,220)}</div>
+ ${g.length?g.map(([st,l])=>`<div class="grp"><div class="gh">${ic(st==='Concluída'?'check':st==='Em andamento'?'play':'cal')}<h2>${st==='Planejada'?'Planejadas':st==='Concluída'?'Concluídas':st}</h2><span class="pill">${l.length}</span></div><div class="vstack" style="gap:14px">${l.map((a,i)=>advCard(a,st==='Em andamento'&&i===0)).join('')}</div></div>`).join(''):'<div class="empty">Nenhuma aventura aqui ainda.</div>'}
  </div><div class="rcol">${asGM()?cta('Criar aventura','data-a="new" data-t="adventure"'):''}${quickPanel('Acessos rápidos','bolt',[qb('cal','Sessões','data-a="go" data-t="sessoes"'),qb('mask','NPCs','data-a="go" data-t="npcs"'),qb('swords','Encontros','data-a="go" data-t="encontros"')])}
  <div class="pn"><h3>${ic('pie')}Aventuras por status</h3>${donut(countBy(all,x=>x.status||'Planejada').map(([n,v])=>[n,v,n==='Em andamento'?'#3fae5a':n==='Concluída'?'#7f8aa6':'#3f8ef5']),all.length,'Aventuras')}</div></div></div></div>`}
 /* ----- Sessões ----- */
-function sesRow(s){return`<div class="row2${hasImg(s)?' wi':''}">${imCol(s)}<div><h3>${h(s.name||'Sem nome')}</h3><small>${h([s.adventure&&'Aventura: '+advName(s.adventure),'Campanha: '+campName(s.campaign)].filter(Boolean).join(' · '))}</small><small>${h(s.date?fmtDate(s.date):'Sem data')}</small>${asGM()&&s.secret?`<div class="secret" style="margin-top:6px">${h(s.secret.slice(0,140))}</div>`:''}</div>
+function encChips(s){const en=sesOf(s.id);return en.length||asGM()?`<div class="chips">${en.map(e=>`<button class="chip${e.active?' on':''}" data-a="goenc" data-id="${h(e.id)}">${ic('swords')}${h(e.name||'Encontro')}</button>`).join('')}${asGM()?`<button class="chip add" data-a="new" data-t="encounter" data-ses="${h(s.id)}">${ic('plus')}Encontro</button>`:''}</div>`:''}
+function sesRow(s){return`<div class="row2${hasImg(s)?' wi':''}">${imCol(s)}<div><h3>${h(s.name||'Sem nome')}</h3><div class="meta">${ic('cal')}<span>${h(s.date?fmtDate(s.date):'Sem data')}</span>${s.adventure?ic('map')+'<span>'+h(advName(s.adventure))+'</span>':''}${ic('castle')}<span>${s.campaign?h(campName(s.campaign)):'Sem campanha'}</span></div>${encChips(s)}</div>
  <div class="bt"><div class="row">${pillSt(s.status)}${visTag(s)}</div><div class="row"><button class="sm ${s.status==='Em andamento'?'g':''}" data-a="det" data-id="${h(s.id)}">${s.status==='Concluída'?'Ver detalhes':'Abrir sessão'}</button>${asGM()?`<button class="sm" data-a="edit" data-id="${h(s.id)}">Editar</button>`:''}</div></div></div>`}
 function vSessoes(){
- const all=list('session').sort((a,b)=>String(a.date).localeCompare(b.date));
+ const f=fl();let all=inF('session');if(f.adv)all=all.filter(s=>f.adv==='_none'?!s.adventure:s.adventure===f.adv);all.sort((a,b)=>String(a.date).localeCompare(b.date));
  const g=[['Em andamento','clock',all.filter(s=>s.status==='Em andamento')],['Próximas sessões','cal',all.filter(s=>!s.status||s.status==='Planejada')],['Concluídas','check',all.filter(s=>s.status==='Concluída').reverse()]];
- return`<div class="vstack">${pageHead('Sessões','Gerencie, acompanhe e registre os encontros da sua campanha.','cal')}
- <div class="with"><div class="vstack">${stats(g.map(([t,i,l])=>[i,l.length,t]).concat([['cal',all.length,'Sessões no total']]))}
- <div class="flt">${campSel()}</div>
- ${all.length?g.filter(x=>x[2].length).map(([t,i,l])=>`<div class="grp"><div class="gh">${ic(i)}<h2>${t}</h2><span class="pill">${l.length} ${l.length===1?'sessão':'sessões'}</span></div>${l.map(sesRow).join('')}</div>`).join(''):'<div class="empty">Nenhuma sessão ainda.</div>'}
- </div><div class="rcol">${asGM()?cta('Criar sessão','data-a="new" data-t="session"'):''}${quickPanel('Acessos rápidos','bolt',[qb('map','Aventuras','data-a="go" data-t="aventuras"'),qb('swords','Encontros','data-a="go" data-t="encontros"'),qb('dice','Dados','data-a="go" data-t="dados"')])}</div></div></div>`}
+ const advs=allOf('adventure').filter(a=>inCamp(a,f.camp));
+ return`<div class="vstack">${pageHead('Sessões','Cada sessão guarda o roteiro, o resumo e os encontros daquela noite de jogo.','cal')}
+ <div class="with"><div class="vstack">${stats(g.map(([t,i,l])=>[i,l.length,t]).concat([['swords',all.reduce((n,s)=>n+sesOf(s.id).length,0),'Encontros nas sessões']]))}
+ <div class="flt box">${selI('camp','Campanha',pageCampOpts(),f.camp,310)}${selI('adv','Aventura',[['','Todas'],['_none','Sem aventura'],...advs.map(a=>[a.id,a.name||'Sem nome'])],f.adv,260)}</div>
+ ${all.length?g.filter(x=>x[2].length).map(([t,i,l])=>`<div class="grp"><div class="gh">${ic(i)}<h2>${t}</h2><span class="pill">${l.length} ${l.length===1?'sessão':'sessões'}</span></div>${l.map(sesRow).join('')}</div>`).join(''):'<div class="empty">Nenhuma sessão aqui ainda.</div>'}
+ </div><div class="rcol">${asGM()?cta('Criar sessão','data-a="new" data-t="session"'):''}${quickPanel('Acessos rápidos','bolt',[qb('map','Aventuras','data-a="go" data-t="aventuras"'),qb('swords','Encontros','data-a="go" data-t="encontros"'),qb('mask','NPCs','data-a="go" data-t="npcs"')])}</div></div></div>`}
 /* ----- Personagens ----- */
 const subOf=c=>[c.race,c.cls].filter(Boolean).join(' • ')||c.concept||'';
 function charsFiltered(){const f=fl();let cs=allChars();
@@ -660,22 +684,31 @@ function vBiblioteca(){
  ${recentPanel(rec,'det','<a href="#biblioteca" data-a="librec">Ver todos</a>')}
  <div class="pn"><h3>${ic('chart')}Estatísticas da Biblioteca</h3><div class="st3"><div>${ic('layers')}<b>${all.length.toLocaleString('pt-BR')}</b><small>Itens</small></div><div>${ic('book')}<b>${cats.length}</b><small>Categorias</small></div><div>${ic('puzzle')}<b>${mods.length}</b><small>Módulos</small></div></div></div>
  </div></div></div>`}
-/* ----- Dados ----- */
-function vDados(){return`<div class="vstack">${pageHead('Dados','Role dados e acompanhe o histórico da mesa em tempo real.','dice')}<div class="with"><div class="pn"><h3>${ic('dice')}Rolar dados</h3>${diceBox()}<p class="note">Aceita expressões como 1d20+5, 2d6+1d4+2 ou 4d6-1. Clique num atributo de uma ficha para rolar o teste dele.</p></div><div class="pn"><h3>${ic('clock')}Histórico da mesa</h3>${feedHtml(40)}</div></div></div>`}
 /* ----- Encontros ----- */
+function encCard(e){const gm=asGM();return`<div class="box card enc" id="enc-${h(e.id)}"><div class="row"><h3 style="flex:1;margin:0;font:700 21px var(--serif)">${h(e.name||'Sem nome')}</h3>${e.active?'<span class="pill on">Em combate</span>':''}${visTag(e)}</div>
+ ${e.summary?`<p class="clamp" style="margin:0">${h(e.summary)}</p>`:''}${gm&&e.secret?`<div class="secret">${h(e.secret)}</div>`:''}
+ ${gm?`<div class="note">${(e.cbt||[]).length} combatentes</div><div class="row"><button class="sm ${S.openEnc===e.id?'p':e.active?'g':''}" data-a="openenc" data-id="${h(e.id)}">${S.openEnc===e.id?'Fechar painel':e.active?'Combate ativo: abrir':'Preparar combate'}</button>${gmBtns(e)}</div>`:''}</div>`}
 function vEncontros(){
- const l=list('encounter');
- let left='';
- if(!asGM()){left=(liveHtml()||'<div class="empty">Nenhum combate em andamento agora.</div>')+(l.length?`<div class="sec"><h2>Encontros conhecidos</h2></div><div class="grid3">${l.map(i=>card(i)).join('')}</div>`:'')}
- else{left=l.length?`<div class="grid3">${l.map(e=>card(e,`<button class="sm ${S.openEnc===e.id?'p':e.active?'g':''}" data-a="openenc" data-id="${h(e.id)}">${S.openEnc===e.id?'Fechar painel':e.active?'Combate ativo: abrir':'Preparar combate'}</button>`)).join('')}</div>`:'<div class="empty">Crie um encontro para montar a iniciativa.</div>';
-  const e=S.openEnc&&S.gmI[S.openEnc];if(e)left+=combatHtml(S.openEnc,e)}
- return`<div class="vstack">${pageHead('Encontros','Batalhas, iniciativa e combate ao vivo para toda a mesa.','swords')}<div class="flt">${campSel()}</div><div class="with"><div class="vstack">${left}</div><div class="rcol">${asGM()?cta('Criar encontro','data-a="new" data-t="encounter"'):''}${asGM()&&liveHtml()?'<div class="pn"><h3>'+ic('eye')+'O que os jogadores veem</h3>'+liveHtml().replace('class="box"','')+'</div>':''}</div></div></div>`}
+ const f=fl();let l=inF('encounter');if(f.ses)l=l.filter(e=>e.session===f.ses);
+ const ses=sesSorted().filter(s=>inCamp(s,f.camp));const g=[];
+ for(const s of ses){const a=l.filter(e=>e.session===s.id);if(a.length||(asGM()&&!f.ses&&s.status!=='Concluída'))g.push([s,a])}
+ const orphan=l.filter(e=>!items()[e.session]);
+ const pnl=asGM()&&S.openEnc&&S.gmI[S.openEnc]?combatHtml(S.openEnc,S.gmI[S.openEnc]):'';
+ const live=liveHtml();
+ const body=(g.length?g.map(([s,a])=>`<div class="grp"><div class="gh">${ic('cal')}<h2>${h(s.name||'Sem nome')}</h2><span class="note">${h(sesSub(s))}</span>${pillSt(s.status)}${asGM()?`<button class="sm" data-a="new" data-t="encounter" data-ses="${h(s.id)}">+ Encontro</button>`:''}</div>${a.length?`<div class="grid3">${a.map(encCard).join('')}</div>`:'<div class="note" style="padding:4px 2px 8px">Nenhum encontro nesta sessão ainda.</div>'}</div>`).join(''):`<div class="empty">${asGM()?(allOf('session').length?'Nenhum encontro aqui ainda. Use + Encontro numa sessão.':'Todo encontro pertence a uma sessão. Crie uma sessão primeiro.'):'Nenhum encontro liberado ainda.'}</div>`)
+  +(orphan.length&&asGM()?`<div class="grp"><div class="gh">${ic('help')}<h2>Sem sessão</h2><span class="note">Edite e escolha a sessão de cada um</span></div><div class="grid3">${orphan.map(encCard).join('')}</div></div>`:'');
+ return`<div class="vstack">${pageHead('Encontros','Batalhas e desafios de cada sessão, com iniciativa e combate ao vivo para a mesa.','swords')}
+ <div class="with"><div class="vstack">${stats([['swords',l.length,'Encontros'],['cal',new Set(l.map(e=>e.session)).size,'Sessões com encontros'],['play',l.filter(e=>e.active).length,'Em combate'],['users',l.reduce((n,e)=>n+(e.cbt||[]).length,0),'Combatentes']])}
+ <div class="flt box">${selI('camp','Campanha',pageCampOpts(),f.camp,310)}${selI('ses','Sessão',[['','Todas'],...ses.map(s=>[s.id,s.name||'Sem nome'])],f.ses,260)}</div>
+ ${!asGM()&&live?'<div class="sec"><h2>Combate em andamento</h2></div>'+live:''}${pnl}${body}</div>
+ <div class="rcol">${asGM()?cta('Criar encontro','data-a="new" data-t="encounter"'+(f.ses?` data-ses="${h(f.ses)}"`:'')):''}${asGM()&&live?'<div class="pn"><h3>'+ic('eye')+'O que os jogadores veem</h3>'+live.replace('class="box"','')+'</div>':''}
+ ${quickPanel('Acessos rápidos','bolt',[qb('cal','Sessões','data-a="go" data-t="sessoes"'),qb('map','Aventuras','data-a="go" data-t="aventuras"'),qb('mask','NPCs','data-a="go" data-t="npcs"')])}</div></div></div>`}
 function sorted(e){return(e.cbt||[]).slice().sort((a,b)=>(+b.init||0)-(+a.init||0)||(a.o||0)-(b.o||0))}
 function combatHtml(id,e){
- const cb=sorted(e),npcs=list('npc'),cs=allChars().filter(c=>c.campaign===S.camp);
- return`<div class="pn"><div class="bar" style="margin-bottom:12px"><h2>${h(e.name)}${e.active?` · Rodada ${h(e.round||1)}`:''}</h2>
+ const cb=sorted(e),npcs=allOf('npc').filter(n=>!e.campaign||n.campaign===e.campaign||!n.campaign),cs=allChars().filter(c=>!e.campaign||c.campaign===e.campaign);
+ return`<div class="pn" id="enc-${h(id)}"><div class="bar" style="margin-bottom:12px"><h2>${h(e.name)}<small class="note" style="display:block;font:400 14px var(--sans)">${h(sesName(e.session)||'Sem sessão')}</small>${e.active?` · Rodada ${h(e.round||1)}`:''}</h2>
  ${e.active?`<button class="p sm" data-a="next">Próximo turno</button><button class="sm" data-a="end">Encerrar combate</button>`:`<button class="p sm" data-a="start">Iniciar (aparece para os jogadores)</button>`}</div>
- <div class="row" style="margin-bottom:10px"><select id="addN" style="width:auto;flex:1 1 180px" aria-label="NPC"><option value="">NPC da campanha…</option>${npcs.map(n=>`<option value="${h(n.id)}">${h(n.name)}</option>`).join('')}</select><input id="addQ" type="number" min="1" max="20" value="1" style="width:70px" aria-label="Quantidade"><button class="sm" data-a="addnpc">Adicionar</button>
+ <div class="row" style="margin-bottom:10px"><select id="addN" style="width:auto;flex:1 1 180px" aria-label="NPC"><option value="">NPC…</option>${npcs.map(n=>`<option value="${h(n.id)}">${h(n.name)}</option>`).join('')}</select><input id="addQ" type="number" min="1" max="20" value="1" style="width:70px" aria-label="Quantidade"><button class="sm" data-a="addnpc">Adicionar</button>
  <select id="addP" style="width:auto;flex:1 1 180px" aria-label="Personagem"><option value="">Personagem…</option><option value="*">Todo o grupo</option>${cs.map(c=>`<option value="${h(c.owner+'|'+c.id)}">${h(c.name)}</option>`).join('')}</select><button class="sm" data-a="addpc">Adicionar</button>
  <button class="sm" data-a="addx">+ Avulso</button><button class="sm" data-a="rollall">Rolar iniciativa dos NPCs</button></div>
  ${cb.length?`<div class="scroll"><table><thead><tr><th></th><th>Inic.</th><th>Nome</th><th>PV</th><th>Dano/cura</th><th>CA</th><th>Condições</th><th>Oculto</th><th></th></tr></thead><tbody>${cb.map((x,i)=>{
@@ -712,7 +745,7 @@ function vConfig(){
  <div class="pn"><h3>${ic('img')}Categorias da Biblioteca</h3>${libCats(libItems()).map(([k])=>slotRow('cat.'+k,k)).join('')}</div>
  </div><div class="rcol"><div class="pn"><h3>${ic('help')}Como funciona</h3><p style="margin:0;color:var(--ink2)">As imagens são reduzidas e comprimidas no navegador e ficam guardadas dentro da mesa, sem custo. Todos os jogadores aprovados veem as imagens do layout.</p></div></div></div></div>`}
 function vAjuda(){
- const q=[['Como convido jogadores?','Mande o endereço do site. A pessoa cria conta e pede para entrar; você aprova em Usuários.'],['Como libero algo para os jogadores?','Tudo nasce oculto. Em cada item, use Liberar a todos, ou edite e escolha Jogadores escolhidos.'],['As notas do mestre aparecem para alguém?','Nunca. Elas ficam só na sua cópia e as regras do banco bloqueiam a leitura pelos jogadores.'],['Como coloco as imagens do layout?','Em Configurações, envie o logotipo, a ilustração do menu, os cabeçalhos das páginas e as imagens das categorias.'],['Como funciona o combate?','Em Encontros, prepare o combate, adicione NPCs e personagens, role a iniciativa e clique em Iniciar. Os jogadores acompanham ao vivo.'],['Quanto custa?','Nada. O site fica no GitHub Pages e os dados no plano gratuito do Firebase.']];
+ const q=[['Como convido jogadores?','Mande o endereço do site. A pessoa cria conta e pede para entrar; você aprova em Usuários.'],['Como libero algo para os jogadores?','Tudo nasce oculto. Em cada item, use Liberar a todos, ou edite e escolha Jogadores escolhidos.'],['As notas do mestre aparecem para alguém?','Nunca. Elas ficam só na sua cópia e as regras do banco bloqueiam a leitura pelos jogadores.'],['Como coloco as imagens do layout?','Em Configurações, envie o logotipo, a ilustração do menu, os cabeçalhos das páginas e as imagens das categorias.'],['Como funciona o combate?','Todo encontro pertence a uma sessão. Em Sessões ou Encontros, crie o encontro, prepare o combate, adicione NPCs e personagens, role a iniciativa e clique em Iniciar. Os jogadores acompanham ao vivo.'],['Quanto custa?','Nada. O site fica no GitHub Pages e os dados no plano gratuito do Firebase.']];
  return`<div class="vstack">${pageHead('Ajuda','Respostas rápidas sobre o uso da mesa.','help')}<div class="with"><div class="vstack" style="gap:12px">${q.map(([a,b])=>`<div class="pn"><h3>${ic('help')}${a}</h3><p style="margin:0;color:var(--ink2)">${b}</p></div>`).join('')}</div><div class="rcol"><div class="pn"><h3>${ic('dice')}Sistema de regras</h3><p style="margin:0;color:var(--ink2)">Provisório: d20 genérico. Atributo de 3 a 20, modificador = (valor − 10) ÷ 2. Teste: 1d20 + modificador contra a dificuldade do mestre. Natural 20 é crítico; natural 1 é falha.</p></div></div></div></div>`}
 
 function charSheet(owner,id){const c={...((S.chars[owner]||{}).list||[]).find(x=>x.id===id),owner};if(!c.id)return;const ed=(c.owner===S.me||asGM())&&S.canW;
@@ -727,13 +760,14 @@ function open(html){$('#md').innerHTML=html;$('#ov').classList.add('on');hydrate
 function close(){$('#ov').classList.remove('on');$('#md').innerHTML='';if(S.dirty)render()}
 function itemForm(id,type,extra){
  const it=id?S.gmI[id]:{type,reveal:'none',stats:{}};const t=TYPES[it.type];S.form={id,type:it.type,del:false,...(extra||{})};
- const advs=it.type==='npc'?allOf('adventure'):list('adventure');const ms=players();const rv=it.reveal;
+ const advs=allOf('adventure').sort((a,b)=>String(a.name).localeCompare(b.name));const ms=players();const rv=it.reveal;
  const f=t.f.map(([k,l,kind])=>{const v=it[k];
   if(kind==='text')return`<label class="full">${l}<input name="${k}" value="${h(v)}"></label>`;
   if(kind==='area')return`<label class="full">${l}<textarea name="${k}">${h(v)}</textarea></label>`;
   if(kind==='date')return`<label>${l}<input type="date" name="${k}" value="${h(v)}"></label>`;
   if(kind==='status')return`<label>${l}<select name="${k}">${STATUS.map(s=>`<option${s===(v||'Planejada')?' selected':''}>${s}</option>`).join('')}</select></label>`;
-  if(kind==='adv')return`<label>${l}<select name="${k}"><option value="">Nenhuma</option>${advs.map(a=>`<option value="${h(a.id)}"${a.id===v?' selected':''}>${h(a.name)}</option>`).join('')}</select></label>`;
+  if(kind==='adv')return`<label>${l}<select name="${k}"><option value="">Nenhuma</option>${advs.map(a=>`<option value="${h(a.id)}"${a.id===(id?v:(S.form.adv||''))?' selected':''}>${h(a.name)}${a.campaign?' ('+h(campName(a.campaign))+')':''}</option>`).join('')}</select></label>`;
+  if(kind==='ses'){const ss=sesSorted();return ss.length?`<label class="full">${l}<select name="${k}"><option value="">Escolha a sessão…</option>${ss.map(x=>`<option value="${h(x.id)}"${x.id===(id?v:(S.form.ses||''))?' selected':''}>${h(x.name||'Sem nome')} · ${h(sesSub(x))}</option>`).join('')}</select></label>`:`<p class="full note">Todo encontro pertence a uma sessão. Crie uma sessão primeiro.</p>`}
   if(kind==='camp')return`<label>${l}<select name="${k}"><option value="">Nenhuma</option>${list('campaign').map(a=>`<option value="${h(a.id)}"${a.id===(id?v:(S.form.camp??S.camp))?' selected':''}>${h(a.name)}</option>`).join('')}</select></label>`;
   if(kind==='role')return`<label>${l}<select name="${k}">${(v&&!ROLES.find(r=>r[0]===v)?[[v]]:[]).concat(ROLES).map(r=>`<option${r[0]===(v||'Neutro')?' selected':''}>${h(r[0])}</option>`).join('')}</select></label>`;
   if(kind==='cat')return`<label>${l}<select name="${k}">${libCats(libItems()).map(c=>`<option${c[0]===(v||S.form.cat||'Regras')?' selected':''}>${h(c[0])}</option>`).join('')}</select></label>`;
@@ -747,6 +781,8 @@ async function saveItem(){
  const fm=$('#itf'),{id,type}=S.form,old=id?S.gmI[id]:{};const t=TYPES[type];const it={...old,type};
  for(const[k,,kind]of t.f){if(kind==='check')it[k]=!!fm.elements[k]?.checked;else if(kind==='stats'){const s={};for(const a of['ca','hp','init','atk',...ATTR]){const v=fm.elements['st_'+a]?.value;if(v!==''&&v!=null)s[a]=a==='atk'?v:+v}it.stats=s}else it[k]=fm.elements[k]?.value||''}
  if(type==='lib')it.campaign='';else if(type!=='campaign'&&!t.f.some(x=>x[2]==='camp'))it.campaign=old.campaign||S.camp;
+ if(type==='session'&&it.adventure&&S.gmI[it.adventure])it.campaign=S.gmI[it.adventure].campaign||'';
+ if(type==='encounter'){const se=S.gmI[it.session];if(!se){toast('Escolha a sessão deste encontro.');return}it.campaign=se.campaign||'';it.adventure=se.adventure||''}
  it.upd=Date.now();
  const rv=fm.querySelector('input[name=rv]:checked')?.value||'none';
  it.reveal=rv==='some'?[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value):rv;
@@ -755,8 +791,14 @@ async function saveItem(){
  const im=await takeImg(old,imgAllow(it),S.me,it.type==='place'||it.type==='lore'?2400:1600);if(!im)return;
  if(im.img){it.img=im.img;it.imgN=im.imgN;if(im.img!==old.img)it.imgAllow=imgAllow(it)}else{delete it.img;delete it.imgN;delete it.imgAllow}
  const nid=id||uid();S.gmI[nid]=it;put('hub_gm/'+nid,it);
+ if(id&&(type==='adventure'||type==='session'))propagate(nid);
  if(type==='campaign'&&!id){S.camp=nid;try{localStorage.setItem('rpg.camp',nid)}catch(e){}}
  syncReveal();close();render()}
+function propagate(id){const p=S.gmI[id];if(!p)return;
+ for(const[k,x]of Object.entries(S.gmI)){let n=null;
+  if(p.type==='adventure'&&x.type==='session'&&x.adventure===id&&x.campaign!==(p.campaign||''))n={...x,campaign:p.campaign||''};
+  if(p.type==='session'&&x.type==='encounter'&&x.session===id&&(x.campaign!==(p.campaign||'')||x.adventure!==(p.adventure||'')))n={...x,campaign:p.campaign||'',adventure:p.adventure||''};
+  if(n){S.gmI[k]=n;put('hub_gm/'+k,n);if(n.type==='session')propagate(k)}}}
 function charForm(owner,cid){
  const c=cid?((S.chars[owner]||{}).list||[]).find(x=>x.id===cid):{hp:10,hpMax:10,ca:10,level:1,campaign:S.camp};S.cform={owner:owner||S.me,cid};
  const camps=list('campaign');
@@ -819,7 +861,9 @@ document.addEventListener('click',ev=>{
  const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
  if(el.tagName==='BUTTON')ev.preventDefault();
  const fc=(o,id)=>((S.chars[o]||{}).list||[]).find(c=>c.id===id);
- if(a==='new')itemForm(null,el.dataset.t);
+ if(a==='new'){const t=el.dataset.t,x={};if(el.dataset.ses)x.ses=el.dataset.ses;if(el.dataset.adv)x.adv=el.dataset.adv;if(el.dataset.camp!=null)x.camp=el.dataset.camp;else if(['aventuras','sessoes'].includes(S.tab)&&fl().camp)x.camp=fl().camp==='_none'?'':fl().camp;
+  if(t==='encounter'&&!x.ses&&!allOf('session').length){toast('Todo encontro pertence a uma sessão. Crie a sessão primeiro.');itemForm(null,'session',x);return}itemForm(null,t,x)}
+ else if(a==='goenc'){S.openEnc=el.dataset.id;close();if(S.tab!=='encontros')location.hash='encontros';else renderNow();setTimeout(()=>document.getElementById('enc-'+el.dataset.id)?.scrollIntoView({block:'start'}),120)}
  else if(a==='edit')itemForm(el.dataset.id);
  else if(a==='close')close();
  else if(a==='det')detail(el.dataset.id);
@@ -829,7 +873,7 @@ document.addEventListener('click',ev=>{
  else if(a==='go'){location.hash=el.dataset.t}
  else if(a==='zoom'&&el.src){open(`<img id="zoom" alt=""><div class="row"><button data-a="close">Fechar</button></div>`);$('#zoom').src=el.src}
  else if(a==='saveit')saveItem();
- else if(a==='delit'){if(!S.form.del){S.form.del=true;el.textContent=S.gmI[S.form.id]?.type==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.openEnc===id)S.openEnc=null;syncReveal();close();render()}
+ else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();render()}
  else if(a==='rev'){const id=el.dataset.id,it={...S.gmI[id]};it.reveal=it.reveal==='all'?'none':'all';S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(it.reveal==='all'?'Liberado para todos os jogadores.':'Ocultado dos jogadores.')}
  else if(a==='newc')charForm(S.me);
  else if(a==='editc')charForm(el.dataset.o,el.dataset.id);
@@ -888,7 +932,7 @@ document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset.q){const
  if(el.id==='gq')$('#gres').innerHTML=searchRes(el.value)});
 document.addEventListener('change',ev=>{const el=ev.target;
  if(el.id==='lnkAll'){for(const x of document.querySelectorAll('input[name=lnk]'))x.checked=el.checked;return}
- if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','aventuras','sessoes','encontros','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
+ if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
  if(el.dataset.slot){setSlot(el.dataset.slot,el.files[0]);return}
  if(el.id==='libimpIn'){libImport(el.files[0]);return}
  if(el.dataset.c&&el.dataset.x)encField(el)});

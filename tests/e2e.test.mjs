@@ -25,7 +25,7 @@ await click(gm,'[data-a=new][data-t=npc]');await gm.type('input[name=name]','Bri
 await gm.click('input[name=rv][value=some]');await gm.click('input[name=rvp]');await gm.click('[data-a=saveit]');await w(3500);
 // combate
 await gm.goto(U+'#encontros');await w(1500);
-await click(gm,'[data-a=new][data-t=encounter]');await gm.type('input[name=name]','Emboscada na estrada');await gm.click('[data-a=saveit]');await w(3000);
+await click(gm,'[data-a=new][data-t=encounter]');await gm.type('input[name=name]','Emboscada na estrada');await gm.select('select[name=session]',await gm.$eval('select[name=session] option:nth-child(2)',o=>o.value));await gm.click('[data-a=saveit]');await w(3000);
 await click(gm,'[data-a=openenc]');await w(800);
 await gm.select('#addN',await gm.$eval('#addN option:nth-child(2)',o=>o.value));await gm.click('[data-a=addnpc]');await w(800);
 await click(gm,'[data-a=rollall]');await w(800);await click(gm,'[data-a=start]');await w(2500);
