@@ -14,7 +14,7 @@ Site: https://eleuterio-coding.github.io/hub-rpg/
 
 ## Publicar
 
-1. No [console do Firebase](https://console.firebase.google.com/project/teais-de-anansi), em **Authentication > Sign-in method**, deixe **E-mail/senha** ativado.
+1. No [console do Firebase](https://console.firebase.google.com/project/teais-de-anansi), em **Authentication > Sign-in method**, deixe **E-mail/senha** ativado. Em **Authentication > Configurações > Ações do usuário**, deixe **Ativar criação (inscrição)** marcado, senão ninguém consegue criar conta.
 2. Em **Firestore Database > Regras**, cole o conteúdo de `firestore.rules` e clique em **Publicar**.
 3. No GitHub, em **Settings > Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`. Cada push no `main` atualiza o site em um ou dois minutos.
 4. Abra o site, crie sua conta e clique em **Sou o mestre: assumir a mesa**. Faça isso antes de mandar o link para qualquer pessoa: a primeira conta que assumir vira o mestre.
