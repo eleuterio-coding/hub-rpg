@@ -740,6 +740,7 @@ function detail(id){const it={id,...items()[id]};if(!it.type)return;
  <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
 function layImg(slot){const v=slot.split('.').reduce((o,k)=>o&&o[k],lay());return hasImg(v)?v:null}
 
+const RESET=['visao','campanhas','aventuras','sessoes','personagens','npcs','biblioteca','encontros','jogadores','config','ajuda'];
 function render(){
  const a=document.activeElement;
  if(a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
@@ -761,6 +762,8 @@ function renderNow(){
  const bn=layImg('ban.'+S.tab);$('#banner').innerHTML=bn?imgEl(bn):'';$('#banner').hidden=!bn;
  const m=$('#main');
  if(!S.ok){m.innerHTML=`<div class="gate"><div class="brand"><b>HUB DE RPG</b><small>Mesa de campanha em tempo real</small></div>${S.err||'<p class="note" style="text-align:center">Abrindo a mesa…</p>'}${S.me?'<div class="row"><button class="s sm" id="out2">Sair desta conta</button></div>':''}</div>`;return}
+ // Layout resetado (pedido do Rafael, 2026-12-16): só o menu lateral fica; cada página será refeita uma por vez.
+ if(RESET.includes(S.tab)){$('#banner').hidden=true;m.innerHTML='';return}
  let html='';
  if(S.live.msg)html+=`<div class="msg" style="margin-bottom:12px"><b>Mestre:</b> ${h(S.live.msg)}</div>`;
  const needCamp=['visao'];
