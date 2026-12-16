@@ -8,21 +8,17 @@ Mesa virtual em português para mestre e jogadores: campanhas, aventuras, sessõ
 - **Imagens** (retratos, mapas, ilustrações) ficam guardadas dentro da própria mesa, no Firestore: o navegador reduz e comprime cada imagem (WebP) antes de enviar e a divide em pedaços de até 700 KB. Cada imagem tem a mesma visibilidade do item a que pertence. Isso evita o Storage, que exige o plano pago.
 - Sistema de regras provisório: d20 genérico (6 atributos, PV, CA, iniciativa).
 
-Custo zero: usa só o plano gratuito (Spark) do Firebase: Authentication, Firestore e Hosting. Nada aqui exige o plano Blaze.
+Custo zero: o site fica no GitHub Pages (grátis para repositório público) e os dados no plano gratuito (Spark) do Firebase: Authentication e Firestore. Nada aqui exige o plano Blaze nem instalar nada no computador.
+
+Site: https://eleuterio-coding.github.io/hub-rpg/
 
 ## Publicar
 
-Precisa de Node.js instalado no computador.
-
-1. No [console do Firebase](https://console.firebase.google.com/project/teais-de-anansi), em **Authentication > Sign-in method**, ative **E-mail/senha**.
-2. Em **Firestore Database**, crie o banco se ainda não existir (modo produção).
-3. Na pasta do repositório:
-   ```
-   npx firebase-tools login
-   npx firebase-tools deploy --only firestore:rules,hosting
-   ```
-4. Abra `https://teais-de-anansi.web.app`, crie sua conta e clique em **Sou o mestre: assumir a mesa**. Faça isso antes de mandar o link para qualquer pessoa: a primeira conta que assumir vira o mestre.
-5. Mande o link aos jogadores. Os pedidos aparecem na aba **Jogadores** para você aprovar.
+1. No [console do Firebase](https://console.firebase.google.com/project/teais-de-anansi), em **Authentication > Sign-in method**, deixe **E-mail/senha** ativado.
+2. Em **Firestore Database > Regras**, cole o conteúdo de `firestore.rules` e clique em **Publicar**.
+3. No GitHub, em **Settings > Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`. Cada push no `main` atualiza o site em um ou dois minutos.
+4. Abra o site, crie sua conta e clique em **Sou o mestre: assumir a mesa**. Faça isso antes de mandar o link para qualquer pessoa: a primeira conta que assumir vira o mestre.
+5. Mande o link aos jogadores. Os pedidos aparecem na aba **Usuários** para você aprovar.
 
 ## Estrutura
 
@@ -33,4 +29,4 @@ Precisa de Node.js instalado no computador.
 
 ## Limites do plano gratuito
 
-50 mil leituras e 20 mil gravações por dia no Firestore, e 10 GB de transferência por mês no Hosting. O Firestore gratuito guarda 1 GB: com imagens comprimidas (em geral de 100 a 600 KB cada), cabem milhares. Para um grupo de mesa isso sobra com folga.
+50 mil leituras e 20 mil gravações por dia no Firestore, e 100 GB de banda por mês no GitHub Pages. O Firestore gratuito guarda 1 GB: com imagens comprimidas (em geral de 100 a 600 KB cada), cabem milhares. Para um grupo de mesa isso sobra com folga.
