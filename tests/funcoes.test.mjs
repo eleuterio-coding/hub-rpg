@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const errs=[],log=[];
+const p=await (await b.createBrowserContext()).newPage();await p.setViewport({width:1672,height:941});
+p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404'))errs.push(m.text())});
+await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});
+await p.goto(U);await w(1500);await p.type('input[name=email]','mestre@teste.com');await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(3000);
+const step=async(n,f)=>{try{await f();log.push('OK   '+n)}catch(e){log.push('FALHA '+n+': '+e.message.split('\n')[0])}};
+const md=()=>p.$eval('#md',e=>e.innerText).catch(()=>'');
+await step('cria monstro na biblioteca',async()=>{await p.goto(U+'#biblioteca');await w(1200);await p.click('.cta[data-a=newlib]');await w(400);await p.select('select[name=cat]','Monstros');await p.type('input[name=name]','Lobo das Cinzas');await p.type('input[name=mod]','Bestiário Velho');await p.click('[data-a=saveit]');await w(1500)});
+await step('importar da biblioteca cria NPC',async()=>{await p.goto(U+'#npcs');await w(1200);await p.click('[data-a=nimp]');await w(500);await p.click('input[name=imp]');await p.click('[data-a=nimpgo]');await w(1500);const t=await p.evaluate(()=>document.body.innerText);if(!t.includes('Lobo das Cinzas'))throw Error('NPC não apareceu')});
+await step('vincular NPCs a aventura em lote',async()=>{await p.click('[data-a=nlink][data-v=adventure]');await w(500);const n=await p.$$eval('#lnkT option',a=>a.length);if(!n)throw Error('sem aventuras');await p.click('#lnkAll');await p.click('[data-a=nlinkgo]');await w(1500);await p.click('[data-a=ntab][data-v=adv]').catch(()=>{});await w(600);const t=await p.evaluate(()=>document.querySelector('main').innerText);console.log('ADV TAB:',t.slice(0,900).replace(/\n/g,' | '))});
+await step('vincular a campanha em lote',async()=>{await p.click('[data-a=nlink][data-v=campaign]');await w(500);await p.click('#lnkAll');await p.click('[data-a=nlinkgo]');await w(1200);});
+await step('biblioteca: Ver todos (recentes)',async()=>{await p.goto(U+'#biblioteca');await w(1200);await p.click('[data-a=librec]');await w(800);const t=await p.evaluate(()=>document.body.innerText);if(!t.includes('Todos, do mais recente'))throw Error('título ausente');await p.screenshot({path:'/tmp/rt/f-rec.png'});await p.click('[data-a=libback]');await w(500)});
+await step('renomear módulo',async()=>{await p.click('[data-a=libmods]');await w(500);const i=await p.$('[data-mod="Bestiário Velho"]');await i.click({clickCount:3});await i.type('Bestiário Novo');await p.click('[data-a=modren][data-v="Bestiário Velho"]');await w(1200);});
+await step('módulo: Ver itens filtra',async()=>{await p.click('[data-a=libmods]');await w(500);await p.click('[data-a=modgo][data-v="Bestiário Novo"]');await w(800);const t=await p.evaluate(()=>document.querySelector('main').innerText);console.log('MOD:',t.slice(0,700).replace(/\n/g,' | '));await p.screenshot({path:'/tmp/rt/f-mod.png'})});
+console.log(log.join('\n'));console.log('ERROS:',errs.join('\n')||'nenhum');await b.close();
