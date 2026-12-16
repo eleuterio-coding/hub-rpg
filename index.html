@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub de RPG</title>
+<meta name="description" content="Mesa virtual de RPG: campanhas, fichas, NPCs e combate em tempo real para mestre e jogadores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14111b);--panel:light-dark(#f2eff7,#1f1a2a);--line:light-dark(#ddd6e8,#352d45);
+--ink:light-dark(#1c1726,#ece8f3);--mute:light-dark(#5d5670,#a69fb8);
+--band:#2a1f3d;--bandink:#f4effa;--acc:light-dark(#b8233a,#ff5d70);--sup:light-dark(#127a74,#52c4ba);--warn:light-dark(#8a5a00,#f0c060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4vw,36px)}h2{font-size:22px;margin:4px 0 12px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.s{background:transparent;border-color:transparent;color:var(--mute);padding:6px 10px}
+button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
+header{background:var(--band);color:var(--bandink)}
+.top{max-width:1240px;margin:auto;padding:16px;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.top h1{flex:1 1 220px}
+.top button{background:#3a2d52;color:#fff;border-color:#55456f}
+.pc .row{flex-wrap:nowrap}.pc .row button{min-height:32px;padding:2px 8px}
+.top select{background:#3a2d52;color:#fff;border-color:#55456f;width:auto;max-width:100%}
+.role{font-size:13px;background:#ffffff1f;padding:4px 10px;border-radius:99px}
+nav{max-width:1240px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav a{color:#d9cfe8;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;font-size:15px}
+nav a.on{color:#fff;border-color:var(--acc)}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar h2{flex:1;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card .meta{font-size:13px;color:var(--mute)}
+.card p{margin:0;white-space:pre-wrap}
+.secret{font-size:14px;border-left:3px solid var(--acc);padding-left:8px;color:var(--mute);white-space:pre-wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.tag.vis{color:var(--sup);border-color:var(--sup)}.tag.hid{color:var(--mute)}.tag.wh{color:var(--warn);border-color:var(--warn)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--panel);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.party{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+.pc{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tok{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:Cinzel,serif;font-size:18px}
+.hpbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}.hpbar i{display:block;height:100%;background:var(--sup)}
+.init{display:flex;flex-direction:column;gap:6px}
+.ini{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.ini.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.ini .n{font-weight:700;font-size:20px;text-align:center;font-family:Cinzel,serif}
+.msg{background:color-mix(in srgb,var(--sup) 14%,var(--bg));border:1px solid var(--sup);border-radius:12px;padding:12px 14px;margin-bottom:16px;white-space:pre-wrap}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.feed{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
+.rl{display:flex;gap:10px;align-items:baseline;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.rl b{font-size:22px;font-family:Cinzel,serif;min-width:2.2em;text-align:center}
+.rl .crit{color:var(--sup)}.rl .fum{color:var(--acc)}
+.rl small{color:var(--mute);display:block}
+.dice{display:flex;gap:6px;flex-wrap:wrap}
+.attrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(max-width:520px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.at{text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 2px;cursor:pointer}
+.at small{display:block;font-size:12px;color:var(--mute);font-weight:700}.at b{font-size:18px}.at span{display:block;font-size:13px;color:var(--sup)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.full{grid-column:1/-1}
+#ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:9;overflow:auto}
+#ov.on{display:flex}
+#md{background:var(--bg);border-radius:14px;width:min(760px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10;max-width:90vw}
+.cb{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);min-height:36px}.cb input{width:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute)}
+td input{padding:6px;min-width:56px}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.ini{transition:background .2s}}
+#auth{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+<div class="top">
+<h1>Hub de RPG</h1>
+<select id="camp" aria-label="Campanha"></select>
+<span class="role" id="role">Carregando…</span>
+<button class="sm" id="prev" hidden>Ver como jogador</button>
+<button class="sm" id="out" hidden>Sair</button>
+</div>
+<nav id="nav"></nav>
+</header>
+<main id="main"><div class="empty">Abrindo a mesa…</div></main>
+<div id="ov"><div id="md" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ATTR=['FOR','DES','CON','INT','SAB','CAR'];
+const mod=v=>Math.floor(((+v||10)-10)/2);
+const sg=n=>(n>=0?'+':'')+n;
+const STATUS=['Planejada','Em andamento','Concluída'];
+const COLORS=['#b8233a','#127a74','#6a3fb5','#b0631a','#2c5fb3','#7a7a1a','#a8327f','#3d7a2f'];
+const col=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;return COLORS[x%COLORS.length]};
+const TABS=[['visao','Visão geral'],['aventuras','Aventuras e sessões'],['personagens','Personagens'],['npcs','NPCs'],['encontros','Encontros'],['mundo','Mundo e regras'],['dados','Dados'],['jogadores','Jogadores']];
+const TYPES={
+ campaign:{n:'Campanha',f:[['name','Nome','text'],['summary','Descrição (o que os jogadores veem)','area'],['secret','Notas do mestre (nunca liberadas)','area']]},
+ adventure:{n:'Aventura',f:[['name','Nome','text'],['status','Status','status'],['summary','Descrição para jogadores','area'],['secret','Notas do mestre','area']]},
+ session:{n:'Sessão',f:[['name','Título','text'],['adventure','Aventura','adv'],['date','Data','date'],['status','Status','status'],['summary','Resumo / recap para jogadores','area'],['secret','Roteiro do mestre','area']]},
+ npc:{n:'NPC',f:[['name','Nome','text'],['role','Papel (ex.: taverneiro, vilão)','text'],['adventure','Aventura','adv'],['summary','O que os jogadores sabem','area'],['secret','Segredos do mestre','area'],['stats','Ficha','stats'],['showStats','Liberar a ficha junto com o NPC','check']]},
+ encounter:{n:'Encontro',f:[['name','Nome','text'],['adventure','Aventura','adv'],['summary','Descrição','area'],['secret','Notas do mestre (táticas, tesouro)','area'],['showHp','Mostrar PV exatos dos inimigos aos jogadores','check']]},
+ place:{n:'Local',f:[['name','Nome','text'],['adventure','Aventura','adv'],['summary','Descrição para jogadores','area'],['secret','Segredos do mestre','area']]},
+ lore:{n:'Regra ou documento',f:[['name','Título','text'],['summary','Texto','area'],['secret','Notas do mestre','area']]}
+};
+const S={db:null,user:null,me:null,gm:false,canW:null,preview:false,ok:false,
+ gmI:{},access:{},hubNames:{},userNames:{},pub:{},whAll:{},wh:{},chars:{},rolls:{},members:{},live:{},names:{},
+ tab:'visao',camp:null,openEnc:null,dirty:false,localRolls:[]};
+try{S.camp=localStorage.getItem('rpg.camp')}catch(e){}
+const CFG=window.HUB_CONFIG||{};
+
+/* ---------- escrita: uma por documento ---------- */
+const Q={};
+function put(path,data){const q=Q[path]||(Q[path]={busy:false,next:undefined});q.next=data;if(!q.busy)run(path)}
+async function run(path){const q=Q[path];q.busy=true;while(q.next!==undefined){const d=q.next;q.next=undefined;try{d===null?await S.db.doc(path).delete():await S.db.doc(path).set(d)}catch(e){toast(e&&e.code==='permission-denied'?'Sem permissão para salvar isso.':e&&e.code==='resource-exhausted'?'A cota gratuita do dia acabou. Tente amanhã.':'Não foi possível salvar. Tente de novo.')}}q.busy=false}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',4000)}
+
+/* ---------- visibilidade ---------- */
+const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+function proj(it){const p={type:it.type,name:it.name||'',campaign:it.campaign||'',adventure:it.adventure||'',summary:it.summary||'',status:it.status||'',date:it.date||'',role:it.role||'',order:it.order||0};if(it.type==='npc'&&it.showStats)p.stats=it.stats||{};return p}
+function syncReveal(){
+ if(!S.gm)return;
+ const want={},wh={};
+ for(const pid of players())wh[pid]={};
+ for(const[id,it]of Object.entries(S.gmI)){
+  if(it.reveal==='all')want[id]=proj(it);
+  else if(Array.isArray(it.reveal))for(const pid of it.reveal){(wh[pid]||(wh[pid]={}))[id]=proj(it)}
+ }
+ for(const[id,p]of Object.entries(want))if(!S.pub[id]||stable(S.pub[id])!==stable(p)){S.pub[id]=p;put('hub_pub/'+id,p)}
+ for(const id of Object.keys(S.pub))if(!want[id]){delete S.pub[id];put('hub_pub/'+id,null)}
+ for(const[pid,items]of Object.entries(wh)){const cur=(S.whAll[pid]||{}).items||{};if(stable(cur)!==stable(items)){S.whAll[pid]={items};put('hub_whispers/'+pid,{items})}}
+}
+const players=()=>Object.keys(S.access).filter(id=>S.access[id]==='player');
+const asGM=()=>S.gm&&!S.preview;
+function items(){if(asGM())return S.gmI;if(S.gm)return S.pub;return{...S.pub,...S.wh}}
+function list(type,camp=S.camp){return Object.entries(items()).filter(([,i])=>i.type===type&&(type==='campaign'||i.campaign===camp)).map(([id,i])=>({id,...i})).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name))}
+function allChars(){const out=[];for(const[o,d]of Object.entries(S.chars))for(const c of d.list||[])out.push({...c,owner:o});return out}
+const nm=id=>S.names[id]||(id===S.me?'Você':'Jogador');
+
+/* ---------- dados ---------- */
+function rnd(f){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%f+1}
+function roll(expr,mode){
+ const s=String(expr).replace(/\s+/g,'').toLowerCase();
+ if(!/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/.test(s))return null;
+ let t=0,parts=[],nat=null,used=false;
+ for(const term of s.match(/[+-]?[^+-]+/g)){
+  const neg=term[0]==='-',b=term.replace(/^[+-]/,'');
+  if(b.includes('d')){let[n,f]=b.split('d');n=+n||1;f=+f;if(n>100||f<2||f>1000)return null;
+   let r=[];for(let i=0;i<n;i++)r.push(rnd(f));
+   if(n===1&&f===20&&mode&&!used){used=true;const r2=rnd(20);const k=mode==='v'?Math.max(r[0],r2):Math.min(r[0],r2);parts.push((neg?'-':'')+'d20['+r[0]+','+r2+'→'+k+']');r=[k]}
+   else parts.push((neg?'-':'')+n+'d'+f+'['+r.join(',')+']');
+   if(n===1&&f===20&&nat===null)nat=r[0];
+   const sum=r.reduce((a,x)=>a+x,0);t+=neg?-sum:sum}
+  else{t+=neg?-b:+b;parts.push(term)}
+ }
+ return{e:s,t,d:parts.join(' '),nat}
+}
+function doRoll(expr,label,charName,secret,mode){
+ const r=roll(expr,mode);if(!r){toast('Expressão inválida. Use algo como 1d20+3 ou 2d6+1d4.');return}
+ const rec={e:r.e,t:r.t,d:r.d,l:label||'',c:charName||'',n:r.nat,m:mode||'',at:Date.now()};
+ if(secret||!S.ok||S.canW===false){rec.sec=1;S.localRolls.unshift(rec);S.localRolls=S.localRolls.slice(0,20)}
+ else{const cur=((S.rolls[S.me]||{}).list||[]).slice(0,24);const d={list:[rec,...cur]};S.rolls[S.me]=d;put('hub_rolls/'+S.me,d)}
+ toast((charName?charName+': ':'')+(label?label+' ':'')+'→ '+r.t+'  ('+r.d+')');render()
+}
+
+/* ---------- render ---------- */
+function render(){
+ const a=document.activeElement;
+ if(a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
+ S.dirty=false;
+ $('#role').textContent=!S.ok?(S.me?'Sem acesso':'Visitante'):S.gm?(S.preview?'Mestre (vendo como jogador)':'Mestre'):'Jogador';
+ const pb=$('#prev');pb.hidden=!S.gm;pb.textContent=S.preview?'Voltar à visão do mestre':'Ver como jogador';
+ const camps=list('campaign');
+ if(!camps.find(c=>c.id===S.camp))S.camp=camps[0]?.id||null;
+ $('#camp').innerHTML=camps.length?camps.map(c=>`<option value="${h(c.id)}"${c.id===S.camp?' selected':''}>${h(c.name||'Sem nome')}</option>`).join(''):'<option>Nenhuma campanha</option>';
+ $('#nav').innerHTML=TABS.filter(t=>t[0]!=='jogadores'||asGM()).map(([k,n])=>`<a href="#${k}" class="${S.tab===k?'on':''}">${n}</a>`).join('');
+ const m=$('#main');
+ if(!S.ok){m.innerHTML=S.err||'<div class="empty">Abrindo a mesa…</div>';return}
+ let html='';
+ if(S.live.msg)html+=`<div class="msg"><b>Mestre:</b> ${h(S.live.msg)}</div>`;
+ if(!camps.length&&S.tab!=='dados'&&S.tab!=='personagens'&&S.tab!=='jogadores'){
+  m.innerHTML=html+(asGM()?`<div class="hero"><h2>Comece pela sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs, locais e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><button class="p" data-a="new" data-t="campaign">Criar campanha</button></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`);return}
+ html+=({visao:vVisao,aventuras:vAventuras,personagens:vPersonagens,npcs:()=>vSimple('npc','NPCs'),encontros:vEncontros,mundo:vMundo,dados:vDados,jogadores:vJogadores}[S.tab]||vVisao)();
+ m.innerHTML=html;
+}
+function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="tag vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="tag wh">Visível a: ${h(r.map(nm).join(', '))}</span>`;return'<span class="tag hid">Oculto</span>'}
+function card(it,extra=''){
+ const t=TYPES[it.type];
+ return`<div class="card"><div class="row"><h3 style="flex:1">${h(it.name||'Sem nome')}</h3>${visTag(it)}</div>
+ <div class="meta">${h([it.role,it.status,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure)].filter(Boolean).join(' · '))}</div>
+ ${it.summary?`<p>${h(it.summary)}</p>`:''}
+ ${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}
+ ${it.stats&&(asGM()||it.type==='npc')?statLine(it.stats):''}
+ ${extra}
+ ${asGM()?`<div class="row" style="margin-top:4px"><button class="sm" data-a="edit" data-id="${h(it.id)}">Editar</button><button class="sm" data-a="rev" data-id="${h(it.id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button></div>`:''}</div>`}
+function statLine(s){if(!s||!Object.keys(s).length)return'';return`<div class="meta">CA ${h(s.ca||'–')} · PV ${h(s.hp||'–')} · Inic. ${h(sg(+s.init||0))}${s.atk?' · '+h(s.atk):''}</div><div class="meta">${ATTR.map(a=>a+' '+h(s[a]||10)+' ('+sg(mod(s[a]))+')').join(' · ')}</div>`}
+const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
+const advName=id=>(items()[id]||{}).name||'';
+function newBtn(type){return asGM()?`<button class="p sm" data-a="new" data-t="${type}">+ ${TYPES[type].n}</button>`:''}
+
+function partyHtml(){
+ const cs=allChars().filter(c=>c.campaign===S.camp);
+ if(!cs.length)return'<div class="empty">Nenhum personagem nesta campanha ainda.</div>';
+ return`<div class="party">${cs.map(c=>{const p=Math.max(0,Math.min(100,(+c.hp||0)/(+c.hpMax||1)*100));const mine=c.owner===S.me||asGM();
+ return`<div class="pc"><div class="tok" style="background:${col(c.id)}">${h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><b>${h(c.name||'Sem nome')}</b><div class="meta" style="font-size:13px;color:var(--mute)">${h(c.concept||'')} · ${h(nm(c.owner))}</div>
+ <div class="row" style="font-size:14px">PV ${h(c.hp)}/${h(c.hpMax)} · CA ${h(c.ca)}${mine&&S.canW!==false?` <button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="-1" aria-label="Menos 1 PV">−</button><button class="sm s" data-a="hp" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-v="1" aria-label="Mais 1 PV">+</button>`:''}</div><div class="hpbar"><i style="width:${p}%"></i></div></div></div>`}).join('')}</div>`}
+function hpLabel(hp,max){const r=(+hp)/(+max||1);return hp<=0?'Caído':r>=1?'Ileso':r>.5?'Ferido':'Muito ferido'}
+function liveHtml(){
+ const c=S.live.combat;if(!c||c.camp!==S.camp)return'';
+ return`<div class="hero"><div class="row"><h2 style="flex:1;margin:0">${h(c.name)}</h2><span class="tag vis">Rodada ${h(c.round)}</span></div><div class="init" style="margin-top:10px">${(c.list||[]).map((x,i)=>{
+  let hp=x.hl||'';if(x.k==='pc'){const ch=allChars().find(z=>z.id===x.ch);if(ch)hp=`PV ${ch.hp}/${ch.hpMax}`}else if(x.hp!=null)hp=`PV ${x.hp}/${x.max}`;
+  return`<div class="ini${i===c.turn?' cur':''}"><div class="n">${h(x.i)}</div><div><b>${h(x.n)}</b>${x.c?`<div class="note">${h(x.c)}</div>`:''}</div><span class="tag">${h(hp)}</span></div>`}).join('')}</div>${c.turn>=0&&c.list[c.turn]?`<p class="note">Vez de <b>${h(c.list[c.turn].n)}</b></p>`:''}</div>`}
+function feedHtml(n=12){
+ const all=[];for(const[o,d]of Object.entries(S.rolls))for(const r of d.list||[])all.push({...r,o});
+ for(const r of S.localRolls)all.push({...r,o:S.me});
+ all.sort((a,b)=>b.at-a.at);
+ if(!all.length)return'<div class="empty">Nenhuma rolagem ainda.</div>';
+ return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="tag">só você vê</span>':''}${r.m?` <span class="tag">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
+function vVisao(){
+ const c=items()[S.camp]||{};
+ const ses=list('session');const act=ses.find(s=>s.status==='Em andamento')||ses.filter(s=>s.status!=='Concluída').sort((a,b)=>String(a.date).localeCompare(b.date))[0];
+ return`<div class="two"><div>
+ <div class="hero"><div class="row"><h2 style="flex:1;margin:0">${h(c.name||'')}</h2>${visTag({...c})}</div>${c.summary?`<p style="white-space:pre-wrap">${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}${asGM()?`<div class="row"><button class="sm" data-a="edit" data-id="${h(S.camp)}">Editar campanha</button><button class="sm" data-a="rev" data-id="${h(S.camp)}">${c.reveal==='all'?'Ocultar campanha':'Liberar campanha a todos'}</button><button class="sm" data-a="new" data-t="campaign">Nova campanha</button></div>`:''}</div>
+ <h2 style="margin-top:20px">Grupo</h2>${partyHtml()}
+ ${liveHtml()?'<h2 style="margin-top:20px">Combate em andamento</h2>'+liveHtml():''}
+ </div><div>
+ ${act?`<h2>${act.status==='Em andamento'?'Sessão de hoje':'Próxima sessão'}</h2>${card(act)}`:''}
+ ${asGM()?`<h2 style="margin-top:20px">Mensagem para a mesa</h2><textarea id="msgIn" placeholder="Aparece no topo para todos os jogadores">${h(S.live.msg||'')}</textarea><div class="row" style="margin-top:6px"><button class="sm p" data-a="msg">Enviar</button><button class="sm" data-a="msgclr">Limpar</button></div>`:''}
+ <h2 style="margin-top:20px">Últimas rolagens</h2>${diceBox()}${feedHtml(8)}
+ </div></div>`}
+function diceBox(){return`<div class="row" style="margin-bottom:8px"><input id="dx" placeholder="1d20+3" style="flex:1 1 120px" aria-label="Expressão de dados"><button class="p sm" data-a="roll">Rolar</button></div><div class="dice" style="margin-bottom:10px">${['d4','d6','d8','d10','d12','d20','d100'].map(d=>`<button class="sm" data-a="q" data-e="1${d}">${d}</button>`).join('')}<button class="sm" data-a="q" data-e="1d20" data-m="v">d20 vant.</button><button class="sm" data-a="q" data-e="1d20" data-m="d">d20 desv.</button>${asGM()?'<label class="cb"><input type="checkbox" id="sec"> Rolagem secreta</label>':''}</div>`}
+function vAventuras(){
+ const advs=list('adventure'),ses=list('session');
+ const loose=ses.filter(s=>!advs.find(a=>a.id===s.adventure));
+ return`<div class="bar"><h2>Aventuras e sessões</h2>${newBtn('adventure')}${newBtn('session')}</div>
+ ${!advs.length&&!ses.length?'<div class="empty">Nada por aqui ainda.</div>':''}
+ ${advs.map(a=>`<div style="margin-bottom:22px">${card(a)}<div class="grid" style="margin:10px 0 0 16px">${ses.filter(s=>s.adventure===a.id).sort((x,y)=>String(x.date).localeCompare(y.date)).map(s=>card(s)).join('')}</div></div>`).join('')}
+ ${loose.length?`<h3 style="margin:10px 0">Sessões avulsas</h3><div class="grid">${loose.map(s=>card(s)).join('')}</div>`:''}`}
+function vSimple(type,title){const l=list(type);return`<div class="bar"><h2>${title}</h2>${newBtn(type)}</div>${l.length?`<div class="grid">${l.map(i=>card(i)).join('')}</div>`:'<div class="empty">Nada por aqui ainda.</div>'}`}
+function vMundo(){return vSimple('place','Locais')+'<div style="height:24px"></div>'+vSimple('lore','Regras e documentos')+`<div class="hero" style="margin-top:24px"><h3>Sistema de regras (genérico d20)</h3><p class="note">Atributos de 3 a 20, modificador = (valor − 10) ÷ 2, arredondado para baixo. Teste: 1d20 + modificador contra uma dificuldade definida pelo mestre. Ataque: 1d20 + bônus contra a CA do alvo. Iniciativa: 1d20 + modificador de DES. Natural 20 é crítico, natural 1 é falha. Esse é um sistema provisório: as fichas serão adaptadas ao sistema da mesa.</p></div>`}
+function vPersonagens(){
+ const cs=allChars();const mineN=cs.filter(c=>c.owner===S.me).length;
+ const here=cs.filter(c=>c.campaign===S.camp),other=cs.filter(c=>c.campaign!==S.camp&&(c.owner===S.me||asGM()));
+ const can=S.canW;
+ return`<div class="bar"><h2>Personagens</h2>${can?'<button class="p sm" data-a="newc">+ Personagem</button>':''}</div>
+ <p class="note">Fichas são visíveis para toda a mesa. Cada jogador edita as próprias; o mestre edita todas.</p>
+ ${here.length?`<div class="grid">${here.map(charCard).join('')}</div>`:'<div class="empty">Nenhum personagem nesta campanha.</div>'}
+ ${other.length?`<h3 style="margin:20px 0 10px">Em outras campanhas ou sem campanha</h3><div class="grid">${other.map(charCard).join('')}</div>`:''}`}
+function charCard(c){const ed=(c.owner===S.me||asGM())&&S.canW!==false;
+ return`<div class="card"><div class="row"><div class="tok" style="background:${col(c.id)}">${h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><h3>${h(c.name||'Sem nome')}</h3><div class="meta">${h(c.concept||'')} · Nível ${h(c.level||1)} · ${h(nm(c.owner))}</div></div></div>
+ <div class="row" style="font-size:15px"><b>PV ${h(c.hp)}/${h(c.hpMax)}</b> · CA ${h(c.ca)} · Inic. ${h(sg(mod(c.DES)+(+c.initB||0)))}</div>
+ <div class="attrs">${ATTR.map(a=>`<div class="at" role="button" tabindex="0" data-a="ra" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-k="${a}"><small>${a}</small><b>${h(c[a]||10)}</b><span>${sg(mod(c[a]))}</span></div>`).join('')}</div>
+ ${c.skills?`<div class="meta"><b>Perícias:</b> ${h(c.skills)}</div>`:''}${c.inv?`<div class="meta"><b>Itens:</b> ${h(c.inv)}</div>`:''}${c.notes?`<p class="meta">${h(c.notes)}</p>`:''}
+ <div class="row"><button class="sm" data-a="ri" data-o="${h(c.owner)}" data-id="${h(c.id)}">Rolar iniciativa</button>${ed?`<button class="sm" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">Editar ficha</button>`:''}</div></div>`}
+function vDados(){return`<div class="two"><div><h2>Rolar dados</h2>${diceBox()}<p class="note">Aceita expressões como 1d20+5, 2d6+1d4+2 ou 4d6-1. Clique num atributo de uma ficha para rolar o teste dele.</p></div><div><h2>Histórico da mesa</h2>${feedHtml(40)}</div></div>`}
+function vEncontros(){
+ const l=list('encounter');
+ let html=`<div class="bar"><h2>Encontros</h2>${newBtn('encounter')}</div>`;
+ if(!asGM()){html+=liveHtml()||'<div class="empty">Nenhum combate em andamento agora.</div>';if(l.length)html+=`<h3 style="margin:20px 0 10px">Encontros conhecidos</h3><div class="grid">${l.map(i=>card(i)).join('')}</div>`;return html}
+ html+=l.length?`<div class="grid">${l.map(e=>card(e,`<button class="sm ${S.openEnc===e.id?'p':''}" data-a="openenc" data-id="${h(e.id)}">${e.active?'Combate ativo: abrir':'Preparar combate'}</button>`)).join('')}</div>`:'<div class="empty">Crie um encontro para montar a iniciativa.</div>';
+ const e=S.openEnc&&S.gmI[S.openEnc];if(e)html+=combatHtml(S.openEnc,e);
+ return html}
+function sorted(e){return(e.cbt||[]).slice().sort((a,b)=>(+b.init||0)-(+a.init||0)||(a.o||0)-(b.o||0))}
+function combatHtml(id,e){
+ const cb=sorted(e),npcs=list('npc'),cs=allChars().filter(c=>c.campaign===S.camp);
+ return`<div class="hero" style="margin-top:20px"><div class="bar"><h2>${h(e.name)}${e.active?` · Rodada ${h(e.round||1)}`:''}</h2>
+ ${e.active?`<button class="p sm" data-a="next">Próximo turno</button><button class="sm" data-a="end">Encerrar combate</button>`:`<button class="p sm" data-a="start">Iniciar (aparece para os jogadores)</button>`}</div>
+ <div class="row" style="margin-bottom:10px"><select id="addN" style="width:auto;flex:1 1 160px" aria-label="NPC"><option value="">NPC da campanha…</option>${npcs.map(n=>`<option value="${h(n.id)}">${h(n.name)}</option>`).join('')}</select><input id="addQ" type="number" min="1" max="20" value="1" style="width:70px" aria-label="Quantidade"><button class="sm" data-a="addnpc">Adicionar</button>
+ <select id="addP" style="width:auto;flex:1 1 160px" aria-label="Personagem"><option value="">Personagem…</option><option value="*">Todo o grupo</option>${cs.map(c=>`<option value="${h(c.owner+'|'+c.id)}">${h(c.name)}</option>`).join('')}</select><button class="sm" data-a="addpc">Adicionar</button>
+ <button class="sm" data-a="addx">+ Avulso</button><button class="sm" data-a="rollall">Rolar iniciativa dos NPCs</button></div>
+ ${cb.length?`<div class="scroll"><table><thead><tr><th></th><th>Inic.</th><th>Nome</th><th>PV</th><th>Dano/cura</th><th>CA</th><th>Condições</th><th>Oculto</th><th></th></tr></thead><tbody>${cb.map((x,i)=>{
+  const ch=x.k==='pc'?allChars().find(z=>z.id===x.ch):null;const hp=ch?ch.hp:x.hp,max=ch?ch.hpMax:x.max;
+  return`<tr style="${e.active&&i===e.turn?'background:color-mix(in srgb,var(--acc) 12%,transparent)':''}"><td>${e.active&&i===e.turn?'▶':''}</td>
+  <td><input type="number" value="${h(x.init)}" data-c="init" data-x="${h(x.id)}" style="width:64px" aria-label="Iniciativa"></td>
+  <td>${x.k==='pc'?h(ch?ch.name:x.n):`<input value="${h(x.n)}" data-c="n" data-x="${h(x.id)}" aria-label="Nome">`}</td>
+  <td>${h(hp)}/${h(max)}</td>
+  <td><div class="row" style="flex-wrap:nowrap"><input type="number" id="dm-${h(x.id)}" style="width:64px" aria-label="Valor"><button class="sm" data-a="dmg" data-x="${h(x.id)}">Dano</button><button class="sm" data-a="heal" data-x="${h(x.id)}">Cura</button></div></td>
+  <td>${h(ch?ch.ca:x.ca)}</td>
+  <td><input value="${h(x.c||'')}" data-c="c" data-x="${h(x.id)}" placeholder="caído, envenenado…" aria-label="Condições"></td>
+  <td><input type="checkbox" ${x.hid?'checked':''} data-c="hid" data-x="${h(x.id)}" aria-label="Oculto dos jogadores"></td>
+  <td><button class="sm s" data-a="rm" data-x="${h(x.id)}">Remover</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Adicione NPCs e personagens.</div>'}
+ <p class="note">Inimigos aparecem para os jogadores como Ileso, Ferido, Muito ferido ou Caído, a menos que o encontro mostre os PV exatos. Combatentes ocultos (emboscadas) só aparecem quando você desmarcar.</p></div>`}
+function vJogadores(){
+ const ms=players(),pend=Object.keys(S.members).filter(id=>!S.access[id]&&id!==S.me);
+ return`<div class="bar"><h2>Jogadores</h2></div>
+ <div class="hero" style="margin-bottom:16px"><p style="margin:0">Para convidar alguém, mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.</p></div>
+ ${pend.length?`<h3 style="margin:0 0 10px">Pedidos para entrar</h3><div class="grid" style="margin-bottom:20px">${pend.map(id=>`<div class="card"><b>${h(S.members[id].name||'Sem nome')}</b><div class="meta">Pediu em ${h(new Date(S.members[id].joined||0).toLocaleString('pt-BR'))}</div><div class="row"><button class="p sm" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div>`:''}
+ <h3 style="margin:0 0 10px">Na mesa</h3>
+ ${ms.length?`<div class="scroll"><table class="stack"><thead><tr><th>Jogador</th><th>Personagens</th><th>Itens liberados só para ele</th><th></th></tr></thead><tbody>${ms.map(id=>{
+  const cs=allChars().filter(c=>c.owner===id);const n=Object.values(S.gmI).filter(i=>Array.isArray(i.reveal)&&i.reveal.includes(id)).length;
+  return`<tr><td><b>${h(nm(id))}</b></td><td>${h(cs.map(c=>c.name).join(', ')||'—')}</td><td>${n}</td><td><button class="sm s" data-a="kick" data-id="${h(id)}">Remover da mesa</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum jogador aprovado ainda.</div>'}
+ <p class="note">Remover da mesa corta o acesso na hora e desfaz as liberações individuais. As fichas da pessoa continuam guardadas.</p>`}
+
+/* ---------- modais ---------- */
+function open(html){$('#md').innerHTML=html;$('#ov').classList.add('on');const f=$('#md').querySelector('input,textarea,select');if(f)f.focus()}
+function close(){$('#ov').classList.remove('on');$('#md').innerHTML='';if(S.dirty)render()}
+function itemForm(id,type){
+ const it=id?S.gmI[id]:{type,reveal:'none',stats:{}};const t=TYPES[it.type];S.form={id,type:it.type,del:false};
+ const advs=list('adventure');const ms=players();const rv=it.reveal;
+ const f=t.f.map(([k,l,kind])=>{const v=it[k];
+  if(kind==='text')return`<label class="full">${l}<input name="${k}" value="${h(v)}"></label>`;
+  if(kind==='area')return`<label class="full">${l}<textarea name="${k}">${h(v)}</textarea></label>`;
+  if(kind==='date')return`<label>${l}<input type="date" name="${k}" value="${h(v)}"></label>`;
+  if(kind==='status')return`<label>${l}<select name="${k}">${STATUS.map(s=>`<option${s===(v||'Planejada')?' selected':''}>${s}</option>`).join('')}</select></label>`;
+  if(kind==='adv')return`<label>${l}<select name="${k}"><option value="">Nenhuma</option>${advs.map(a=>`<option value="${h(a.id)}"${a.id===v?' selected':''}>${h(a.name)}</option>`).join('')}</select></label>`;
+  if(kind==='check')return`<label class="cb full"><input type="checkbox" name="${k}"${v?' checked':''}> ${l}</label>`;
+  if(kind==='stats'){const s=it.stats||{};return`<div class="full"><label>Ficha</label><div class="fields">${[['ca','CA'],['hp','PV'],['init','Bônus de iniciativa']].map(([a,b])=>`<label>${b}<input type="number" name="st_${a}" value="${h(s[a])}"></label>`).join('')}${ATTR.map(a=>`<label>${a}<input type="number" name="st_${a}" value="${h(s[a]??10)}"></label>`).join('')}<label class="full">Ataques e habilidades<input name="st_atk" value="${h(s.atk)}" placeholder="Espada +4 (1d8+2)"></label></div></div>`}
+ }).join('');
+ const revHtml=it.type==='campaign'&&!id?'':`<div class="full"><label>Quem pode ver</label><div class="row"><label class="cb"><input type="radio" name="rv" value="none"${!rv||rv==='none'?' checked':''}> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"${rv==='all'?' checked':''}> Todos os jogadores</label><label class="cb"><input type="radio" name="rv" value="some"${Array.isArray(rv)?' checked':''}${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
+ ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"${Array.isArray(rv)&&rv.includes(p)?' checked':''}> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}<p class="note">As notas do mestre nunca são liberadas.</p></div>`;
+ open(`<h2>${id?'Editar':'Novo'}: ${t.n}</h2><form id="itf" class="fields">${f}${revHtml}</form><div class="row"><button class="p" data-a="saveit">Salvar</button><button data-a="close">Cancelar</button><span style="flex:1"></span>${id?`<button class="s" data-a="delit">Excluir</button>`:''}</div>`)}
+function saveItem(){
+ const fm=$('#itf'),{id,type}=S.form,old=id?S.gmI[id]:{};const t=TYPES[type];const it={...old,type};
+ for(const[k,,kind]of t.f){if(kind==='check')it[k]=!!fm.elements[k]?.checked;else if(kind==='stats'){const s={};for(const a of['ca','hp','init','atk',...ATTR]){const v=fm.elements['st_'+a]?.value;if(v!==''&&v!=null)s[a]=a==='atk'?v:+v}it.stats=s}else it[k]=fm.elements[k]?.value||''}
+ if(type!=='campaign')it.campaign=old.campaign||S.camp;
+ const rv=fm.querySelector('input[name=rv]:checked')?.value||'none';
+ it.reveal=rv==='some'?[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value):rv;
+ if(Array.isArray(it.reveal)&&!it.reveal.length)it.reveal='none';
+ if(!id)it.order=Date.now();
+ const nid=id||uid();S.gmI[nid]=it;put('hub_gm/'+nid,it);
+ if(type==='campaign'&&!id){S.camp=nid;try{localStorage.setItem('rpg.camp',nid)}catch(e){}}
+ syncReveal();close();render()}
+function charForm(owner,cid){
+ const c=cid?((S.chars[owner]||{}).list||[]).find(x=>x.id===cid):{hp:10,hpMax:10,ca:10,level:1,campaign:S.camp};S.cform={owner:owner||S.me,cid};
+ const camps=list('campaign');
+ open(`<h2>${cid?'Editar ficha':'Novo personagem'}</h2><form id="chf" class="fields">
+ <label class="full">Nome<input name="name" value="${h(c.name)}"></label>
+ <label class="full">Conceito (raça, classe, origem)<input name="concept" value="${h(c.concept)}"></label>
+ <label>Nível<input type="number" name="level" value="${h(c.level)}"></label><label>PV atuais<input type="number" name="hp" value="${h(c.hp)}"></label><label>PV máximos<input type="number" name="hpMax" value="${h(c.hpMax)}"></label><label>CA<input type="number" name="ca" value="${h(c.ca)}"></label><label>Bônus extra de iniciativa<input type="number" name="initB" value="${h(c.initB||0)}"></label>
+ <label>Campanha<select name="campaign"><option value="">Nenhuma</option>${camps.map(x=>`<option value="${h(x.id)}"${x.id===c.campaign?' selected':''}>${h(x.name)}</option>`).join('')}</select></label>
+ ${ATTR.map(a=>`<label>${a}<input type="number" name="${a}" value="${h(c[a]??10)}"></label>`).join('')}
+ <label class="full">Perícias e proficiências<input name="skills" value="${h(c.skills)}"></label>
+ <label class="full">Itens e equipamento<textarea name="inv">${h(c.inv)}</textarea></label>
+ <label class="full">História e anotações (visível à mesa)<textarea name="notes">${h(c.notes)}</textarea></label></form>
+ <div class="row"><button class="p" data-a="savec">Salvar</button><button data-a="close">Cancelar</button><span style="flex:1"></span>${cid?'<button class="s" data-a="delc">Excluir</button>':''}</div>`)}
+function saveChar(del){
+ const{owner,cid}=S.cform;const cur=((S.chars[owner]||{}).list||[]).slice();let lst;
+ if(del)lst=cur.filter(x=>x.id!==cid);
+ else{const fm=$('#chf'),c={id:cid||uid()};for(const k of['name','concept','skills','inv','notes','campaign'])c[k]=fm.elements[k].value;for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
+  lst=cid?cur.map(x=>x.id===cid?c:x):[...cur,c]}
+ const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);close();render()}
+function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});render()}
+
+/* ---------- combate ---------- */
+function saveEnc(id,e){S.gmI[id]=e;put('hub_gm/'+id,e);if(e.active)pushLive(id,e);render()}
+function pushLive(id,e){
+ const cb=sorted(e);const vis=cb.filter(x=>!x.hid);const cur=cb[e.turn];
+ const list=vis.map(x=>{const o={k:x.k,n:x.n,i:+x.init||0,c:x.c||''};if(x.k==='pc'){o.ch=x.ch;o.o=x.ow}else if(e.showHp){o.hp=x.hp;o.max=x.max}else o.hl=hpLabel(x.hp,x.max);return o});
+ const combat=e.active?{enc:id,camp:e.campaign,name:e.name,round:e.round||1,turn:cur&&!cur.hid?vis.indexOf(cur):-1,list}:null;
+ S.live={...S.live,combat};put('hub_live/state',S.live)}
+function encAct(a,el){
+ const id=S.openEnc,e={...S.gmI[id]};e.cbt=(e.cbt||[]).map(x=>({...x}));const find=x=>e.cbt.find(z=>z.id===x);
+ const ord=()=>e.cbt.reduce((m,x)=>Math.max(m,x.o||0),0)+1;
+ if(a==='addnpc'){const n=S.gmI[$('#addN').value];if(!n)return;const q=Math.max(1,Math.min(20,+$('#addQ').value||1));const s=n.stats||{};
+  const same=e.cbt.filter(x=>x.ref===$('#addN').value).length;
+  for(let i=0;i<q;i++)e.cbt.push({id:uid(),k:'npc',ref:$('#addN').value,n:n.name+(q>1||same?' '+(same+i+1):''),init:0,ib:+s.init||0,hp:+s.hp||1,max:+s.hp||1,ca:s.ca||'',o:ord()+i})}
+ if(a==='addpc'){const v=$('#addP').value;if(!v)return;const cs=v==='*'?allChars().filter(c=>c.campaign===S.camp):[allChars().find(c=>c.owner+'|'+c.id===v)];
+  for(const c of cs)if(c&&!e.cbt.find(x=>x.ch===c.id))e.cbt.push({id:uid(),k:'pc',ch:c.id,ow:c.owner,n:c.name,init:0,o:ord()})}
+ if(a==='addx')e.cbt.push({id:uid(),k:'npc',n:'Combatente',init:0,hp:10,max:10,ca:10,o:ord()});
+ if(a==='rollall')for(const x of e.cbt)if(x.k==='npc')x.init=rnd(20)+(+x.ib||0);
+ if(a==='rm')e.cbt=e.cbt.filter(x=>x.id!==el.dataset.x);
+ if(a==='dmg'||a==='heal'){const x=find(el.dataset.x),v=+$('#dm-'+el.dataset.x).value||0;if(!x||!v)return;
+  if(x.k==='pc'){setCharHp(x.ow,x.ch,(hp,max)=>a==='dmg'?hp-v:Math.min(max,hp+v));if(e.active)pushLive(id,e);return}
+  x.hp=a==='dmg'?x.hp-v:Math.min(x.max,x.hp+v)}
+ if(a==='start'){e.active=true;e.round=1;e.turn=0}
+ if(a==='next'){const n=e.cbt.length;if(!n)return;e.turn=(e.turn||0)+1;if(e.turn>=n){e.turn=0;e.round=(e.round||1)+1}}
+ if(a==='end'){e.active=false;S.gmI[id]=e;put('hub_gm/'+id,e);S.live={...S.live,combat:null};put('hub_live/state',S.live);render();return}
+ saveEnc(id,e)}
+function encField(el){
+ const id=S.openEnc,e={...S.gmI[id]};e.cbt=(e.cbt||[]).map(x=>({...x}));const x=e.cbt.find(z=>z.id===el.dataset.x);if(!x)return;
+ const k=el.dataset.c;
+ const curId=e.active?sorted(e)[e.turn]?.id:null;
+ x[k]=k==='hid'?el.checked:k==='init'?+el.value||0:el.value;
+ if(curId){const ni=sorted(e).findIndex(z=>z.id===curId);if(ni>=0)e.turn=ni}
+ S.gmI[id]=e;put('hub_gm/'+id,e);if(e.active)pushLive(id,e)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+ if(el.tagName==='BUTTON')ev.preventDefault();
+ const fc=(o,id)=>((S.chars[o]||{}).list||[]).find(c=>c.id===id);
+ if(a==='new')itemForm(null,el.dataset.t);
+ else if(a==='edit')itemForm(el.dataset.id);
+ else if(a==='close')close();
+ else if(a==='saveit')saveItem();
+ else if(a==='delit'){if(!S.form.del){S.form.del=true;el.textContent='Confirmar exclusão';return}const id=S.form.id;delete S.gmI[id];put('hub_gm/'+id,null);if(S.openEnc===id)S.openEnc=null;syncReveal();close();render()}
+ else if(a==='rev'){const id=el.dataset.id,it={...S.gmI[id]};it.reveal=it.reveal==='all'?'none':'all';S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(it.reveal==='all'?'Liberado para todos os jogadores.':'Ocultado dos jogadores.')}
+ else if(a==='newc')charForm(S.me);
+ else if(a==='editc')charForm(el.dataset.o,el.dataset.id);
+ else if(a==='savec')saveChar(false);
+ else if(a==='delc'){if(!S.cform.del){S.cform.del=true;el.textContent='Confirmar exclusão';return}saveChar(true)}
+ else if(a==='hp')setCharHp(el.dataset.o,el.dataset.id,(hp,max)=>Math.min(max,hp+(+el.dataset.v)));
+ else if(a==='ra'){const c=fc(el.dataset.o,el.dataset.id);if(c)doRoll('1d20'+sg(mod(c[el.dataset.k])),'Teste de '+el.dataset.k,c.name,$('#sec')?.checked)}
+ else if(a==='ri'){const c=fc(el.dataset.o,el.dataset.id);if(c)doRoll('1d20'+sg(mod(c.DES)+(+c.initB||0)),'Iniciativa',c.name,$('#sec')?.checked)}
+ else if(a==='roll'){const v=$('#dx').value.trim();if(v)doRoll(v,'',myChar(),$('#sec')?.checked)}
+ else if(a==='q')doRoll(el.dataset.e,'',myChar(),$('#sec')?.checked,el.dataset.m);
+ else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
+ else if(a==='kick'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar';return}const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();render()}
+ else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};put('hub_live/state',S.live);toast('Mensagem enviada.');render()}
+ else if(a==='msgclr'){S.live={...S.live,msg:''};put('hub_live/state',S.live);render()}
+ else if(a==='openenc'){S.openEnc=S.openEnc===el.dataset.id?null:el.dataset.id;render()}
+ else if(['addnpc','addpc','addx','rollall','rm','dmg','heal','start','next','end'].includes(a))encAct(a,el);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ov').classList.contains('on'))close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.c&&el.dataset.x)encField(el)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(S.dirty&&!$('#main').contains(document.activeElement))render()},0));
+$('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')close()});
+$('#camp').addEventListener('change',ev=>{S.camp=ev.target.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}render()});
+$('#out').addEventListener('click',async()=>{try{await firebase.auth().signOut()}catch(e){}location.reload()});
+$('#prev').addEventListener('click',()=>{S.preview=!S.preview;if(S.preview&&S.tab==='jogadores')S.tab='visao';render()});
+function myChar(){const c=allChars().find(c=>c.owner===S.me&&c.campaign===S.camp);return c?c.name:''}
+function route(){const t=location.hash.slice(1);S.tab=TABS.some(x=>x[0]===t)?t:'visao';render()}
+addEventListener('hashchange',route);route();
+
+/* ---------- conexão (Firebase) ---------- */
+let nameTimer;
+function wantNames(){clearTimeout(nameTimer);nameTimer=setTimeout(()=>{for(const[k,v]of Object.entries(S.hubNames))if(v)S.names[k]=v;for(const[k,v]of Object.entries(S.members))if(!S.names[k]&&v.name)S.names[k]=v.name;render()},50)}
+function sub(q,fn){return q.onSnapshot(s=>{fn(s);if(!s.metadata.fromCache)clearTimeout(S.lt);wantNames();render()},e=>{clearTimeout(S.lt);if(e&&e.code==='permission-denied')toast('As regras do Firestore não liberaram esses dados. Confira se publicou o firestore.rules do repositório.');render()})}
+const toMap=s=>{const o={};for(const d of s.docs)o[d.id]=d.data();return o};
+const back=()=>location.href.split('#')[0];
+function authForm(mode,note){
+ const su=mode==='signup',rs=mode==='reset';
+ S.err=`<form id="auth" data-mode="${mode}"><h2>${su?'Criar conta':rs?'Recuperar senha':'Entrar na mesa'}</h2>${note?`<div class="msg">${h(note)}</div>`:''}
+ ${su?'<label>Seu nome na mesa<input name="name" required maxlength="60" autocomplete="nickname"></label>':''}
+ <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+ ${rs?'':`<label>Senha<input name="pass" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>`}
+ <button class="p" type="submit">${su?'Criar conta':rs?'Enviar link':'Entrar'}</button>
+ <div class="row">${mode==='login'?'<button type="button" class="s" data-au="signup">Criar conta</button><button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>`;render()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au]');if(b){ev.preventDefault();authForm(b.dataset.au)}});
+document.addEventListener('submit',async ev=>{
+ if(ev.target.id!=='auth')return;ev.preventDefault();const f=ev.target,mode=f.dataset.mode,email=f.elements.email.value.trim(),pass=f.elements.pass?.value,A=firebase.auth();
+ f.querySelector('button[type=submit]').disabled=true;
+ try{
+  if(mode==='signup'){const name=f.elements.name.value.trim();try{localStorage.setItem('rpg.name',name)}catch(e){}const c=await A.createUserWithEmailAndPassword(email,pass);await c.user.updateProfile({displayName:name});location.reload()}
+  else if(mode==='reset'){await A.sendPasswordResetEmail(email);authForm('login','Se esse e-mail tiver conta, enviamos um link para criar uma nova senha.')}
+  else await A.signInWithEmailAndPassword(email,pass);
+ }catch(e){const c=e.code||'';authForm(mode,/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'E-mail ou senha incorretos.':c==='auth/email-already-in-use'?'Esse e-mail já tem conta. Entre ou recupere a senha.':c==='auth/weak-password'?'Use uma senha com pelo menos 6 caracteres.':c==='auth/invalid-email'?'E-mail inválido.':/too-many/.test(c)?'Muitas tentativas. Espere um pouco.':c==='auth/operation-not-allowed'?'Ative o login por e-mail e senha no Firebase (veja o README).':'Não deu certo agora. Tente de novo.')}
+});
+function gate(html){S.err=html;S.ok=false;render()}
+let started=false;
+async function start(user){
+ if(started)return location.reload();started=true;
+ const db=firebase.firestore();S.db=db;S.me=user.uid;$('#out').hidden=false;
+ let myName=user.displayName;try{myName=myName||localStorage.getItem('rpg.name')}catch(e){}myName=myName||(user.email||'').split('@')[0];S.names[S.me]=myName;
+ let cfg,acc;
+ try{cfg=await db.doc('hub_config/main').get();acc=await db.doc('hub_access/'+S.me).get()}catch(e){return gate('<div class="empty">Não foi possível abrir a mesa. Confira se o Firestore e as regras do repositório foram publicados (veja o README).</div>')}
+ if(!cfg.exists)return gate(`<div class="hero"><h2>Esta mesa ainda não tem mestre</h2><p>A primeira pessoa que assumir vira o mestre, com acesso a tudo. Isso não pode ser mudado depois pelo site.</p><button class="p" id="claim">Sou o mestre: assumir a mesa</button></div>`);
+ S.gm=cfg.data().gm===S.me;S.canW=S.gm||acc.exists;
+ // jogador: recarrega quando é aprovado ou removido
+ if(!S.gm){let first=true;db.doc('hub_access/'+S.me).onSnapshot(s=>{if(!first&&s.exists!==S.canW)location.reload();first=false},()=>{})}
+ if(!S.canW){
+  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div class="hero"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div class="hero"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p><button class="p" id="join">Pedir para entrar na mesa</button></div>`),()=>{});
+  return}
+ S.ok=true;S.lt=setTimeout(()=>toast('Os dados da mesa ainda não responderam. Verifique sua conexão.'),10000);
+ db.collection('hub_names').onSnapshot(s=>{S.hubNames={};for(const d of s.docs)S.hubNames[d.id]=d.data().name||'';
+  if(!s.metadata.fromCache&&S.hubNames[S.me]!==myName&&!S.nameSent){S.nameSent=true;db.doc('hub_names/'+S.me).set({name:myName}).catch(()=>{})}
+  wantNames()},()=>{});
+ sub(db.collection('hub_pub'),s=>S.pub=toMap(s));
+ sub(db.collection('hub_chars'),s=>{const m={};for(const d of s.docs)m[d.id]={list:[...(d.data().list||[])]};S.chars=m});
+ sub(db.collection('hub_rolls'),s=>S.rolls=toMap(s));
+ sub(db.doc('hub_live/state'),s=>S.live=s.exists?{...s.data()}:{});
+ if(S.gm){
+  sub(db.collection('hub_gm'),s=>S.gmI=toMap(s));sub(db.collection('hub_whispers'),s=>S.whAll=toMap(s));
+  sub(db.collection('hub_access'),s=>{S.access={};for(const d of s.docs)S.access[d.id]=d.data().role||'player'});
+  sub(db.collection('hub_members'),s=>S.members=toMap(s));
+ }else sub(db.doc('hub_whispers/'+S.me),s=>S.wh=s.exists?{...(s.data().items||{})}:{});
+ render();
+}
+document.addEventListener('click',async ev=>{
+ const db=S.db;if(!db)return;
+ if(ev.target.id==='claim'){ev.target.disabled=true;try{await db.doc('hub_config/main').set({gm:S.me});location.reload()}catch(e){toast('Outra pessoa já assumiu a mesa.');setTimeout(()=>location.reload(),1500)}}
+ if(ev.target.id==='join'){ev.target.disabled=true;try{await db.doc('hub_members/'+S.me).set({name:S.names[S.me]||'',joined:Date.now()})}catch(e){toast('Não foi possível enviar o pedido.');ev.target.disabled=false}}
+});
+async function setAccess(id,on){try{on?await S.db.doc('hub_access/'+id).set({role:'player'}):await S.db.doc('hub_access/'+id).delete()}catch(e){toast('Não foi possível mudar o acesso desse jogador.')}}
+(()=>{
+ if(!window.firebase||!CFG.firebase||!CFG.firebase.apiKey)return gate('<div class="empty">Falta configurar o Firebase no arquivo <b>config.js</b>. Veja o README do repositório.</div>');
+ firebase.initializeApp(CFG.firebase);
+ firebase.firestore().settings({ignoreUndefinedProperties:true});
+ if(CFG.emulator){firebase.auth().useEmulator('http://127.0.0.1:9099');firebase.firestore().useEmulator('127.0.0.1',8085)}
+ firebase.auth().onAuthStateChanged(u=>{if(u)start(u);else if(started)location.reload();else authForm('login')});
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+rules_version = '2';
+// Regras do Hub de RPG. Tudo o que não está listado aqui é negado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function cfgPath() { return /databases/$(database)/documents/hub_config/main; }
+    function isDM() { return signedIn() && exists(cfgPath()) && get(cfgPath()).data.gm == request.auth.uid; }
+    function isPlayer() { return signedIn() && exists(/databases/$(database)/documents/hub_access/$(request.auth.uid)); }
+    function isMember() { return isDM() || isPlayer(); }
+
+    // Quem é o mestre. Só pode ser criado uma vez, pela própria pessoa; nunca alterado pelo site.
+    match /hub_config/main {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['gm'])
+        && request.resource.data.gm == request.auth.uid;
+    }
+    // Jogadores aprovados: só o mestre aprova ou remove.
+    match /hub_access/{uid} {
+      allow read: if isDM() || isSelf(uid);
+      allow write: if isDM();
+    }
+    // Pedidos para entrar na mesa.
+    match /hub_members/{uid} {
+      allow read: if isDM() || isSelf(uid);
+      allow create: if isSelf(uid) && request.resource.data.keys().hasOnly(['name', 'joined'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow delete: if isDM() || isSelf(uid);
+    }
+    // Conteúdo completo do mestre (inclui notas secretas): só o mestre.
+    match /hub_gm/{id} { allow read, write: if isDM(); }
+    // O que o mestre liberou para todos os jogadores.
+    match /hub_pub/{id} { allow read: if isMember(); allow write: if isDM(); }
+    // O que o mestre liberou só para um jogador: só ele e o mestre leem.
+    match /hub_whispers/{uid} {
+      allow read: if isDM() || (isPlayer() && isSelf(uid));
+      allow write: if isDM();
+    }
+    // Combate ao vivo e mensagem do mestre.
+    match /hub_live/{id} { allow read: if isMember(); allow write: if isDM(); }
+    // Fichas e rolagens: a mesa lê; cada jogador escreve as suas; o mestre escreve todas.
+    match /hub_chars/{uid} {
+      allow read: if isMember();
+      allow write: if isDM() || (isPlayer() && isSelf(uid));
+    }
+    match /hub_rolls/{uid} {
+      allow read: if isMember();
+      allow write: if isDM() || (isPlayer() && isSelf(uid));
+    }
+    // Nome de exibição de cada um.
+    match /hub_names/{uid} {
+      allow read: if isMember();
+      allow write: if isMember() && isSelf(uid) && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+    }
+  }
+}
