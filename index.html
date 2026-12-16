@@ -368,6 +368,13 @@ th{font-size:11.5px}td,th{border-color:var(--line)}
 .with:not(:has(>.rcol)){grid-template-columns:minmax(0,1fr)}
 #ov{scroll-padding-bottom:96px;scroll-padding-top:24px}
 @media(max-width:900px){.flt .fld,.nflt .fld,.flt .sel,.flt .srch{flex:1 1 100%}}
+/* Bordas padronizadas: uma só cor e largura para todas as caixas */
+:root{--bd:1px solid #22324a}
+.pn,.box,.wide,.wide.hl,.row2,.pcs,.tree .ta,.hero,.st,.st.hl,.with .st,.pc,.pc.star,.pc:hover,.nc,.nc:hover,.lt,.lt:hover,.slist,.empty,.msg,#md,.ini,.ini.cur,.rl,.at,.at:hover,.ql:not(.flat) .qb,.ql:not(.flat) .qb:hover,.st3 div,.tabs,.slot .pv,.ctx .im,.menu,#toast,.card,.grp .box{border:var(--bd)!important;border-left:var(--bd)!important}
+.st.hl,.wide.hl,.pc.star,.ini.cur{background:linear-gradient(180deg,#e0b04f12,#0000),var(--s1)!important;box-shadow:none!important}
+.ini.cur{background:#e0b04f14!important}
+.slist .sl,.li,.rec,.slot,.ql.flat .qb{border-color:#22324a}
+.pc .ft{border-top:var(--bd)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
