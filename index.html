@@ -724,6 +724,7 @@ function combatHtml(id,e){
   <td><button class="sm s" data-a="rm" data-x="${h(x.id)}">Remover</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Adicione NPCs e personagens.</div>'}
  <p class="note">Inimigos aparecem para os jogadores como Ileso, Ferido, Muito ferido ou Caído, a menos que o encontro mostre os PV exatos. Combatentes ocultos (emboscadas) só aparecem quando você desmarcar.</p></div>`}
 /* ----- Usuários ----- */
+function signupPanel(){const o=S.signup!==false;return`<div class="pn"><h3>${ic('shield')}Cadastro de jogadores</h3><div class="row" style="align-items:center;gap:12px"><span class="pill ${o?'vis':'hid'}" style="font-size:14px;padding:5px 12px">${o?'Cadastros abertos':'Cadastros fechados'}</span><button class="sm ${o?'d':'p'}" data-a="signup" data-v="${o?'0':'1'}">${o?'Fechar cadastros':'Abrir cadastros'}</button></div><p class="note" style="margin:10px 0 0">${o?'Qualquer pessoa com o link pode criar conta e pedir para entrar. Ninguém vê nada antes da sua aprovação aqui em Usuários.':'Ninguém consegue criar conta nem pedir para entrar. Quem já está na mesa continua entrando normalmente.'}</p></div>`}
 function vJogadores(){
  const ms=players(),pend=Object.keys(S.members).filter(id=>!S.access[id]&&id!==S.me);
  return`<div class="vstack">${pageHead('Usuários','Perfis e permissões de acesso à mesa.','shield')}<div class="with"><div class="vstack">
@@ -735,12 +736,12 @@ function vJogadores(){
  ${ms.map(id=>{const cs=allChars().filter(c=>c.owner===id);const n=Object.values(S.gmI).filter(i=>Array.isArray(i.reveal)&&i.reveal.includes(id)).length;
   return`<tr><td><b>${h(nm(id))}</b></td><td><span class="pill next">Jogador</span></td><td>${h(cs.map(c=>c.name).join(', ')||'—')}</td><td>${n}</td><td><button class="sm d" data-a="kick" data-id="${h(id)}">Remover da mesa</button></td></tr>`}).join('')}
  </tbody></table></div></div><p class="note">Remover da mesa corta o acesso na hora e desfaz as liberações individuais. As fichas da pessoa continuam guardadas.</p></div>
- <div class="rcol"><div class="pn"><h3>${ic('link')}Convidar jogadores</h3><p style="margin:0 0 10px;color:var(--ink2)">Mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.</p><button class="sm" data-a="copylink">Copiar link do site</button></div></div></div></div>`}
+ <div class="rcol">${signupPanel()}<div class="pn"><h3>${ic('link')}Convidar jogadores</h3><p style="margin:0 0 10px;color:var(--ink2)">Mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.${S.signup===false?' <b>Abra os cadastros antes de mandar o link.</b>':''}</p><button class="sm" data-a="copylink">Copiar link do site</button></div></div></div></div>`}
 /* ----- Configurações ----- */
 function slotRow(key,label,hint){const v=layImg(key);return`<div class="slot"><div class="pv">${v?imgEl(v,1):'Sem imagem'}</div><div><b>${h(label)}</b><small class="note">${h(hint||'')}</small></div><label class="sm" style="margin:0"><span class="pill" style="cursor:pointer;padding:6px 12px">${v?'Trocar':'Enviar'}</span><input type="file" accept="image/*" data-slot="${h(key)}" hidden></label>${v?`<button class="sm s" data-a="slotdel" data-v="${h(key)}">Remover</button>`:''}</div>`}
 function vConfig(){
  return`<div class="vstack">${pageHead('Configurações','Imagens do layout e preferências da mesa. Só o mestre vê esta página.','gear')}<div class="with"><div class="vstack">
- <div class="pn"><h3>${ic('img')}Imagens do layout</h3>${slotRow('logo','Logotipo','Ao lado de HUB DE RPG, no topo do menu. Quadrada, fundo transparente.')}${slotRow('side','Ilustração do menu lateral','Fica no pé do menu lateral. Vertical.')}</div>
+ ${signupPanel()}<div class="pn"><h3>${ic('img')}Imagens do layout</h3>${slotRow('logo','Logotipo','Ao lado de HUB DE RPG, no topo do menu. Quadrada, fundo transparente.')}${slotRow('side','Ilustração do menu lateral','Fica no pé do menu lateral. Vertical.')}</div>
  <div class="pn"><h3>${ic('img')}Cabeçalho de cada página</h3><p class="note" style="margin:0 0 6px">Aparece no alto, à direita do título, e some suavemente para a esquerda. Horizontal e larga.</p>${TABS.filter(t=>t[0]!=='config').map(([k,n])=>slotRow('ban.'+k,n)).join('')}</div>
  <div class="pn"><h3>${ic('img')}Categorias da Biblioteca</h3>${libCats(libItems()).map(([k])=>slotRow('cat.'+k,k)).join('')}</div>
  </div><div class="rcol"><div class="pn"><h3>${ic('help')}Como funciona</h3><p style="margin:0;color:var(--ink2)">As imagens são reduzidas e comprimidas no navegador e ficam guardadas dentro da mesa, sem custo. Todos os jogadores aprovados veem as imagens do layout.</p></div></div></div></div>`}
@@ -884,6 +885,7 @@ document.addEventListener('click',ev=>{
  else if(a==='ri'){const c=fc(el.dataset.o,el.dataset.id);if(c)doRoll('1d20'+sg(mod(c.DES)+(+c.initB||0)),'Iniciativa',c.name,$('#sec')?.checked)}
  else if(a==='roll'){const v=$('#dx').value.trim();if(v)doRoll(v,'',myChar(),$('#sec')?.checked)}
  else if(a==='q')doRoll(el.dataset.e,'',myChar(),$('#sec')?.checked,el.dataset.m);
+ else if(a==='signup'){const o=el.dataset.v==='1';S.signup=o;put('hub_config/signup',{open:o});renderNow();toast(o?'Cadastros abertos.':'Cadastros fechados. Ninguém novo consegue pedir para entrar.')}
  else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
  else if(a==='kick'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar';return}const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();render()}
  else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};put('hub_live/state',S.live);toast('Mensagem enviada.');render()}
@@ -971,13 +973,14 @@ function sub(q,fn){return q.onSnapshot(s=>{fn(s);if(!s.metadata.fromCache)clearT
 const toMap=s=>{const o={};for(const d of s.docs)o[d.id]=d.data();return o};
 const back=()=>location.href.split('#')[0];
 function authForm(mode,note){
- const su=mode==='signup',rs=mode==='reset';
+ if(mode==='signup'&&S.signup===false)mode='login';
+ S.authMode=mode;const su=mode==='signup',rs=mode==='reset';
  S.err=`<form id="auth" data-mode="${mode}" style="display:flex;flex-direction:column;gap:14px"><h2>${su?'Criar conta':rs?'Recuperar senha':'Entrar na mesa'}</h2>${note?`<div class="msg">${h(note)}</div>`:''}
  ${su?'<label>Seu nome na mesa<input name="name" required maxlength="60" autocomplete="nickname"></label>':''}
  <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
  ${rs?'':`<label>Senha<input name="pass" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>`}
  <button class="p" type="submit">${su?'Criar conta':rs?'Enviar link':'Entrar'}</button>
- <div class="row">${mode==='login'?'<button type="button" class="s" data-au="signup">Criar conta</button><button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>`;render()}
+ <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>`;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au]');if(b){ev.preventDefault();authForm(b.dataset.au)}});
 document.addEventListener('submit',async ev=>{
  if(ev.target.id!=='auth')return;ev.preventDefault();const f=ev.target,mode=f.dataset.mode,email=f.elements.email.value.trim(),pass=f.elements.pass?.value,A=firebase.auth();
@@ -1001,7 +1004,8 @@ async function start(user){
  // jogador: recarrega quando é aprovado ou removido
  if(!S.gm){let first=true;db.doc('hub_access/'+S.me).onSnapshot(s=>{if(!first&&s.exists!==S.canW)location.reload();first=false},()=>{})}
  if(!S.canW){
-  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div style="display:flex;flex-direction:column;gap:12px"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p><button class="p" id="join">Pedir para entrar na mesa</button></div>`),()=>{});
+  try{const sg=await db.doc('hub_config/signup').get();S.signup=!sg.exists||sg.data().open!==false}catch(e){}
+  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div style="display:flex;flex-direction:column;gap:12px"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p>${S.signup===false?'<div class="msg">O mestre fechou os cadastros no momento. Peça a ele para abrir e recarregue a página.</div>':'<button class="p" id="join">Pedir para entrar na mesa</button>'}</div>`),()=>{});
   return}
  S.ok=true;S.lt=setTimeout(()=>toast('Os dados da mesa ainda não responderam. Verifique sua conexão.'),10000);
  db.collection('hub_names').onSnapshot(s=>{S.hubNames={};for(const d of s.docs)S.hubNames[d.id]=d.data().name||'';
@@ -1016,6 +1020,7 @@ async function start(user){
   sub(db.collection('hub_gm'),s=>S.gmI=toMap(s));sub(db.collection('hub_whispers'),s=>S.whAll=toMap(s));
   sub(db.collection('hub_access'),s=>{S.access={};for(const d of s.docs)S.access[d.id]=d.data().role||'player'});
   sub(db.collection('hub_members'),s=>S.members=toMap(s));
+  sub(db.doc('hub_config/signup'),s=>S.signup=!s.exists||s.data().open!==false);
  }else sub(db.doc('hub_whispers/'+S.me),s=>S.wh=s.exists?{...(s.data().items||{})}:{});
  render();
 }
@@ -1030,6 +1035,7 @@ async function setAccess(id,on){try{on?await S.db.doc('hub_access/'+id).set({rol
  firebase.initializeApp(CFG.firebase);
  firebase.firestore().settings({ignoreUndefinedProperties:true});
  if(CFG.emulator){firebase.auth().useEmulator('http://127.0.0.1:9099');firebase.firestore().useEmulator('127.0.0.1',8085)}
+ firebase.firestore().doc('hub_config/signup').get().then(s=>{S.signup=!s.exists||s.data().open!==false;if(!started&&S.authMode)authForm(S.authMode==='signup'&&!S.signup?'login':S.authMode)}).catch(()=>{});
  firebase.auth().onAuthStateChanged(u=>{if(u)start(u);else if(started)location.reload();else authForm('login')});
 })();
 }

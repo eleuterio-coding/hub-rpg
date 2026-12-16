@@ -1,6 +1,6 @@
 import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
 import fs from 'fs';
-const env=await initializeTestEnvironment({projectId:'demo-hub',firestore:{rules:fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8'),host:'127.0.0.1',port:8085}});
+const env=await initializeTestEnvironment({projectId:'demo-hub',firestore:{rules:fs.readFileSync('test.rules','utf8'),host:'127.0.0.1',port:8085}});
 const as=u=>u?env.authenticatedContext(u).firestore():env.unauthenticatedContext().firestore();
 const T=[];const t=async(n,p,ok)=>{try{await(ok?assertSucceeds(p):assertFails(p));T.push('OK   '+n)}catch(e){T.push('FAIL '+n+' '+e.message)}};
 await t('visitante NÃO lê config',as(null).doc('hub_config/main').get(),0);
@@ -8,6 +8,12 @@ await t('ninguém assume mestre no nome de outro',as('p1').doc('hub_config/main'
 await t('primeiro assume o mestre',as('dm').doc('hub_config/main').set({gm:'dm'}),1);
 await t('segundo NÃO toma a mesa',as('p1').doc('hub_config/main').set({gm:'p1'}),0);
 await t('mestre NÃO troca o mestre pelo site',as('dm').doc('hub_config/main').set({gm:'p1'}),0);
+await t('visitante lê se cadastros estão abertos',as(null).doc('hub_config/signup').get(),1);
+await t('jogador NÃO abre/fecha cadastros',as('p2').doc('hub_config/signup').set({open:true}),0);
+await t('mestre fecha cadastros',as('dm').doc('hub_config/signup').set({open:false}),1);
+await t('mestre NÃO grava campo estranho',as('dm').doc('hub_config/signup').set({open:false,x:1}),0);
+await t('com cadastros fechados NINGUÉM pede para entrar',as('p1').doc('hub_members/p1').set({name:'Ana',joined:1}),0);
+await t('mestre reabre cadastros',as('dm').doc('hub_config/signup').set({open:true}),1);
 await t('pendente pede para entrar',as('p1').doc('hub_members/p1').set({name:'Ana',joined:1}),1);
 await t('pendente NÃO pede em nome de outro',as('p1').doc('hub_members/p9').set({name:'x',joined:1}),0);
 await t('pendente NÃO se aprova',as('p1').doc('hub_access/p1').set({role:'player'}),0);

@@ -8,6 +8,8 @@ service cloud.firestore {
     function isDM() { return signedIn() && exists(cfgPath()) && get(cfgPath()).data.gm == request.auth.uid; }
     function isPlayer() { return signedIn() && exists(/databases/$(database)/documents/hub_access/$(request.auth.uid)); }
     function isMember() { return isDM() || isPlayer(); }
+    function signupPath() { return /databases/$(database)/documents/hub_config/signup; }
+    function signupOpen() { return !exists(signupPath()) || get(signupPath()).data.open == true; }
 
     // Quem é o mestre. Só pode ser criado uma vez, pela própria pessoa; nunca alterado pelo site.
     match /hub_config/main {
@@ -15,15 +17,20 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['gm'])
         && request.resource.data.gm == request.auth.uid;
     }
+    // Cadastros abertos ou fechados: qualquer um lê (a tela de login usa), só o mestre muda.
+    match /hub_config/signup {
+      allow read: if true;
+      allow write: if isDM() && request.resource.data.keys().hasOnly(['open']) && request.resource.data.open is bool;
+    }
     // Jogadores aprovados: só o mestre aprova ou remove.
     match /hub_access/{uid} {
       allow read: if isDM() || isSelf(uid);
       allow write: if isDM();
     }
-    // Pedidos para entrar na mesa.
+    // Pedidos para entrar na mesa (só com os cadastros abertos).
     match /hub_members/{uid} {
       allow read: if isDM() || isSelf(uid);
-      allow create: if isSelf(uid) && request.resource.data.keys().hasOnly(['name', 'joined'])
+      allow create: if isSelf(uid) && signupOpen() && request.resource.data.keys().hasOnly(['name', 'joined'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 80;
       allow delete: if isDM() || isSelf(uid);
     }
