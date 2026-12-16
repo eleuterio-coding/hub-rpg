@@ -1,0 +1,35 @@
+# Hub de RPG
+
+Mesa virtual em português para mestre e jogadores: campanhas, aventuras, sessões, NPCs, locais, regras, encontros com iniciativa, fichas de personagem e rolagem de dados, tudo em tempo real.
+
+- O **mestre** vê e edita tudo. Cada item nasce oculto e pode ser liberado para todos ou só para jogadores escolhidos. As notas do mestre nunca são liberadas.
+- Os **jogadores** criam conta, pedem para entrar e só veem a mesa depois que o mestre aprova. Cada um edita as próprias fichas e rolagens.
+- As permissões são garantidas pelas regras do Firestore (`firestore.rules`), não só pela tela. Veja os testes em `tests/`.
+- Sistema de regras provisório: d20 genérico (6 atributos, PV, CA, iniciativa).
+
+Custo zero: usa só o plano gratuito (Spark) do Firebase: Authentication, Firestore e Hosting. Nada aqui exige o plano Blaze.
+
+## Publicar
+
+Precisa de Node.js instalado no computador.
+
+1. No [console do Firebase](https://console.firebase.google.com/project/teais-de-anansi), em **Authentication > Sign-in method**, ative **E-mail/senha**.
+2. Em **Firestore Database**, crie o banco se ainda não existir (modo produção).
+3. Na pasta do repositório:
+   ```
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules,hosting
+   ```
+4. Abra `https://teais-de-anansi.web.app`, crie sua conta e clique em **Sou o mestre: assumir a mesa**. Faça isso antes de mandar o link para qualquer pessoa: a primeira conta que assumir vira o mestre.
+5. Mande o link aos jogadores. Os pedidos aparecem na aba **Jogadores** para você aprovar.
+
+## Estrutura
+
+- `index.html`: o aplicativo inteiro (HTML, CSS e JavaScript, sem etapa de build).
+- `config.js`: configuração web do Firebase (pública por natureza).
+- `firestore.rules`: quem pode ler e escrever o quê.
+- Coleções: `hub_config` (quem é o mestre), `hub_access` (jogadores aprovados), `hub_members` (pedidos), `hub_gm` (tudo do mestre), `hub_pub` (liberado a todos), `hub_whispers/{uid}` (liberado a um jogador), `hub_live` (combate e mensagem), `hub_chars`, `hub_rolls`, `hub_names`.
+
+## Limites do plano gratuito
+
+50 mil leituras e 20 mil gravações por dia no Firestore, e 10 GB de transferência por mês no Hosting. Para um grupo de mesa isso sobra com folga.
