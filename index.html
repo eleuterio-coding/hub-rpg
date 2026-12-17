@@ -480,6 +480,30 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 @media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}.adv.big{grid-column:auto;flex-direction:column}.adv.big .aim{width:auto;min-height:180px}.fbox{padding:16px;gap:16px}.fbox .fl{border:0;padding:0;height:auto}.cgh{padding:0}.cgh h2{font-size:22px}.newrow{padding:20px}.newrow b{font-size:22px}.newrow small{font-size:15px}.feat h2{font-size:28px}.bt2,.mini2{gap:10px}.srow .gbar{display:none}.srow{grid-template-columns:96px minmax(0,1fr)}.srow .sim{height:96px}.srow .sim .ph-img{min-height:96px}.stx h3{font-size:21px}.tsel{flex:1 1 100%}}
 .pn h3 svg,.box h3 svg,.qb svg,.ql.flat .qb svg,.grp>.gh svg,.cath svg,.lt>svg,.meta svg,.slot svg,.hero .eb,.st3 svg,.rec svg{color:#5cb6ff}
 .hero .eb{color:#5cb6ff}.hero,.wide.hl{border:var(--bd)}
+
+/* ===== v5: Campanhas, Aventuras e Sessões ===== */
+.npg{gap:18px}
+.nhd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.nhd h1{font:700 34px/1.1 var(--sans,inherit);color:#fff}.nhd p{margin:4px 0 0;color:var(--ink2);font-size:16px}.nhd .p{flex:none}
+.ntool{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ntool .srch{position:relative;flex:1 1 260px;display:block}.nsel select{height:42px;min-width:170px}
+.nvt{display:flex;border:var(--bd);border-radius:7px;overflow:hidden}.nvt button{border:0;border-radius:0;height:40px;width:44px;min-height:0;padding:0;display:grid;place-items:center;background:var(--s1)}.nvt button+button{border-left:var(--bd)}.nvt button.on{background:#2598fe22;color:#8fcaff}.nvt svg{width:18px;height:18px}
+.nfeat,.ncard,.nrow{border:var(--bd);border-radius:10px;background:var(--s1);overflow:hidden}
+.nfeat[role=button],.ncard[role=button],.nrow[role=button]{cursor:pointer}.nfeat[role=button]:hover,.ncard[role=button]:hover,.nrow[role=button]:hover{background:var(--s2)}
+.nfeat{display:grid;grid-template-columns:minmax(220px,34%) 1fr}.nfeat .nbody{padding:20px 22px;display:flex;flex-direction:column;gap:8px}.nfeat h2{font:700 30px/1.1 var(--serif);color:#fff}
+.ncov{overflow:hidden;background:var(--s3)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}.ncov .ph-img{min-height:0}
+.ncov.big{height:220px}.ncard .ncov{height:140px;border-bottom:var(--bd)}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ncard .nbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ncard h3,.nrow h3{font:700 20px/1.15 var(--serif);color:#fff}
+.ngrid.lst{grid-template-columns:minmax(0,1fr)}.ngrid.lst .ncard{display:grid;grid-template-columns:160px 1fr}.ngrid.lst .ncard .ncov{height:100%;min-height:96px;border-bottom:0;border-right:var(--bd)}
+.ngrp{display:flex;flex-direction:column;gap:10px}.ngrp>h2{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.nsub{color:var(--ink2);font-size:14.5px}.nmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.nsum{margin:2px 0 0;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nav4{display:inline-flex}.nav4 i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 inherit;font-style:normal;color:#fff;border:2px solid var(--s1);margin-left:-6px}.nav4 i:first-child{margin-left:0}
+.ntag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ffffff0d;color:var(--ink2);white-space:nowrap}.ntag.on{background:#2fae6a22;color:#7fe0b0}.ntag.next{background:#2598fe22;color:#8fcaff}.ntag.done{background:#ffffff10;color:#b5c0cd}
+.nbar{width:100%;height:6px;border-radius:3px;background:#1d2d40;overflow:hidden;margin-top:4px}.nbar i{display:block;height:100%;background:var(--blue)}
+.nlist{display:flex;flex-direction:column;gap:8px}
+.nrow{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;padding-right:14px}.nrow .ncov.th{height:72px}.nrow .nbody{display:flex;flex-direction:column;gap:3px;padding:8px 0}
+.nright{display:flex;align-items:center;gap:12px}.nenc{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:14px}.nenc svg{width:16px;height:16px}
+.nnext{grid-template-columns:200px 1fr auto}.nnext .ncov.thb{height:128px}.nnext h2{font:700 30px/1.1 var(--serif);color:#fff}.nlab{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}.nnext .p svg{width:16px;height:16px;margin-right:6px}
+@media(max-width:1100px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ngrid{grid-template-columns:minmax(0,1fr)}.nfeat{grid-template-columns:1fr}.nhd{flex-direction:column}.nrow{grid-template-columns:72px 1fr}.nrow .nright{grid-column:1/-1;padding:0 0 10px 14px}.nnext{grid-template-columns:110px 1fr}.nnext .ncov.thb{height:100px}.nnext h2,.nfeat h2{font-size:24px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -524,7 +548,7 @@ const col=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;retu
 const TYPES={
  campaign:{n:'Campanha',f:[['name','Nome','text'],['setting','Cenário ou mundo (ex.: Forgotten Realms)','text'],['status','Status','status'],['summary','Descrição (o que os jogadores veem)','area'],['secret','Notas do mestre (nunca liberadas)','area']]},
  adventure:{n:'Aventura',f:[['name','Nome','text'],['campaign','Campanha (opcional)','camp'],['status','Status','status'],['summary','Descrição para jogadores','area'],['secret','Notas do mestre','area']]},
- session:{n:'Sessão',f:[['name','Título','text'],['campaign','Campanha (opcional)','camp'],['adventure','Aventura (opcional; a sessão passa a usar a campanha dela)','adv'],['date','Data','date'],['time','Início','time'],['end','Fim','time'],['status','Status','status'],['scenes','Cenas (uma por linha)','lines'],['summary','Resumo / recap para jogadores','area'],['secret','Roteiro do mestre','area']]},
+ session:{n:'Sessão',f:[['name','Título','text'],['campaign','Campanha (opcional)','camp'],['adventure','Aventura (opcional; a sessão passa a usar a campanha dela)','adv'],['date','Data','date'],['status','Status','status'],['scenes','Cenas (uma por linha)','lines'],['summary','Resumo / recap para jogadores','area'],['secret','Roteiro do mestre','area']]},
  npc:{n:'NPC',f:[['name','Nome','text'],['race','Raça','text'],['role','Papel','role'],['faction','Facção','text'],['campaign','Campanha','camp'],['adventure','Aventura','adv'],['summary','O que os jogadores sabem','area'],['secret','Segredos do mestre','area'],['stats','Ficha','stats'],['showStats','Liberar a ficha junto com o NPC','check']]},
  encounter:{n:'Encontro',f:[['name','Nome','text'],['session','Sessão (obrigatória)','ses'],['summary','Descrição','area'],['secret','Notas do mestre (táticas, tesouro)','area'],['showHp','Mostrar PV exatos dos inimigos aos jogadores','check']]},
  place:{n:'Local',f:[['name','Nome','text'],['adventure','Aventura','adv'],['summary','Descrição para jogadores','area'],['secret','Segredos do mestre','area']]},
@@ -740,7 +764,7 @@ function detail(id){const it={id,...items()[id]};if(!it.type)return;
  <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
 function layImg(slot){const v=slot.split('.').reduce((o,k)=>o&&o[k],lay());return hasImg(v)?v:null}
 
-const RESET=['visao','campanhas','aventuras','sessoes','personagens','npcs','biblioteca','encontros','jogadores','config','ajuda'];
+const RESET=['visao','personagens','npcs','biblioteca','encontros','jogadores','config','ajuda'];
 function render(){
  const a=document.activeElement;
  if(a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
@@ -769,7 +793,7 @@ function renderNow(){
  const needCamp=['visao'];
  if(!camps.length&&needCamp.includes(S.tab)){
   m.innerHTML=html+`<div class="vstack">${pageHead(t[1],'Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.',t[2])}`+(asGM()?`<div class="hero"><div class="tx"><div class="eb">Primeiro passo</div><h2>Crie sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><div class="row"><button class="g" data-a="new" data-t="campaign">+ Criar campanha</button></div></div></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`)+'</div>';hydrate(m);return}
- html+=({visao:vVisao,campanhas:vCampanhas,aventuras:vAventuras,sessoes:vSessoes,personagens:vPersonagens,npcs:vNpcs,encontros:vEncontros,biblioteca:vBiblioteca,jogadores:vJogadores,config:vConfig,ajuda:vAjuda}[S.tab]||vVisao)();
+ html+=({visao:vVisao,campanhas:nCampanhas,aventuras:nAventuras,sessoes:nSessoes,personagens:vPersonagens,npcs:vNpcs,encontros:vEncontros,biblioteca:vBiblioteca,jogadores:vJogadores,config:vConfig,ajuda:vAjuda}[S.tab]||vVisao)();
  m.innerHTML=html;{const c=m.querySelector('.rcol>.cta,.prow>.cta'),ph=m.querySelector('.ph');if(c&&ph)ph.appendChild(c);for(const r of m.querySelectorAll('.rcol'))if(!r.children.length)r.remove()}hydrate(m);hydrate($('aside'));hydrate($('#banner'));
 }
 const campSel=()=>selI('camp','Campanha',list('campaign').map(c=>[c.id,c.name||'Sem nome']),S.camp,260);
@@ -883,6 +907,62 @@ function vSessoes(){
  <div class="stool"><label class="srch">${ic('search')}<input data-q="1" placeholder="Buscar sessão (nome, campanha ou aventura)..." value="${h(f.q)}" autocomplete="off" aria-label="Buscar sessão"></label>${ts('camp','castle','Campanha',[['','Todas'],['_none','Sem campanha'],...list('campaign').map(c=>[c.id,c.name||'Sem nome'])],f.camp)}${ts('adv','map','Aventura',[['','Todas'],['_none','Sem aventura'],...advs.map(a=>[a.id,a.name||'Sem nome'])],f.adv)}${ts('st','tag','Status',[['','Todos os status'],...STATUS.map(s=>[s,s])],f.st)}${vt()}</div>
  ${all.length?body:'<div class="empty">Nenhuma sessão aqui ainda.</div>'}
  </div>`}
+
+/* ===== v5: Campanhas, Aventuras e Sessões (rascunho aprovado em 2026-12-17) ===== */
+const ST_CLS=s=>s==='Em andamento'?'on':s==='Concluída'?'done':'next';
+const stTag=s=>`<span class="ntag ${ST_CLS(s||'Planejada')}">${h(s||'Planejada')}</span>`;
+const GRP=[['Em andamento','Em andamento'],['Planejada','Planejadas'],['Concluída','Concluídas']];
+function nHead(t,sub,btn){return`<div class="nhd"><div><h1>${t}</h1><p>${sub}</p></div>${btn&&asGM()?`<button class="p" data-a="new" data-t="${btn[0]}">+ ${btn[1]}</button>`:''}</div>`}
+function nSel(k,lab,opts,cur){return`<label class="nsel"><select data-f="${k}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${h(v)}"${v===(cur||'')?' selected':''}>${h(t)}</option>`).join('')}</select></label>`}
+const nStOpts=()=>[['','Status: todos'],...GRP.map(([v,t])=>[v,t])];
+function nTool(ph,sels,vt){const f=fl();return`<div class="ntool"><label class="srch">${ic('search')}<input data-q="1" placeholder="${ph}" value="${h(f.q)}" autocomplete="off" aria-label="${ph}"></label>${sels}${vt?`<div class="nvt" role="group" aria-label="Visualização"><button class="${f.view!=='list'?'on':''}" data-a="nvw" data-v="grid" aria-label="Grade">${ic('grid')}</button><button class="${f.view==='list'?'on':''}" data-a="nvw" data-v="list" aria-label="Lista">${ic('list')}</button></div>`:''}</div>`}
+const nClick=it=>asGM()?` role="button" tabindex="0" data-a="edit" data-id="${h(it.id)}"`:'';
+const nCov=(it,cls)=>`<div class="ncov ${cls||''}">${phImg(it,'Capa')}</div>`;
+function nFilter(arr,f,extra){let r=arr;if(f.st)r=r.filter(x=>(x.status||'Planejada')===f.st);if(f.q){const q=f.q.toLowerCase();r=r.filter(x=>[x.name,x.setting,...(extra?extra(x):[])].join(' ').toLowerCase().includes(q))}return r.sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name))}
+function nGroups(arr,card,wrap){return GRP.map(([v,t])=>{const l=arr.filter(x=>(x.status||'Planejada')===v);return l.length?`<section class="ngrp"><h2>${t}</h2>${wrap(l.map(card).join(''))}</section>`:''}).join('')}
+const advSes=a=>allOf('session').filter(s=>s.adventure===a.id);
+function advBar(a){const l=advSes(a),d=l.filter(s=>s.status==='Concluída').length;return`<div class="nbar" title="Progresso"><i style="width:${l.length?Math.round(d/l.length*100):0}%"></i></div>`}
+/* Campanhas */
+function campCounts(c){const a=allOf('adventure').filter(x=>x.campaign===c.id).length,s=allOf('session').filter(x=>x.campaign===c.id).length;return plural(a,'aventura','aventuras')+' · '+plural(s,'sessão','sessões')}
+function campCard(c){return`<div class="ncard"${nClick(c)}>${nCov(c)}<div class="nbody"><h3>${h(c.name||'Sem nome')}</h3>${c.setting?`<div class="nsub">${h(c.setting)}</div>`:''}<div class="nsub">${campCounts(c)}</div>${stTag(c.status)}</div></div>`}
+function nCampanhas(){
+ const f=fl();const all=nFilter(list('campaign'),f);
+ const ft=all.find(c=>c.id===S.camp&&c.status==='Em andamento')||all.find(c=>c.status==='Em andamento');
+ const rest=all.filter(c=>c!==ft);
+ let feat='';
+ if(ft){const pcs=allChars().filter(x=>x.campaign===ft.id);
+  feat=`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2>${ft.setting?`<div class="nsub">Cenário: ${h(ft.setting)}</div>`:''}<div>${stTag(ft.status)}</div><div class="nsub nmeta">${campCounts(ft)}${pcs.length?` · <span class="nav4">${pcs.slice(0,6).map(x=>`<i style="background:${col(x.name||x.id)}" title="${h(x.name)}">${h((x.name||'?')[0].toUpperCase())}</i>`).join('')}</span> ${plural(pcs.length,'jogador','jogadores')}`:''}</div>${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}</div></div>`}
+ const grid=x=>`<div class="ngrid${f.view==='list'?' lst':''}">${x}</div>`;
+ return`<div class="vstack npg">${nHead('Campanhas','Suas mesas e mundos',['campaign','Nova campanha'])}
+ ${nTool('Buscar campanha…',nSel('st','Status',nStOpts(),f.st),1)}
+ ${feat}${nGroups(rest,campCard,grid)}${all.length?'':`<div class="empty">${list('campaign').length?'Nenhuma campanha encontrada.':'Nenhuma campanha ainda.'}</div>`}</div>`}
+/* Aventuras */
+const advCamp=a=>a.campaign?campName(a.campaign)||'Campanha':'Avulsa';
+function advCard(a){return`<div class="ncard"${nClick(a)}>${nCov(a)}<div class="nbody"><h3>${h(a.name||'Sem nome')}</h3><div class="nsub">${h(advCamp(a))}</div>${stTag(a.status)}${advBar(a)}</div></div>`}
+function nAventuras(){
+ const f=fl();let base=allOf('adventure');if(f.camp)base=base.filter(a=>f.camp==='_none'?!a.campaign:a.campaign===f.camp);
+ const all=nFilter(base,f,a=>[advCamp(a)]);
+ const ft=all.find(a=>a.status==='Em andamento'&&a.campaign===S.camp)||all.find(a=>a.status==='Em andamento');
+ const rest=all.filter(a=>a!==ft);
+ const feat=ft?`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(advCamp(ft))}</div><div>${stTag(ft.status)}</div>${advBar(ft)}${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}</div></div>`:'';
+ const grid=x=>`<div class="ngrid">${x}</div>`;
+ return`<div class="vstack npg">${nHead('Aventuras','Arcos de história, com ou sem campanha',['adventure','Nova aventura'])}
+ ${nTool('Buscar aventura…',nSel('camp','Campanha',[['','Campanha: todas'],['_none','Avulsas'],...list('campaign').map(c=>[c.id,c.name||'Sem nome'])],f.camp)+nSel('st','Status',nStOpts(),f.st))}
+ ${feat}${nGroups(rest,advCard,grid)}${all.length?'':`<div class="empty">${allOf('adventure').length?'Nenhuma aventura encontrada.':'Nenhuma aventura ainda.'}</div>`}</div>`}
+/* Sessões */
+const sesWhere=s=>[s.adventure?advName(s.adventure):'',s.campaign?campName(s.campaign):''].filter(Boolean).join(' · ')||'Avulsa';
+const encN=s=>{const n=sesOf(s.id).length;return`${ic('swords')}${plural(n,'encontro','encontros')}`};
+function sesRow2(s){return`<div class="nrow"${nClick(s)}>${nCov(s,'th')}<div class="nbody"><h3>${h(s.name||'Sem nome')}</h3><div class="nsub">${h(sesWhere(s))}</div></div><div class="nright"><span class="nenc">${encN(s)}</span>${stTag(s.status)}</div></div>`}
+function nSessoes(){
+ const f=fl();let base=allOf('session');if(f.adv)base=base.filter(s=>f.adv==='_none'?!s.adventure:s.adventure===f.adv);
+ const all=nFilter(base,f,s=>[advName(s.adventure),campName(s.campaign)]).sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))||(a.order||0)-(b.order||0));
+ const ft=all.find(s=>s.status==='Em andamento')||all.find(s=>(s.status||'Planejada')==='Planejada');
+ const rest=all.filter(s=>s!==ft);
+ const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${ft.status==='Em andamento'?'Sessão em andamento':'Próxima sessão'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(sesWhere(ft))}</div><div class="nsub nenc">${encN(ft)}${sesOf(ft.id).length&&ft.status!=='Em andamento'?' preparados':''}</div></div><div class="nright">${stTag(ft.status)}${asGM()&&ft.status!=='Em andamento'?`<button class="p" data-a="nstart" data-id="${h(ft.id)}">${ic('play')}Iniciar</button>`:''}</div></div>`:'';
+ const grpL=GRP.map(([v,t])=>{let l=rest.filter(x=>(x.status||'Planejada')===v);if(v==='Concluída')l=l.reverse();return l.length?`<section class="ngrp"><h2>${v==='Planejada'?'Próximas':t}</h2><div class="nlist">${l.map(sesRow2).join('')}</div></section>`:''}).join('');
+ return`<div class="vstack npg">${nHead('Sessões','A agenda da mesa',['session','Nova sessão'])}
+ ${nTool('Buscar sessão…',nSel('adv','Aventura',[['','Aventura: todas'],['_none','Sem aventura'],...allOf('adventure').map(a=>[a.id,a.name||'Sem nome'])],f.adv)+nSel('st','Status',nStOpts(),f.st))}
+ ${feat}${grpL}${all.length?'':`<div class="empty">${allOf('session').length?'Nenhuma sessão encontrada.':'Nenhuma sessão ainda.'}</div>`}</div>`}
 /* ----- Personagens ----- */
 const subOf=c=>[c.race,c.cls].filter(Boolean).join(' • ')||c.concept||'';
 function charsFiltered(){const f=fl();let cs=allChars();
@@ -1141,6 +1221,8 @@ document.addEventListener('click',ev=>{
   if(t==='encounter'&&!x.ses&&!allOf('session').length){toast('Todo encontro pertence a uma sessão. Crie a sessão primeiro.');itemForm(null,'session',x);return}itemForm(null,t,x)}
  else if(a==='goenc'){S.openEnc=el.dataset.id;close();if(S.tab!=='encontros')location.hash='encontros';else renderNow();setTimeout(()=>document.getElementById('enc-'+el.dataset.id)?.scrollIntoView({block:'start'}),120)}
  else if(a==='edit')itemForm(el.dataset.id);
+ else if(a==='nvw'){fl().view=el.dataset.v;renderNow()}
+ else if(a==='nstart'){const id=el.dataset.id,n={...S.gmI[id],status:'Em andamento',upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow();toast('Sessão iniciada')}
  else if(a==='close')close();
  else if(a==='det')detail(el.dataset.id);
  else if(a==='detc')charSheet(el.dataset.o,el.dataset.id);
