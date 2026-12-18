@@ -14,7 +14,7 @@ const txt=async()=>p.evaluate(()=>document.querySelector('#main').innerText);
 const crumb=async()=>p.evaluate(()=>document.querySelector('#crumb').innerText.replace(/\s+/g,' '));
 let t;
 // menu
-const nav=await p.$$eval('#nav a',e=>e.map(x=>x.textContent.trim()));ok(nav.slice(0,6).join()==='Início,Campanhas,Aventuras,Sessões,Encontros,Sala de Guerra','menu: '+nav.join(', '));
+const nav=await p.$$eval('#nav a',e=>e.map(x=>x.textContent.trim()));ok(nav.slice(0,6).join()==='Início,Campanhas,Aventuras,Sessões,Encontros,Combates','menu: '+nav.join(', '));
 ok(!nav.includes('Ajuda')&&!(await p.evaluate(()=>document.querySelector('#nav').innerText.includes('SUPORTE')||document.querySelector('#nav').innerText.includes('Suporte'))),'sem área de Suporte');
 // campanha -> página
 await p.goto(U+'#campanhas');await w(1200);
@@ -33,9 +33,9 @@ await p.evaluate(()=>[...document.querySelectorAll('.nrow')].find(x=>x.innerText
 ok(/#sessoes\//.test(p.url())&&t.includes('Emboscada na margem')&&t.includes('Data'),'página da sessão com encontros e data');
 await p.screenshot({path:'v6-sessao.png',fullPage:true});
 // novo encontro a partir da sessão já vem com a sessão escolhida
-await p.click('.nsech [data-a=new][data-t=encounter]');await w(700);const sv=await p.$eval('#md select[name=session]',e=>e.options[e.selectedIndex].text);ok(sv.includes('Sessão 3'),'novo encontro já ligado à sessão: '+sv);
-const stOpts=await p.$$eval('#md select[name=status] option',e=>e.map(x=>x.textContent));ok(stOpts.join()==='Planejado,Em andamento,Concluído','status do encontro no masculino');
-await p.type('#md input[name=name]','Conversa com o barqueiro');await p.click('[data-a=saveit]');await w(1000);t=await txt();ok(t.includes('Conversa com o barqueiro'),'encontro criado aparece na sessão');
+await p.click('.nsech [data-a=new][data-t=encounter]');await w(700);const sv=await p.$eval('#main select[name=session]',e=>e.options[e.selectedIndex].text);ok(sv.includes('Sessão 3'),'novo encontro já ligado à sessão: '+sv);
+const stOpts=await p.$$eval('#main select[name=status] option',e=>e.map(x=>x.textContent));ok(stOpts.join()==='Planejado,Em andamento,Concluído','status do encontro no masculino');
+await p.type('#main input[name=name]','Conversa com o barqueiro');await p.click('[data-a=saveit]');await w(1000);t=await txt();ok(t.includes('Conversa com o barqueiro'),'encontro criado aparece na sessão');
 // encontro
 await p.evaluate(()=>[...document.querySelectorAll('.nrow')].find(x=>x.innerText.includes('Emboscada')).click());await w(900);t=await txt();
 ok(/#encontros\//.test(p.url())&&t.includes('Sessão 3: A chegada')&&t.includes('Concluído'),'página do encontro mostra sessão e status');
@@ -45,13 +45,13 @@ await p.goto(U+'#encontros');await w(1000);t=await txt();
 ok(/Próximo encontro\s*Escadaria inundada/i.test(t)||/Próximo encontro/i.test(t),'Encontros com destaque do próximo');
 const g=await p.$$eval('.ngrp>h2',e=>e.map(x=>x.textContent));ok(g.join()==='Próximos,Concluídos','grupos de Encontros: '+g);
 await p.screenshot({path:'v6-encontros.png',fullPage:true});
-await p.goto(U+'#guerra');await w(800);t=await txt();ok(t.includes('Sala de Guerra'),'Sala de Guerra no menu');
+await p.goto(U+'#combates');await w(800);t=await txt();ok(t.includes('Combates'),'Combates no menu');
 // Biblioteca
 await p.goto(U+'#biblioteca');await w(1000);const nc=await p.$$eval('.lcat',e=>e.length);ok(nc===18,'Biblioteca com 18 cartões: '+nc);t=await txt();ok(t.includes('Itens Mágicos')&&t.includes('0 itens'),'categorias vazias');
 await p.screenshot({path:'v6-biblioteca.png',fullPage:true});
 await p.click('.lcat');await w(800);ok((await crumb()).includes('Biblioteca')&&(await txt()).includes('Nenhum conteúdo'),'categoria abre página vazia: '+await crumb());
 // formulário da sessão sem o texto
-await p.goto(U+'#sessoes');await w(900);await p.click('.nhd [data-a=new]');await w(600);const ft=await p.$eval('#md',e=>e.innerText);ok(!ft.includes('passa a usar a campanha'),'texto retirado do formulário');await p.click('[data-a=close]');
+await p.goto(U+'#sessoes');await w(900);await p.click('.nhd [data-a=new]');await w(600);const ft=await p.$eval('#main',e=>e.innerText);ok(!ft.includes('passa a usar a campanha'),'texto retirado do formulário');await p.click('[data-a=close]');
 // excluir na página volta à lista
 await p.goto(U+'#campanhas');await w(900);await p.evaluate(()=>[...document.querySelectorAll('.ncard')].find(x=>x.innerText.includes('Campanha F')).click());await w(800);await p.click('.ndet [data-a=edit]');await w(600);await p.click('[data-a=delit]');await p.click('[data-a=delit]');await w(1000);ok(p.url().endsWith('#campanhas')&&!(await txt()).includes('Campanha F'),'excluir na página volta à lista');
 // jogador: item oculto não abre

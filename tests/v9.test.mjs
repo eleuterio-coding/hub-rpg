@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const ok=(c,m)=>console.log((c?'OK   ':'FALHA ')+m);const errs=[];
+const p=await b.newPage();await p.setViewport({width:1440,height:900});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
+await p.goto(U);await w(2000);await p.click('[data-au=signup]');await p.type('input[name=name]','Rafael');await p.type('input[name=email]','mestre@teste.com');await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(2500);await p.click('#claim');await w(2500);
+await p.evaluate(fs.readFileSync('exemplos.js','utf8'));await w(2000);await p.goto(U+'#campanhas');await p.reload();await w(3000);
+const ov=async()=>p.$eval('#ov',e=>getComputedStyle(e).display);
+const cr=async()=>p.evaluate(()=>document.querySelector('#crumb').innerText.replace(/\s+/g,' '));
+await p.click('.nhd [data-a=new]');await w(600);ok(await ov()==='none'&&await p.$('#main #itf'),'Nova campanha abre como página');ok((await cr()).includes('Novo: Campanha'),'breadcrumb: '+await cr());
+await p.screenshot({path:'v9-form.png'});await p.click('#main [data-a=close]');await w(400);ok(await p.$('.nhd')&&!(await p.$('#itf')),'Cancelar volta à lista');
+await p.evaluate(()=>document.querySelector('.ncard').click());await w(700);await p.click('.ndet [data-a=edit]');await w(600);ok(await ov()==='none'&&(await cr()).match(/Campanhas .* Editar/),'Editar abre como página: '+await cr());
+await p.type('#itf input[name=name]',' X');await p.evaluate(()=>firebase.firestore().doc('hub_live/state').set({msg:'teste'},{merge:true}));await w(1200);const vv=await p.$eval('#itf input[name=name]',e=>e.value);ok(vv.includes(' X')&&vv.includes('Campanha B'),'atualização em tempo real não apaga o que foi digitado: '+vv);
+await p.click('#crumb a[href="#campanhas"]');await w(800);ok(!(await p.$('#itf'))&&await p.$('.nhd'),'breadcrumb sai do formulário');
+await p.click('#sbtn');await w(500);ok(await ov()==='none'&&await p.$('#main #gq'),'Buscar abre como página');
+await p.goto(U+'#combates');await w(700);ok((await p.evaluate(()=>document.querySelector('#main').innerText)).includes('Combates')&&(await p.$$eval('#nav a',e=>e.map(x=>x.textContent.trim()))).includes('Combates'),'Combates no menu');
+console.log('ERROS',errs.join('|')||'nenhum');await b.close();

@@ -40,7 +40,7 @@ ok(await p.$('.nnext .ncov'),'capa no lugar da data');
 ok(t.includes('2 encontros preparados')&&t.includes('1 encontro')&&t.includes('3 encontros'),'encontros no plural/singular');
 const sts=await p.$$eval('.nrow .ntag',e=>e.map(x=>x.textContent));ok(sts.every(x=>/Planejada|Em andamento|Concluída/.test(x))&&sts.includes('Concluída'),'status escrito em todas: '+[...new Set(sts)]);
 ok(!dateRe.test(t),'sem data nem hora em Sessões');
-await p.click('.nhd [data-a=new]');await w(700);const nt=await p.$$eval('#md input[type=time]',e=>e.length),nd=await p.$$eval('#md input[type=date]',e=>e.length);ok(nt===0&&nd===1,'formulário: sem horário, data mantida');await p.screenshot({path:'v5-form.png'});await p.click('[data-a=close]');await w(400);
+await p.click('.nhd [data-a=new]');await w(700);const nt=await p.$$eval('#main input[type=time]',e=>e.length),nd=await p.$$eval('#main input[type=date]',e=>e.length);ok(nt===0&&nd===1,'formulário: sem horário, data mantida');await p.screenshot({path:'v5-form.png'});await p.click('[data-a=close]');await w(400);
 await p.screenshot({path:'v5-sessoes.png',fullPage:true});
 await p.click('[data-a=nstart]');await w(800);t=await txt();ok(/Sessão em andamento\s*Sessão 4/i.test(t),'Iniciar põe a sessão em andamento');
 // mobile

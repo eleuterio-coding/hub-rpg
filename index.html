@@ -531,6 +531,9 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .lob .lic{width:48px;height:48px;border-radius:10px;background:#2598fe1a;color:var(--blue2);display:grid;place-items:center;margin-bottom:auto}.lob .lic svg{width:24px;height:24px}.lob b{font:700 21px/1.15 var(--serif);color:#fff}.lob small{color:var(--ink2);font-size:14px}.lob .ntag{position:absolute;top:16px;right:16px}.lob.soon{opacity:.8}
 .cnt2{color:var(--mute);font-weight:600}.nedi{width:18px;height:18px;color:var(--ink2)}
 @media(max-width:900px){.n2{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== v9: formulários como página ===== */
+.nfbox{padding:24px 26px;display:flex;flex-direction:column;gap:16px}.nfbox h2{font:700 30px/1.15 var(--serif);color:#fff}.nfbox>.row{gap:10px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -730,7 +733,7 @@ puzzle:'<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 
 out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H4"/>'};
 const ic=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${s}>${IC[n]||''}</svg>`;
 const ORN2='<span class="orn2" aria-hidden="true"><i></i><b></b><i></i></span>';
-const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['encontros','Encontros','swords'],['guerra','Sala de Guerra','bolt'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['jogadores','Usuários','shield'],['config','Configurações','gear']];
+const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['encontros','Encontros','swords'],['combates','Combates','bolt'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['jogadores','Usuários','shield'],['config','Configurações','gear']];
 const GMONLY=['jogadores','config','npcs'];
 const LIBCATS=[['Antecedentes','scroll'],['Armaduras','shield'],['Armas','sword'],['Bugigangas','diamond'],['Classes','chart'],['Comércio e Despesas','tag'],['Equipamentos de Aventura','folder'],['Ferramentas','gear'],['Idiomas','file'],['Itens Mágicos','diamond'],['Maestrias de Arma','swords'],['Magias','book'],['Monstros','mask'],['Montarias e Veículos','map'],['Raças','user'],['Regras','scroll'],['Subclasses','layers'],['Talentos','star']];
 const ROLES=[['Aliado','#2f9e5c','star'],['Mentor','#7b5cd6','star'],['Comerciante','#d6a536','star'],['Informante','#2f8ff5','star'],['Vilão','#d9434f','star'],['Antagonista','#c0392b','star'],['Neutro','#7d8794','user']];
@@ -811,6 +814,8 @@ function renderNow(){
  $('#role').textContent=!S.ok?'':S.gm?(S.preview?'JOGADOR':'MESTRE'):'JOGADOR';
  $('#usel').hidden=!S.gm;$('#usel select').value=S.preview?'j':'m';
  const me=$('#me');me.hidden=!(S.me&&S.ok);if(S.me&&S.ok)me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><small>Meu perfil</small><b>${h(nm(S.me))}</b></div>${ic('chev')}`;
+ if(S.fp&&S.ok){const tt=(S.fp.html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)||[,'Página'])[1].replace(/<[^>]+>/g,'');$('#crumb').innerHTML=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}" data-a="close">${t[1]}</a>${S.did&&!['personagens','npcs','biblioteca'].includes(S.tab)&&items()[S.did]?` ${ic('chev')} <a href="#${S.tab}/${h(S.did)}" data-a="close">${h(items()[S.did].name||'')}</a>`:''} ${ic('chev')} <b>${h(tt)}</b>`;$('#banner').hidden=true;
+  if(!S.fp.shown){const m=$('#main');m.innerHTML=`<div class="vstack npg nfp"><div class="box nfbox">${S.fp.html}</div></div>`;S.fp.shown=true;hydrate(m);const f=m.querySelector('form input:not([type=hidden]),#gq,#nmIn');if(f)f.focus()}return}
  const bn=layImg('ban.'+S.tab);$('#banner').innerHTML=bn?imgEl(bn):'';$('#banner').hidden=!bn;
  const m=$('#main');
  if(!S.ok){m.innerHTML=`<div class="gate"><div class="brand"><b>HUB DE RPG</b><small>Mesa de campanha em tempo real</small></div>${S.err||'<p class="note" style="text-align:center">Abrindo a mesa…</p>'}${S.me?'<div class="row"><button class="s sm" id="out2">Sair desta conta</button></div>':''}</div>`;return}
@@ -821,7 +826,7 @@ function renderNow(){
  const needCamp=[];
  if(!camps.length&&needCamp.includes(S.tab)){
   m.innerHTML=html+`<div class="vstack">${pageHead(t[1],'Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.',t[2])}`+(asGM()?`<div class="hero"><div class="tx"><div class="eb">Primeiro passo</div><h2>Crie sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><div class="row"><button class="g" data-a="new" data-t="campaign">+ Criar campanha</button></div></div></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`)+'</div>';hydrate(m);return}
- if(S.did&&!['biblioteca','personagens','npcs'].includes(S.tab))html+=nDetail();else html+=({visao:nInicio,personagens:nPersonagens,npcs:nNpcs,campanhas:nCampanhas,aventuras:nAventuras,sessoes:nSessoes,guerra:nGuerra,encontros:nEncontros,biblioteca:nBiblioteca,jogadores:vJogadores,config:vConfig}[S.tab]||vVisao)();
+ if(S.did&&!['biblioteca','personagens','npcs'].includes(S.tab))html+=nDetail();else html+=({visao:nInicio,personagens:nPersonagens,npcs:nNpcs,campanhas:nCampanhas,aventuras:nAventuras,sessoes:nSessoes,combates:nGuerra,encontros:nEncontros,biblioteca:nBiblioteca,jogadores:vJogadores,config:vConfig}[S.tab]||vVisao)();
  m.innerHTML=html;{const c=m.querySelector('.rcol>.cta,.prow>.cta'),ph=m.querySelector('.ph');if(c&&ph)ph.appendChild(c);for(const r of m.querySelectorAll('.rcol'))if(!r.children.length)r.remove()}hydrate(m);hydrate($('aside'));hydrate($('#banner'));
 }
 const campSel=()=>selI('camp','Campanha',list('campaign').map(c=>[c.id,c.name||'Sem nome']),S.camp,260);
@@ -1014,7 +1019,7 @@ function nEncontros(){
  return`<div class="vstack npg">${nHead('Encontros','Cada encontro acontece dentro de uma sessão',['encounter','Novo encontro'])}
  ${nTool('Buscar encontro…',nSel('ses','Sessão',[['','Sessão: todas'],...allOf('session').sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))).map(x=>[x.id,x.name||'Sem nome'])],f.ses)+nSel('et','Tipo',[['','Tipo: todos'],...ETYPES.map(x=>[x,x])],f.et)+nSel('st','Status',[['','Status: todos'],['Em andamento','Em andamento'],['Planejada','Planejados'],['Concluída','Concluídos']],f.st))}
  ${feat}${grpL}${all.length?'':`<div class="empty">${allOf('encounter').length?'Nenhum encontro encontrado.':'Nenhum encontro ainda. Todo encontro pertence a uma sessão.'}</div>`}</div>`}
-function nGuerra(){return`<div class="vstack npg">${nHead('Sala de Guerra','O organizador de batalhas da mesa')}</div>`}
+function nGuerra(){return`<div class="vstack npg">${nHead('Combates','O organizador de batalhas da mesa')}</div>`}
 /* Biblioteca: categorias ainda sem conteúdo */
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;
@@ -1275,8 +1280,9 @@ function charSheet(owner,id){const c={...((S.chars[owner]||{}).list||[]).find(x=
  <div class="row"><button data-a="ri" data-o="${h(c.owner)}" data-id="${h(c.id)}">Rolar iniciativa</button>${ed?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">Editar ficha</button>`:''}<button data-a="close">Fechar</button></div><p class="note" style="margin:0">Clique num atributo para rolar o teste.</p>`)}
 
 /* ---------- modais ---------- */
-function open(html){$('#md').innerHTML=html;$('#ov').classList.add('on');hydrate($('#md'));const f=$('#md').querySelector('input,textarea,select');if(f)f.focus()}
-function close(){$('#ov').classList.remove('on');$('#md').innerHTML='';if(S.dirty)render()}
+/* Tudo abre como página (nunca janela): o conteúdo ocupa a área principal, com breadcrumb */
+function open(html){S.fp={html,shown:false};renderNow();scrollTo(0,0)}
+function close(){if(!S.fp)return;S.fp=null;renderNow()}
 function itemForm(id,type,extra){
  const it=id?S.gmI[id]:{type,reveal:'none',stats:{}};const t=TYPES[it.type];S.form={id,type:it.type,del:false,...(extra||{})};
  const advs=allOf('adventure').sort((a,b)=>String(a.name).localeCompare(b.name));const ms=players();const rv=it.reveal;
@@ -1464,7 +1470,7 @@ document.addEventListener('click',ev=>{
   close();toast(n+(n===1?' NPC criado (oculto).':' NPCs criados (ocultos).'));renderNow()}
  else if(a==='savename'){const v=$('#nmIn').value.trim().slice(0,60);if(!v)return;S.names[S.me]=v;S.hubNames[S.me]=v;try{localStorage.setItem('rpg.name',v)}catch(e){}put('hub_names/'+S.me,{name:v});close();renderNow()}
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ov').classList.contains('on'))close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at,[role=button]')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.fp)close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at,[role=button]')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
 document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset.q){const f=fl();f.q=el.value;f.pg=1;const pos=el.selectionStart;renderNow();const n=$('main [data-q]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
  if(el.id==='gq')$('#gres').innerHTML=searchRes(el.value)});
 document.addEventListener('change',ev=>{const el=ev.target;
@@ -1501,7 +1507,7 @@ document.addEventListener('click',ev=>{if(ev.target.id==='out2')$('#out').click(
 $('#out').addEventListener('click',async()=>{try{await firebase.auth().signOut()}catch(e){}location.reload()});
 $('#prev').addEventListener('click',()=>{S.preview=!S.preview;if(S.preview&&S.tab==='jogadores')S.tab='visao';render()});
 function myChar(){const c=allChars().find(c=>c.owner===S.me&&c.campaign===S.camp);return c?c.name:''}
-function route(){let t=decodeURIComponent(location.hash.slice(1));if(t==='mundo')t='biblioteca';const i=t.indexOf('/');S.did=i>0?t.slice(i+1):null;if(i>0)t=t.slice(0,i);S.tab=TABS.some(x=>x[0]===t)?t:'visao';if(!['campanhas','aventuras','sessoes','encontros','biblioteca','personagens','npcs'].includes(S.tab))S.did=null;scrollTo(0,0);if(document.activeElement)document.activeElement.blur();renderNow()}
+function route(){let t=decodeURIComponent(location.hash.slice(1));if(t==='mundo')t='biblioteca';if(t==='guerra')t='combates';S.fp=null;const i=t.indexOf('/');S.did=i>0?t.slice(i+1):null;if(i>0)t=t.slice(0,i);S.tab=TABS.some(x=>x[0]===t)?t:'visao';if(!['campanhas','aventuras','sessoes','encontros','biblioteca','personagens','npcs'].includes(S.tab))S.did=null;scrollTo(0,0);if(document.activeElement)document.activeElement.blur();renderNow()}
 addEventListener('hashchange',route);route();
 
 /* ---------- conexão (Firebase) ---------- */
