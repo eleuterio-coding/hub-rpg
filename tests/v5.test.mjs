@@ -29,7 +29,7 @@ ok(t.includes('O Templo Afundado')&&!/sess(ão|ões)/i.test(t.replace('Nenhuma s
 const hc=await p.$eval('.nfeat .ncov',e=>e.getBoundingClientRect().height);ok(Math.abs(hc-220)<2,'capa do destaque com 220px (igual a Campanhas): '+hc);
 const hcard=await p.$eval('.ncard .ncov',e=>e.getBoundingClientRect().height);ok(Math.abs(hcard-140)<2,'capa dos cartões com 140px: '+hcard);
 ok(t.includes('Avulsa'),'aventura sem campanha aparece como Avulsa');
-const bar=await p.$eval('.nfeat .nbar i',e=>e.style.width);ok(bar==='60%','progresso 3 de 5 = 60%: '+bar);
+ok(!(await p.$('.nfeat .nbar')),'aventura sem barra de progresso');
 ok(!dateRe.test(t),'sem datas em Aventuras');
 await p.screenshot({path:'v5-aventuras.png',fullPage:true});
 await p.select('select[data-f=camp]','_none');await w(500);t=await txt();ok(t.includes('Aventura C')&&!t.includes('Aventura D'),'filtro Avulsas');await p.select('select[data-f=camp]','');await w(300);
