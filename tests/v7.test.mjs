@@ -56,7 +56,7 @@ ok(tt.includes('4x Bandido')&&tt.includes('Média')&&/resultado/i.test(tt)&&tt.i
 await p.screenshot({path:'v7-encontro.png',fullPage:true});
 await p.click('.ndet [data-a=edit]');await w(600);
 const vis=async()=>p.$$eval('#itf [data-ty]',e=>e.filter(x=>!x.hidden).map(x=>x.querySelector('[name]')?.name));
-ok((await vis()).join()==='enemies,diff,reward,showHp','campos de combate: '+await vis());
+ok((await vis()).join()==='f_ref,diff,reward,showHp','campos de combate: '+await vis());
 await p.select('#itf select[name=etype]','Enigma');await w(200);ok((await vis()).join()==='test,dc,conseq','campos de enigma: '+await vis());
 await p.select('#itf select[name=etype]','Evento');await w(200);ok((await vis()).length===0,'evento sem campos extras');
 await p.screenshot({path:'v7-form.png'});await p.click('[data-a=close]');await w(300);
