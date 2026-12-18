@@ -1473,7 +1473,7 @@ function cbPush(id){const e=S.gmI[id];if(!e)return;const f=e.fight;
  const list=f.list.map(x=>{const o={id:x.id,k:x.k,n:x.n,i:+x.init||0,cd:(x.conds||[]).map(c=>({n:c.n,r:c.r||0}))};if(x.k==='pc'){o.o=x.ow;o.ch=x.ch}else if(e.showHp){o.hp=+x.hp||0;o.max=+x.max||0}else o.b=cbBand(x.hp,x.max);return o});
  S.live={...S.live,fight:{enc:id,name:e.name||'Combate',round:f.round||1,turn:f.turn||0,showHp:!!e.showHp,list}};put('hub_live/state',S.live)}
 function cbStats(ref){const[t,id]=String(ref||'').split(':');const it=S.gmI[id]||{};const st=it.stats||{};
- const o={hp:+st.hp||10,ca:+st.ca||10,ib:st.init!=null&&st.init!==''?+st.init||0:(st.DES?mod(st.DES):0),atk:st.atk||''};for(const a of ATTR)if(st[a]!=null&&st[a]!=='')o[a]=+st[a];return{base:it.name||(t==='mon'?'Monstro':'NPC'),src:t==='mon'?'Monstro da Biblioteca':'NPC',...o}}
+ const o={hp:+st.hp||10,ca:+st.ca||10,ib:st.init!=null&&st.init!==''?+st.init||0:(st.DES?mod(st.DES):0),atk:st.atk||''};for(const a of ATTR)if(st[a]!=null&&st[a]!=='')o[a]=+st[a];return{base:String(it.name||(t==='mon'?'Monstro':'NPC')).replace(/\s*\([^)]*\)\s*$/,'')||it.name,src:t==='mon'?'Monstro da Biblioteca':'NPC',...o}}
 function cbFoes(e){const out=[];for(const f of e.foes||[]){const s=cbStats(f.ref);const q=Math.max(1,+f.q||1);
  for(let i=1;i<=q;i++){const n=f.name?(q>1?f.name+' '+i:f.name):(q>1?s.base+' '+i:s.base);
   const x={id:uid(),k:'foe',ref:f.ref,src:'enc',n,base:s.base,init:0,ib:s.ib,hp:s.hp,max:s.hp,ca:s.ca,atk:s.atk,note:f.note||'',conds:[]};for(const a of ATTR)if(s[a]!=null)x[a]=s[a];out.push(x)}}return out}
