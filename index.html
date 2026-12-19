@@ -568,6 +568,19 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 @media(max-width:1100px){.cbgrid{grid-template-columns:minmax(0,1fr)}}
 .cbdrag{display:grid;place-items:center;height:40px;color:var(--mute);cursor:grab;touch-action:none;border-radius:6px;user-select:none}.cbdrag:hover,.cbdrag:focus{color:#cfe8ff;background:var(--s2)}.cbdrag svg{width:18px;height:18px}.cbrow.drag{opacity:.85;outline:1px dashed var(--blue);cursor:grabbing}.cbmng{grid-column:1/-1;justify-content:flex-end}
 @media(max-width:800px){.cbtop{grid-template-columns:1fr}.cbrow{grid-template-columns:22px 56px minmax(0,1fr) 46px 34px;grid-template-areas:'g i n n x' 'h h h h h' 'd d d c c' 'k k k k k'}.cbrow .cbdrag{grid-area:g}.cbrow .cbi{grid-area:i}.cbrow .cbn{grid-area:n}.cbrow .cbrm{grid-area:x}.cbrow .cbhp{grid-area:h}.cbrow .cbdm{grid-area:d}.cbrow .cbca{grid-area:c;display:flex;gap:6px;align-items:center;justify-content:flex-end}.cbrow .cbcd{grid-area:k}.cbrow.pl{grid-template-columns:56px minmax(0,1fr);grid-template-areas:'i n' 'h h' 'k k'}.cbcd{grid-column:auto}}
+/* barra do topo (2026-12-19) */
+.topbar .crumb{min-width:0}
+.tbr{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+.tbr>*{height:38px;min-height:0;border:var(--bd)!important;border-radius:8px;background:var(--s1)}
+.tbr .sbtn{width:auto;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--mute);font-weight:500;font-size:14px}.tbr .sbtn:hover{background:var(--s2);color:var(--ink)}.tbr .sbtn svg{width:17px;height:17px}.tbr .sbtn span{min-width:110px;text-align:left}
+.tbr .role{display:inline-flex;align-items:center;padding:0 14px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--blue2);background:#2598fe14}.tbr .role[hidden]{display:none}
+.tbr .usel{display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;font-size:13px;color:var(--mute)}.tbr .usel[hidden]{display:none}
+.seg{display:flex;gap:2px;background:#060d14;border-radius:6px;padding:2px}.seg button{height:28px;min-height:0;padding:0 12px;border:0;border-radius:5px;background:none;font-size:13px;font-weight:600;color:var(--ink2)}.seg button.on{background:var(--blue);color:#fff}.seg button:not(.on):hover{background:var(--s2)}
+.srh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.tbr .chip{display:flex;align-items:center;gap:10px;padding:0 10px 0 5px;font-weight:400}.tbr .chip:hover{background:var(--s2)}.tbr .chip .tok{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;line-height:1;border:0;padding:0}
+.tbr .chip>div{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.tbr .chip b{font-size:14px;color:#fff;font-weight:600}.tbr .chip small{display:block;font-size:11.5px;color:var(--mute)}.tbr .chip>svg{width:14px;height:14px;margin-left:2px;color:var(--mute)}
+.pfh{display:flex;align-items:center;gap:14px}.pfh .tok{width:52px;height:52px;border-radius:50%;font-size:22px;border:0}.pfh b{display:block;font:700 22px/1.2 var(--serif);color:#fff}.pfh small{color:var(--mute)}
+@media(max-width:900px){.tbr .role{margin-right:0}.tbr{gap:8px}.tbr .sbtn span,.tbr .ulab,.tbr .chip>div,.tbr .chip>svg{display:none}.tbr .sbtn{padding:0 10px}.tbr .chip{padding:0 4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -587,10 +600,12 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 <div class="banner" id="banner" hidden aria-hidden="true"></div>
 <header class="topbar">
 <div class="crumb" id="crumb">Início</div>
+<div class="tbr">
+<button class="sbtn" id="sbtn" aria-label="Buscar na mesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar na mesa</span></button>
 <span class="role" id="role"></span>
-<label class="usel" id="usel" hidden><span>Ver como</span><select aria-label="Ver a mesa como"><option value="m">Mestre</option><option value="j">Jogador</option></select></label>
+<div class="usel" id="usel" hidden><span class="ulab">Ver como</span><div class="seg" role="group" aria-label="Ver a mesa como"><button type="button" data-pv="m">Mestre</button><button type="button" data-pv="j">Jogador</button></div><select class="srh" tabindex="-1" aria-hidden="true"><option value="m">Mestre</option><option value="j">Jogador</option></select></div>
 <button class="chip" id="me" hidden aria-label="Meu perfil"></button>
-<button class="sbtn" id="sbtn" aria-label="Buscar na mesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+</div>
 <button id="out" hidden>Sair</button><button id="prev" hidden></button>
 </header>
 <main id="main"><div class="empty">Abrindo a mesa…</div></main>
@@ -849,10 +864,10 @@ function renderNow(){
  const sa=layImg('side');$('#sideart').innerHTML=sa?imgEl(sa):'';
  $('#nav').innerHTML=tabs.map(([k,n,i])=>(k==='jogadores'?'<div class="nlab">Administração</div>':(k==='ajuda'?'<div class="nlab">Suporte</div>':''))+`<a href="#${k}" class="${S.tab===k?'on'+(k==='personagens'?' gold':''):''}">${ic(i)}${n}</a>`).join('');
  const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?S.did:((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
- $('#role').textContent=!S.ok?'':S.gm?(S.preview?'JOGADOR':'MESTRE'):'JOGADOR';
- $('#usel').hidden=!S.gm;$('#usel select').value=S.preview?'j':'m';
- const me=$('#me');me.hidden=!(S.me&&S.ok);if(S.me&&S.ok)me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><small>Meu perfil</small><b>${h(nm(S.me))}</b></div>${ic('chev')}`;
- if(S.fp&&S.ok){const tt=(S.fp.html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)||[,'Página'])[1].replace(/<[^>]+>/g,'');$('#crumb').innerHTML=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}" data-a="close">${t[1]}</a>${S.did&&!['personagens','npcs','biblioteca'].includes(S.tab)&&items()[S.did]?` ${ic('chev')} <a href="#${S.tab}/${h(S.did)}" data-a="close">${h(items()[S.did].name||'')}</a>`:''} ${ic('chev')} <b>${h(tt)}</b>`;$('#banner').hidden=true;
+ $('#role').textContent=!S.ok||S.gm?'':'Jogador';$('#role').hidden=!S.ok||S.gm;
+ $('#usel').hidden=!S.gm||!S.ok;$('#usel select').value=S.preview?'j':'m';for(const b of document.querySelectorAll('#usel [data-pv]')){const on=b.dataset.pv===(S.preview?'j':'m');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ const me=$('#me');me.hidden=!(S.me&&S.ok);if(S.me&&S.ok)me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><b>${h(nm(S.me))}</b><small>${S.gm?'Mestre':'Jogador'}</small></div>${ic('chev')}`;
+ if(S.fp&&S.ok){const tt=(S.fp.html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)||[,'Página'])[1].replace(/<[^>]+>/g,'');$('#crumb').innerHTML=`<a href="#visao"${S.tab==='visao'?' data-a="close"':''}>Início</a>${S.tab==='visao'?'':` ${ic('chev')} <a href="#${S.tab}" data-a="close">${t[1]}</a>`}${S.did&&!['personagens','npcs','biblioteca'].includes(S.tab)&&items()[S.did]?` ${ic('chev')} <a href="#${S.tab}/${h(S.did)}" data-a="close">${h(items()[S.did].name||'')}</a>`:''} ${ic('chev')} <b>${h(tt)}</b>`;$('#banner').hidden=true;
   if(!S.fp.shown){const m=$('#main');m.innerHTML=`<div class="vstack npg nfp"><div class="box nfbox">${S.fp.html}</div></div>`;S.fp.shown=true;hydrate(m);const f=m.querySelector('form input:not([type=hidden]),#gq,#nmIn');if(f)f.focus()}return}
  const bn=layImg('ban.'+S.tab);$('#banner').innerHTML=bn?imgEl(bn):'';$('#banner').hidden=!bn;
  const m=$('#main');
@@ -1684,7 +1699,8 @@ document.addEventListener('change',ev=>{const el=ev.target;
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.dirty&&!$('#main').contains(document.activeElement))render()},0));
 $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')close()});
 $('#usel select').addEventListener('change',ev=>{S.preview=ev.target.value==='j';ev.target.blur();renderNow()});
-$('#me').addEventListener('click',ev=>menu($('#me'),[['Editar meu nome',()=>editName()],['Sair da conta',()=>$('#out').click()]]));
+for(const b of document.querySelectorAll('#usel [data-pv]'))b.addEventListener('click',()=>{S.preview=b.dataset.pv==='j';renderNow()});
+$('#me').addEventListener('click',()=>profilePage());
 $('#sbtn').addEventListener('click',()=>{if(!S.ok)return;open(`<h2>Buscar na mesa</h2><input id="gq" placeholder="Nome de personagem, NPC, aventura, item…" autocomplete="off"><div id="gres">${searchRes('')}</div><div class="row"><button data-a="close">Fechar</button></div>`)});
 function searchRes(q){q=q.trim().toLowerCase();if(!q)return'<p class="note">Digite para buscar.</p>';const r=[];
  for(const[id,i]of Object.entries(items()))if((i.name||'').toLowerCase().includes(q))r.push(`<div class="li" role="button" tabindex="0" data-a="det" data-id="${h(id)}" style="cursor:pointer">${mono({id,...i},'im')}<div><b>${h(i.name)}</b><small>${h(TYPES[i.type]?.n||'')}${i.campaign&&i.type!=='campaign'?' · '+h(campName(i.campaign)):''}</small></div></div>`);
@@ -1695,6 +1711,8 @@ let menuEl=null;function menu(anchor,entries){closeMenu();const r=anchor.getBoun
  menuEl.addEventListener('click',ev=>{const b=ev.target.closest('[data-mi]');if(!b)return;ev.stopPropagation();const fn=entries[+b.dataset.mi][1];closeMenu();fn()})}
 function closeMenu(){if(menuEl){menuEl.remove();menuEl=null}}
 document.addEventListener('mousedown',ev=>{if(menuEl&&!menuEl.contains(ev.target))closeMenu()},true);
+function profilePage(){open(`<h2>Meu perfil</h2><div class="pfh"><div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><b>${h(nm(S.me))}</b><small>${S.gm?'Mestre da mesa':'Jogador'}</small></div></div><label>Meu nome na mesa<input id="nmIn" value="${h(nm(S.me))}" maxlength="60"></label><div class="row"><button class="p" data-a="savename">Salvar nome</button><button data-a="close">Voltar</button><span style="flex:1"></span><button class="d" id="out3">Sair da conta</button></div>`)}
+document.addEventListener('click',ev=>{if(ev.target.id==='out3')$('#out').click()});
 function editName(){open(`<h2>Meu nome na mesa</h2><label>Nome<input id="nmIn" value="${h(nm(S.me))}" maxlength="60"></label><div class="row"><button class="p" data-a="savename">Salvar</button><button data-a="close">Cancelar</button></div>`)}
 function saveLayout(){put('hub_live/layout',S.layout)}
 async function setSlot(key,file){if(!file)return;toast('Enviando imagem…');try{const max=key==='logo'?400:key==='side'?900:key.startsWith('cat.')?700:2000;const r=await uploadImg(file,'all',S.me,max);const old=layImg(key);if(old)delImg(old.img,old.imgN);
