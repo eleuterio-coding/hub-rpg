@@ -11,3 +11,4 @@ cp ../firestore.rules test.rules
 npx firebase emulators:exec --only firestore --project demo-hub "node regras.test.mjs"
 ```
 - `fluxos.test.mjs`: roda depois do e2e e passa por biblioteca, sessões, combate, dados secretos, visão de jogador, troca e exclusão de campanha, e tela de celular.
+- `criacao.test.mjs`: criação passo a passo (Maga nível 3 com Regras da Casa 03, 05, 06, 07 e 08), ordem dos níveis e das magias, termos no feminino e neutros, ficha, PDF, NPC pelo mesmo assistente e registro do que o jogador mudou (só o mestre lê).
