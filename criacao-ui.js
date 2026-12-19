@@ -22,6 +22,7 @@ CR.mount=function(el,ctx){host=el;const key=ctx.key;
   st={key,ctx,b:b||{v:1,kind:ctx.kind,levels:[{c:''}],g:'',name:'',base:{FOR:12,DES:12,CON:12,INT:12,SAB:12,CAR:12},cc:{},lc:{},rc:{},bc:{},sp:{},eq:{},det:{},npc:{}},step:'inicio',file:null,prev:'',q:{},restored:!!(draft&&draft.b&&draft.b!==ctx.b)}}
  else st.ctx=ctx;
  if(!st.b.levels||!st.b.levels.length)st.b.levels=[{c:''}];
+ st.oldRules=!!ctx.b&&D.version==='2024'&&ctx.b.rulesEdition!=='2024';
  draw()};
 CR.onload=()=>{if(host&&document.body.contains(host))draw();if(CR.onSheet)CR.onSheet()};
 function saveDraft(){try{localStorage.setItem('rpg.cr.'+st.key,JSON.stringify({at:Date.now(),b:st.b}))}catch(e){}}
@@ -39,6 +40,7 @@ function draw(){if(!host)return;const need=[...CR.MODS.base,...CR.MODS.gear,'reg
  const title=st.ctx.kind==='npc'?(st.ctx.cur?'Editar NPC':'Criar NPC'):(st.ctx.cur?'Editar personagem':'Criar personagem');
  const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl?` · Nível ${d.lvl}`:''}</small></div></div>`;
  host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>${st.ctx.kind==='npc'?'Mesmas regras da criação de personagem. As Regras da Casa valem acima de tudo.':'Passo a passo com as regras dos módulos. As Regras da Casa valem acima de tudo.'}</p>${I18N.switchHtml()}</div>${sum}</div>
+ ${st.oldRules?`<div class="cw-note"><b>Ficha anterior à revisão de 2024.</b> Seus dados foram preservados, mas as escolhas e os cálculos devem ser conferidos com o SRD 5.2.1 antes de salvar. O acervo legado pode ser consultado no seletor de edição da Biblioteca.</div>`:''}
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
@@ -283,7 +285,7 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
  if(a==='buy'){const[k,id]=v.split(/:(.*)/);const x=k==='w'?CR.weapons().find(y=>y.id===id):k==='a'?CR.armors().find(y=>y.id===id):CR.gear().find(y=>y.id===id);if(!x)return;b.eq.buy=b.eq.buy||[];const ex=b.eq.buy.find(y=>y.k===v);if(ex)ex.q=(ex.q||1)+1;else b.eq.buy.push({k:v,n:x.n,cost:x.cost,q:1});if(k==='w'&&!(b.eq.weapons||[]).includes(id))b.eq.weapons=[...(b.eq.weapons||[]),id];return after()}
  if(a==='unbuy'){const i=+el.dataset.i;const x=b.eq.buy[i];if(x.q>1)x.q--;else b.eq.buy.splice(i,1);return after()}
  if(a==='imgdel'){st.imgDel=el.checked;if(el.checked){st.file=null;st.prev=''}return}
- if(a==='save'){el.disabled=true;try{const d=CR.derive(b);await st.ctx.save({b:JSON.parse(JSON.stringify(b)),d,file:st.file,imgDel:!!st.imgDel});CR.dropDraft(st.key);st=null}catch(e){console.error(e);el.disabled=false}return}
+ if(a==='save'){el.disabled=true;try{b.rulesEdition=D.version||'2014';const d=CR.derive(b);await st.ctx.save({b:JSON.parse(JSON.stringify(b)),d,file:st.file,imgDel:!!st.imgDel});CR.dropDraft(st.key);st=null}catch(e){console.error(e);el.disabled=false}return}
 });
 function rand(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
 function onField(el,final){const p=el.dataset.f;const b=st.b;let v=el.type==='checkbox'?el.checked:el.value;
