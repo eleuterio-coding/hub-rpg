@@ -601,8 +601,14 @@ body.cmp .box{padding:10px 12px}body.cmp .nhd h1{font-size:30px}body.cmp .lob{mi
 .cfi{display:grid;gap:4px;width:64px;margin-bottom:auto}.cfi i{display:block;border-radius:3px;background:color-mix(in srgb,var(--blue) 35%,var(--s3))}.cfi.conf i{height:16px}.cfi.cmpi i{height:7px}
 .cfm{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:6px;background:var(--s3);margin-bottom:auto;color:var(--ink2)}.cfm svg{width:18px;height:18px}.cfm em{font-style:normal;font-size:13px}
 .cfsw{width:34px;height:34px;border-radius:50%;margin-bottom:auto;box-shadow:inset 0 0 0 2px #ffffff22}
+.ordiv{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.ordiv i{flex:1;height:1px;background:var(--line)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:8px;font-weight:600}.gbtn:hover{background:#f2f4f7}.gbtn:disabled{opacity:.6}
+.uinv{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:18px}.uqr{background:#fff;border-radius:10px;padding:6px;width:200px;height:200px}.uqr svg{width:100%;height:100%;display:block}
+.uinvt{display:flex;flex-direction:column;gap:10px}.uinvt h3{font:700 20px/1.2 var(--serif);color:#fff;margin:0}.uinvt p{margin:0;color:var(--ink2)}.uurl{font-family:ui-monospace,monospace;font-size:14px;color:var(--link);word-break:break-all}
+@media(max-width:700px){.uinv{grid-template-columns:1fr}.uqr{margin:0 auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1627,7 +1633,18 @@ function nUsuarios(){
   <div class="nright"><span class="nenc">${ic('eye')}Vê ${plural(seenBy(id).length,'item','itens')}</span><button class="sm d" data-a="kick" data-id="${h(id)}">Remover da mesa</button></div></div>`};
  return`<div class="vstack npg">${nHead('Usuários','Os jogadores da mesa, seus personagens e o que cada um vê')}
  <section class="ngrp"><h2>Jogadores (${ps.length})</h2>${ps.length?`<div class="nlist">${ps.map(row).join('')}</div>`:'<div class="empty">Nenhum jogador na mesa ainda.</div>'}</section>
- <p class="nsub">Remover da mesa corta o acesso na hora e desfaz o que foi liberado só para a pessoa. As fichas dela continuam guardadas.</p></div>`}
+ <p class="nsub">Remover da mesa corta o acesso na hora e desfaz o que foi liberado só para a pessoa. As fichas dela continuam guardadas.</p>
+ ${pendHtml()}${inviteHtml()}</div>`}
+function pendHtml(){const pend=Object.keys(S.members).filter(id=>!S.access[id]&&id!==S.me);if(!pend.length)return'';
+ return`<section class="ngrp"><h2>Pedidos para entrar (${pend.length})</h2><div class="nlist">${pend.map(id=>`<div class="nrow urow"><div class="uav">${ptok(id)}</div><div class="nbody"><h3>${h(S.members[id].name||'Sem nome')}</h3><div class="nsub">Pediu para entrar na mesa</div></div><div class="nright"><button class="sm p" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm d" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div></section>`}
+const siteUrl=()=>location.origin+location.pathname;
+function qrSvg(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){return''}}
+function inviteHtml(){const o=S.signup!==false;
+ return`<section class="ngrp"><h2>Convidar jogadores</h2><div class="box uinv"><div class="uqr">${qrSvg(siteUrl())}</div><div class="uinvt"><h3>Aponte a câmera do celular para o QR</h3>
+ <p>O hub abre no celular. A pessoa entra com o Google ou cria uma conta com e-mail e senha, pede para entrar e aparece em "Pedidos para entrar", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.</p>
+ <div class="uurl">${h(siteUrl())}</div>
+ <div class="row"><button class="sm" data-a="copylink">Copiar link</button><span class="ntag ${o?'on':'cancel'}">${o?'Cadastros abertos':'Cadastros fechados'}</span><button class="sm" data-a="signup" data-v="${o?'0':'1'}">${o?'Fechar cadastros':'Abrir cadastros'}</button></div>
+ ${o?'':'<p class="nsub">Com os cadastros fechados, quem ler o QR não consegue pedir para entrar.</p>'}</div></div></section>`}
 function nJogador(id){
  if(!S.access[id])return`<div class="vstack npg"><div class="empty">Jogador não encontrado. <a href="#jogadores">Voltar</a></div></div>`;
  const cs=allChars().filter(c=>c.owner===id),cp=pCamps(id),seen=seenBy(id);
@@ -1813,8 +1830,12 @@ function authForm(mode,note){
  <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
  ${rs?'':`<label>Senha<input name="pass" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>`}
  <button class="p" type="submit">${su?'Criar conta':rs?'Enviar link':'Entrar'}</button>
+ ${rs?'':`<div class="ordiv"><i></i><span>ou</span><i></i></div><button type="button" class="gbtn" id="gsign"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${su?'Criar conta com Google':'Entrar com Google'}</button>`}
  <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>`;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au]');if(b){ev.preventDefault();authForm(b.dataset.au)}});
+document.addEventListener('click',async ev=>{const g=ev.target.closest('#gsign');if(!g)return;ev.preventDefault();const mode=S.authMode||'login';const A=firebase.auth(),pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});g.disabled=true;
+ try{await A.signInWithPopup(pr)}catch(e){const c=e.code||'';if(/popup-blocked|operation-not-supported/.test(c)){try{await A.signInWithRedirect(pr);return}catch(e2){}}if(/popup-closed|cancelled-popup/.test(c)){g.disabled=false;return}
+  authForm(mode,c==='auth/operation-not-allowed'?'O login com Google ainda não foi ativado no Firebase.':c==='auth/unauthorized-domain'?'Este endereço ainda não está autorizado no Firebase para o login com Google.':c==='auth/account-exists-with-different-credential'?'Esse e-mail já tem conta com senha. Entre com e-mail e senha.':/network/.test(c)?'Sem conexão. Tente de novo.':'Não deu certo entrar com o Google. Tente de novo.')}});
 document.addEventListener('submit',async ev=>{
  if(ev.target.id!=='auth')return;ev.preventDefault();const f=ev.target,mode=f.dataset.mode,email=f.elements.email.value.trim(),pass=f.elements.pass?.value,A=firebase.auth();
  f.querySelector('button[type=submit]').disabled=true;
