@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const errs=[],log=[];
-async function pg(){const p=await (await b.createBrowserContext()).newPage();await p.setViewport({width:1672,height:941});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});await p.goto(U);await w(1800);return p}
+async function pg(){const p=await (await b.createBrowserContext()).newPage();await p.evaluateOnNewDocument(()=>localStorage.setItem('rpg.lang','pt'));await p.setViewport({width:1672,height:941});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});await p.goto(U);await w(1800);return p}
 const step=async(n,f)=>{try{await f();log.push('OK   '+n)}catch(e){log.push('FALHA '+n+': '+e.message.split('\n')[0])}};
 const gm=await pg();await gm.type('input[name=email]','mestre@teste.com');await gm.type('input[name=pass]','segredo123');await gm.click('#auth button[type=submit]');await w(3000);
 // a new account created while open, to test the join screen after closing

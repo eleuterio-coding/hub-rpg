@@ -91,7 +91,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.races();const r=R[b.race];
  if(r.flex){const mode=rc.flexMode||'21';h+=box('Aumento de atributos',`${one('rc.flexMode',[['21','+2 em um e +1 em outro'],['111','+1 em três']])}<div class="cw-row">${(mode==='21'?[['A','+2'],['B','+1']]:[['A','+1'],['B','+1'],['C','+1']]).map(([k,l])=>`<label>${l}${sel('rc.flexP.'+k,AB.map(z=>[z,ABN[z],Object.entries(rc.flexP||{}).some(([kk,vv])=>kk!==k&&vv===z&&['A','B','C'].slice(0,mode==='21'?2:3).includes(kk))]),'Escolha')}</label>`).join('')}</div>`)}
  const p=(s&&s.pick)||r.pick;if(p)h+=box(`Escolha ${p.n} ${p.n===1?"atributo":"atributos"} para +${p.v}`,chips('rc.pick',abOpts(AB.filter(k=>!(p.not||[]).includes(k))),p.n));
  const skp=(s&&s.skPick)||r.skPick;if(skp){const{ord}=CR.clsMap(b);h+=box('Perícias da raça',chips('rc.sk',skOpts(skp[1]),skp[0]))}
- const lp=((s&&s.langPick)||0)+(r.langPick||0);if(lp){const have=new Set([...(r.lang||[])]);h+=box(`Idiomas (${(r.lang||[]).join(', ')} e mais ${lp})`,chips('rc.lang',LANGS.filter(l=>!have.has(l)).map(l=>[l,l]),lp))}
+ const lp=((s&&s.langPick)||0)+(r.langPick||0);if(lp){const have=new Set([...(r.lang||[])]);h+=box(`Idiomas (${(r.lang||[]).map(CR.langN).join(', ')} e mais ${lp})`,chips('rc.lang',LANGS.filter(l=>!have.has(l)).map(l=>[l,CR.langN(l)]),lp))}
  else h+=box('Idiomas',`<p>${esc((r.lang||[]).join(', '))}</p>`);
  const tp=(s&&s.toolPick)||r.toolPick;if(tp)h+=box('Ferramenta',chips('rc.tools',(Array.isArray(tp[1])?tp[1]:toolOpts(tp[1]).map(z=>z[0])).map(t=>[t,t]),tp[0]));
  if(r.dragon)h+=box('Ancestralidade dracônica',sel('rc.dragon',DRAGONS.map(([n,t],i)=>[i,`${n} (dano ${t})`]),'Escolha'));
@@ -120,11 +120,11 @@ PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);con
 function armTxt(a){a=String(a||'').replace(/ /g,'');if(!a)return'Nenhuma';const m={L:'leves',M:'médias',H:'pesadas'};const l=[...a].filter(x=>m[x]).map(x=>m[x]);return(l.length?'Armaduras '+l.join(', '):'')+(a.includes('S')?(l.length?' e escudos':'Escudos'):'')}
 function wpnTxt(w){const W=CR.weapons();return(w||[]).map(x=>x==='simples'?'Armas simples':x==='marciais'?'Armas marciais':(W.find(y=>y.id===x)||{}).n||x).join(', ')||'Nenhuma'}
 function featList(b,d){const cl=CR.classes();const rows=[];for(const t of CR.timeline(b)){if(!t.c)continue;const c=C[t.c];const x=cl[t.c]||{};
-  for(const f of c.f.filter(f=>f[0]===t.k)){const part=findPart(x.p,f[2]);rows.push([t.tl,CR.gname(c.n,b.g||"m")+' '+t.k,f[1],part&&part.t,x.lib])}
+  for(const f of c.f.filter(f=>f[0]===t.k)){const part=findPart(x.p,f[2],f[1]);rows.push([t.tl,CR.gname(c.n,b.g||"m")+' '+t.k,f[1],part&&part.t,x.lib])}
   const sub=((b.cc||{})[t.c]||{}).sub;if(sub){const sx=CR.subclasses(t.c).find(y=>y.slug===sub);if(sx)for(const f of sx.feats.filter(f=>f.lv===t.k))rows.push([t.tl,sx.mod,f.n,f.md,sx.lib])}}
  return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${l?`<a href="${l}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a>`:''}</details>`).join('')}</div>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
 CR.featList=featList;
-function findPart(p,keys){if(!p)return null;const ks=String(keys||'').split('|').map(norm);return p.list.find(x=>ks.some(k=>x.k.startsWith(k)))||p.list.find(x=>ks.some(k=>x.k.slice(0,40).includes(k)))}
+function findPart(p,keys,name){if(!p)return null;const ks=CR.fkeys(keys,name);return p.list.find(x=>ks.some(k=>x.k.startsWith(k)))||p.list.find(x=>ks.some(k=>x.k.slice(0,40).includes(k)))}
 
 PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  if(!bg||st.q.pickBg){const q=norm(st.q.bgq||'');const l=bgs.filter(x=>!q||norm(gn(B[x.key].n)+' '+x.mod).includes(q));
@@ -135,7 +135,7 @@ PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  h+=box('Perícias',`${(bg.sk||[]).length?`<p>${(bg.sk||[]).map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(SK[k][0])}</span>`).join(' ')}</p>`:''}${bg.skPick?chips('bc.sk',skOpts(bg.skPick[1],new Set([...(bg.sk||[])])),bg.skPick[0]):''}
   ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(k=>SK[k][0]).join(' e ')} por outra fonte. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar:</p>${chips('bc.rep',skOpts(Object.keys(SK),new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
  if(bg.tools||bg.toolPick)h+=box('Ferramentas',`${bg.tools?`<p>${esc(bg.tools)}</p>`:''}${bg.toolPick?chips('bc.tools',(Array.isArray(bg.toolPick[1])?bg.toolPick[1].map(t=>[t,t]):toolOpts(bg.toolPick[1])),bg.toolPick[0]):''}`);
- if(bg.lang||bg.langFix){const known=new Set(CR.profs({...b,bc:{...bc,lang:[]}}).langs);h+=box('Idiomas',`${bg.langFix?`<p>${esc(bg.langFix.join(', '))}</p>`:''}${bg.lang?chips('bc.lang',LANGS.filter(l=>!known.has(l)).map(l=>[l,l]),bg.lang):''}`)}
+ if(bg.lang||bg.langFix){const known=new Set(CR.profs({...b,bc:{...bc,lang:[]}}).langs);h+=box('Idiomas',`${bg.langFix?`<p>${esc(bg.langFix.map(CR.langN).join(', '))}</p>`:''}${bg.lang?chips('bc.lang',LANGS.filter(l=>!known.has(l)).map(l=>[l,CR.langN(l)]),bg.lang):''}`)}
  /* Regras da Casa 08 */
  const at=bg.at||[];const mode=bc.asiMode||'21';
  h+=box('Aumento de atributos (Regra da Casa 08)',`<p class="cw-hint">Os bônus vão só para os três atributos associados a este antecedente: <b>${at.map(a=>ABN[a]).join(', ')}</b>. Nenhum atributo passa de 20 por esta escolha. ${H['08']?`<a href="${H['08'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}</p>
@@ -154,7 +154,7 @@ function featPick(p,i,o){const b=st.b;const fs=CR.feats();const cur=get(b,p)||{}
   if(f.save)h+='<p class="cw-hint">Você também ganha proficiência na salvaguarda do atributo escolhido.</p>';
   if(f.skPick){const P=CR.profs({...b});h+=`<label>Perícias do talento</label>${chips(p+'.sk',skOpts(Object.keys(SK),new Set(Object.keys(P.sk).filter(k=>!(cur.sk||[]).includes(k)))),f.skPick)}`;
    if(f.expert){h+=`<label>Aptidão (dobra o bônus) em uma perícia</label>${one(p+'.ex',Object.keys(P.sk).map(k=>[k,SK[k][0]]))}`}}
-  if(f.langPick)h+=`<label>Idiomas</label>${chips(p+'.lang',LANGS.map(l=>[l,l]),f.langPick)}`;
+  if(f.langPick)h+=`<label>Idiomas</label>${chips(p+'.lang',LANGS.map(l=>[l,CR.langN(l)]),f.langPick)}`;
   if(f.spells&&f.spells.lists)h+=`<label>Lista de magias</label>${sel(p+'.list',f.spells.lists.map(l=>[l,{Bard:'Bardo',Cleric:'Clérigo',Druid:'Druida',Sorcerer:'Feiticeiro',Warlock:'Bruxo',Wizard:'Mago'}[l]]),'Escolha')}<p class="cw-hint">As magias do talento ficam no passo Magias.</p>`;
   else if(f.spells)h+='<p class="cw-hint">As magias do talento ficam no passo Magias.</p>'}
  return h}
@@ -248,7 +248,7 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
   <p class="cw-hint">CA atual: <b>${d.ac}</b> (${esc(d.acW)}).</p>`);
  h+=box('Outros itens',area('det.inv','Itens que não estão nos módulos, presentes, tesouros…'));
  return h};
-const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString('pt-BR')+' PO'};
+const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+' PO'};
 CR.fmtPO=fmtPO;
 
 PANE.detalhes=d=>{const bg=CR.bgs().find(x=>x.key===st.b.bg);const AL=['Leal e bom','Neutro e bom','Caótico e bom','Leal e neutro','Neutro','Caótico e neutro','Leal e mau','Neutro e mau','Caótico e mau'];

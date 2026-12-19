@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const errs=[],log=[];
-async function mk(email){const p=await (await b.createBrowserContext()).newPage();await p.setViewport({width:1672,height:941});
+async function mk(email){const p=await (await b.createBrowserContext()).newPage();await p.evaluateOnNewDocument(()=>localStorage.setItem('rpg.lang','pt'));await p.setViewport({width:1672,height:941});
 p.on('pageerror',e=>errs.push(email+': '+e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404'))errs.push(email+' '+m.text())});
 await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.append(st)})});
 await p.goto(U);await w(1500);await p.type('input[name=email]',email);await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(3000);return p}
