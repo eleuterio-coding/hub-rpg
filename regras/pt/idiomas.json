@@ -54,7 +54,7 @@
       "titulo": "Druidic — Nível 1 (2024)",
       "url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
       "edicao": 2024,
-      "texto_original_integral": "Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Speak With Animals preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
+      "texto_original_integral": "Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Falar com Animais preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
       "hash_md5": "B6CDDF28905c964283fá9fá5ré0ré03um5um95",
       "bytes_utf8": 447,
       "caracteres": 443
@@ -518,13 +518,13 @@
         "escrita": null,
         "fonte_url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/personality-and-background"
       },
-      "texto_fonte_integral_disponivel": "| druídica | Círculos Druídicos | Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Speak With Animals preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
+      "texto_fonte_integral_disponivel": "| druídica | Círculos Druídicos | Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Falar com Animais preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
       "fonte_verificada": true,
       "status_cobertura": "integral_do_dado_disponivel_na_tabela_oficial",
       "observacoes": [],
       "regra_de_classe_especifica": {
         "caracteristica": "Nível 1: druídico",
-        "texto_integral": "Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Speak With Animals preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
+        "texto_integral": "Você conhece Druid, a linguagem secreta dos druidas. Enquanto aprende essa língua antiga, você também desbloqueou a magia de se comunicar com os animais; Você sempre tem o feitiço Falar com Animais preparado. Você pode usar Druidic para deixar mensagens ocultas. Você e outros que conhecem Druidic detectam automaticamente essa mensagem. Outros identificam a presença da mensagem com um teste bem-sucedido de DC 15 Inteligência (investigação), mas não consegue decifrá-la sem magia.",
         "classe": "Druida",
         "nivel": 1,
         "fonte_url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes"
