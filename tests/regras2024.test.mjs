@@ -3,6 +3,8 @@
 // Usa uma amostra pequena (SAMPLE=caminho do JSON {mod: módulo}); o texto real nunca vai para o repositório.
 import puppeteer from 'puppeteer-core';import fs from 'fs';
 const SAMPLE=JSON.parse(fs.readFileSync(process.env.SAMPLE||'/tmp/w24s/sample.json','utf8'));
+// uma magia de World of Warcraft e outra de Unearthed Arcana na amostra: não podem aparecer
+SAMPLE.spells.entries.push({id:'wow-test',name:'Frostbolt Teste',src:'World of Warcraft',md:'x',lvl:'1st',lv:1,school:'Evocation',cls:['Wizard']},{id:'ua-test',name:'Raio Teste',src:'Unearthed Arcana 2026',md:'x',lvl:'1st',lv:1,school:'Evocation',cls:['Wizard']});
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const U='http://127.0.0.1:8765/index.html';const errs=[];const w=ms=>new Promise(r=>setTimeout(r,ms));let fails=0;
 const ok=(c,m)=>{if(!c)fails++;console.log((c?'OK   ':'FALHA ')+m)};
@@ -21,6 +23,7 @@ await p.goto(U+'#visao');await p.reload();await w(3000);
 await p.goto(U+'#biblioteca/Magias');await w(5000);t=await txt(p);
 ok(/Fireball/.test(t)&&/Wish/.test(t)&&/Player's Handbook/.test(t),'Magias vêm do Firestore (2024): Fireball, Wish, livro');
 ok(/dnd2024\.wikidot\.com/.test(t),'nota da fonte no fim');
+ok(!/Frostbolt Teste|Raio Teste|Warcraft|Unearthed/.test(t),'nada de World of Warcraft nem Unearthed Arcana');
 await p.goto(U+'#biblioteca/Magias/'+encodeURIComponent('magias~fireball'));await w(2500);t=await txt(p);
 ok(/8d6 Fire damage/.test(t)&&/45 m/.test(t)&&/6-meter-radius|6 m/.test(t)&&!/feet/.test(t),'página da magia com texto completo em metros');
 ok(/Level/.test(t)&&/Evocation/.test(t),'fatos da magia (nível, escola)');
@@ -31,7 +34,7 @@ await p.goto(U+'#biblioteca/Armas');await w(3500);t=await txt(p);ok(/Longsword/.
 await p.goto(U+'#biblioteca/'+encodeURIComponent('Maestrias de Arma'));await w(3000);t=await txt(p);ok(/Topple/.test(t)&&/Graze/.test(t),'Maestrias vêm da página de armas');
 await p.goto(U+'#biblioteca/'+encodeURIComponent('Regras da Casa'));await w(4000);t=await txt(p);ok(/Conjunto|Set/.test(t),'Regras da Casa continuam como estão');
 await p.goto(U+'#biblioteca/Monstros');await w(6000);t=await txt(p);ok(t.length>500&&!/dnd2024/.test(t),'Monstros continuam do arquivo antigo');
-await p.goto(U+'#biblioteca');await w(2000);t=await txt(p);ok(/Spells\s+528 items/.test(t)&&/Species\s+42 items/.test(t),'cartões com as contagens de 2024');
+await p.goto(U+'#biblioteca');await w(2000);t=await txt(p);ok(/Spells\s+459 items/.test(t)&&/Species\s+26 items/.test(t),'cartões com as contagens de 2024');
 // visitante sem aprovação não lê
 const c2=await b.createBrowserContext();const q=await c2.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto(U);await w(2500);
 const deny=await q.evaluate(async()=>{try{await firebase.auth().createUserWithEmailAndPassword('vis@r24.com','segredo123');await firebase.firestore().doc('hub_rules/spells__0').get();return'leu'}catch(e){return e.code}});
@@ -39,4 +42,6 @@ ok(deny==='permission-denied','quem não entrou na mesa não lê hub_rules');
 const wr=await q.evaluate(async()=>{try{await firebase.firestore().doc('hub_rules/x__0').set({mod:'x',data:'a'});return'gravou'}catch(e){return e.code}});ok(wr==='permission-denied','só o mestre grava');
 // português não muda
 await p.evaluate(()=>localStorage.setItem('rpg.lang','pt'));await p.goto(U+'#biblioteca/Magias');await p.reload();await w(6000);t=await txt(p);ok(!/Fireball/.test(t)&&/Abrir|Amizade|Círculo/.test(t),'em português continua regras/pt');
+ok(!/\(UA\)|Unearthed|Desenterrad/i.test(t),'em português também sem Unearthed Arcana');
+await p.goto(U+'#biblioteca/Talentos');await w(5000);t=await txt(p);ok(!/Unearthed|\(UA\)|Desenterrad/i.test(t)&&/Publicados|talento/i.test(t),'Talentos raciais sem o grupo de Unearthed Arcana');
 console.log(errs.length?'ERROS:\n'+errs.join('\n'):'sem erros de página');await b.close();process.exit(fails?1:0);
