@@ -138,7 +138,16 @@ A.magias=d=>{const cat=d.catalogo_de_magias;const e=Object.entries(cat).map(([k,
  const schools=[...new Set(e.map(x=>x.school).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  return{entries:e,list:{cols:[['lvlT','Círculo'],['school','Escola'],['time','Conjuração'],['range','Alcance'],['dur','Duração'],['comp','Comp.']],filters:[['lvlT','Círculo',['Truque',...[1,2,3,4,5,6,7,8,9].map(n=>n+'º círculo')]],['school','Escola',schools],['cls','Classe',Object.values(CLS).sort((a,b)=>a.localeCompare(b,'pt'))]],group:x=>x.lvlT,paged:true},
   facts:x=>[['Círculo',x.lvlT],['Escola',x.school],['Tempo de conjuração',x.time],['Alcance',x.range],['Componentes',x.comp],['Duração',x.dur],['Classes',x.clsT||'—']]}};
-function stripSpell(t){t=String(t||'');const i=t.search(/\*\*Dura[cç][aã]o:?\*\*/i);if(i<0)return stripSrc(t);const r=t.slice(i).replace(/^\*\*Dura[cç][aã]o:?\*\*\s*/i,'');const m=r.match(/^(Instant[âa]neo|Instantaneamente|Concentra[çc][ãa]o,? at[ée] [^.]*?(?:minutos?|horas?|rodadas?|dias?|redonda)|At[ée] [^.]*?(?:dissipad[ao]|acionad[ao])(?: ou acionad[ao])?|\d+ (?:minutos?|horas?|rodadas?|dias?|redonda)|Especial)\s*/i);return m?r.slice(m[0].length):r}
+function stripSpell(t){
+ t=String(t||'');
+ const i=t.search(/\*\*Dura[cç][aã]o:?\*\*/i);
+ if(i<0)return stripSrc(t);
+ const r=t.slice(i).replace(/^\*\*Dura[cç][aã]o:?\*\*\s*/i,'');
+ const separated=r.match(/^[^\n]{1,150}\n\n/);
+ if(separated)return r.slice(separated[0].length).trimStart();
+ const m=r.match(/^(Instant[âa]ne[ao]|Instantaneamente|Concentra[çc][ãa]o,? at[ée] [^.]*?(?:minutos?|horas?|rodadas?|dias?|redonda)|At[ée] [^.]*?(?:dissipad[ao]|acionad[ao])(?: ou acionad[ao])?|\d+ (?:minutos?|horas?|rodadas?|dias?|redonda)|Especial)\s*/i);
+ return m?r.slice(m[0].length):r;
+}
 A.monstros=d=>{const e=d.monstros.map(x=>{const c=x.conteudo_mecanico_estruturado||{};const o=c.outros_dados_originais||{};
   return{id:x.id,name:cap(x.nome_original),size:cap(c.tamanho_original),type:cap(c.tipo_de_criatura_original),al:cap(c.tendencia_original),cr:crTxt(o.CR),crN:crNum(o.CR),ac:c.classe_de_armadura_original,hp:String(c.pontos_de_vida_original||'').split('(')[0].trim(),grp:x.colecao_original==='Animals'||/anima/i.test(x.colecao_original)?'Animais':'Monstros A–Z',c,o,md:''}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
  const types=[...new Set(e.map(x=>x.type).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));const crs=[...new Set(e.map(x=>x.cr))].sort((a,b)=>crNum(a)-crNum(b));
