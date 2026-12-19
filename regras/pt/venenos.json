@@ -36,7 +36,7 @@
         "markdown": {
           "hash": "5dca0e80f488e0454bc1849673a891f3",
           "bytes": 310,
-          "content": "Fonte de sangue de Assassins: Dungeon Master Guide _Poison (Ingested, 150GP)_ uma criatura sujeita a este veneno deve fazer um DC 10 Constituição Salvaguarda. Em um salvamento com falha, é preciso 6 (1d12) dano de veneno e é envenenado por 24 horas. Em uma defesa bem-sucedida, a criatura recebe metade do dano e não é envenenada."
+          "content": "Fonte de sangue de Assassins: Dungeon Master Guide _Veneno (ingerido, 150GP)_ uma criatura sujeita a este veneno deve fazer um DC 10 Constituição Salvaguarda. Em um salvamento com falha, é preciso 6 (1d12) dano de veneno e é envenenado por 24 horas. Em uma defesa bem-sucedida, a criatura recebe metade do dano e não é envenenada."
         }
       }
     },
@@ -53,7 +53,7 @@
         "markdown": {
           "hash": "8f377dee9f02b33c553539bb06fbeacc",
           "bytes": 386,
-          "content": "Burnt Othur Fumes Fonte: Dungeon Master's Guide _poison (inalado), 500 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou pegue 10 (3d6) dano de veneno, e deve repetir o Salvaguarda No início de cada uma de suas voltas. Em cada salvamento sucessivo, o personagem leva 3 (1d6) dano de veneno. Após três defesas bem-sucedidas, o veneno termina."
+          "content": "Burnt Othur Fumes Fonte: Dungeon Master's Guide _veneno (inalado), 500 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou pegue 10 (3d6) dano de veneno, e deve repetir o Salvaguarda No início de cada uma de suas voltas. Em cada salvamento sucessivo, o personagem leva 3 (1d6) dano de veneno. Após três defesas bem-sucedidas, o veneno termina."
         }
       }
     },
@@ -70,7 +70,7 @@
         "markdown": {
           "hash": "dcd51be4534e4e215f1103e6c751de84",
           "bytes": 424,
-          "content": "Fonte do muco do crawler carrion: guia do mestre de masmorras _poison (contato), 200GP_ Este veneno deve ser colhido de um rastreador de carniça morto ou incapacitado. Uma criatura submetida a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ser envenenado por 1 minuto. A criatura envenenada está paralisada. A criatura pode repetir o Salvaguarda No final de cada uma de suas voltas, encerrando o efeito sobre si mesmo em um sucesso."
+          "content": "Fonte do muco do crawler carrion: guia do mestre de masmorras _veneno (contato), 200GP_ Este veneno deve ser colhido de um rastreador de carniça morto ou incapacitado. Uma criatura submetida a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ser envenenado por 1 minuto. A criatura envenenada está paralisada. A criatura pode repetir o Salvaguarda No final de cada uma de suas voltas, encerrando o efeito sobre si mesmo em um sucesso."
         }
       }
     },
@@ -87,7 +87,7 @@
         "markdown": {
           "hash": "26c6c6d3e8ee1617febe2fa0b855e766",
           "bytes": 479,
-          "content": "Drow Poison Source: Dungeon Master's Guide _poison (lesão), 200 GP_ Este veneno é tipicamente feito apenas pelo drow e apenas em um local distante da luz solar. Uma criatura submetida a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ser envenenado por 1 hora. Se o Salvaguarda Falha por 5 Ou mais, a criatura também está inconsciente enquanto envenenada dessa maneira. A criatura acorda se sofrer dano ou se outra criatura fizer uma ação para acordá-la."
+          "content": "Drow Poison Fonte: Dungeon Master's Guide _veneno (lesão), 200 GP_ Este veneno é tipicamente feito apenas pelo drow e apenas em um local distante da luz solar. Uma criatura submetida a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ser envenenado por 1 hora. Se o Salvaguarda Falha por 5 Ou mais, a criatura também está inconsciente enquanto envenenada dessa maneira. A criatura acorda se sofrer dano ou se outra criatura fizer uma ação para acordá-la."
         }
       }
     },
@@ -104,7 +104,7 @@
         "markdown": {
           "hash": "f521c204c8e36d025b70b946e60218d3",
           "bytes": 332,
-          "content": "Essência do Ether Fonte: Dungeon Master's Guide _Poison (inalado), 300 GP_ Uma criatura submetida a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou Torne-se envenenado por horas 8. A criatura envenenada está inconsciente. A criatura acorda se sofrer dano ou se outra criatura fizer uma ação para acordá-la."
+          "content": "Essência do Ether Fonte: Dungeon Master's Guide _Veneno (inalado), 300 GP_ Uma criatura submetida a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou Torne-se envenenado por horas 8. A criatura envenenada está inconsciente. A criatura acorda se sofrer dano ou se outra criatura fizer uma ação para acordá-la."
         }
       }
     },
@@ -121,7 +121,7 @@
         "markdown": {
           "hash": "f1348064f62b21d0e16a09949440b4b1",
           "bytes": 218,
-          "content": "Fonte de Malice: Guia do Mestre de Dungeon _poison (inalado), 250 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou ficar envenenado por 1 hora. A criatura envenenada está cega."
+          "content": "Fonte de Malice: Guia do Mestre de Dungeon _veneno (inalado), 250 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou ficar envenenado por 1 hora. A criatura envenenada está cega."
         }
       }
     },
@@ -138,7 +138,7 @@
         "markdown": {
           "hash": "3e5af2454381b0a20abe8ed76917a841",
           "bytes": 370,
-          "content": "Midnight Tears Source: Dungeon Master's Guide _Poison (ingestes), 1,500 GP_ Uma criatura que ingere esse veneno não sofre efeito até a meia-noite. Se o veneno não tiver sido neutralizado antes disso, a criatura deve ter sucesso em um DC 17 Constituição Salvaguarda, recebendo 31 (9d6) dano de veneno em caso de falha Economize ou metade do dano em um bem-sucedido."
+          "content": "Midnight Tears Fonte: Dungeon Master's Guide _Veneno (ingerido), 1,500 GP_ Uma criatura que ingere esse veneno não sofre efeito até a meia-noite. Se o veneno não tiver sido neutralizado antes disso, a criatura deve ter sucesso em um DC 17 Constituição Salvaguarda, recebendo 31 (9d6) dano de veneno em caso de falha Economize ou metade do dano em um bem-sucedido."
         }
       }
     },
@@ -155,7 +155,7 @@
         "markdown": {
           "hash": "311bde467ce17d20b1cec572e50fbcf6",
           "bytes": 273,
-          "content": "Óleo de Taggit Fonte: Guia do Mestre de Dungeon _poison (contato), 400 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ficar envenenado por 24 horas. A criatura envenenada está inconsciente. A criatura acorda se sofrer dano."
+          "content": "Óleo de Taggit Fonte: Guia do Mestre de Dungeon _veneno (contato), 400 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 13 Constituição Salvaguarda ou ficar envenenado por 24 horas. A criatura envenenada está inconsciente. A criatura acorda se sofrer dano."
         }
       }
     },
@@ -172,7 +172,7 @@
         "markdown": {
           "hash": "25aa25c49aaef23bc323a177dc17e8bd",
           "bytes": 498,
-          "content": "Fonte de tintura pálida: guia do mestre de masmorras _poison (ingestado), 250 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 16 Constituição Salvaguarda ou pegue 3 (1d6) dano de veneno e ficar envenenado. A criatura envenenada deve repetir o Salvaguarda cada 24 horas, tomando 3 (1d6) Dano de veneno em um salvamento com falha. Até que esse veneno termine, o dano que o veneno causa não pode ser curado de forma alguma. Após sete sucesso Salvaguardas, o efeito termina e a criatura pode curar normalmente."
+          "content": "Fonte de tintura pálida: guia do mestre de masmorras _veneno (ingestado), 250 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 16 Constituição Salvaguarda ou pegue 3 (1d6) dano de veneno e ficar envenenado. A criatura envenenada deve repetir o Salvaguarda cada 24 horas, tomando 3 (1d6) Dano de veneno em um salvamento com falha. Até que esse veneno termine, o dano que o veneno causa não pode ser curado de forma alguma. Após sete sucesso Salvaguardas, o efeito termina e a criatura pode curar normalmente."
         }
       }
     },
@@ -189,7 +189,7 @@
         "markdown": {
           "hash": "504f47120f2a0ce409fe3e5356302b55",
           "bytes": 326,
-          "content": "Fonte do veneno do verme roxo: Guia do Mestre de Dungeon _poison (lesão), 2,000 GP_ Este veneno deve ser colhido de um verme roxo morto ou incapacitado. Uma criatura submetida a este veneno deve fazer um DC 19 Constituição Salvaguarda, tomando 42 (12d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
+          "content": "Fonte do veneno do verme roxo: Guia do Mestre de Dungeon _veneno (lesão), 2,000 GP_ Este veneno deve ser colhido de um verme roxo morto ou incapacitado. Uma criatura submetida a este veneno deve fazer um DC 19 Constituição Salvaguarda, tomando 42 (12d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
         }
       }
     },
@@ -206,7 +206,7 @@
         "markdown": {
           "hash": "88cbaf75c924f4e415bb9ec28bdff30a",
           "bytes": 334,
-          "content": "Serpent Venom Source: Dungeon Master's Guide _poison (lesão), 200 GP_ Este veneno deve ser colhido de uma cobra venenosa gigante morta ou incapacitada. Uma criatura submetida a este veneno deve ter sucesso em um DC 11 Constituição Salvaguarda, tomando 10 (3d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
+          "content": "Serpent Venom Fonte: Dungeon Master's Guide _veneno (lesão), 200 GP_ Este veneno deve ser colhido de uma cobra venenosa gigante morta ou incapacitada. Uma criatura submetida a este veneno deve ter sucesso em um DC 11 Constituição Salvaguarda, tomando 10 (3d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
         }
       }
     },
@@ -223,7 +223,7 @@
         "markdown": {
           "hash": "4e34813c3ef1d75aaff9c5544f477d28",
           "bytes": 228,
-          "content": "Torpor Fonte: Guia do Mestre de Dungeon _Poison (ingested), 600 GP_ Uma criatura submetida a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou se tornar Envenenado por horas 4d6. A criatura envenenada está incapacitada."
+          "content": "Torpor Fonte: Guia do Mestre de Dungeon _Veneno (ingerido), 600 GP_ Uma criatura submetida a este veneno deve ter sucesso em um DC 15 Constituição Salvaguarda ou se tornar Envenenado por horas 4d6. A criatura envenenada está incapacitada."
         }
       }
     },
@@ -240,7 +240,7 @@
         "markdown": {
           "hash": "786ea57e1a4785d287e2c5d07dfc5350",
           "bytes": 290,
-          "content": "Fonte do Soro da Verdade: Guia do Mestre de Dungeon _Poison (Ingelado), 150 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 11 Constituição Salvaguarda ou ficar envenenado por 1 hora. A criatura envenenada não consegue falar uma mentira conscientemente, como se estivesse sob o efeito de uma zona de feitiço da verdade."
+          "content": "Fonte do Soro da Verdade: Guia do Mestre de Dungeon _Veneno (ingerido), 150 GP_ uma criatura sujeita a este veneno deve ter sucesso em um DC 11 Constituição Salvaguarda ou ficar envenenado por 1 hora. A criatura envenenada não consegue falar uma mentira conscientemente, como se estivesse sob o efeito de uma zona de feitiço da verdade."
         }
       }
     },
@@ -257,7 +257,7 @@
         "markdown": {
           "hash": "5107bbee5638ed7f855465a1cdf51560",
           "bytes": 315,
-          "content": "Wyvern Poison Source: Dungeon Master's Guide _poison (lesão), 1,200 GP_ Este veneno deve ser colhido de um wyvern morto ou incapacitado. Uma criatura submetida a este veneno deve fazer um DC 15 Constituição Salvaguarda, tomando 24 (7d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
+          "content": "Wyvern Poison Fonte: Dungeon Master's Guide _veneno (lesão), 1,200 GP_ Este veneno deve ser colhido de um wyvern morto ou incapacitado. Uma criatura submetida a este veneno deve fazer um DC 15 Constituição Salvaguarda, tomando 24 (7d6) Dano de veneno em uma defesa com falha ou metade do dano em um bem-sucedido."
         }
       }
     }
