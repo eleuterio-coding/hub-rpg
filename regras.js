@@ -222,7 +222,7 @@ const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
  const done=()=>{if(window.RGrender)window.RGrender()};const fail=e=>{console.error('regras',file,e);ST[file]='err'};
  const old=()=>I18N.json(file).then(j=>{try{DATA[file]=noUA(A[file](j));ST[file]='ok'}catch(e){fail(e)}});
- (srdOn(file)?fetch('regras/2024/'+encodeURIComponent(file)+'.json').then(r=>{if(!r.ok)throw Error('SRD 2024 HTTP '+r.status);return r.json()}).then(j=>{if(j.edition!=='2024'||!Array.isArray(j.entries))throw Error('Arquivo SRD 2024 inválido: '+file);DATA[file]={...j,intro:j.introMarkdown?md(j.introMarkdown):'',entries:j.entries.map(x=>({...x,md:x.md||''})),list:{title:j.title,paged:j.entries.length>35,filters:[]}};ST[file]='ok'}):w24on(file)&&srdEdition()==='2014'?w24load(file).then(j=>{if(!j)return old();DATA[file]=noUA(A.w24(j));ST[file]='ok'},e=>{if(e&&e.code==='permission-denied'){ST[file]='deny';return}return old()}):old()).catch(fail).then(done)}
+ (srdOn(file)?fetch('regras/2024/'+encodeURIComponent(file)+'.json').then(r=>{if(!r.ok)throw Error('SRD 2024 HTTP '+r.status);return r.json()}).then(j=>{if(j.edition!=='2024'||!Array.isArray(j.entries))throw Error('Arquivo SRD 2024 inválido: '+file);DATA[file]={...j,intro:j.introMarkdown?md(j.introMarkdown):'',entries:j.entries.map(x=>({...x,md:x.md||''})),list:{title:j.title,paged:j.entries.length>35,filters:[]}};ST[file]='ok'}):w24on(file)&&srdEdition()==='2014'?old():old()).catch(fail).then(done)}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
@@ -298,7 +298,7 @@ function countTxt(cat){const c=srdFiles(cat);if(!c.length)return'';return c.map(
 
 /* interações próprias (não abrem nada: só rolam a página ou filtram) */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],[data-rgletter],[data-rgmore],[data-rgedition]');if(!b)return;
- if(b.dataset.rgedition){try{localStorage.setItem('rpg.ruleset',b.dataset.rgedition)}catch(e){}for(const k of Object.keys(DATA))delete DATA[k];for(const k of Object.keys(ST))delete ST[k];if(window.RGrender)window.RGrender();return}
+ if(b.dataset.rgedition){try{localStorage.setItem('rpg.ruleset',b.dataset.rgedition)}catch(e){}for(const k of Object.keys(DATA))delete DATA[k];for(const k of Object.keys(ST))delete ST[k];if(typeof location!=='undefined'&&location.reload){location.reload();return}if(window.RGrender)window.RGrender();return}
  if(b.dataset.rgjump!=null){const s=[...document.querySelectorAll('#main .rgsec .rgst')].filter(x=>!x.closest('.rgent')||true);const want=b.textContent.trim();const t=s.find(x=>x.firstChild&&x.firstChild.textContent.trim()===want);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.rgletter){const t=document.querySelector(`#main .rggl[data-l="${b.dataset.rgletter}"]`);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
