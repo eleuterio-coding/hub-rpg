@@ -27,8 +27,8 @@ function inl(s){
  t=t.replace(/\*\*\*([^*]+?)\*\*\*/g,'<b><i>$1</i></b>').replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g,'$1<i>$2</i>');
  t=t.replace(/(^|[^\wÀ-ÿ])_([^_]+?)_(?![\wÀ-ÿ])/g,'$1<i>$2</i>');
  return t.replace(/\*\*/g,'')}
-/* Rafael (2026-12-19): nada de World of Warcraft nem de Unearthed Arcana na Biblioteca */
-const NOPE=/unearthed arcana|arcanos? desenterrad|\(UA\)|warcraft/i;
+/* Rafael (2026-12-19): nada de World of Warcraft, Unearthed Arcana nem Arcana Unleashed na Biblioteca */
+const NOPE=/unearthed arcana|arcanos? desenterrad|\(UA\)|warcraft|arcana unleashed/i;
 function tblHtml(t){if(t)t={head:t.head,rows:t.rows.filter(r=>!r.some(c=>NOPE.test(c)))};if(!t||(!t.rows.length&&!t.head))return'';const w=Math.max(t.head?t.head.length:0,...t.rows.map(r=>r.length));const fill=r=>{const a=r.slice();while(a.length<w)a.push('');return a};
  return`<div class="rgtw"><table class="rgt">${t.head?`<thead><tr>${fill(t.head).map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(r=>`<tr>${fill(r).map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function headSplit(s){const tk=s.split(/ +/);const isUp=w=>/^[A-ZÀ-Ý0-9]/.test(w),isLo=w=>/^[a-zà-ÿ]/.test(w);let i=1;
@@ -194,8 +194,8 @@ const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skul
    O texto completo fica no Firestore (coleção hub_rules), que só a mesa lê (mestre e jogadores aprovados).
    Cada módulo é um JSON em pedaços: hub_rules/<mod>__0, __1… ({mod, n, of, data}). Enquanto um módulo não
    existir lá, a Biblioteca continua mostrando o arquivo antigo de regras/en. Em português nada muda. */
-const W24={'classes':['classes',16,'classe ou opção','classes e opções'],'subclasses':['subclasses',78,'subclasse','subclasses'],'racas':['species',26,'espécie','espécies'],
- 'antecedentes':['backgrounds',77,'antecedente','antecedentes'],'talentos':['feats',211,'talento','talentos'],'magias':['spells',459,'magia','magias'],'itens-magicos':['magic-items',464,'item mágico','itens mágicos'],
+const W24={'classes':['classes',16,'classe ou opção','classes e opções'],'subclasses':['subclasses',70,'subclasse','subclasses'],'racas':['species',26,'espécie','espécies'],
+ 'antecedentes':['backgrounds',67,'antecedente','antecedentes'],'talentos':['feats',182,'talento','talentos'],'magias':['spells',426,'magia','magias'],'itens-magicos':['magic-items',398,'item mágico','itens mágicos'],
  'equipamentos-e-aventura':['adventuring-gear',3,'seção','seções'],'armaduras-e-escudos':['armor',2,'seção','seções'],'armas':['weapons',6,'seção','seções'],'maestrias-de-armas':['weapon-masteries',1,'seção','seções'],
  'montarias-de-veiculos':['mounts-and-vehicles',15,'seção','seções'],'bugigangas':['trinkets',1,'tabela','tabelas'],'comercio-e-despesas':['currency',1,'seção','seções'],'venenos':['poisons',3,'seção','seções'],'ferramentas':['tools',2,'seção','seções']};
 const w24on=file=>!!(window.I18N&&I18N.en&&W24[file]);
