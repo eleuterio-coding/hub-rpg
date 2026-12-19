@@ -148,6 +148,7 @@ function spellGroups(b){const g=[];const tl=timeline(b);const fin=(b.levels||[])
   const chs=[...(cl.ch||[]),...((sx&&sx.ch)||[])].filter(x=>x.lv===t.k);
   for(const x of chs){if(x.t==='secrets'){g.push({key:`${t.c}:${t.tl}:secrets`,tl:t.tl,who:who+' (segredos mágicos)',type:'secrets',n:x.n,list:null,maxC:maxC(cast,t.k)||Math.ceil(t.k/2),src:t.c})}
    if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who:who+' (arcana mística)',type:'arcanum',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c})}}
+ if(D.version==='2024')for(const cl of ['cleric','druid'])if(tl.some(t=>t.c===cl&&t.k===1)&&Object.values(b.lc||{}).some(l=>l.order===(cl==='cleric'?'Thaumaturge':'Magician')))g.push({key:cl+':order:cantrip',tl:1.5,who:'Ordem '+(cl==='cleric'?'Divina':'Primordial'),type:'cant',n:1,list:[C[cl].cast.list],maxC:0,src:cl});
  for(const k of casts(b)){if(k.cast.prep){const ab=abAt(b,fin);const n=k.cast.prep==='table'&&k.cast.prepared?Math.max(1,k.cast.prepared[k.k]||1):Math.max(1,mod(ab[k.cast.ab])+(k.cast.prep==='full'?k.k:Math.floor(k.k/2)));
   g.push({key:`${k.c}:prep`,tl:fin+.5,who:gname(C[k.c].n,b.g)+' (magias preparadas)',type:'prep',n,list:[k.cast.list],maxC:maxC(k.cast,k.k),src:k.c,book:!!k.cast.book})}}
  return g.sort((a,b2)=>a.tl-b2.tl)}
@@ -207,6 +208,7 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  arm.delete('');
  const wpn=new Set(c0?C[c0].wpn:[]);for(const c of ord.slice(1))for(const x of C[c].mc.wpn||[])wpn.add(x);for(const c of ord){const sx=SUBX[subOf(b,c)];if(sx&&sx.wpn)sx.wpn.forEach(x=>wpn.add(x))}
  for(const x of[...((r&&r.wpn)||[]),...((s&&s.wpn)||[])])wpn.add(x);
+ if(D.version==='2024')for(const [cl,v] of [['cleric','Protector'],['druid','Warden']])if(m[cl]&&Object.values(b.lc||{}).some(l=>l.order===v)){arm.add(cl==='cleric'?'H':'M');wpn.add('marciais')}
  const tools=[];if(c0&&C[c0].tools)tools.push(C[c0].tools.replace(/,? ?(e )?(um|uma|três) (tipo de )?(ferramentas? de artesão|instrumentos? musica(l|is)|ferramenta de artesão ou um instrumento musical)/i,'').replace(/ e$/,'').trim());
  for(const c of ord.slice(1))if(C[c].mc.tools)tools.push(C[c].mc.tools);
  for(const t of[...((cc[c0]||{}).tools||[])])tools.push(t);for(const c of ord.slice(1))for(const t of(cc[c]||{}).mctools||[])tools.push(t);
