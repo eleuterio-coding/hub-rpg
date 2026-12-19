@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -659,7 +659,7 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .fmind .fnode.l0{border-radius:99px;padding:14px 22px;width:auto;max-width:210px;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 12%,transparent)}.fmind .fnode.l0 b{font:700 18px var(--serif);white-space:normal}
 .fmind .fnode.l1{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}.fmind .fnode.l2{background:var(--s1);padding:6px 10px}.fmind .fnode.l2 b{font-size:13px}
 .fvt button{display:inline-flex;align-items:center;gap:6px;width:auto!important;padding:0 12px}
-.lsw{display:flex;justify-content:center;gap:6px;margin-top:12px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
+.lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="i18n-en.js"></script>
@@ -1166,12 +1166,12 @@ function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
-  if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(c[0]))}${R?R.entryView(c[0],ek):''}</div>`;
+  if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(c[0]))}${I18N.switchHtml()}${R?R.entryView(c[0],ek):''}</div>`;
   const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):''].filter(Boolean).join(' · ')||'Nenhum item';
   const own=l.length?`<section class="ngrp">${rg?'<div class="nsech"><h2>Itens da mesa</h2></div>':''}<div class="nlist">${l.map(x=>`<div class="nrow">${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(x.mod||'')}</div></div><div class="nright"></div></div>`).join('')}</div></section>`:'';
-  return`<div class="vstack npg">${nHead(h(c[0]),sub)}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
+  return`<div class="vstack npg">${nHead(h(c[0]),sub)}${I18N.switchHtml()}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
  const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0);
- return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}
+ return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}${I18N.switchHtml()}
  <div class="rg">${R?R.sovereign(''):''}</div><div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(k)}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
 window.RGrender=()=>render();
 window.RGmore=file=>{const f=fl();f.rgpg=f.rgpg||{};f.rgpg[file]=(f.rgpg[file]||1)+1;renderNow()};
@@ -1843,7 +1843,7 @@ function nConfig(){
  const opt=(k,v,body,lab,sub)=>`<button class="cfo${PREF[k]===v?' on':''}" data-a="pref" data-k="${k}" data-v="${v}" aria-pressed="${PREF[k]===v}">${body}<b>${lab}</b><small>${sub||'&nbsp;'}</small></button>`;
  const blk=(t,d,opts)=>`<section class="ngrp"><h2>${t}</h2><div class="box cfb"><p class="nsub">${d}</p><div class="cfopts">${opts}</div></div></section>`;
  return`<div class="vstack npg">${nHead('Configurações','Ajustes só seus. Valem para você em qualquer aparelho e não mudam a tela dos outros.')}
- ${blk('Idioma','O idioma das telas do hub e das regras da Biblioteca. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
+ ${blk('Idioma das regras','O idioma da Biblioteca e da criação de personagens e NPCs. O resto do site fica sempre em português. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
  ${blk('Tamanho da fonte','O tamanho do texto nas páginas.',opt('font','p','<span class="cfa" style="font-size:16px">Aa</span>','Pequeno')+opt('font','m','<span class="cfa" style="font-size:22px">Aa</span>','Médio','Padrão')+opt('font','g','<span class="cfa" style="font-size:29px">Aa</span>','Grande'))}
  ${blk('Layout','O espaço entre os cards e o tamanho das imagens.',opt('dens','conf','<span class="cfi conf"><i></i><i></i></span>','Confortável','Padrão, mais espaço')+opt('dens','cmp','<span class="cfi cmpi"><i></i><i></i><i></i><i></i></span>','Compacto','Cabe mais na tela'))}
  ${blk('Menu lateral','Como o menu da esquerda aparece.',opt('menu','full',`<span class="cfm">${ic('home')}<em>Início</em></span>`,'Completo','Ícones e nomes')+opt('menu','mini',`<span class="cfm">${ic('home')}</span>`,'Só ícones','Mais espaço para as páginas'))}
@@ -2016,7 +2016,7 @@ function authForm(mode,note){
  ${rs?'':`<label>Senha<input name="pass" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>`}
  <button class="p" type="submit">${su?'Criar conta':rs?'Enviar link':'Entrar'}</button>
  ${rs?'':`<div class="ordiv"><i></i><span>ou</span><i></i></div><button type="button" class="gbtn" id="gsign"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${su?'Criar conta com Google':'Entrar com Google'}</button>`}
- <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form><div class="lsw" data-noi18n>${I18N.LANGS.map(l=>`<button type="button" class="sm${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}">${LANGN[l]}</button>`).join('')}</div>${rs?'':`<div class="gqr"><div class="uqr">${qrSvg(siteUrl())}</div><div><b>Abrir no celular</b><p>Aponte a câmera do celular para o QR e o hub abre nele, para entrar ou criar a conta por lá.</p></div></div>`}`;render()}
+ <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>${rs?'':`<div class="gqr"><div class="uqr">${qrSvg(siteUrl())}</div><div><b>Abrir no celular</b><p>Aponte a câmera do celular para o QR e o hub abre nele, para entrar ou criar a conta por lá.</p></div></div>`}`;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lang]');if(b){ev.preventDefault();I18N.set(b.dataset.lang)}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au]');if(b){ev.preventDefault();authForm(b.dataset.au)}});
 document.addEventListener('click',async ev=>{const g=ev.target.closest('#gsign');if(!g)return;ev.preventDefault();const mode=S.authMode||'login';const A=firebase.auth(),pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});g.disabled=true;
