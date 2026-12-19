@@ -861,7 +861,7 @@
         "modulo_hub": "Raças",
         "sistema": "Dungeons & Dragons 5E (Conteúdo conforme JSON-FONTE)",
         "livro_incluido": "Mordenkainen apresenta: Monstros do Multiverso",
-        "conteudo_original_integral_markdown": "# Mordenkainen apresenta: Monstros do Multiverso _Feathered Folk que se assemelham a Ravens, Kenku são abençoados com uma observação afiada e memórias sobrenaturais precisas. Nenhum deles consegue se lembrar da origem do primeiro Kenku, no entanto, e muitas vezes brincam que existem tantas histórias de Kenku quanto Kenku. Alguns deles pintam seu Gênesis como uma maldição, sendo um pássaro que não voa, condenado a imitar as criações de outras pessoas. Outros Kenku recitam poemas enigmáticos, mas bonitos, sobre o advento de ser um evento abençoado, no qual foram enviados ao multiverso para observar e catalogarem suas muitas maravilhas. Típico de Ravens._ \n\n- **Aumento no Valor de Atributo.** Ao determinar as valores de atributo de seu personagem, aumente uma pontuação por 2 e aumentar uma pontuação diferente 1, ou aumentar três pontuações diferentes por 1. Você não pode aumentar nenhuma de suas pontuações acima 20. \n\n- **Tipo de criatura.** Você é um humanóide. \n\n- **Tamanho.** Seu tamanho é médio ou pequeno. Você escolhe o tamanho ao selecionar esta corrida. \n\n- **Deslocamento.** Sua caminhada Deslocamento é 9 m. \n\n- **Duplicação de especialistas.** Quando você copia a escrita ou artesanato produzido por você ou por outra pessoa, você Vantagem Em qualquer verificação de habilidade que você fizer para produzir uma duplicata exata. \n\n- **Memória Kenku.** Graças à sua memória sobrenatural, você tem proficiência em duas habilidades de sua escolha. - Além disso, quando você faz uma Teste de Atributo Usando qualquer habilidade em que você tenha proficiência, você pode se dar Vantagem na verificação antes de rolar o d20. você pode se dar Vantagem Desta forma, um número de vezes igual ao seu Bônus de Proficiência, e você recupera todos os usos gastos quando terminar um Descanso Longo. \n\n- **Mimetismo.** Você pode imitar com precisão os sons que ouviu, incluindo vozes. Uma criatura que ouve os sons que você faz pode dizer que são imitações apenas com um sucesso Sabedoria (Insight) Verifique em um CD de 8 + seu Bônus de Proficiência + seu Carisma modificador. \n\n- **Idiomas.** Seu personagem fala, lê e escreve comum e outro idioma que você e seu DM concordam ser apropriados para o personagem. O _Player's Handbook_ oferece uma lista de idiomas para escolher. O DM é livre para modificar essa lista de uma campanha.\n",
+        "conteudo_original_integral_markdown": "# Mordenkainen apresenta: Monstros do Multiverso\n\n_Os kenku, um povo coberto de penas que lembra corvos, possuem observação aguçada e memória sobrenaturalmente precisa. Nenhum deles se lembra da origem dos primeiros kenku e costumam brincar que existem tantas histórias de origem quanto indivíduos. Uns descrevem sua criação como uma maldição que os tornou aves incapazes de voar, condenadas a imitar as obras alheias. Outros recitam poemas enigmáticos e belos, segundo os quais foram abençoados e enviados ao multiverso para observar e catalogar suas inúmeras maravilhas._\n\n_Qualquer que seja sua verdadeira origem, os kenku são encontrados principalmente no Pendor das Sombras e no Plano Material e costumam exibir as cores típicas dos corvos._\n\n- **Aumento no Valor de Atributo.** Ao determinar seus valores de atributo, aumente um deles em 2 e outro, diferente, em 1; ou aumente três valores diferentes em 1 cada. Nenhum valor pode ultrapassar 20.\n\n- **Tipo de Criatura.** Você é um Humanoide.\n\n- **Tamanho.** Seu tamanho é Médio ou Pequeno, à sua escolha quando selecionar esta raça.\n\n- **Deslocamento.** Seu deslocamento de caminhada é de 9 m (30 pés).\n\n- **Duplicação Especializada.** Ao copiar escritos ou trabalhos artesanais produzidos por você ou por outra pessoa, você tem vantagem nos testes de atributo realizados para criar uma cópia exata.\n\n- **Memória Kenku.** Graças à sua memória sobrenatural, você tem proficiência em duas perícias à sua escolha. Além disso, antes de rolar o d20 de um teste de atributo que utilize uma perícia na qual seja proficiente, você pode conceder vantagem a esse teste. Pode fazer isso um número de vezes igual ao seu bônus de proficiência e recupera todos os usos após um descanso longo.\n\n- **Mimetismo.** Você pode imitar com precisão sons que tenha ouvido, incluindo vozes. Uma criatura que ouça a imitação só percebe que é falsa se obtiver sucesso num teste de Sabedoria (Intuição) contra CD igual a 8 + seu bônus de proficiência + seu modificador de Carisma.\n\n- **Idiomas.** Você sabe falar, ler e escrever Comum e mais um idioma que você e o Mestre considerem adequado ao personagem. O Manual do Jogador apresenta uma lista de idiomas, que o Mestre pode modificar conforme a campanha.\n",
         "proveniencia": {
           "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
           "indice_array_json_base_zero": 120,
@@ -880,7 +880,12 @@
           "Guia de Volo para Monstros"
         ],
         "alertas_texto_fonte": [],
-        "nome_em_ingles": "Kenku"
+        "nome_em_ingles": "Kenku",
+        "revisao_texto_integral": {
+          "data": "2026-12-19",
+          "base_original_ingles": "Kenku",
+          "metodo": "tradução integral, conferindo regras, dados e URLs"
+        }
       },
       {
         "nome_original": "Locathah",
@@ -888,7 +893,7 @@
         "modulo_hub": "Raças",
         "sistema": "Dungeons & Dragons 5E (Conteúdo conforme JSON-FONTE)",
         "livro_incluido": "Locathah Rising, Extra Life 2019",
-        "conteudo_original_integral_markdown": "Locathah (LR) Fonte: Locathah Rising, Extra Life 2019\n\n**Esses peixes resilientes e orgulhosos sofreram guerra, escravidão e maus-tratos nas mãos de outras criaturas aquáticas. Eles moram em comunidades tribais submersas ao longo de litorais e caçam tanto acima quanto abaixo da água.** \n\n- **Aumento no Valor de Atributo.** Seu valor de Força aumenta em 2 e Seu valor de Destreza aumenta em 1. \n\n- **Idade.** Locathah maduro até a idade adulta pela idade de 10 Mas são conhecidos por viverem até 80 anos. \n\n- **Tendência.** A maioria dos locathah são verdadeiros neutros ou têm algum aspecto de neutralidade em seu alinhamento. Eles tendem para o bem, vindo de uma cultura em que a compaixão pelos oprimidos é uma semelhança. \n\n- **Tamanho.** Locathah Stand entre 5 e 1,8 m alto e médio sobre 68,039 kg. Seu tamanho é médio. \n\n- **Deslocamento.** sua base andando Deslocamento é 9 m, e você nada Deslocamento de 9 m. \n\n- **Armadura Natural.** Você tem uma pele dura e escamosa. Quando você não está vestindo uma armadura, seu AC está 12 + seu Destreza modificador. Você pode usar sua armadura natural para determinar seu AC se a armadura que você usa o deixaria com um AC mais baixo. Os benefícios de um escudo se aplicam normalmente enquanto você usa sua armadura natural. \n\n- **Observador e atlético.** Você tem proficiência nas habilidades de atletismo e percepção. \n\n- **Vontade do Leviatã.** Você tem Vantagem sobre testes de resistência contra ficar encantado, assustado, paralisado, envenenado, atordoado ou colocado para dormir. \n\n- **Anfibios limitados.** Você pode respirar ar e água, mas precisa ser submerso pelo menos uma vez a cada 4 horas para evitar sufocar. \n\n- **Idiomas.** Você pode falar, ler e escrever Aquan e Comum.\n",
+        "conteudo_original_integral_markdown": "# Locathah Rising, Extra Life 2019\n\n_Os locathah, um povo-peixe orgulhoso e resistente, suportaram guerras, escravidão e maus-tratos por parte de outros povos aquáticos. Vivem em comunidades tribais submersas ao longo da costa e caçam tanto acima quanto abaixo da superfície._\n\n- **Aumento no Valor de Atributo.** Seu valor de Força aumenta em 2, e o de Destreza aumenta em 1.\n\n- **Idade.** Os locathah atingem a idade adulta aos 10 anos e podem viver até 80 anos.\n\n- **Tendência.** A maioria dos locathah é Neutra ou apresenta algum aspecto de Neutralidade. Costumam inclinar-se ao Bem por pertencerem a uma cultura em que a compaixão pelos oprimidos é comum.\n\n- **Tamanho.** Os locathah medem de 1,5 m a 1,8 m (5 a 6 pés) e pesam, em média, cerca de 68 kg (150 libras). Seu tamanho é Médio.\n\n- **Deslocamento.** Seu deslocamento base de caminhada é de 9 m (30 pés), e você tem deslocamento de natação de 9 m (30 pés).\n\n- **Armadura Natural.** Você tem pele resistente e escamosa. Quando não veste armadura, sua Classe de Armadura é igual a 12 + seu modificador de Destreza. Pode utilizar sua armadura natural para determinar a CA se a armadura vestida concederia um valor menor. O bônus de um escudo se aplica normalmente ao usar a armadura natural.\n\n- **Observador e Atlético.** Você tem proficiência nas perícias Atletismo e Percepção.\n\n- **Vontade do Leviatã.** Você tem vantagem em testes de resistência contra as condições Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, e contra efeitos que o façam adormecer.\n\n- **Anfibiedade Limitada.** Você pode respirar tanto ar quanto água, mas precisa ficar submerso pelo menos uma vez a cada 4 horas para não começar a sufocar.\n\n- **Idiomas.** Você sabe falar, ler e escrever Aquan e Comum.\n",
         "proveniencia": {
           "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
           "indice_array_json_base_zero": 121,
@@ -905,7 +910,12 @@
         },
         "fontes_posteriores_excluidas": [],
         "alertas_texto_fonte": [],
-        "nome_em_ingles": "Locathah"
+        "nome_em_ingles": "Locathah",
+        "revisao_texto_integral": {
+          "data": "2026-12-19",
+          "base_original_ingles": "Locathah",
+          "metodo": "tradução integral, conferindo regras, dados e URLs"
+        }
       },
       {
         "nome_original": "Owlin",
@@ -913,7 +923,7 @@
         "modulo_hub": "Raças",
         "sistema": "Dungeons & Dragons 5E (Conteúdo conforme JSON-FONTE)",
         "livro_incluido": "Strixhaven: um currículo do caos",
-        "conteudo_original_integral_markdown": "Owlin (SCC) Fonte: Strixhaven: Um currículo do caos _Distant Kin de corujas gigantes de Feywild, Owlin vêm em muitas formas e tamanhos, de pequenos e fofos a asas largas e majestosas. Owlin tem braços e pernas como outros humanóides, bem como asas que se estendem das costas e dos ombros. Como as corujas, Owlin é agraciado com penas que não fazem barulho quando se movem ou voam, tornando mais fácil para eles se infiltrarem em você na biblioteca. Seu personagem Owlin pode ser noturno. Ou talvez seu personagem seja simplesmente propenso a subir mais tarde, incorporando o apelido comum de Night Owl. 2, e aumentar um diferente por 1. \n\n- **Idiomas.** Você pode falar, ler e escrever em comum e outro idioma que você e seu DM concordam ser apropriados para o personagem. \n\n- **Tipo de criatura.** Você é um humanóide. \n\n- **Tamanho.** Você é médio ou pequeno. Você escolhe o tamanho ao selecionar esta corrida. \n\n- **Deslocamento.** Sua caminhada Deslocamento é 9 m.\n\n- **Visão no Escuro.** Você pode ver com pouca luz dentro 36 m de si mesmo como se fosse uma luz brilhante e uma escuridão como se fosse uma luz fraca. Você discerne cores naquela escuridão apenas como tons de cinza. \n\n- **Voo.** Graças às suas asas, você tem um vôo Deslocamento Igual à sua caminhada Deslocamento. você não pode usar este vôo Deslocamento Se você estiver vestindo uma armadura média ou pesada. \n\n- **Penas Silenciosas.** Você tem proficiência na habilidade Stealth.\n",
+        "conteudo_original_integral_markdown": "# Strixhaven: um currículo do caos\n\n_Parentes distantes das corujas gigantes da Agrestia das Fadas, os owlin apresentam muitos tamanhos e formatos, desde pequenos e fofos até imponentes, com asas largas. Possuem braços e pernas como outros Humanoides, além de asas que se estendem das costas e dos ombros. Suas penas, como as das corujas, não produzem ruídos ao caminhar ou voar, facilitando aproximar-se de alguém sem ser notado, até mesmo numa biblioteca. Seu personagem pode ter hábitos noturnos ou simplesmente gostar de acordar tarde, como uma verdadeira coruja._\n\n- **Aumento no Valor de Atributo.** Aumente um valor de atributo em 2 e outro, diferente, em 1.\n\n- **Idiomas.** Você sabe falar, ler e escrever Comum e mais um idioma que você e o Mestre considerem adequado ao personagem.\n\n- **Tipo de Criatura.** Você é um Humanoide.\n\n- **Tamanho.** Seu tamanho é Médio ou Pequeno, à sua escolha quando selecionar esta raça.\n\n- **Deslocamento.** Seu deslocamento de caminhada é de 9 m (30 pés).\n\n- **Visão no Escuro.** Você enxerga na penumbra a até 36 m (120 pés) como se fosse luz plena e, na escuridão, como se fosse penumbra. Na escuridão, distingue apenas tons de cinza.\n\n- **Voo.** Graças às suas asas, você tem deslocamento de voo igual ao de caminhada. Não pode usar esse deslocamento enquanto estiver vestindo armadura média ou pesada.\n\n- **Penas Silenciosas.** Você tem proficiência na perícia Furtividade.\n",
         "proveniencia": {
           "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
           "indice_array_json_base_zero": 123,
@@ -930,7 +940,12 @@
         },
         "fontes_posteriores_excluidas": [],
         "alertas_texto_fonte": [],
-        "nome_em_ingles": "Owlin"
+        "nome_em_ingles": "Owlin",
+        "revisao_texto_integral": {
+          "data": "2026-12-19",
+          "base_original_ingles": "Owlin",
+          "metodo": "tradução integral, conferindo regras, dados e URLs"
+        }
       },
       {
         "nome_original": "Sátiro",
@@ -938,7 +953,7 @@
         "modulo_hub": "Raças",
         "sistema": "Dungeons & Dragons 5E (Conteúdo conforme JSON-FONTE)",
         "livro_incluido": "Mordenkainen apresenta: Monstros do Multiverso",
-        "conteudo_original_integral_markdown": "# Mordenkainen apresenta: Monstros do Multiverso _originando-se no Feywild — um reino de pura emoção-sátiros prospera na energia da alegria. Eles se assemelham a elfos, mas têm pernas de cabra, cascos fendidos e chifres de carneiro ou carneiro. A magia do Reino Fey deu a eles uma capacidade inata de atuar, deliciar e resistir à intrusão mágica. Embora geralmente sejam encontrados em Feywild, os sátiros vagam por outros planos de existência, na maioria das vezes para o plano material. Lá eles procuram trazer um pouco do esplendor de seu avião para outros mundos. 2 e aumentar uma pontuação diferente 1, ou aumentar três pontuações diferentes por 1. Você não pode aumentar nenhuma de suas pontuações acima 20. \n\n- **Tipo de criatura.** Você é uma feia. \n\n- **Tamanho.** Você é médio. \n\n- **Deslocamento.** Sua caminhada Deslocamento é 10,5 m. \n\n- **Investida.** Você pode usar sua cabeça e chifres para fazer golpes desarmados. Quando você bate com eles, o Golpear Ofertas 1d6 + seu Força Dano de concussão modificador, em vez do dano de concussão normal para um Ataque Desarmado. \n\n- **Resistência mágica.** Você tem Vantagem sobre testes de resistência contra feitiços. \n\n- **saltos alegres.** Sempre que você dá um salto em distância ou um salto em altura, você pode rolar um d8 E adicione o número rolado para o número de pés que você cobre, mesmo ao fazer um salto em pé. Essa distância extra custa o movimento normalmente. \n\n- **Revelador.** Como uma personificação da folia, você tem proficiência nas habilidades de desempenho e de persuasão e proficiência com um instrumento musical de sua escolha. \n\n- **Idiomas.** Seu personagem fala, lê e escreve comum e outro idioma que você e seu DM concordam ser apropriados para o personagem. O _Player's Handbook_ oferece uma lista de idiomas para escolher. O DM é livre para modificar essa lista de uma campanha.\n",
+        "conteudo_original_integral_markdown": "# Mordenkainen apresenta: Monstros do Multiverso\n\n_Originários da Agrestia das Fadas, um reino de emoções intensas, os sátiros prosperam na alegria e na celebração. Parecem elfos, mas possuem pernas de bode, cascos fendidos e chifres de carneiro ou cabra. A magia do reino feérico lhes concede talento natural para apresentações artísticas, para divertir os outros e para resistir a intrusões mágicas. Embora geralmente vivam na Agrestia das Fadas, alguns viajam para outros planos, especialmente o Material, levando consigo parte do esplendor de seu lar._\n\n- **Aumento no Valor de Atributo.** Ao determinar seus valores de atributo, aumente um deles em 2 e outro, diferente, em 1; ou aumente três valores diferentes em 1 cada. Nenhum valor pode ultrapassar 20.\n\n- **Tipo de Criatura.** Você é um Feérico.\n\n- **Tamanho.** Seu tamanho é Médio.\n\n- **Deslocamento.** Seu deslocamento de caminhada é de 10,5 m (35 pés).\n\n- **Chifres.** Você pode usar a cabeça e os chifres para realizar ataques desarmados. Ao acertar, o ataque causa dano contundente igual a 1d6 + seu modificador de Força, em vez do dano contundente normal de um ataque desarmado.\n\n- **Resistência Mágica.** Você tem vantagem em testes de resistência contra magias.\n\n- **Saltos Alegres.** Sempre que realizar um salto em distância ou em altura, pode rolar um d8 e somar o resultado, em pés, à distância percorrida, mesmo que salte sem tomar impulso. Essa distância adicional consome deslocamento normalmente.\n\n- **Festeiro.** Como personificação da celebração, você tem proficiência nas perícias Atuação e Persuasão e com um instrumento musical à sua escolha.\n\n- **Idiomas.** Você sabe falar, ler e escrever Comum e mais um idioma que você e o Mestre considerem adequado ao personagem. O Manual do Jogador apresenta uma lista de idiomas, que o Mestre pode modificar conforme a campanha.\n",
         "proveniencia": {
           "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
           "indice_array_json_base_zero": 122,
@@ -957,7 +972,12 @@
           "Odisseia mítica de Theros"
         ],
         "alertas_texto_fonte": [],
-        "nome_em_ingles": "Satyr"
+        "nome_em_ingles": "Satyr",
+        "revisao_texto_integral": {
+          "data": "2026-12-19",
+          "base_original_ingles": "Satyr",
+          "metodo": "tradução integral, conferindo regras, dados e URLs"
+        }
       },
       {
         "nome_original": "Elfo do Mar",
@@ -1161,7 +1181,11 @@
       "Githyanki",
       "Githzerai",
       "Golias",
-      "Harengon"
+      "Harengon",
+      "Kenku",
+      "Locathah",
+      "Owlin",
+      "Sátiro"
     ]
   }
 }
