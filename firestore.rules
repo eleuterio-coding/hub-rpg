@@ -65,6 +65,13 @@ service cloud.firestore {
       allow update: if isDM();
       allow delete: if isDM() || (isPlayer() && resource.data.owner == request.auth.uid);
     }
+    // Ajustes de tela de cada pessoa (fonte, layout, menu, cor): só a própria pessoa lê e escreve.
+    match /hub_prefs/{uid} {
+      allow read: if isSelf(uid);
+      allow write: if isSelf(uid) && request.resource.data.keys().hasOnly(['font', 'dens', 'menu', 'accent'])
+        && request.resource.data.font in ['p', 'm', 'g'] && request.resource.data.dens in ['conf', 'cmp']
+        && request.resource.data.menu in ['full', 'mini'] && request.resource.data.accent in ['azul', 'ciano', 'verde', 'roxo', 'ambar'];
+    }
     // Nome de exibição de cada um.
     match /hub_names/{uid} {
       allow read: if isMember();
