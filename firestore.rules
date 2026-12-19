@@ -70,13 +70,16 @@ service cloud.firestore {
       allow read: if isSelf(uid);
       allow write: if isSelf(uid) && request.resource.data.keys().hasOnly(['font', 'dens', 'menu', 'accent'])
         && request.resource.data.font in ['p', 'm', 'g'] && request.resource.data.dens in ['conf', 'cmp']
-        && request.resource.data.menu in ['full', 'mini'] && request.resource.data.accent in ['azul', 'ciano', 'verde', 'roxo', 'ambar'];
+        && request.resource.data.menu in ['full', 'mini'] && request.resource.data.accent is string && request.resource.data.accent.size() <= 12;
     }
-    // Nome de exibição de cada um.
+    // Nome e avatar de cada um. O nome o jogador só escolhe no cadastro; depois, só o mestre muda.
+    // O avatar ("av", "avN" = imagem em hub_img) a própria pessoa ou o mestre trocam.
+    function nameOk() { return request.resource.data.keys().hasOnly(['name', 'av', 'avN'])
+      && request.resource.data.name is string && request.resource.data.name.size() <= 80; }
     match /hub_names/{uid} {
       allow read: if isMember();
-      allow write: if isMember() && isSelf(uid) && request.resource.data.keys().hasOnly(['name'])
-        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow create: if nameOk() && (isDM() || (isMember() && isSelf(uid)));
+      allow update: if nameOk() && (isDM() || (isPlayer() && isSelf(uid) && request.resource.data.name == resource.data.name));
     }
   }
 }
