@@ -31,7 +31,7 @@ function choicesTxt(b){const an=CR.annex();const out=[];const nm=(l,id)=>((an[l]
  void fs;void g;return out}
 CR.choicesTxt=choicesTxt;
 function eqList(b,d){const{ord}=CR.clsMap(b);const c0=ord[0];const out=[];const cc=(b.cc||{})[c0]||{};
- const o=c0&&C[c0].eq[cc.pack];if(o)for(const x of o.items||[])out.push(x);
+ const o=c0&&C[c0].eq[cc.pack];if(o)for(const x of o.items||[])out.push(CR.itemN(x));
  const bg=CR.bg(b.bg);if(bg&&(b.bc||{}).pack==='A'&&bg.eqA)out.push(...bg.eqA.split(/,\s*/).filter(x=>!/^\d[\d,.]*\s*GP$/i.test(x)));
  for(const x of(b.eq||{}).buy||[])out.push(x.n+(x.q>1?' ×'+x.q:''));
  return out}
