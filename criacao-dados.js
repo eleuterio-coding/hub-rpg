@@ -209,7 +209,7 @@ const B={
  /* variantes (mesmo endereço do antecedente principal) */
  'entertainer#toc1':{n:['Gladiador','Gladiadora','Gladiadore'],base:'entertainer'},
  'guild-artisan#toc1':{n:['Mercador da guilda','Mercadora da guilda','Mercadore da guilda'],base:'guild-artisan',band:'Próspera',toolPick:[1,['Ferramentas de navegador']]},
- 'city-watch#toc1':{n:['Investigador','Investigadora','Investigadore'],base:'city-watch',sk:['intu','inve']},
+ 'city-watch#toc1':{n:['Investigador urbano','Investigadora urbana','Investigadore urbane'],base:'city-watch',sk:['intu','inve']},
  'noble#toc1':{n:['Cavaleiro','Cavaleira','Cavaleire'],base:'noble'},
  'sailor#toc1':{n:['Pirata','Pirata','Pirata'],base:'sailor'},
  'criminal#toc1':{n:['Espião','Espiã','Espiãe'],base:'criminal'}
