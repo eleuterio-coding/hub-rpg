@@ -1,5 +1,5 @@
 /* Regras da Biblioteca: lê os arquivos de regras/pt (GitHub Pages) e mostra cada módulo de forma organizada.
-   Os arquivos são estáticos e públicos, então nada disso usa o Firestore. */
+   Em inglês, os módulos que existem no dnd2024.wikidot.com vêm do Firestore (hub_rules, só a mesa lê); veja W24. */
 (function(){
 'use strict';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -186,10 +186,31 @@ const CATS={'Antecedentes':[['antecedentes',49,'antecedente','antecedentes']],'A
  'Bênçãos':[['bencaos',7,'bênção','bênçãos']],'Encantos':[['encantos',74,'encanto','encantos']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skull'],['Regras da Casa','scroll']];
 
+/* ---------- regras de 2024 (dnd2024.wikidot.com), só em inglês ----------
+   O texto completo fica no Firestore (coleção hub_rules), que só a mesa lê (mestre e jogadores aprovados).
+   Cada módulo é um JSON em pedaços: hub_rules/<mod>__0, __1… ({mod, n, of, data}). Enquanto um módulo não
+   existir lá, a Biblioteca continua mostrando o arquivo antigo de regras/en. Em português nada muda. */
+const W24={'classes':['classes',16,'classe ou opção','classes e opções'],'subclasses':['subclasses',87,'subclasse','subclasses'],'racas':['species',42,'espécie','espécies'],
+ 'antecedentes':['backgrounds',77,'antecedente','antecedentes'],'talentos':['feats',222,'talento','talentos'],'magias':['spells',528,'magia','magias'],'itens-magicos':['magic-items',506,'item mágico','itens mágicos'],
+ 'equipamentos-e-aventura':['adventuring-gear',3,'seção','seções'],'armaduras-e-escudos':['armor',2,'seção','seções'],'armas':['weapons',6,'seção','seções'],'maestrias-de-armas':['weapon-masteries',1,'seção','seções'],
+ 'montarias-de-veiculos':['mounts-and-vehicles',15,'seção','seções'],'bugigangas':['trinkets',1,'tabela','tabelas'],'comercio-e-despesas':['currency',1,'seção','seções'],'venenos':['poisons',3,'seção','seções'],'ferramentas':['tools',2,'seção','seções']};
+const w24on=file=>!!(window.I18N&&I18N.en&&W24[file]);
+function w24load(file){const mod=W24[file][0];const db=firebase.firestore();const col=db.collection('hub_rules');
+ return col.doc(mod+'__0').get().then(d=>{if(!d.exists)return null;const a=d.data();const rest=[];for(let i=1;i<(a.of||1);i++)rest.push(col.doc(mod+'__'+i).get());
+  return Promise.all(rest).then(ds=>{const txt=[a.data,...ds.map(x=>x.exists?x.data().data:'')].join('');return JSON.parse(I18N.metric(txt))})})}
+const FL={src:'Source',cls:'Class',grp:'Group',cat:'Category',lvl:'Level',school:'School',rar:'Rarity',type:'Type'};
+A.w24=j=>{const ent=(j.entries||[]).map(e=>Object.assign({},e,{type:e.type&&e.type.replace(/\bitem\b/,'Item'),kind:e.src}));
+ const opts=k=>{const s=new Set();ent.forEach(e=>{const v=e[k];(Array.isArray(v)?v:[v]).forEach(x=>{if(x)s.add(x)})});const a=[...s];return k==='lvl'?a:a.sort()};
+ return{title:j.title,intro:j.intro?md(j.intro):'',secs:(j.secs||[]).map(x=>({t:x.t,html:md(x.md)})),entries:ent,w24:1,
+  list:ent.length?{cols:j.cols||[],filters:(j.filters||[]).map(k=>[k,FL[k]||k,opts(k)]),group:j.group?(x=>x.grp||''):null,paged:!!j.paged}:null,
+  note:'Rules text from dnd2024.wikidot.com (D&D 2024). Only members of this table can read it.'}};
+
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
- I18N.json(file).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){console.error('regras',file,e);ST[file]='err'}}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
+ const done=()=>{if(window.RGrender)window.RGrender()};const fail=e=>{console.error('regras',file,e);ST[file]='err'};
+ const old=()=>I18N.json(file).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){fail(e)}});
+ (w24on(file)?w24load(file).then(j=>{if(!j)return old();DATA[file]=A.w24(j);ST[file]='ok'},e=>{if(e&&e.code==='permission-denied'){ST[file]='deny';return}return old()}):old()).catch(fail).then(done)}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
@@ -217,6 +238,7 @@ function secsHtml(secs){return(secs||[]).filter(s=>s.html).map(s=>`<section clas
 function toc(secs){const t=(secs||[]).filter(s=>s.t&&s.html);return t.length>2?`<div class="rgtoc">${t.map((s,i)=>`<button data-rgjump="${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
 function catView(cat,f){
  const fs=(CATS[cat]||[]).map(x=>x[0]);if(!fs.length)return'';fs.forEach(need);
+ if(fs.some(x=>ST[x]==='deny'))return`<div class="empty">Só quem entrou na mesa pode ler estas regras.</div>`;
  if(fs.some(x=>ST[x]==='err'))return`<div class="empty">Não consegui abrir as regras desta categoria. Recarregue a página para tentar de novo.</div>`;
  if(!ready(fs))return`<div class="rgload"><span class="rgspin"></span>Carregando regras…</div>`;
  const searchable=fs.some(x=>(DATA[x].entries||[]).length);
@@ -230,7 +252,7 @@ function catView(cat,f){
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
  if(DATA[fs[0]].note)html+=`<p class="rgnote">${esc(DATA[fs[0]].note)}</p>`;
  return`<div class="rg">${sovereign(cat)}${html}</div>`}
-function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!(CATS[cat]||[]).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]!=='err'};
+function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!(CATS[cat]||[]).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]==='load'};
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
 function statBlock(x){const c=x.c,o=x.o;const at=c.atributos||{};const AB=[['STR','FOR'],['DEX','DES'],['CON','CON'],['INT','INT'],['WIS','SAB'],['CHA','CAR']];
@@ -254,8 +276,9 @@ function entryView(cat,key){const e=getEntry(cat,key);
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
  return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}
-function count(cat){return(CATS[cat]||[]).reduce((a,x)=>a+x[1],0)}
-function countTxt(cat){const c=CATS[cat];if(!c)return'';return c.map(x=>pl(x[1],x[2],x[3])).join(' · ')}
+const cnt=x=>w24on(x[0])?[x[0],...W24[x[0]].slice(1)]:x;
+function count(cat){return(CATS[cat]||[]).reduce((a,x)=>a+cnt(x)[1],0)}
+function countTxt(cat){const c=CATS[cat];if(!c)return'';return c.map(x=>{x=cnt(x);return pl(x[1],x[2],x[3])}).join(' · ')}
 
 /* interações próprias (não abrem nada: só rolam a página ou filtram) */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],[data-rgletter],[data-rgmore]');if(!b)return;
@@ -264,5 +287,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
+window.RG={W24,w24on,sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
 })();

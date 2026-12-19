@@ -73,6 +73,12 @@ service cloud.firestore {
       allow update: if isDM();
       allow delete: if isDM() || (isPlayer() && resource.data.owner == request.auth.uid);
     }
+    // Texto completo das regras de 2024 (dnd2024.wikidot.com), em pedaços: só a mesa lê, só o mestre grava.
+    match /hub_rules/{id} {
+      allow read: if isMember();
+      allow write: if isDM() && request.resource.data.data is string && request.resource.data.data.size() <= 900000;
+      allow delete: if isDM();
+    }
     // Ajustes de tela de cada pessoa (fonte, layout, menu, cor): só a própria pessoa lê e escreve.
     match /hub_prefs/{uid} {
       allow read: if isSelf(uid);
