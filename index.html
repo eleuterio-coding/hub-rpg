@@ -663,6 +663,10 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="qrcode.js"></script>
 <script src="regras.js"></script>
+<script src="criacao-dados.js"></script>
+<script src="criacao.js"></script>
+<script src="criacao-ui.js"></script>
+<script src="criacao-ficha.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -955,6 +959,7 @@ function renderNow(){
  if(!S.ok){m.innerHTML=`<div class="gate"><div class="brand"><b>HUB DE RPG</b><small>Mesa de campanha em tempo real</small></div>${S.err||'<p class="note" style="text-align:center">Abrindo a mesa…</p>'}${S.me?'<div class="row"><button class="s sm" id="out2">Sair desta conta</button></div>':''}</div>`;return}
  // Layout resetado (pedido do Rafael, 2026-12-16): só o menu lateral fica; cada página será refeita uma por vez.
  if(RESET.includes(S.tab)){$('#banner').hidden=true;m.innerHTML='';return}
+ const ck=crKey();if(ck){const w=$('#crw');if(w&&w.dataset.k===ck&&w.childElementCount)return;m.innerHTML=`<div class="vstack npg"><div id="crw" data-k="${h(ck)}"></div></div>`;crMount(ck);return}
  let html='';
  if(S.live.msg&&S.tab!=='visao')html+=`<div class="msg" style="margin-bottom:12px"><b>Mestre:</b> ${h(S.live.msg)}</div>`;
  const needCamp=[];
@@ -1259,7 +1264,8 @@ function nInicio(){
  <div class="n2">${blk('Resumo da última sessão',rec)}${blk('Recado do mestre',msg)}</div></div>`}
 /* Ante-salas */
 function libCrumb(t){const i=S.did.indexOf('/'),c=S.did.slice(0,i);return`<a href="#visao">Início</a> ${ic('chev')} <a href="#biblioteca">${t[1]}</a> ${ic('chev')} <a href="#biblioteca/${encodeURIComponent(c)}">${h(c)}</a> ${ic('chev')} <b>${h(window.RG?RG.entryName(c,S.did.slice(i+1)):'')}</b>`}
-function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='editar'?nm2[0]:nm2[1];
+function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='criar'?(S.tab==='personagens'?(parts[1]?'Editar personagem':'Criar Personagem'):(parts[1]?'Editar NPC':'Criar NPC')):parts[0]==='editar'?nm2[0]:nm2[1];
+ if(parts[0]==='criar'){const b0=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;if(!parts[1])return b0+`<b>${lab}</b>`;const n0=S.tab==='personagens'?(findChar(parts[1])||{}).name:(items()[parts[1]]||{}).name;return b0+`<a href="#${S.tab}/ver/${h(parts[1])}">${h(n0||'Não encontrado')}</a> ${ic('chev')} <b>${lab}</b>`}
  const base=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;
  if(parts.length<2)return base+`<b>${lab}</b>`;
  const nm3=S.tab==='personagens'?(findChar(parts[1])||{}).name:(items()[parts[1]]||{}).name;
@@ -1278,17 +1284,17 @@ function charRow(c,mode){const sub=[subOf(c),'Nível '+(c.level||1),c.owner===S.
 function nPersonagens(){
  const w=S.canW||asGM();const d=String(S.did||'');
  if(!d)return`<div class="vstack npg">${nHead('Personagens','Crie, edite e consulte os personagens da mesa')}${lobby([
-  ...(w?[['user','Criar Personagem','Criação completa, passo a passo','data-a="nsoon"',1],['bolt','Criar Personagem Rápido','Só o essencial: nome, raça, classe, nível e vínculo','data-a="cquick"']]:[]),
+  ...(w?[['user','Criar Personagem','Criação completa, passo a passo, com as regras dos módulos','href="#personagens/criar"'],['bolt','Criar Personagem Rápido','Só o essencial: nome, raça, classe, nível e vínculo','data-a="cquick"']]:[]),
   ['pencil','Editar Personagens',asGM()?'Todos os personagens da mesa':'Os seus personagens','href="#personagens/editar"'],
   ['eye','Visualizar Personagens',asGM()?'Todos os personagens da mesa':'Os personagens que você pode ver','href="#personagens/ver"']])}</div>`;
  const [mode,key]=d.split('/');
  if(key){const c=findChar(key);if(!c||!charsVisible().some(x=>x.owner===c.owner&&x.id===c.id))return'<div class="empty">Personagem não encontrado ou sem acesso. <a href="#personagens/ver">Voltar</a></div>';
   const meta=[['castle','Campanha',c.campaign&&items()[c.campaign]?`<a href="#campanhas/${h(c.campaign)}">${h(campName(c.campaign))}</a>`:'Nenhuma'],['map','Aventura',c.adventure&&items()[c.adventure]?`<a href="#aventuras/${h(c.adventure)}">${h(advName(c.adventure))}</a>`:'Nenhuma'],['cal','Sessão',c.session&&items()[c.session]?`<a href="#sessoes/${h(c.session)}">${h(advName(c.session))}</a>`:'Nenhuma'],['user','Jogador',h(c.owner===S.gmUid?'Mestre':nm(c.owner))]];
   const kv=a=>a.filter(([,v])=>v!==''&&v!=null).map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('');
-  return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),'Nível '+(c.level||1)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div>${canEditC(c)?`<div class="row"><button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button></div>`:''}</div></div>
-  <section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${kv([['PV',`${c.hp??''} / ${c.hpMax??''}`],['CA',c.ca],...ATTR.map(a=>[a,`${c[a]??10} (${sg(mod(c[a]))})`])])}</div></section>
-  ${c.skills||c.inv?`<section class="ngrp"><h2>Perícias e itens</h2><div class="box nkvs">${kv([['Perícias e proficiências',c.skills],['Itens e equipamento',c.inv]])}</div></section>`:''}
-  ${c.concept||c.notes?`<section class="ngrp"><h2>História</h2><div class="box ntxt">${h([c.concept,c.notes].filter(Boolean).join('\n\n'))}</div></section>`:''}</div>`}
+  return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),'Nível '+(c.level||1)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row">${canEditC(c)?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button>${c.b?'':`<button data-a="nopen" data-h="#personagens/criar/${h(c.owner)}~${h(c.id)}">${ic('user')}Completar no passo a passo</button>`}`:''}${c.b?`<button data-a="crpdf" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('download')}Exportar PDF</button>`:''}</div></div></div>
+  ${c.b?crSheet(c.b,'pc')+(asGM()?clogHtml(c):''):`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${kv([['PV',`${c.hp??''} / ${c.hpMax??''}`],['CA',c.ca],...ATTR.map(a=>[a,`${c[a]??10} (${sg(mod(c[a]))})`])])}</div></section>${asGM()?clogHtml(c):''}`}
+  ${c.b?'':c.skills||c.inv?`<section class="ngrp"><h2>Perícias e itens</h2><div class="box nkvs">${kv([['Perícias e proficiências',c.skills],['Itens e equipamento',c.inv]])}</div></section>`:''}
+  ${!c.b&&(c.concept||c.notes)?`<section class="ngrp"><h2>História</h2><div class="box ntxt">${h([c.concept,c.notes].filter(Boolean).join('\n\n'))}</div></section>`:''}</div>`}
  const list2=mode==='editar'?charsVisible().filter(canEditC):charsVisible();
  return`<div class="vstack npg">${nHead(mode==='editar'?'Editar Personagens':'Visualizar Personagens',mode==='editar'?(asGM()?'Todos os personagens da mesa. Clique para editar.':'Os seus personagens. Clique para editar.'):'Clique num personagem para ver a ficha.')}
  ${list2.length?linkGroups(list2,c=>charRow(c,mode)):`<div class="empty">${mode==='editar'?'Você ainda não tem personagens para editar.':'Nenhum personagem para mostrar.'}</div>`}</div>`}
@@ -1304,15 +1310,79 @@ function npcRow(n,mode){const r=ROLES.find(x=>x[0]===(n.role||'Neutro'));const a
  return`<div class="nrow" role="link" tabindex="0" ${act}>${nCov(n,'th')}<div class="nbody"><h3>${h(n.name||'Sem nome')}</h3><div class="nsub">${h([n.race,n.faction].filter(Boolean).join(' · ')||'—')}</div></div><div class="nright"><span class="ntag" style="color:${r?r[1]:'inherit'}">${h(n.role||'Neutro')}</span>${visTag(n)}${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
 function nNpcs(){
  const d=String(S.did||'');
- if(!d)return`<div class="vstack npg">${nHead('NPCs','Crie, edite e consulte os NPCs. Só você vê esta área.')}${lobby([['mask','Criar NPC','Ficha completa, segredos e visibilidade','data-a="new" data-t="npc"'],['bolt','Criar NPC Rápido','Só nome, papel, facção e vínculo','data-a="nquick"'],['pencil','Editar NPCs','Todos os NPCs da mesa','href="#npcs/editar"'],['eye','Visualizar NPCs','Todos os NPCs da mesa','href="#npcs/ver"']])}</div>`;
+ if(!d)return`<div class="vstack npg">${nHead('NPCs','Crie, edite e consulte os NPCs. Só você vê esta área.')}${lobby([['mask','Criar NPC','Passo a passo, com as mesmas regras dos personagens','href="#npcs/criar"'],['bolt','Criar NPC Rápido','Só nome, papel, facção e vínculo','data-a="nquick"'],['pencil','Editar NPCs','Todos os NPCs da mesa','href="#npcs/editar"'],['eye','Visualizar NPCs','Todos os NPCs da mesa','href="#npcs/ver"']])}</div>`;
  const [mode,key]=d.split('/');const all=allOf('npc');
  if(key){const n={id:key,...(items()[key]||{})};if(n.type!=='npc')return'<div class="empty">NPC não encontrado. <a href="#npcs/ver">Voltar</a></div>';
   const lk=(id,tab)=>id&&items()[id]?`<a href="#${tab}/${h(id)}">${h(items()[id].name)}</a>`:'Nenhuma';const st=n.stats||{};
-  return`<div class="vstack npg"><div class="nfeat ndet">${nCov(n,'big')}<div class="nbody"><div class="nlab">NPC</div><h1>${h(n.name||'Sem nome')}</h1><div><span class="ntag">${h(n.role||'Neutro')}</span></div><div class="nmetas">${[['user','Raça',h(n.race||'—')],['flag','Facção',h(n.faction||'—')],['castle','Campanha',lk(n.campaign,'campanhas')],['map','Aventura',lk(n.adventure,'aventuras')]].map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row"><button class="p" data-a="edit" data-id="${h(n.id)}">${ic('pencil')}Editar</button><button data-a="rev" data-id="${h(n.id)}">${ic('eye')}${n.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos'}</button>${visTag(n)}</div></div></div>
+  return`<div class="vstack npg"><div class="nfeat ndet">${nCov(n,'big')}<div class="nbody"><div class="nlab">NPC</div><h1>${h(n.name||'Sem nome')}</h1><div><span class="ntag">${h(n.role||'Neutro')}</span></div><div class="nmetas">${[['user','Raça',h(n.race||'—')],['flag','Facção',h(n.faction||'—')],['castle','Campanha',lk(n.campaign,'campanhas')],['map','Aventura',lk(n.adventure,'aventuras')]].map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row"><button class="p" data-a="edit" data-id="${h(n.id)}">${ic('pencil')}Editar</button>${n.b?`<button data-a="crpdf" data-id="${h(n.id)}">${ic('download')}Exportar PDF</button>`:`<button data-a="nopen" data-h="#npcs/criar/${h(n.id)}">${ic('user')}Completar no passo a passo</button>`}<button data-a="rev" data-id="${h(n.id)}">${ic('eye')}${n.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos'}</button>${visTag(n)}</div></div></div>
   ${n.summary?`<section class="ngrp"><h2>O que os jogadores sabem</h2><div class="box ntxt">${h(n.summary)}</div></section>`:''}${n.secret?`<section class="ngrp"><h2>Segredos do mestre</h2><div class="box ntxt">${h(n.secret)}</div></section>`:''}
-  ${Object.keys(st).length?`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${[['CA',st.ca],['PV',st.hp],['Iniciativa',st.init],...ATTR.map(a=>[a,st[a]]),['Ataques',st.atk]].filter(([,v])=>v!=null&&v!=='').map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('')}</div></section>`:''}</div>`}
+  ${n.b?crSheet(n.b,'npc'):Object.keys(st).length?`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${[['CA',st.ca],['PV',st.hp],['Iniciativa',st.init],...ATTR.map(a=>[a,st[a]]),['Ataques',st.atk]].filter(([,v])=>v!=null&&v!=='').map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('')}</div></section>`:''}</div>`}
  return`<div class="vstack npg">${nHead(mode==='editar'?'Editar NPCs':'Visualizar NPCs',mode==='editar'?'Clique num NPC para editar.':'Clique num NPC para ver a ficha.')}
  ${all.length?linkGroups(all,n=>npcRow(n,mode)):'<div class="empty">Nenhum NPC ainda.</div>'}</div>`}
+
+/* ===== Criação passo a passo (criacao-dados.js, criacao.js, criacao-ui.js, criacao-ficha.js) ===== */
+window.CRhydrate=hydrate;
+if(window.CR)CR.onSheet=()=>{if(['personagens','npcs'].includes(S.tab)&&String(S.did||'').startsWith('ver/'))render()};
+function crKey(){if(!S.ok||!['personagens','npcs'].includes(S.tab))return null;if(S.tab==='npcs'&&!asGM())return null;const p=String(S.did||'').split('/');if(p[0]!=='criar')return null;return(S.tab==='npcs'?'npc:':'pc:')+(p[1]||'new~'+S.me)}
+function crBlank(kind){return{v:1,kind,levels:[{c:''}],g:'',name:'',base:{FOR:12,DES:12,CON:12,INT:12,SAB:12,CAR:12},cc:{},lc:{},rc:{},bc:{},sp:{},eq:{},det:{},npc:{},link:{}}}
+function crMount(ck){const w=$('#crw');if(!w)return;
+ if(!window.CR||!CR.mount){w.innerHTML='<div class="empty">Não consegui abrir a criação de personagem. Recarregue a página.</div>';return}
+ const npc=ck.startsWith('npc:'),id=ck.slice(ck.indexOf(':')+1),isNew=id.startsWith('new~');
+ const nmList=a=>a.map(x=>({id:x.id,name:x.name||'Sem nome'})).sort((a,b)=>a.name.localeCompare(b.name));
+ let cur=null,b=null;
+ if(!isNew){
+  if(npc){const it=S.gmI[id];if(!it||it.type!=='npc'){w.innerHTML='<div class="empty">NPC não encontrado. <a href="#npcs">Voltar</a></div>';return}cur={id,...it}}
+  else{const c=findChar(id);if(!c||!canEditC(c)){w.innerHTML='<div class="empty">Personagem não encontrado ou sem permissão para editar. <a href="#personagens">Voltar</a></div>';return}cur=c}
+  b=cur.b?JSON.parse(JSON.stringify(cur.b)):crBlank(npc?'npc':'pc');
+  b.name=cur.name||b.name||'';
+  if(npc)b.npc={...(b.npc||{}),role:cur.role||'Neutro',faction:cur.faction||'',campaign:cur.campaign||'',adventure:cur.adventure||'',summary:cur.summary||'',secret:cur.secret||'',reveal:Array.isArray(cur.reveal)?'some':(cur.reveal||'none')};
+  else b.link={campaign:cur.campaign||'',adventure:cur.adventure||'',session:cur.session||'',status:cur.status||'Ativo'}}
+ const back=cur?(npc?'#npcs/ver/'+cur.id:'#personagens/ver/'+cur.owner+'~'+cur.id):'#'+S.tab;
+ CR.mount(w,{key:ck,kind:npc?'npc':'pc',b,upd:cur&&cur.b?(cur.upd||0):0,cur,img:cur&&hasImg(cur)?imgEl(cur):'',
+  camps:nmList(list('campaign')),advs:nmList(allOf('adventure')),sess:nmList(allOf('session')),roles:ROLES.map(r=>r[0]),revealSome:!!(npc&&cur&&Array.isArray(cur.reveal)),
+  cancel:()=>{CR.dropDraft(ck);CR.reset();location.hash=back},
+  save:async r=>{await(npc?crSaveNpc(cur,r):crSavePc(cur,r));CR.dropDraft(ck);CR.reset()}})}
+async function crImg(old,file,del,allow,owner,max){
+ if(file){toast('Enviando imagem…');try{const r=await uploadImg(file,allow,owner,max);if(old.img)delImg(old.img,old.imgN);return r}catch(e){toast(e&&e.message==='grande'?'Imagem grande demais mesmo depois de comprimir.':'Não foi possível enviar a imagem.');throw e}}
+ if(del&&old.img){delImg(old.img,old.imgN);return{img:'',imgN:0}}
+ return{img:old.img||'',imgN:old.imgN||0}}
+async function crSavePc(cur,{b,d,file,imgDel}){
+ const owner=cur?cur.owner:S.me;const lst=((S.chars[owner]||{}).list||[]).slice();const old=cur?(lst.find(x=>x.id===cur.id)||{}):{};
+ const im=await crImg(old,file,imgDel,'all',owner,800);
+ const L=b.link||{},det=b.det||{};const c={...old,id:old.id||uid()};delete c.owner;
+ Object.assign(c,{name:b.name||'Sem nome',race:d.raceN||'',cls:d.clsTxt||'',bgN:d.bgN||'',level:d.lvl||1,ca:d.ac,initB:d.init-mod(d.ab.DES),hpMax:d.hp,
+  hp:old.id?Math.max(0,Math.min(d.hp,(+old.hp||0)+(d.hp-(+old.hpMax||0)))):d.hp,
+  skills:d.skills.filter(s=>s.p||s.e).map(s=>s.n+' '+sg(s.v)).join(', '),inv:[...CR.eqList(b,d),det.inv||''].filter(Boolean).join('\n'),concept:d.bgN||'',notes:det.story||'',
+  campaign:L.campaign||'',adventure:L.adventure||'',session:L.session||'',status:L.status||'Ativo',star:!!old.star,b,upd:Date.now()});
+ for(const a of ATTR)c[a]=d.ab[a];
+ if(im.img){c.img=im.img;c.imgN=im.imgN}else{delete c.img;delete c.imgN}
+ const i=lst.findIndex(x=>x.id===c.id);if(i>=0)lst[i]=c;else lst.push(c);
+ S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});logChange(owner,old.id?old:null,c);
+ toast(old.id?'Ficha salva.':'Personagem criado.');location.hash='#personagens/ver/'+owner+'~'+c.id}
+async function crSaveNpc(cur,{b,d,file,imgDel}){
+ const id=cur?cur.id:uid();const old=cur?{...S.gmI[id]}:{};const N=b.npc||{};
+ const it={...old,type:'npc',name:b.name||'Sem nome',race:d.raceN||'',role:N.role||'Neutro',faction:N.faction||'',campaign:N.campaign||'',adventure:N.adventure||'',summary:N.summary||'',secret:N.secret||'',
+  stats:{ca:d.ac,hp:d.hp,init:d.init,...Object.fromEntries(ATTR.map(a=>[a,d.ab[a]])),atk:d.atk.map(a=>`${a.n} ${sg(a.bonus)} (${a.dmg} ${a.ty})`).join('; ')},b,upd:Date.now()};
+ it.reveal=N.reveal==='some'&&Array.isArray(old.reveal)?old.reveal:N.reveal==='all'?'all':'none';
+ if(!cur){it.order=Date.now();it.created=Date.now()}
+ const im=await crImg(old,file,imgDel,imgAllow(it),S.me,1600);
+ if(im.img){it.img=im.img;it.imgN=im.imgN;if(im.img!==old.img)it.imgAllow=imgAllow(it)}else{delete it.img;delete it.imgN;delete it.imgAllow}
+ S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();toast(cur?'NPC salvo.':'NPC criado.');location.hash='#npcs/ver/'+id}
+function editChar(o,id){const c=findChar(o+'~'+id);if(c&&c.b)location.hash='#personagens/criar/'+o+'~'+id;else charForm(o,id)}
+function crSheet(b,kind){if(!window.CR||!CR.sheetHtml)return'';const need=[...CR.MODS.base,...CR.MODS.gear,'regras-da-casa','magias'];
+ if(CR.failed(need))return'<div class="empty">Não consegui abrir os módulos de regras para montar a ficha. Recarregue a página.</div>';
+ if(!CR.need(need))return'<div class="rgload"><span class="rgspin"></span>Montando a ficha com as regras dos módulos…</div>';
+ try{return CR.sheetHtml({...b,kind},null,{nohead:1})}catch(e){console.error(e);return'<div class="empty">Não consegui montar esta ficha.</div>'}}
+function toJpeg(url){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=Math.min(400,s);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=()=>ok(null);im.src=url})}
+async function crPdf(el){const x=el.dataset.o?findChar(el.dataset.o+'~'+el.dataset.id):items()[el.dataset.id];if(!x||!x.b)return;
+ el.disabled=true;toast('Gerando o PDF…');let url=null;if(hasImg(x))try{url=await toJpeg(await loadImg(x.img,x.imgN))}catch(e){}
+ try{await CR.pdf({...x.b,name:x.name||x.b.name},url)}catch(e){console.error(e);toast('Não foi possível gerar o PDF.')}el.disabled=false}
+/* Registro do que cada jogador mudou na própria ficha (só o mestre lê) */
+function logChange(owner,old,c){if(S.gm||!window.CR)return;const ch=!c?['Excluiu o personagem']:old?CR.diff(old,c):['Criou o personagem'];if(!ch.length)return;
+ S.db.collection('hub_charlog').add({by:S.me,owner,cid:(c||old).id,name:(c||old).name||'Sem nome',at:Date.now(),ch:ch.slice(0,200).map(x=>String(x).slice(0,300))}).catch(()=>{})}
+function clogHtml(c){const l=(S.clog||[]).filter(x=>x.owner===c.owner&&x.cid===c.id);
+ return`<section class="ngrp"><h2>Alterações feitas pelo jogador <span class="cnt2">(${l.length})</span></h2><div class="box clog">${l.length?l.map(x=>`<div class="clog-i"><div class="clog-h"><b>${h(nm(x.by))}</b><small>${h(fmtWhen(x.at))}</small></div><ul>${(x.ch||[]).map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>`).join(''):`<p class="note" style="margin:0">${c.owner===S.gmUid?'Personagem do mestre: não há registro.':'Nenhuma alteração do jogador registrada ainda.'}</p>`}</div></section>`}
+function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
 
 /* ===== v10: locais, facções, NPCs da aventura, cenas, inimigos ===== */
 function foeOpts(cur){const np=allOf('npc').sort((a,b)=>String(a.name).localeCompare(b.name)),mo=allOf('lib').filter(x=>x.cat==='Monstros').sort((a,b)=>String(a.name).localeCompare(b.name));
@@ -1558,7 +1628,7 @@ async function saveChar(del){
  if(del){lst=cur.filter(x=>x.id!==cid);if(oldC.img)delImg(oldC.img,oldC.imgN)}
  else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','campaign','adventure','session','race','cls','status'])c[k]=fm.elements[k].value;c.star=fm.elements.star.checked;c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
   lst=cid?cur.map(x=>x.id===cid?c:x):[...cur,c]}
- const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);close();render()}
+ const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);if(!del){const nc=lst.find(x=>x.id===(cid||lst[lst.length-1].id));logChange(owner,cid?oldC:null,nc)}else if(cid)logChange(owner,oldC,null);close();render()}
 function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});render()}
 
 /* ---------- combate ---------- */
@@ -1783,7 +1853,8 @@ document.addEventListener('click',ev=>{
  if(a==='new'){const t=el.dataset.t,x={};if(el.dataset.ses)x.ses=el.dataset.ses;if(el.dataset.adv)x.adv=el.dataset.adv;if(el.dataset.camp!=null)x.camp=el.dataset.camp;else if(['aventuras','sessoes'].includes(S.tab)&&fl().camp)x.camp=fl().camp==='_none'?'':fl().camp;
   if(t==='encounter'&&!x.ses&&!allOf('session').length){toast('Todo encontro pertence a uma sessão. Crie a sessão primeiro.');itemForm(null,'session',x);return}itemForm(null,t,x)}
  else if(a==='goenc'){S.openEnc=el.dataset.id;close();if(S.tab!=='encontros')location.hash='encontros';else renderNow();setTimeout(()=>document.getElementById('enc-'+el.dataset.id)?.scrollIntoView({block:'start'}),120)}
- else if(a==='edit')itemForm(el.dataset.id);
+ else if(a==='edit'){const it0=S.gmI[el.dataset.id];if(it0&&it0.type==='npc'&&it0.b)location.hash='#npcs/criar/'+el.dataset.id;else itemForm(el.dataset.id)}
+ else if(a==='crpdf')crPdf(el);
  else if(a==='nopen'){location.hash=el.dataset.h}
  else if(a==='pref')setPref(el.dataset.k,el.dataset.v);
  else if(a==='prefreset'){PREF={...PREF0};setPref('font','m');toast('Configurações de volta ao padrão.')}
@@ -1811,7 +1882,7 @@ document.addEventListener('click',ev=>{
  else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.fight&&kill.includes(S.live.fight.enc)){S.live={...S.live,fight:null};put('hub_live/state',S.live)}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();if(S.did&&kill.includes(S.did))location.hash='#'+S.tab;render()}
  else if(a==='rev'){const id=el.dataset.id,it={...S.gmI[id]};it.reveal=it.reveal==='all'?'none':'all';S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(it.reveal==='all'?'Liberado para todos os jogadores.':'Ocultado dos jogadores.')}
  else if(a==='newc')charForm(S.me);
- else if(a==='editc')charForm(el.dataset.o,el.dataset.id);
+ else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
  else if(a==='delc'){if(!S.cform.del){S.cform.del=true;el.textContent='Confirmar exclusão';return}saveChar(true)}
  else if(a==='hp')setCharHp(el.dataset.o,el.dataset.id,(hp,max)=>Math.min(max,hp+(+el.dataset.v)));
@@ -1844,7 +1915,7 @@ document.addEventListener('click',ev=>{
  else if(a==='libimp')open(`<h2>Importar conteúdo</h2><p style="margin:0">Envie um arquivo JSON com uma lista de itens, cada um com <b>name</b>, <b>cat</b> (categoria), <b>mod</b> (módulo) e <b>summary</b> (texto). O arquivo exportado por "Exportar biblioteca" serve de modelo.</p><input type="file" accept="application/json,.json" id="libimpIn"><div class="row"><button data-a="close">Fechar</button></div>`);
  else if(a==='libmods'){const l=libItems(),m={};for(const x of l){const k=x.mod||'Sem módulo';m[k]=(m[k]||0)+1}open(`<h2>Módulos</h2>${Object.keys(m).length?Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="li"><div><b>${h(k)}</b><small>${v} ${v===1?'item':'itens'}</small></div>${asGM()&&k!=='Sem módulo'?`<input value="${h(k)}" data-mod="${h(k)}" style="width:200px" aria-label="Novo nome do módulo"><button class="sm" data-a="modren" data-v="${h(k)}">Renomear</button>`:''}<button class="sm" data-a="modgo" data-v="${h(k==='Sem módulo'?'':k)}">Ver itens</button></div>`).join(''):'<p class="note">Nenhum item ainda.</p>'}<p class="note">O módulo é o campo "Módulo ou livro" de cada item. Use-o para separar conteúdo de livros diferentes.</p><div class="row"><button data-a="close">Fechar</button></div>`)}
  else if(a==='libtags'){const l=libItems();open(`<h2>Categorias</h2>${libCats(l).map(([k,i])=>{const n=l.filter(x=>x.cat===k).length;return`<div class="li" role="button" tabindex="0" data-a="libcat" data-v="${h(k)}" style="cursor:pointer"><div class="im mono">${ic(i,'width="20" height="20"')}</div><div><b>${h(k)}</b><small>${n} ${n===1?'item':'itens'}</small></div></div>`}).join('')}<div class="row"><button data-a="close">Fechar</button></div>`)}
- else if(a==='kbc'){ev.stopPropagation();const o=el.dataset.o,id=el.dataset.id,c=fc(o,id);if(!c)return;menu(el,[['Abrir ficha',()=>charSheet(o,id)],['Editar ficha',()=>charForm(o,id)],[c.star?'Tirar do destaque':'Colocar em destaque',()=>{const d=S.chars[o];const lst=d.list.map(x=>x.id===id?{...x,star:!x.star}:x);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});renderNow()}]])}
+ else if(a==='kbc'){ev.stopPropagation();const o=el.dataset.o,id=el.dataset.id,c=fc(o,id);if(!c)return;menu(el,[['Abrir ficha',()=>charSheet(o,id)],['Editar ficha',()=>editChar(o,id)],[c.star?'Tirar do destaque':'Colocar em destaque',()=>{const d=S.chars[o];const lst=d.list.map(x=>x.id===id?{...x,star:!x.star}:x);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});renderNow()}]])}
  else if(a==='kbn'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it)return;menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],[it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos',()=>{const n={...S.gmI[id]};n.reveal=n.reveal==='all'?'none':'all';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow()}]])}
  else if(a==='allc'){S.fl.personagens={view:'grid',pg:1,q:'',camp:'',adv:'',st:'',sort:''};renderNow()}
  else if(a==='starc'){fl().star=!fl().star;renderNow()}
@@ -1874,9 +1945,9 @@ document.addEventListener('click',ev=>{
  else if(a==='pname'){const id=el.dataset.id,v=($('#pnmIn')?.value||'').trim().slice(0,60);if(!v)return;S.hubNames[id]=v;S.names[id]=v;const a=S.avs[id];put('hub_names/'+id,a?{name:v,av:a.img,avN:a.imgN}:{name:v});toast('Nome salvo.');renderNow()}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.fp)close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.at,[role=button]')){ev.preventDefault();ev.target.click()}if(ev.key==='Enter'&&ev.target.id==='dx'){ev.preventDefault();$('[data-a=roll]').click()}});
-document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset.q){const f=fl();f.q=el.value;f.pg=1;const pos=el.selectionStart;renderNow();const n=$('main [data-q]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+document.addEventListener('input',ev=>{const el=ev.target;if(el.closest&&el.closest('#crw'))return;if(el.dataset.q){const f=fl();f.q=el.value;f.pg=1;const pos=el.selectionStart;renderNow();const n=$('main [data-q]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
  if(el.id==='gq')$('#gres').innerHTML=searchRes(el.value)});
-document.addEventListener('change',ev=>{const el=ev.target;
+document.addEventListener('change',ev=>{const el=ev.target;if(el.closest&&el.closest('#crw'))return;
  if(el.name==='etype'&&el.closest('#itf')){for(const x of $('#itf').querySelectorAll('[data-ty]'))x.hidden=!x.dataset.ty.split('|').includes(el.value);return}
  if(el.dataset.st){const id=el.dataset.st,n={...S.gmI[id],status:el.value,upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();el.blur();renderNow();toast('Status: '+el.value);return}
  if(el.dataset.scene){const id=el.dataset.scene,n={...S.gmI[id]};n.scenes=(n.scenes||[]).map((x,i)=>i===+el.dataset.i?{...x,d:el.checked}:x);S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();render();return}
@@ -1985,6 +2056,7 @@ async function start(user){
   sub(db.collection('hub_access'),s=>{S.access={};for(const d of s.docs)S.access[d.id]=d.data().role||'player'});
   sub(db.collection('hub_members'),s=>S.members=toMap(s));
   sub(db.doc('hub_config/signup'),s=>S.signup=!s.exists||s.data().open!==false);
+  sub(db.collection('hub_charlog').orderBy('at','desc').limit(500),s=>S.clog=s.docs.map(d=>({id:d.id,...d.data()})));
  }else sub(db.doc('hub_whispers/'+S.me),s=>S.wh=s.exists?{...(s.data().items||{})}:{});
  render();
 }
