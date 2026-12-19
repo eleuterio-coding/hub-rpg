@@ -1,0 +1,32 @@
+import puppeteer from 'puppeteer-core';import fs from 'fs';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const errs=[];let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'OK   ':'FALHA ')+m)};
+async function page(ctx,name){const p=await ctx.newPage();await p.setViewport({width:1440,height:900});p.on('pageerror',e=>errs.push(name+': '+e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});await p.goto(U);await w(2000);return p}
+async function signup(p,n,e){await p.click('[data-au=signup]');await p.type('input[name=name]',n);await p.type('input[name=email]',e);await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(2500)}
+const A=await b.createBrowserContext(),B=await b.createBrowserContext(),C=await b.createBrowserContext();
+const p=await page(A,'GM');await signup(p,'Rafael','mestre@teste.com');await p.click('#claim');await w(2500);
+console.log('seed',await p.evaluate(fs.readFileSync('exemplos.js','utf8')));
+const pa=await page(B,'Ana');await signup(pa,'Ana','ana@teste.com');await pa.click('#join');await w(1200);const ana=await pa.evaluate(()=>firebase.auth().currentUser.uid);
+const pb=await page(C,'Bruno');await signup(pb,'Bruno','bruno@teste.com');await pb.click('#join');await w(1200);const bru=await pb.evaluate(()=>firebase.auth().currentUser.uid);
+const ids=await p.evaluate(async(ana,bru)=>{const db=firebase.firestore();const g=await db.collection('hub_gm').get();const o={};g.docs.forEach(d=>o[d.data().name]=d.id);
+ await db.doc('hub_access/'+ana).set({role:'player'});await db.doc('hub_access/'+bru).set({role:'player'});
+ await db.doc('hub_chars/'+ana).set({list:[{id:'zaya',name:'Zaya',campaign:o['A Teia de Anansi'],status:'Ativo',level:3,hp:24,hpMax:24,ca:15}]});
+ const t=(await db.doc('hub_gm/'+o['A Teia de Anansi']).get()).data();await db.doc('hub_gm/'+o['A Teia de Anansi']).set({...t,reveal:'all'});
+ const s=(await db.doc('hub_gm/'+o['Sessão 3: A chegada']).get()).data();await db.doc('hub_gm/'+o['Sessão 3: A chegada']).set({...s,reveal:[ana]});return o},ana,bru);
+await p.reload();await w(3000);
+const txt=async()=>p.evaluate(()=>document.querySelector('#main').innerText.replace(/\s+/g,' '));
+await p.goto(U+'#jogadores');await w(1200);let t=await txt();
+ok(/Jogadores \(2\)/i.test(t),'lista com 2 jogadores');ok(/Ana Personagem: Zaya Campanha: A Teia de Anansi Vê 2 itens/.test(t),'Ana com personagem, campanha e itens: '+t.slice(0,300));ok(/Bruno Personagens: nenhum ainda Campanhas: nenhuma Vê 1 item/.test(t),'Bruno sem personagens');
+await p.screenshot({path:'usu-lista.png',fullPage:true});
+await p.evaluate(()=>[...document.querySelectorAll('.urow')].find(r=>r.innerText.includes('Ana')).click());await w(1000);
+ok(await p.evaluate(()=>location.hash)==='#jogadores/'+ana,'abre a página do jogador');t=await txt();
+ok(/O que Ana vê/i.test(t)&&/Campanhas \(1\)[\s\S]*A Teia de Anansi[\s\S]*Liberado para todos/i.test(t)&&/Sessões \(1\)[\s\S]*Sessão 3[\s\S]*Liberado só para Ana/i.test(t),'o que Ana vê, com o tipo de liberação');
+ok(t.includes('Zaya'),'personagens na página');const cr=await p.$eval('#crumb',e=>e.innerText.replace(/\s+/g,' '));ok(cr.includes('Usuários')&&cr.includes('Ana'),'breadcrumb: '+cr);
+await p.screenshot({path:'usu-jogador.png',fullPage:true});
+await p.click('[data-a=unseen]');await w(1200);t=await txt();ok(!/Sessão 3/.test(t),'ocultar deste jogador');
+const rv=await p.evaluate(async id=>(await firebase.firestore().doc('hub_gm/'+id).get()).data().reveal,ids['Sessão 3: A chegada']);ok(rv==='none','liberação individual desfeita no banco');
+await p.click('.uhead [data-a=kick]');await w(300);ok((await p.$eval('.uhead [data-a=kick]',e=>e.textContent))==='Confirmar remoção','pede confirmação');await p.click('.uhead [data-a=kick]');await w(1500);
+ok(await p.evaluate(()=>location.hash)==='#jogadores','volta para a lista');t=await txt();ok(/Jogadores \(1\)/i.test(t)&&!t.includes('Ana'),'Ana removida da lista');
+const acc=await p.evaluate(async id=>(await firebase.firestore().doc('hub_access/'+id).get()).exists,ana);ok(!acc,'acesso cortado');
+await pb.reload();await w(3000);await pb.goto(U+'#jogadores');await w(1000);ok(!(await pb.evaluate(()=>location.hash==='#jogadores'&&document.querySelector('#main').innerText.includes('Usuários'))),'jogador não acessa Usuários');
+console.log('ERROS',errs.join('|')||'nenhum');console.log('FALHAS',fails);await b.close();

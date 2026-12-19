@@ -581,6 +581,10 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .tbr .chip>div{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.tbr .chip b{font-size:14px;color:#fff;font-weight:600}.tbr .chip small{display:block;font-size:11.5px;color:var(--mute)}.tbr .chip>svg{width:14px;height:14px;margin-left:2px;color:var(--mute)}
 .pfh{display:flex;align-items:center;gap:14px}.pfh .tok{width:52px;height:52px;border-radius:50%;font-size:22px;border:0}.pfh b{display:block;font:700 22px/1.2 var(--serif);color:#fff}.pfh small{color:var(--mute)}
 @media(max-width:900px){.tbr .role{margin-right:0}.tbr{gap:8px}.tbr .sbtn span,.tbr .ulab,.tbr .chip>div,.tbr .chip>svg{display:none}.tbr .sbtn{padding:0 10px}.tbr .chip{padding:0 4px}}
+.uav{display:grid;place-items:center;padding-left:14px}.uav .tok{width:52px;height:52px;border-radius:50%;font-size:22px;border:0;display:grid;place-items:center}.uav .tok.big{width:120px;height:120px;font-size:52px}
+.urow{grid-template-columns:80px 1fr auto}.urow .nsub b{color:var(--ink2);font-weight:600}
+.uhead{grid-template-columns:200px 1fr}.uhead .uav{padding:20px}.usec{font:700 24px/1.2 var(--serif);color:#fff;margin-top:14px;padding-top:18px;border-top:var(--bd);width:100%}
+@media(max-width:700px){.urow{grid-template-columns:72px 1fr}.uhead{grid-template-columns:1fr}.uhead .uav{justify-items:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -848,7 +852,7 @@ function detail(id){const it={id,...items()[id]};if(!it.type)return;
  <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
 function layImg(slot){const v=slot.split('.').reduce((o,k)=>o&&o[k],lay());return hasImg(v)?v:null}
 
-const RESET=['jogadores','config'];
+const RESET=['config'];
 function render(){
  const a=document.activeElement;
  if(a&&$('#main').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
@@ -863,7 +867,7 @@ function renderNow(){
  const lg=layImg('logo');$('#logoimg').innerHTML=lg?imgEl(lg):'';$('#logoimg').hidden=!lg;
  const sa=layImg('side');$('#sideart').innerHTML=sa?imgEl(sa):'';
  $('#nav').innerHTML=tabs.map(([k,n,i])=>(k==='jogadores'?'<div class="nlab">Administração</div>':(k==='ajuda'?'<div class="nlab">Suporte</div>':''))+`<a href="#${k}" class="${S.tab===k?'on'+(k==='personagens'?' gold':''):''}">${ic(i)}${n}</a>`).join('');
- const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?S.did:((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
+ const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?S.did:S.tab==='jogadores'?(S.access[S.did]?nm(S.did):'Não encontrado'):((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
  $('#role').textContent=!S.ok||S.gm?'':'Jogador';$('#role').hidden=!S.ok||S.gm;
  $('#usel').hidden=!S.gm||!S.ok;$('#usel select').value=S.preview?'j':'m';for(const b of document.querySelectorAll('#usel [data-pv]')){const on=b.dataset.pv===(S.preview?'j':'m');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
  const me=$('#me');me.hidden=!(S.me&&S.ok);if(S.me&&S.ok)me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><b>${h(nm(S.me))}</b><small>${S.gm?'Mestre':'Jogador'}</small></div>${ic('chev')}`;
@@ -879,7 +883,7 @@ function renderNow(){
  const needCamp=[];
  if(!camps.length&&needCamp.includes(S.tab)){
   m.innerHTML=html+`<div class="vstack">${pageHead(t[1],'Gerencie suas campanhas, aventuras, sessões, personagens e o conteúdo do seu universo em um só lugar.',t[2])}`+(asGM()?`<div class="hero"><div class="tx"><div class="eb">Primeiro passo</div><h2>Crie sua primeira campanha</h2><p>Campanhas guardam aventuras, sessões, NPCs e encontros. Tudo nasce oculto: você decide o que cada jogador vê.</p><div class="row"><button class="g" data-a="new" data-t="campaign">+ Criar campanha</button></div></div></div>`:`<div class="empty">O mestre ainda não liberou nenhuma campanha para você.</div>`)+'</div>';hydrate(m);return}
- if(S.did&&!['biblioteca','personagens','npcs','combates'].includes(S.tab))html+=nDetail();else html+=({visao:nInicio,personagens:nPersonagens,npcs:nNpcs,campanhas:nCampanhas,aventuras:nAventuras,sessoes:nSessoes,combates:nGuerra,encontros:nEncontros,biblioteca:nBiblioteca,jogadores:vJogadores,config:vConfig}[S.tab]||vVisao)();
+ if(S.did&&!['biblioteca','personagens','npcs','combates','jogadores'].includes(S.tab))html+=nDetail();else html+=({visao:nInicio,personagens:nPersonagens,npcs:nNpcs,campanhas:nCampanhas,aventuras:nAventuras,sessoes:nSessoes,combates:nGuerra,encontros:nEncontros,biblioteca:nBiblioteca,jogadores:nUsuarios,config:vConfig}[S.tab]||vVisao)();
  m.innerHTML=html;{const c=m.querySelector('.rcol>.cta,.prow>.cta'),ph=m.querySelector('.ph');if(c&&ph)ph.appendChild(c);for(const r of m.querySelectorAll('.rcol'))if(!r.children.length)r.remove()}hydrate(m);hydrate($('aside'));hydrate($('#banner'));
 }
 const campSel=()=>selI('camp','Campanha',list('campaign').map(c=>[c.id,c.name||'Sem nome']),S.camp,260);
@@ -1591,6 +1595,36 @@ function cbAct(a,el){
   cbSave(id,f);toast(`${x.n}: ${a==='cbatk'?'ataque':'dano'} → ${r.t} (${r.d})${a==='cbatk'&&r.nat===20?' · crítico!':a==='cbatk'&&r.nat===1?' · falha crítica':''}`);return}
 }
 
+
+/* ===== Usuários (2026-12-19) ===== */
+const TYN={campaign:['Campanhas','castle'],adventure:['Aventuras','map'],session:['Sessões','cal'],encounter:['Encontros','swords'],place:['Locais importantes','pin'],faction:['Facções','flag'],npc:['NPCs','mask'],lib:['Biblioteca','lib'],lore:['Biblioteca','lib']};
+const ptok=(id,big)=>`<div class="tok${big?' big':''}" style="background:${col(id)}">${h((nm(id)||'?')[0].toUpperCase())}</div>`;
+function pCamps(id){const cs=allChars().filter(c=>c.owner===id);return[...new Set(cs.map(c=>c.campaign).filter(c=>c&&S.gmI[c]))].map(c=>campName(c))}
+function seenBy(id){return Object.entries(S.gmI).filter(([,i])=>TYN[i.type]&&(i.reveal==='all'||(Array.isArray(i.reveal)&&i.reveal.includes(id)))).map(([k,i])=>({id:k,...i}))}
+function nUsuarios(){
+ const ps=players().sort((a,b)=>String(nm(a)).localeCompare(nm(b)));
+ if(S.did)return nJogador(S.did);
+ const row=id=>{const cs=allChars().filter(c=>c.owner===id),cp=pCamps(id);
+  return`<div class="nrow urow" role="link" tabindex="0" data-a="nopen" data-h="#jogadores/${h(id)}"><div class="uav">${ptok(id)}</div><div class="nbody"><h3>${h(nm(id))}</h3>
+  <div class="nsub"><b>${plural(cs.length,'Personagem','Personagens').replace(/^\d+ /,'')}:</b> ${cs.length?h(cs.map(c=>c.name||'Sem nome').join(', ')):'nenhum ainda'}</div>
+  <div class="nsub"><b>${cp.length===1?'Campanha':'Campanhas'}:</b> ${cp.length?h(cp.join(', ')):'nenhuma'}</div></div>
+  <div class="nright"><span class="nenc">${ic('eye')}Vê ${plural(seenBy(id).length,'item','itens')}</span><button class="sm d" data-a="kick" data-id="${h(id)}">Remover da mesa</button></div></div>`};
+ return`<div class="vstack npg">${nHead('Usuários','Os jogadores da mesa, seus personagens e o que cada um vê')}
+ <section class="ngrp"><h2>Jogadores (${ps.length})</h2>${ps.length?`<div class="nlist">${ps.map(row).join('')}</div>`:'<div class="empty">Nenhum jogador na mesa ainda.</div>'}</section>
+ <p class="nsub">Remover da mesa corta o acesso na hora e desfaz o que foi liberado só para a pessoa. As fichas dela continuam guardadas.</p></div>`}
+function nJogador(id){
+ if(!S.access[id])return`<div class="vstack npg"><div class="empty">Jogador não encontrado. <a href="#jogadores">Voltar</a></div></div>`;
+ const cs=allChars().filter(c=>c.owner===id),cp=pCamps(id),seen=seenBy(id);
+ const groups=[...new Set(Object.values(TYN).map(x=>x[0]))].map(g=>{const l=seen.filter(i=>TYN[i.type][0]===g).sort((a,b)=>String(a.name).localeCompare(b.name));if(!l.length)return'';
+  return`<section class="ngrp"><h2>${g} (${l.length})</h2><div class="nlist">${l.map(i=>{const all=i.reveal==='all';const tab=TAB_OF[i.type];const go=tab?`role="link" tabindex="0" data-a="nopen" data-h="#${tab}/${h(i.id)}"`:'';
+   return`<div class="nrow"${go?' '+go:''}>${nCov(i,'th')}<div class="nbody"><h3>${h(i.name||'Sem nome')}</h3><div class="nsub">${h(TYPES[i.type]?.n||'')}${i.campaign&&i.type!=='campaign'&&S.gmI[i.campaign]?' · '+h(campName(i.campaign)):''}</div></div><div class="nright"><span class="ntag ${all?'on':'next'}">${all?'Liberado para todos':'Liberado só para '+h(nm(id))}</span>${all?`<button class="sm" data-a="rev" data-id="${h(i.id)}">Ocultar de todos</button>`:`<button class="sm" data-a="unseen" data-id="${h(i.id)}" data-p="${h(id)}">Ocultar deste jogador</button>`}</div></div>`}).join('')}</div></section>`}).join('');
+ return`<div class="vstack npg"><div class="nfeat ndet uhead"><div class="uav">${ptok(id,1)}</div><div class="nbody"><div class="nlab">Jogador</div><h1>${h(nm(id))}</h1>
+ <div class="nmetas"><div>${ic('users')}<small>Personagens</small><span>${cs.length}</span></div><div>${ic('castle')}<small>${cp.length===1?'Campanha':'Campanhas'}</small><span>${cp.length?h(cp.join(', ')):'Nenhuma'}</span></div><div>${ic('eye')}<small>Vê</small><span>${plural(seen.length,'item','itens')}</span></div></div>
+ <div class="row"><button class="d" data-a="kick" data-id="${h(id)}" data-back="1">Remover da mesa</button></div></div></div>
+ <section class="ngrp"><h2>Personagens (${cs.length})</h2>${cs.length?`<div class="nlist">${cs.map(c=>charRow(c,'ver')).join('')}</div>`:'<div class="empty">Este jogador ainda não tem personagens.</div>'}</section>
+ <div class="nsech"><h2 class="usec">O que ${h(nm(id))} vê</h2></div>
+ ${groups||'<div class="empty">Nada liberado para este jogador ainda. Ele só vê os próprios personagens.</div>'}</div>`}
+
 /* ---------- eventos ---------- */
 document.addEventListener('click',ev=>{
  const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
@@ -1640,7 +1674,8 @@ document.addEventListener('click',ev=>{
  else if(a==='sgcol'){const f=fl();f.col=f.col||{};f.col[el.dataset.v]=!f.col[el.dataset.v];renderNow()}
  else if(a==='kbs'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it||!asGM()){detail(id);return}menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],['+ Encontro nesta sessão',()=>itemForm(null,'encounter',{ses:id})],[it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos',()=>{const n={...S.gmI[id]};n.reveal=n.reveal==='all'?'none':'all';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow()}]])}
  else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
- else if(a==='kick'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar';return}const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();render()}
+ else if(a==='unseen'){const id=el.dataset.id,p=el.dataset.p,n={...S.gmI[id]};n.reveal=(Array.isArray(n.reveal)?n.reveal:[]).filter(x=>x!==p);if(!n.reveal.length)n.reveal='none';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow();toast('Ocultado deste jogador.')}
+ else if(a==='kick'){ev.stopPropagation();if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent=S.access[el.dataset.id]?'Confirmar remoção':'Confirmar';return}const back=el.dataset.back;const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();toast('Jogador removido da mesa.');if(back||S.tab==='jogadores'&&S.did)location.hash='#jogadores';else renderNow()}
  else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};put('hub_live/state',S.live);toast('Mensagem enviada.');render()}
  else if(a==='msgclr'){S.live={...S.live,msg:''};put('hub_live/state',S.live);render()}
  else if(a==='openenc'){S.openEnc=S.openEnc===el.dataset.id?null:el.dataset.id;render()}
@@ -1724,7 +1759,7 @@ document.addEventListener('click',ev=>{if(ev.target.id==='out2')$('#out').click(
 $('#out').addEventListener('click',async()=>{try{await firebase.auth().signOut()}catch(e){}location.reload()});
 $('#prev').addEventListener('click',()=>{S.preview=!S.preview;if(S.preview&&S.tab==='jogadores')S.tab='visao';render()});
 function myChar(){const c=allChars().find(c=>c.owner===S.me&&c.campaign===S.camp);return c?c.name:''}
-function route(){let t=decodeURIComponent(location.hash.slice(1));if(t==='mundo')t='biblioteca';if(t==='guerra')t='combates';S.fp=null;const i=t.indexOf('/');S.did=i>0?t.slice(i+1):null;if(i>0)t=t.slice(0,i);S.tab=TABS.some(x=>x[0]===t)?t:'visao';if(!['campanhas','aventuras','sessoes','encontros','combates','biblioteca','personagens','npcs'].includes(S.tab))S.did=null;scrollTo(0,0);if(document.activeElement)document.activeElement.blur();renderNow()}
+function route(){let t=decodeURIComponent(location.hash.slice(1));if(t==='mundo')t='biblioteca';if(t==='guerra')t='combates';S.fp=null;const i=t.indexOf('/');S.did=i>0?t.slice(i+1):null;if(i>0)t=t.slice(0,i);S.tab=TABS.some(x=>x[0]===t)?t:'visao';if(!['campanhas','aventuras','sessoes','encontros','combates','biblioteca','personagens','npcs','jogadores'].includes(S.tab))S.did=null;scrollTo(0,0);if(document.activeElement)document.activeElement.blur();renderNow()}
 addEventListener('hashchange',route);route();
 
 /* ---------- conexão (Firebase) ---------- */
