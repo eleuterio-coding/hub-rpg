@@ -4,7 +4,7 @@
   "modulo_hub": "Raças",
   "criterio_recorte": "Para cada raça solicitada, conservar literalmente o texto markedown do início de seu registro até imediatamente antes do cabeçalho de primeiro nível que inicia o segundo livro. Quando Só Há um Livro, Registro Integral. Os Prefácios antes do Primeiro Cabeçalho São Mantidos. A ordem dos livros é uma ordem Exibida no Próprio Registro (Não Uma Cronologia Editorial).",
   "escopo_completude": "100% do Texto da Primeira Fonte Disponível no JSON Original para cada raça. isto não atesta que o json reproduza integralmente os livros físicos.",
-  "idioma": "Português brasileiro — revisão editorial parcial",
+  "idioma": "Português brasileiro — revisão editorial integral das 35 raças",
   "quantidade_racas": 35,
   "racas": {
     "padrao": [
@@ -1179,7 +1179,7 @@
   ],
   "revisao_editorial_ptbr": {
     "data": "2026-12-19",
-    "status": "revisado integralmente",
+    "status": "concluída — revisão integral do conteúdo catalogado",
     "nomes_padronizados": 35,
     "apresentacoes_de_racas_basicas_reescritas": 9,
     "rotulos_de_caracteristicas_normalizados": 113,
@@ -1222,6 +1222,26 @@
       "Tortle",
       "Tritão",
       "Verdan"
-    ]
+    ],
+    "contagem_por_grupo": {
+      "padrao": 9,
+      "exotic": 26
+    },
+    "metodo": "Reescrita integral das 35 raças a partir dos registros em inglês da mesma edição; preservadas narrativas, características, variantes, tabelas e links. Regras de 2014 e suplementos mantidas sem substituição por versões de 2024.",
+    "fontes_referencia": [
+      {
+        "nome": "Registros originais preservados",
+        "caminho": "regras/en/Races.json"
+      },
+      {
+        "nome": "Grimory, glossário e terminologia independentes",
+        "url": "https://grimory.com.br/compendio"
+      },
+      {
+        "nome": "SRD 2014 em português — 5e SRD API",
+        "url": "https://github.com/5e-bits/5e-srd-api/tree/main/packages/5e-database/src/2014/pt-BR"
+      }
+    ],
+    "limitacoes": "Os textos foram revisados e conferidos com as páginas originais capturadas; essa checagem não é tradução oficial nem uma verificação independente contra os livros impressos. Registros de proveniência com hashes e bytes correspondem à extração anterior à revisão."
   }
 }
