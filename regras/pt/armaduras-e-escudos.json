@@ -311,11 +311,11 @@
     },
     {
       "ordem": 5,
-      "titulo_original": "Tempo de Don/Doff",
+      "titulo_original": "Tempo de Vestir/Retirar",
       "nivel_cabecalho_markdown": 1,
       "inicio_no_texto": 1422,
       "fim_no_texto": 1638,
-      "texto_original_integral": "#Don/Doff time | Categoria | Dom | Doff | | --- | --- | --- | | Armadura leve | 1 minuto | 1 minuto | | Armadura média | 5 minutos | 1 minuto | | Armadura pesada | 10 minutos | 5 minutos | | Escudo | 1 Ação | 1 Ação |\n\n",
+      "texto_original_integral": "#Tempo para vestir e retirar | Categoria | Vestir | Retirar | | --- | --- | --- | | Armadura leve | 1 minuto | 1 minuto | | Armadura média | 5 minutos | 1 minuto | | Armadura pesada | 10 minutos | 5 minutos | | Escudo | 1 Ação | 1 Ação |\n\n",
       "tabela": {
         "cabecalhos_originais": [
           "Categoria",
