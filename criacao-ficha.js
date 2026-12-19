@@ -48,7 +48,7 @@ CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const
  const ch=choicesTxt(b);
  const traits=`<section class="ngrp"><h2>Características e talentos</h2><div class="box"><div class="cw-feats">${rc?`<details><summary><span class="ntag">Raça</span> <b>${esc(d.raceN)}</b> <small>traços raciais</small></summary><div class="rgmd">${md(rc.md)}</div><a href="${rc.lib}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a></details>`:''}${bgM?`<details><summary><span class="ntag">Antecedente</span> <b>${esc(d.bgN)}</b> <small>característica do antecedente</small></summary><div class="rgmd">${md(bgM.md)}</div><a href="${bgM.lib}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a></details>`:''}${feats}</div>
   ${ch.length?`<div class="cs-ch">${ch.map(([tl,k,v])=>`<div><small>Nível ${tl} · ${esc(k)}</small><span>${esc(v)}</span></div>`).join('')}</div>`:''}${CR.featList(b,d)}</div></section>`;
- const prof=dl([['Armaduras',esc(armTxt(P.arm))],['Armas',esc(wpnTxt([...P.wpn]))],['Ferramentas',esc(P.tools.join('; ')||'Nenhuma')],['Idiomas',esc(P.langs.join(', ')||'—')]]);
+ const prof=dl([['Armaduras',esc(armTxt(P.arm))],['Armas',esc(wpnTxt([...P.wpn]))],['Ferramentas',esc(P.tools.join('; ')||'Nenhuma')],['Idiomas',esc(P.langs.map(CR.langN).join(', ')||'—')]]);
  const eq=eqList(b,d);const inv=`${eq.length?`<ul class="cw-ul">${eq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${det.inv?`<p class="cs-pre">${esc(det.inv)}</p>`:''}<p><b>Ouro:</b> ${esc(CR.fmtPO(d.gold.total))}</p>`;
  const looks=dl([['Idade',esc(det.age)],['Altura',esc(det.height)],['Peso',esc(det.weight)],['Olhos',esc(det.eyes)],['Cabelo',esc(det.hair)],['Pele',esc(det.skin)],['Fé',esc(det.faith)]]);
  const pers=[['Aparência',det.looks],['Traços de personalidade',det.pers],['Ideais',det.ideal],['Vínculos',det.bond],['Defeitos',det.flaw],['História',det.story]].filter(x=>x[1]);
@@ -66,7 +66,7 @@ CR.pdf=async function(b,imgData){await loadPdfLib();const need=[...CR.MODS.base,
  const d=CR.derive(b);const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297,M=10;const det=b.det||{};
  const ink=[24,28,36],mute=[105,112,124],line=[170,178,190],acc=[37,120,210];
  const T=(t,x,y,o)=>{o=o||{};doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(...(o.c||ink));doc.text(Array.isArray(t)?t.map(v=>I18N.t(String(v))):I18N.t(String(t??'')),x,y,{align:o.a||'left',maxWidth:o.w})};
- const boxR=(x,y,w,h,label)=>{doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.6,1.6);if(label)T(label.toUpperCase(),x+w/2,y+h-1.8,{s:5.8,c:mute,a:'center',b:1})};
+ const boxR=(x,y,w,h,label)=>{doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.6,1.6);if(label)T(I18N.t(label).toUpperCase(),x+w/2,y+h-1.8,{s:5.8,c:mute,a:'center',b:1})};
  const wrap=(t,w,s)=>{doc.setFontSize(s||8.5);return doc.splitTextToSize(I18N.t(String(t||'')),w)};
  let page=1;const foot=()=>{T(`${b.name||'Personagem'} · Hub de RPG`,M,H-5,{s:6.5,c:mute});T(String(page),W-M,H-5,{s:6.5,c:mute,a:'right'})};
  /* cabeçalho */
@@ -88,7 +88,7 @@ CR.pdf=async function(b,imgData){await loadPdfLib();const need=[...CR.MODS.base,
  const mx=sx+sw+3,mw=56;const st3=[['CA',d.ac],['Iniciativa',sg(d.init)],['Deslocamento',String(d.sp).replace('.',',')+' m']];st3.forEach(([k,v],i)=>{const w=(mw-4)/3;boxR(mx+i*(w+2),y,w,17,k);T(v,mx+i*(w+2)+w/2,y+9,{s:13,b:1,a:'center'})});
  boxR(mx,y+19,mw,20,'Pontos de vida máximos');T(d.hp,mx+mw/2,y+30,{s:16,b:1,a:'center'});
  boxR(mx,y+41,(mw-2)/2,15,'Dados de vida');T(d.hd,mx+(mw-2)/4,y+49,{s:9.5,b:1,a:'center',w:(mw-2)/2-2});boxR(mx+(mw-2)/2+2,y+41,(mw-2)/2,15,'Proficiência');T(sg(d.pb),mx+(mw-2)*3/4+2,y+50,{s:13,b:1,a:'center'});
- boxR(mx,y+58,mw,40,'Proficiências e idiomas');const pl=[['Armaduras',armTxt(d.P.arm)],['Armas',wpnTxt([...d.P.wpn])],['Ferramentas',d.P.tools.join('; ')||'Nenhuma'],['Idiomas',d.P.langs.join(', ')]];let py=y+62;
+ boxR(mx,y+58,mw,40,'Proficiências e idiomas');const pl=[['Armaduras',armTxt(d.P.arm)],['Armas',wpnTxt([...d.P.wpn])],['Ferramentas',d.P.tools.join('; ')||'Nenhuma'],['Idiomas',d.P.langs.map(CR.langN).join(', ')]];let py=y+62;
  for(const[k,v]of pl){const l=wrap(`${k}: ${v}`,mw-4,7.2);T(l,mx+2,py,{s:7.2});py+=l.length*2.9+.8;if(py>y+93)break}
  boxR(mx,y+100,mw,62,'Equipamento');const eq=[...eqList(b,d),det.inv].filter(Boolean);let ey=y+104;for(const x of eq){const l=wrap('• '+x,mw-4,7.2);if(ey+l.length*2.9>y+152){T('…',mx+2,ey,{s:7.2});break}T(l,mx+2,ey,{s:7.2});ey+=l.length*2.9+.6}
  T('Ouro: '+CR.fmtPO(d.gold.total),mx+2,y+157,{s:8,b:1});

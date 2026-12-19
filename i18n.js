@@ -57,25 +57,28 @@ function tr(s){
  if(r==null)for(const[re,f]of P){if(re.test(t)){r=t.replace(re,f);break}}
  // partes separadas por " · " ou " / " e rótulos "Rótulo: valor"
  if(r==null&&/ [·\/•|] /.test(t)){const ps=t.split(/( [·\/•|] )/);let any=false;const o=ps.map((x,i)=>{if(i%2)return x;const y=tr(x);if(y!=null){any=true;return y}return x});if(any)r=o.join('')}
- if(r==null){const m=t.match(/^([^:]{1,40}):\s+([\s\S]+)$/);if(m){const l=map.get(m[1])||map.get(m[1]+':');if(l!=null){const v=tr(m[2]);r=l.replace(/:$/,'')+': '+(v==null?m[2]:v.trim())}}}
+ if(r==null){const m=t.match(/^([^:]{1,40}):\s+([\s\S]+)$/);if(m){const l=map.get(m[1])||map.get(m[1]+':')||tr(m[1]);if(l!=null){const v=tr(m[2]);r=l.replace(/:$/,'')+': '+(v==null?m[2]:v.trim())}}}
+ // listas: "Intuição, Religião", "Força ou Destreza" (só quando todas as partes têm tradução)
+ if(r==null&&/, | ou | e /.test(t)){const ps=t.split(/(, | ou | e )/);const o=[];let all=true;for(let i=0;i<ps.length;i++){if(i%2){o.push({', ':', ',' ou ':' or ',' e ':' and '}[ps[i]]);continue}const y=map.get(ps[i])!=null?map.get(ps[i]):tr(ps[i]);if(y==null){all=false;break}o.push(y)}if(all)r=o.join('')}
  if(r==null||r===t)return null;
  const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0];return a+r+b}
 I.t=s=>{if(!I.en||s==null)return s;const r=tr(String(s));return r==null?s:r};
 I.tr=tr;
 if(!I.en)return;
-const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','CODE','PRE','NOSCRIPT']);
+const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','NOSCRIPT']);
 const ATTR=['placeholder','title','aria-label','alt','data-tip'];
-function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
+function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
 function textNode(n){if(!n.parentElement||skip(n.parentElement))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
-function attrs(el){for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v){const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
+function attrs(el){if(!el.getAttribute)return;for(const a of ATTR){const v=el.getAttribute(a);if(v){const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
  if(el.tagName==='INPUT'&&/^(button|submit)$/i.test(el.type)&&el.value){const r=tr(el.value);if(r!=null)el.value=r}}
+const rej=n=>SKIP.has(n.tagName)||n.isContentEditable||'noi18n' in n.dataset;
 function walk(root){
  if(root.nodeType===3){textNode(root);return}
- if(root.nodeType!==1||SKIP.has(root.tagName))return;
+ if(root.nodeType!==1)return;
  if(skip(root))return;
  attrs(root);
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&(SKIP.has(n.tagName)||n.isContentEditable||'noi18n' in n.dataset)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
- let n;while((n=w.nextNode())){if(n.nodeType===3){const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}else attrs(n)}}
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&rej(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.parentElement.tagName==='TEXTAREA')continue;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}else attrs(n)}}
 I.walk=walk;
 const mo=new MutationObserver(ms=>{for(const m of ms){
  if(m.type==='childList')m.addedNodes.forEach(walk);

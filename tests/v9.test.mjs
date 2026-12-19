@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer-core';import fs from 'fs';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const U='http://127.0.0.1:8765/index.html';const w=ms=>new Promise(r=>setTimeout(r,ms));const ok=(c,m)=>console.log((c?'OK   ':'FALHA ')+m);const errs=[];
-const p=await b.newPage();await p.setViewport({width:1440,height:900});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
+const p=await b.newPage();await p.evaluateOnNewDocument(()=>localStorage.setItem('rpg.lang','pt'));await p.setViewport({width:1440,height:900});p.on('pageerror',e=>errs.push(e.message));await p.evaluateOnNewDocument(()=>{addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
 await p.goto(U);await w(2000);await p.click('[data-au=signup]');await p.type('input[name=name]','Rafael');await p.type('input[name=email]','mestre@teste.com');await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(2500);await p.click('#claim');await w(2500);
 await p.evaluate(fs.readFileSync('exemplos.js','utf8'));await w(2000);await p.goto(U+'#campanhas');await p.reload();await w(3000);
 const ov=async()=>p.$eval('#ov',e=>getComputedStyle(e).display);
