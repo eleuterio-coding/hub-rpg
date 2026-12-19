@@ -250,7 +250,7 @@ function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]|
 
 const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+' PO'};
 CR.fmtPO=fmtPO;
-const eqItems=o=>(o.items||[]).map(s=>s.replace(/[’]/g,"'"));
+const eqItems=o=>(o.items||[]).map(s=>CR.itemN(s.replace(/[’]/g,"'")));
 PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const bg=CR.bg(b.bg);const H=CR.house();let h='<h2>Equipamento</h2>';
  if(c0){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqA||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));

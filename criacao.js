@@ -29,6 +29,10 @@ CR.featureN=n=>EN()?n:(FPT[n]||n);
 CR.wN=w=>w?(EN()?w.en:w.pt):'';
 CR.dtyN=t=>EN()?t:(DTY[t]||t);
 CR.mastN=m=>EN()?m:(MASTERY[m]||m);
+const PROP={'Two-Handed':'Duas Mãos','unless mounted':'exceto montado',Light:'Leve',Finesse:'Acuidade',Thrown:'Arremesso',Versatile:'Versátil',Heavy:'Pesada',Reach:'Alcance',Ammunition:'Munição',Loading:'Recarga',Arrow:'Flecha',Bolt:'Virote',Bullet:'Bala',Needle:'Agulha'};
+CR.propN=t=>EN()?t:String(t||'').replace(/Two-Handed|unless mounted|Light|Finesse|Thrown|Versatile|Heavy|Reach|Ammunition|Loading|Arrow|Bolt|Bullet|Needle/g,k=>PROP[k]);
+/* itens dos pacotes: armas e armaduras conhecidas aparecem em português */
+CR.itemN=t=>{if(EN())return t;const m=String(t).match(/^(?:(\d+) )?(.+)$/);const q=m[1],n=m[2];const x=[...WEAP,...ARM].find(y=>y.en===n||(q&&y.en+'s'===n)||(q&&y.en.replace(/f$/,'ves')===n));return x?x.pt+(q?' ×'+q:''):t};
 
 /* ---------- carregamento dos módulos de 2024 (Firestore hub_rules) ---------- */
 const MODS={base:['species','classes','subclasses','backgrounds','feats'],spells:['spells'],gear:['adventuring-gear'],house:['regras-da-casa']};
@@ -299,7 +303,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  /* ataques */
  const ms=CR.masteries(b);
  const atk=(eq.weapons||[]).map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
-  return{n:w.n,id:w.id,bonus:am+(prof?pb:0),prof,dmg:`${w.dmg}${am?sg(am):''}`,ty:CR.dtyN(w.ty),props:w.props,mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
+  return{n:w.n,id:w.id,bonus:am+(prof?pb:0),prof,dmg:`${w.dmg}${am?sg(am):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
  /* magia */
  const cs=casts(b);const spc=cs.map(k=>{const a=k.cast.ab;return{c:k.c,n:CR.nm(C[k.c],g),ab:a,dc:8+pb+M[a],atk:pb+M[a]}});
  const raceSp=[];const rsp=[...((r&&r.spells)||[]),...((s&&s.spells)||[])];const rab=(r&&r.spAb)||(b.rc||{}).spAb||'';
