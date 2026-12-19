@@ -1,0 +1,426 @@
+{
+  "tipo_lote": "armaduras_e_escudos_armor_and_shields",
+  "modulo_hub": "2. Armaduras",
+  "sistema": "Dungeons & Dragons 5e (conteúdo do arquivo de origem)",
+  "idioma_original": "en",
+  "politica_extracao": "Cópia literal de toda a página Armor do crawler; dados tabelados estruturados como camada adicional, sem resumir nem modificar o conteúdo original.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 313,
+    "titulo_na_pagina": "Armor",
+    "titulo_no_indice": "Armor and Shields",
+    "livro_de_origem": "Não indicado expressamente na página capturada; não inferido.",
+    "hash_md5_texto_original": "e8a14eb4a9b7ef02a5a209be196d2f33",
+    "bytes_utf8_texto_original": 2336,
+    "caracteres_texto_original": 2322,
+    "markdown_original": {
+      "hash": "e8a14eb4a9b7ef02a5a209be196d2f33",
+      "bytes": 2336,
+      "content": "Armor\n\n## Light Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Padded | 11 + Dex modifier | \\-  | Disadvantage | 8 lb. | 5 gp |\n| Leather | 11 + Dex modifier | \\-  | \\-  | 10 lb. | 10 gp |\n| Studded Leather | 12 + Dex Modifier | \\-  | \\-  | 13 lb. | 45 gp |\n\n## Medium Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Hide | 12 + Dex modifier (max 2) | \\-  | \\-  | 12 lb. | 10 gp |\n| Chain Shirt | 13 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 50 gp |\n| Scale Mail | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 50 gp |\n| Spiked Armor | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 75 gp |\n| Breastplate | 14 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 400 gp |\n| Halfplate | 15 + Dex modifier (max 2) | \\-  | Disadvantage | 40 lb. | 750 gp |\n\n## Heavy Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Ring Mail | 14  | \\-  | Disadvantage | 40 lb. | 30 gp |\n| Chain Mail | 16  | Str 13 | Disadvantage | 55 lb. | 75 gp |\n| Splint | 17  | Str 15 | Disadvantage | 60 lb. | 200 gp |\n| Plate | 18  | Str 15 | Disadvantage | 65 lb. | 1,500 gp |\n\n## Shield\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Shield | +2  | \\-  | \\-  | 6 lb. | 10 gp |\n\n# Don/Doff Time\n\n| Category | Don | Doff |\n| --- | --- | --- |\n| Light Armor | 1 minute | 1 minute |\n| Medium Armor | 5 minutes | 1 minute |\n| Heavy Armor | 10 minutes | 5 minutes |\n| Shield | 1 action | 1 action |\n\n# Proficiency\n\n-   **Armor Proficiency:** Anyone can put on a suit of armor or strap a Shield to an arm. Only those proficient in the armor’s use know how to wear it effectively, however. Your class gives you proficiency with certain types of armor. If you wear armor that you lack proficiency with, you have disadvantage on any ability check, saving throw, or Attack roll that involves Strength or Dexterity, and you can’t cast Spells.\n\n-   **Strength Requirement:** If the Armor table shows “Str 13” or “Str 15” in the Strength column for an armor type, the armor reduces the wearer’s speed by 10 feet unless the wearer has a Strength score equal to or higher than the listed score."
+    }
+  },
+  "introducao_antes_do_primeiro_cabecalho": "Armor\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "Light Armor",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 7,
+      "fim_no_texto": 324,
+      "texto_original_integral": "## Light Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Padded | 11 + Dex modifier | \\-  | Disadvantage | 8 lb. | 5 gp |\n| Leather | 11 + Dex modifier | \\-  | \\-  | 10 lb. | 10 gp |\n| Studded Leather | 12 + Dex Modifier | \\-  | \\-  | 13 lb. | 45 gp |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Name",
+          "Armor Class (AC)",
+          "Strength",
+          "Stealth",
+          "Weight",
+          "Cost"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 3
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_secao_01_linha_01",
+          "ordem": 1,
+          "nome_original": "Padded",
+          "campos_originais": {
+            "Name": "Padded",
+            "Armor Class (AC)": "11 + Dex modifier",
+            "Strength": "\\-",
+            "Stealth": "Disadvantage",
+            "Weight": "8 lb.",
+            "Cost": "5 gp"
+          },
+          "linha_markdown_original": "| Padded | 11 + Dex modifier | \\-  | Disadvantage | 8 lb. | 5 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_01_linha_02",
+          "ordem": 2,
+          "nome_original": "Leather",
+          "campos_originais": {
+            "Name": "Leather",
+            "Armor Class (AC)": "11 + Dex modifier",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "10 lb.",
+            "Cost": "10 gp"
+          },
+          "linha_markdown_original": "| Leather | 11 + Dex modifier | \\-  | \\-  | 10 lb. | 10 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_01_linha_03",
+          "ordem": 3,
+          "nome_original": "Studded Leather",
+          "campos_originais": {
+            "Name": "Studded Leather",
+            "Armor Class (AC)": "12 + Dex Modifier",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "13 lb.",
+            "Cost": "45 gp"
+          },
+          "linha_markdown_original": "| Studded Leather | 12 + Dex Modifier | \\-  | \\-  | 13 lb. | 45 gp |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Medium Armor",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 324,
+      "fim_no_texto": 903,
+      "texto_original_integral": "## Medium Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Hide | 12 + Dex modifier (max 2) | \\-  | \\-  | 12 lb. | 10 gp |\n| Chain Shirt | 13 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 50 gp |\n| Scale Mail | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 50 gp |\n| Spiked Armor | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 75 gp |\n| Breastplate | 14 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 400 gp |\n| Halfplate | 15 + Dex modifier (max 2) | \\-  | Disadvantage | 40 lb. | 750 gp |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Name",
+          "Armor Class (AC)",
+          "Strength",
+          "Stealth",
+          "Weight",
+          "Cost"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 6
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_secao_02_linha_01",
+          "ordem": 1,
+          "nome_original": "Hide",
+          "campos_originais": {
+            "Name": "Hide",
+            "Armor Class (AC)": "12 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "12 lb.",
+            "Cost": "10 gp"
+          },
+          "linha_markdown_original": "| Hide | 12 + Dex modifier (max 2) | \\-  | \\-  | 12 lb. | 10 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_02_linha_02",
+          "ordem": 2,
+          "nome_original": "Chain Shirt",
+          "campos_originais": {
+            "Name": "Chain Shirt",
+            "Armor Class (AC)": "13 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "20 lb.",
+            "Cost": "50 gp"
+          },
+          "linha_markdown_original": "| Chain Shirt | 13 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 50 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_02_linha_03",
+          "ordem": 3,
+          "nome_original": "Scale Mail",
+          "campos_originais": {
+            "Name": "Scale Mail",
+            "Armor Class (AC)": "14 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "Disadvantage",
+            "Weight": "45 lb.",
+            "Cost": "50 gp"
+          },
+          "linha_markdown_original": "| Scale Mail | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 50 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_02_linha_04",
+          "ordem": 4,
+          "nome_original": "Spiked Armor",
+          "campos_originais": {
+            "Name": "Spiked Armor",
+            "Armor Class (AC)": "14 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "Disadvantage",
+            "Weight": "45 lb.",
+            "Cost": "75 gp"
+          },
+          "linha_markdown_original": "| Spiked Armor | 14 + Dex modifier (max 2) | \\-  | Disadvantage | 45 lb. | 75 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_02_linha_05",
+          "ordem": 5,
+          "nome_original": "Breastplate",
+          "campos_originais": {
+            "Name": "Breastplate",
+            "Armor Class (AC)": "14 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "20 lb.",
+            "Cost": "400 gp"
+          },
+          "linha_markdown_original": "| Breastplate | 14 + Dex modifier (max 2) | \\-  | \\-  | 20 lb. | 400 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_02_linha_06",
+          "ordem": 6,
+          "nome_original": "Halfplate",
+          "campos_originais": {
+            "Name": "Halfplate",
+            "Armor Class (AC)": "15 + Dex modifier (max 2)",
+            "Strength": "\\-",
+            "Stealth": "Disadvantage",
+            "Weight": "40 lb.",
+            "Cost": "750 gp"
+          },
+          "linha_markdown_original": "| Halfplate | 15 + Dex modifier (max 2) | \\-  | Disadvantage | 40 lb. | 750 gp |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "Heavy Armor",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 903,
+      "fim_no_texto": 1262,
+      "texto_original_integral": "## Heavy Armor\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Ring Mail | 14  | \\-  | Disadvantage | 40 lb. | 30 gp |\n| Chain Mail | 16  | Str 13 | Disadvantage | 55 lb. | 75 gp |\n| Splint | 17  | Str 15 | Disadvantage | 60 lb. | 200 gp |\n| Plate | 18  | Str 15 | Disadvantage | 65 lb. | 1,500 gp |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Name",
+          "Armor Class (AC)",
+          "Strength",
+          "Stealth",
+          "Weight",
+          "Cost"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 4
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_secao_03_linha_01",
+          "ordem": 1,
+          "nome_original": "Ring Mail",
+          "campos_originais": {
+            "Name": "Ring Mail",
+            "Armor Class (AC)": "14",
+            "Strength": "\\-",
+            "Stealth": "Disadvantage",
+            "Weight": "40 lb.",
+            "Cost": "30 gp"
+          },
+          "linha_markdown_original": "| Ring Mail | 14  | \\-  | Disadvantage | 40 lb. | 30 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_03_linha_02",
+          "ordem": 2,
+          "nome_original": "Chain Mail",
+          "campos_originais": {
+            "Name": "Chain Mail",
+            "Armor Class (AC)": "16",
+            "Strength": "Str 13",
+            "Stealth": "Disadvantage",
+            "Weight": "55 lb.",
+            "Cost": "75 gp"
+          },
+          "linha_markdown_original": "| Chain Mail | 16  | Str 13 | Disadvantage | 55 lb. | 75 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_03_linha_03",
+          "ordem": 3,
+          "nome_original": "Splint",
+          "campos_originais": {
+            "Name": "Splint",
+            "Armor Class (AC)": "17",
+            "Strength": "Str 15",
+            "Stealth": "Disadvantage",
+            "Weight": "60 lb.",
+            "Cost": "200 gp"
+          },
+          "linha_markdown_original": "| Splint | 17  | Str 15 | Disadvantage | 60 lb. | 200 gp |"
+        },
+        {
+          "id_linha": "fonte_313_secao_03_linha_04",
+          "ordem": 4,
+          "nome_original": "Plate",
+          "campos_originais": {
+            "Name": "Plate",
+            "Armor Class (AC)": "18",
+            "Strength": "Str 15",
+            "Stealth": "Disadvantage",
+            "Weight": "65 lb.",
+            "Cost": "1,500 gp"
+          },
+          "linha_markdown_original": "| Plate | 18  | Str 15 | Disadvantage | 65 lb. | 1,500 gp |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 4,
+      "titulo_original": "Shield",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 1262,
+      "fim_no_texto": 1422,
+      "texto_original_integral": "## Shield\n\n| Name | Armor Class (AC) | Strength | Stealth | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n| Shield | +2  | \\-  | \\-  | 6 lb. | 10 gp |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Name",
+          "Armor Class (AC)",
+          "Strength",
+          "Stealth",
+          "Weight",
+          "Cost"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 1
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_secao_04_linha_01",
+          "ordem": 1,
+          "nome_original": "Shield",
+          "campos_originais": {
+            "Name": "Shield",
+            "Armor Class (AC)": "+2",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "6 lb.",
+            "Cost": "10 gp"
+          },
+          "linha_markdown_original": "| Shield | +2  | \\-  | \\-  | 6 lb. | 10 gp |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 5,
+      "titulo_original": "Don/Doff Time",
+      "nivel_cabecalho_markdown": 1,
+      "inicio_no_texto": 1422,
+      "fim_no_texto": 1638,
+      "texto_original_integral": "# Don/Doff Time\n\n| Category | Don | Doff |\n| --- | --- | --- |\n| Light Armor | 1 minute | 1 minute |\n| Medium Armor | 5 minutes | 1 minute |\n| Heavy Armor | 10 minutes | 5 minutes |\n| Shield | 1 action | 1 action |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Category",
+          "Don",
+          "Doff"
+        ],
+        "separador_original": "| --- | --- | --- |",
+        "quantidade_linhas": 4
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_secao_05_linha_01",
+          "ordem": 1,
+          "nome_original": "Light Armor",
+          "campos_originais": {
+            "Category": "Light Armor",
+            "Don": "1 minute",
+            "Doff": "1 minute"
+          },
+          "linha_markdown_original": "| Light Armor | 1 minute | 1 minute |"
+        },
+        {
+          "id_linha": "fonte_313_secao_05_linha_02",
+          "ordem": 2,
+          "nome_original": "Medium Armor",
+          "campos_originais": {
+            "Category": "Medium Armor",
+            "Don": "5 minutes",
+            "Doff": "1 minute"
+          },
+          "linha_markdown_original": "| Medium Armor | 5 minutes | 1 minute |"
+        },
+        {
+          "id_linha": "fonte_313_secao_05_linha_03",
+          "ordem": 3,
+          "nome_original": "Heavy Armor",
+          "campos_originais": {
+            "Category": "Heavy Armor",
+            "Don": "10 minutes",
+            "Doff": "5 minutes"
+          },
+          "linha_markdown_original": "| Heavy Armor | 10 minutes | 5 minutes |"
+        },
+        {
+          "id_linha": "fonte_313_secao_05_linha_04",
+          "ordem": 4,
+          "nome_original": "Shield",
+          "campos_originais": {
+            "Category": "Shield",
+            "Don": "1 action",
+            "Doff": "1 action"
+          },
+          "linha_markdown_original": "| Shield | 1 action | 1 action |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 6,
+      "titulo_original": "Proficiency",
+      "nivel_cabecalho_markdown": 1,
+      "inicio_no_texto": 1638,
+      "fim_no_texto": 2322,
+      "texto_original_integral": "# Proficiency\n\n-   **Armor Proficiency:** Anyone can put on a suit of armor or strap a Shield to an arm. Only those proficient in the armor’s use know how to wear it effectively, however. Your class gives you proficiency with certain types of armor. If you wear armor that you lack proficiency with, you have disadvantage on any ability check, saving throw, or Attack roll that involves Strength or Dexterity, and you can’t cast Spells.\n\n-   **Strength Requirement:** If the Armor table shows “Str 13” or “Str 15” in the Strength column for an armor type, the armor reduces the wearer’s speed by 10 feet unless the wearer has a Strength score equal to or higher than the listed score.",
+      "tabela": null,
+      "entradas_da_tabela": [],
+      "regras_textuais": [
+        {
+          "regra_original": "Armor Proficiency",
+          "texto_original_integral": "Anyone can put on a suit of armor or strap a Shield to an arm. Only those proficient in the armor’s use know how to wear it effectively, however. Your class gives you proficiency with certain types of armor. If you wear armor that you lack proficiency with, you have disadvantage on any ability check, saving throw, or Attack roll that involves Strength or Dexterity, and you can’t cast Spells.",
+          "linha_markdown_original": "-   **Armor Proficiency:** Anyone can put on a suit of armor or strap a Shield to an arm. Only those proficient in the armor’s use know how to wear it effectively, however. Your class gives you proficiency with certain types of armor. If you wear armor that you lack proficiency with, you have disadvantage on any ability check, saving throw, or Attack roll that involves Strength or Dexterity, and you can’t cast Spells."
+        },
+        {
+          "regra_original": "Strength Requirement",
+          "texto_original_integral": "If the Armor table shows “Str 13” or “Str 15” in the Strength column for an armor type, the armor reduces the wearer’s speed by 10 feet unless the wearer has a Strength score equal to or higher than the listed score.",
+          "linha_markdown_original": "-   **Strength Requirement:** If the Armor table shows “Str 13” or “Str 15” in the Strength column for an armor type, the armor reduces the wearer’s speed by 10 feet unless the wearer has a Strength score equal to or higher than the listed score."
+        }
+      ]
+    }
+  ],
+  "totais": {
+    "paginas_origem": 1,
+    "secoes": 6,
+    "tabelas": 5,
+    "armaduras": 13,
+    "escudos": 1,
+    "entradas_equipamentos": 14,
+    "linhas_tempo_vestir_remover": 4,
+    "regras_em_proficiency": 2,
+    "distribuicao": {
+      "Light Armor": 3,
+      "Medium Armor": 6,
+      "Heavy Armor": 4,
+      "Shield": 1,
+      "Don/Doff Time": 4,
+      "Proficiency": 0
+    }
+  },
+  "observacoes_de_escopo_e_fidelidade": [
+    "O texto integral está preservado em fonte.markdown_original.content e, adicionalmente, reconstruível pela introdução e seções.",
+    "O registro não fornece descrições individuais detalhadas além das tabelas para cada armadura e escudo; nenhuma descrição foi inventada.",
+    "Spiked Armor está presente na tabela Medium Armor da fonte; foi preservado, sem assumir livro de origem não declarado.",
+    "A página fonte não declara livro/edição explicitamente; não foi acrescentada informação editorial externa.",
+    "Não foram misturados itens mágicos, talentos, magias ou habilidades de classe que mencionem armadura ou escudo.",
+    "Preservados os valores em unidades imperiais, custos e nomes em inglês; não traduzidos nem convertidos.",
+    "Integridade textual em relação ao JSON de origem não equivale à conferência independente dos livros impressos."
+  ]
+}

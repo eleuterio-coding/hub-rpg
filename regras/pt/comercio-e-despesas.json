@@ -1,0 +1,1367 @@
+{
+  "tipo_lote": "Currency_Texto_Integral",
+  "modulo_hub": "6. Comércio e Despesas",
+  "sistema": "D&D 5E (Edição não declarada na Própria Seção Moeda)",
+  "idioma_original": "pt",
+  "estado": "extraído e validado contra registro original; Não Traduzido",
+  "criterio": "Todas como Seções da página Moeda No arquivo Original, Sem Alterações, Inferências ou Exclusões.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 318,
+    "titulo_no_indice": "Moeda",
+    "url_no_indice": "https://dnd5e.wikidot.com/currency",
+    "livro_de_origem_explicitamente_declarado_no_registro": null,
+    "hash_md5_original": "228142Ed07BC787257fá63ade4fá55DB3",
+    "bytes_utf8_original": 4713,
+    "caracteres_originais": 4713,
+    "markdown_original": {
+      "hash": "228142ed07bc787257f63eade4f55db3",
+      "bytes": 4713,
+      "content": "# Moedas _O tipo mais básico de tesouro é dinheiro, incluindo peças de cobre (CP), peças de prata (SP), peças de electro (EP), peças de ouro (GP) e peças de platina (PP). Cinquenta moedas de qualquer tipo pesam 0,454 kg._ | moeda | CP | sp | EP | GP | pp | | --- | --- | --- | --- | --- | --- | | cobre | 1   | 1/10 | 1/50 | 1/100 | 1/1000 | | prata | 10  | 1   | 1/5 | 1/10 | 1/100 | | Electrum | 50  | 5   | 1   | 1/2 | 1/20 | | ouro | 100 | 10  | 2   | 1   | 1/10 | | Platina | 1,000 | 100 | 50  | 10  | 1   | # Comércio de bens _A maior parte da riqueza não está em moedas. É medido em gado, grãos, terras, direitos para coletar impostos ou direitos sobre recursos (como uma mina ou uma floresta). As empresas fretadas têm o direito de realizar comércio em determinadas rotas, enviar chips de comerciante para vários portos ou comprar e vender mercadorias específicas. As guildas definem os preços dos bens ou serviços que controlam e determinam quem pode ou não oferecer esses bens e serviços. Os comerciantes geralmente trocam mercadorias comerciais sem usar moeda. A tabela de bens comerciais mostra o valor dos bens comumente trocados._ | Custo | Mercadorias | | --- | --- | | 1 CP | 0,454 kg de trigo | | 2 CP | 0,454 kg de farinha ou um frango | | 5 CP | 0,454 kg de sal | | 1 sp | 0,454 kg de ferro ou 1 sq. yd. de tela | | 5 sp | 0,454 kg de cobre ou 1 sq. yd. de pano de algodão | | 1 GP | 0,454 kg de gengibre ou uma cabra | | 2 GP | 0,454 kg de canela ou pimenta, ou uma ovelha | | 3 GP | 0,454 kg de cravo ou um porco | | 5 GP | 0,454 kg de prata ou 1 sq. yd. de linho | | 10 GP | 1 sq. yd. de seda ou uma vaca | | 15 GP | 0,454 kg de açafrão ou um boi | | 50 GP | 0,454 kg de ouro | | 500 GP | 0,454 kg de platina | # Gemstones _Gemstones são pequenos, leves e facilmente protegidos em comparação com o mesmo valor em moedas._ | 10 GP gemstones | Descrição | | --- | --- | | Azurita | Opaco manchado de azul profundo | | ágata com bandas | Translúcido marrom listrado, azul, branco ou vermelho | | Quartzo azul | Azul claro transparente | | ágata dos olhos | Círculos translúcidos de cinza, branco, marrom, azul ou verde | | hematita | opaco cinza-preto | | lápis-lazúli | Azul claro e opaco com manchas amarelas | | Malaquita | Opaco estriado claro e verde escuro | | Ágata de musgo | Translúcido rosa ou amarelo-branco com marcas de musgo cinza ou verde | | obsidiana | Preto opaco | | rodocrosita | rosa claro opaco | | olho de tigre | Castanho translúcido com Golden Center | | Turquesa | opaco azul-esverdeado | | 50 GP gemstones | Descrição | | --- | --- | | Bloodstone | cinza escuro opaco com flocos vermelhos | | cornalina | Laranja opaco a vermelho-marrom | | Calcedônia | Branco opaco | | Crisoprase | verde translúcido | | citrino | transparente amarelo-acastanhado transparente | | Jasper | Azul opaco, preto ou marrom | | Pedra da Lua | Branco translúcido com brilho azul claro | | Onyx | Bandas opacas de preto e branco, ou preto e branco puro | | Quartzo | Branco transparente, cinza esfumado ou amarelo | | Sardonyx | Bandas opacas de vermelho e branco | | Estrela Rosa Quartzo | Pedra rosada translúcida com centro branco em forma de estrela | | Zircão | transparente azul-esverdeado transparente | | 100 GP gemstones | Descrição | | --- | --- | | âmbar | Ouro aquático transparente para ouro rico | | Ametista | Roxo profundo transparente | | Crisoberilo | transparente amarelo-esverdeado a verde claro | | Coral | Carmesim opaco | | granada | Vermelho transparente, marrom-esverdeado ou violeta | | Jade | Translúcido verde claro, verde profundo ou branco | | jato | Preto profundo opaco | | Pérola | Branco lustroso opaco, amarelo ou rosa | | espinélio | Vermelho transparente, marrom-avermelhado ou verde escuro | | Turmalina | Transparente verde pálido, azul, marrom ou vermelho | | 500 GP gemstones | Descrição | | --- | --- | | alexandrita | verde escuro transparente | | água-marinha | transparente azul-esverdeado transparente | | Pérola Negra | Preto puro opaco | | espinélio azul | Azul profundo transparente | | peridoto | verde oliva rico transparente | | topázio | amarelo dourado transparente | | 1000 GP gemstones | Descrição | | --- | --- | | Opala negra | Translúcido verde escuro com manchas pretas e manchas douradas | | safira azul | azul-branco transparente a azul médio | | Esmeralda | verde transparente brilhante profundo | | Fogo Opal | vermelho ardente translúcido | | Opala | Translúcido azul claro com manchas verdes e douradas | | Estrela Ruby | Rubi translúcido com centro branco em forma de estrela | | Safira estrela | Safira azul translúcida com centro branco em forma de estrela | | Amarelo-safira | Amarelo ardente transparente ou amarelo-verde transparente | | 5000 GP gemstones | Descrição | | --- | --- | | safira preta | Preto brilhante translúcido com destaques brilhantes | | diamante | Azul-branco transparente, canário, rosa, marrom ou azul | | Jacinth | Laranja ardente transparente | | rubi | Vermelho transparente transparente a carmesim profundo |"
+    }
+  },
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "Moedas",
+      "indice_inicio_inclusivo": 0,
+      "indice_fim_exclusivo": 508,
+      "markdown_integral_original": "# Moedas _O tipo mais básico de tesouro é dinheiro, incluindo peças de cobre (CP), peças de prata (SP), peças de electro (EP), peças de ouro (GP) e peças de platina (PP). Cinquenta moedas de qualquer tipo pesam 0,454 kg._ | moeda | CP | sp | EP | GP | pp | | --- | --- | --- | --- | --- | --- | | cobre | 1   | 1/10 | 1/50 | 1/100 | 1/1000 | | prata | 10  | 1   | 1/5 | 1/10 | 1/100 | | Electrum | 50  | 5   | 1   | 1/2 | 1/20 | | ouro | 100 | 10  | 2   | 1   | 1/10 | | Platina | 1,000 | 100 | 50  | 10  | 1   |\n\n",
+      "tabelas": [
+        {
+          "ordem_global": 1,
+          "ordem_na_secao": 1,
+          "secao": "Moedas",
+          "titulo_tabela_original": "Moeda",
+          "colunas_originais": [
+            "Moeda",
+            "CP",
+            "SP",
+            "EP",
+            "GP",
+            "PP"
+          ],
+          "linha_cabecalho_original": "| moeda | CP | sp | EP | GP | pp |",
+          "linha_separadora_original": "| --- | --- | --- | --- | --- | --- |",
+          "indice_inicio_inclusivo": 209,
+          "indice_fim_exclusivo": 507,
+          "markdown_integral_original": "| moeda | CP | sp | EP | GP | pp | | --- | --- | --- | --- | --- | --- | | cobre | 1   | 1/10 | 1/50 | 1/100 | 1/1000 | | prata | 10  | 1   | 1/5 | 1/10 | 1/100 | | Electrum | 50  | 5   | 1   | 1/2 | 1/20 | | ouro | 100 | 10  | 2   | 1   | 1/10 | | Platina | 1,000 | 100 | 50  | 10  | 1   |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "Coin": "Cobre",
+                "Cp": "1",
+                "Sp": "1/10",
+                "Ep": "1/50",
+                "Gp": "1/100",
+                "Pp": "1/1000"
+              },
+              "linha_markdown_original": "| cobre | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |",
+              "linha_no_registro_original": 7
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "Coin": "Prata",
+                "Cp": "10",
+                "Sp": "1",
+                "Ep": "1/5",
+                "Gp": "1/10",
+                "Pp": "1/100"
+              },
+              "linha_markdown_original": "| prata | 10  | 1   | 1/5 | 1/10 | 1/100 |",
+              "linha_no_registro_original": 8
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "Coin": "electro",
+                "Cp": "50",
+                "Sp": "5",
+                "Ep": "1",
+                "Gp": "1/2",
+                "Pp": "1/20"
+              },
+              "linha_markdown_original": "| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |",
+              "linha_no_registro_original": 9
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "Coin": "Ouro",
+                "Cp": "100",
+                "Sp": "10",
+                "Ep": "2",
+                "Gp": "1",
+                "Pp": "1/10"
+              },
+              "linha_markdown_original": "| ouro | 100 | 10  | 2   | 1   | 1/10 |",
+              "linha_no_registro_original": 10
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "Coin": "Platina",
+                "Cp": "1,000",
+                "Sp": "100",
+                "Ep": "50",
+                "Gp": "10",
+                "Pp": "1"
+              },
+              "linha_markdown_original": "| Platina | 1,000 | 100 | 50  | 10  | 1   |",
+              "linha_no_registro_original": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Mercadorias comerciais",
+      "indice_inicio_inclusivo": 508,
+      "indice_fim_exclusivo": 1679,
+      "markdown_integral_original": "# Comércio de bens _A maior parte da riqueza não está em moedas. É medido em gado, grãos, terras, direitos para coletar impostos ou direitos sobre recursos (como uma mina ou uma floresta). As empresas fretadas têm o direito de realizar comércio em determinadas rotas, enviar chips de comerciante para vários portos ou comprar e vender mercadorias específicas. As guildas definem os preços dos bens ou serviços que controlam e determinam quem pode ou não oferecer esses bens e serviços. Os comerciantes geralmente trocam mercadorias comerciais sem usar moeda. A tabela de bens comerciais mostra o valor dos bens comumente trocados._ | Custo | Mercadorias | | --- | --- | | 1 CP | 0,454 kg de trigo | | 2 CP | 0,454 kg de farinha ou um frango | | 5 CP | 0,454 kg de sal | | 1 sp | 0,454 kg de ferro ou 1 sq. yd. de tela | | 5 sp | 0,454 kg de cobre ou 1 sq. yd. de pano de algodão | | 1 GP | 0,454 kg de gengibre ou uma cabra | | 2 GP | 0,454 kg de canela ou pimenta, ou uma ovelha | | 3 GP | 0,454 kg de cravo ou um porco | | 5 GP | 0,454 kg de prata ou 1 sq. yd. de linho | | 10 GP | 1 sq. yd. de seda ou uma vaca | | 15 GP | 0,454 kg de açafrão ou um boi | | 50 GP | 0,454 kg de ouro | | 500 GP | 0,454 kg de platina |\n\n",
+      "tabelas": [
+        {
+          "ordem_global": 2,
+          "ordem_na_secao": 1,
+          "secao": "Mercadorias comerciais",
+          "titulo_tabela_original": "Custo",
+          "colunas_originais": [
+            "Custo",
+            "Bens"
+          ],
+          "linha_cabecalho_original": "| Custo | Mercadorias |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 1135,
+          "indice_fim_exclusivo": 1678,
+          "markdown_integral_original": "| Custo | Mercadorias | | --- | --- | | 1 CP | 0,454 kg de trigo | | 2 CP | 0,454 kg de farinha ou um frango | | 5 CP | 0,454 kg de sal | | 1 sp | 0,454 kg de ferro ou 1 sq. yd. de tela | | 5 sp | 0,454 kg de cobre ou 1 sq. yd. de pano de algodão | | 1 GP | 0,454 kg de gengibre ou uma cabra | | 2 GP | 0,454 kg de canela ou pimenta, ou uma ovelha | | 3 GP | 0,454 kg de cravo ou um porco | | 5 GP | 0,454 kg de prata ou 1 sq. yd. de linho | | 10 GP | 1 sq. yd. de seda ou uma vaca | | 15 GP | 0,454 kg de açafrão ou um boi | | 50 GP | 0,454 kg de ouro | | 500 GP | 0,454 kg de platina |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "Cost": "1 CP",
+                "Goods": "0,454 kg de trigo"
+              },
+              "linha_markdown_original": "| 1 CP | 0,454 kg de trigo |",
+              "linha_no_registro_original": 21
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "Cost": "2 CP",
+                "Goods": "0,454 kg de farinha ou um frango"
+              },
+              "linha_markdown_original": "| 2 CP | 0,454 kg de farinha ou um frango |",
+              "linha_no_registro_original": 22
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "Cost": "5 CP",
+                "Goods": "0,454 kg de sal"
+              },
+              "linha_markdown_original": "| 5 CP | 0,454 kg de sal |",
+              "linha_no_registro_original": 23
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "Cost": "1 SP",
+                "Goods": "0,454 kg de ferro ou 1 sq. yd. de tela"
+              },
+              "linha_markdown_original": "| 1 sp | 0,454 kg de ferro ou 1 sq. yd. de tela |",
+              "linha_no_registro_original": 24
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "Cost": "5 SP",
+                "Goods": "0,454 kg de cobre ou 1 sq. yd. de pano de algodão"
+              },
+              "linha_markdown_original": "| 5 sp | 0,454 kg de cobre ou 1 sq. yd. de pano de algodão |",
+              "linha_no_registro_original": 25
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "Cost": "1 GP",
+                "Goods": "0,454 kg de gengibre ou uma cabra"
+              },
+              "linha_markdown_original": "| 1 GP | 0,454 kg de gengibre ou uma cabra |",
+              "linha_no_registro_original": 26
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "Cost": "2 GP",
+                "Goods": "0,454 kg de canela ou pimenta, ou uma ovelha"
+              },
+              "linha_markdown_original": "| 2 GP | 0,454 kg de canela ou pimenta, ou uma ovelha |",
+              "linha_no_registro_original": 27
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "Cost": "3 GP",
+                "Goods": "0,454 kg de cravo ou um porco"
+              },
+              "linha_markdown_original": "| 3 GP | 0,454 kg de cravo ou um porco |",
+              "linha_no_registro_original": 28
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "Cost": "5 GP",
+                "Goods": "0,454 kg de prata ou 1 sq. yd. de linho"
+              },
+              "linha_markdown_original": "| 5 GP | 0,454 kg de prata ou 1 sq. yd. de linho |",
+              "linha_no_registro_original": 29
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "Cost": "10 GP",
+                "Goods": "1 sq. yd. de seda ou uma vaca"
+              },
+              "linha_markdown_original": "| 10 GP | 1 sq. yd. de seda ou uma vaca |",
+              "linha_no_registro_original": 30
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "Cost": "15 GP",
+                "Goods": "0,454 kg de açafrão ou um boi"
+              },
+              "linha_markdown_original": "| 15 GP | 0,454 kg de açafrão ou um boi |",
+              "linha_no_registro_original": 31
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "Cost": "50 GP",
+                "Goods": "0,454 kg de ouro"
+              },
+              "linha_markdown_original": "| 50 GP | 0,454 kg de ouro |",
+              "linha_no_registro_original": 32
+            },
+            {
+              "ordem": 13,
+              "campos_originais": {
+                "Cost": "500 GP",
+                "Goods": "0,454 kg de platina"
+              },
+              "linha_markdown_original": "| 500 GP | 0,454 kg de platina |",
+              "linha_no_registro_original": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "pedras preciosas",
+      "indice_inicio_inclusivo": 1679,
+      "indice_fim_exclusivo": 4713,
+      "markdown_integral_original": "# Gemstones _Gemstones são pequenos, leves e facilmente protegidos em comparação com o mesmo valor em moedas._ | 10 GP gemstones | Descrição | | --- | --- | | Azurita | Opaco manchado de azul profundo | | ágata com bandas | Translúcido marrom listrado, azul, branco ou vermelho | | Quartzo azul | Azul claro transparente | | ágata dos olhos | Círculos translúcidos de cinza, branco, marrom, azul ou verde | | hematita | opaco cinza-preto | | lápis-lazúli | Azul claro e opaco com manchas amarelas | | Malaquita | Opaco estriado claro e verde escuro | | Ágata de musgo | Translúcido rosa ou amarelo-branco com marcas de musgo cinza ou verde | | obsidiana | Preto opaco | | rodocrosita | rosa claro opaco | | olho de tigre | Castanho translúcido com Golden Center | | Turquesa | opaco azul-esverdeado | | 50 GP gemstones | Descrição | | --- | --- | | Bloodstone | cinza escuro opaco com flocos vermelhos | | cornalina | Laranja opaco a vermelho-marrom | | Calcedônia | Branco opaco | | Crisoprase | verde translúcido | | citrino | transparente amarelo-acastanhado transparente | | Jasper | Azul opaco, preto ou marrom | | Pedra da Lua | Branco translúcido com brilho azul claro | | Onyx | Bandas opacas de preto e branco, ou preto e branco puro | | Quartzo | Branco transparente, cinza esfumado ou amarelo | | Sardonyx | Bandas opacas de vermelho e branco | | Estrela Rosa Quartzo | Pedra rosada translúcida com centro branco em forma de estrela | | Zircão | transparente azul-esverdeado transparente | | 100 GP gemstones | Descrição | | --- | --- | | âmbar | Ouro aquático transparente para ouro rico | | Ametista | Roxo profundo transparente | | Crisoberilo | transparente amarelo-esverdeado a verde claro | | Coral | Carmesim opaco | | granada | Vermelho transparente, marrom-esverdeado ou violeta | | Jade | Translúcido verde claro, verde profundo ou branco | | jato | Preto profundo opaco | | Pérola | Branco lustroso opaco, amarelo ou rosa | | espinélio | Vermelho transparente, marrom-avermelhado ou verde escuro | | Turmalina | Transparente verde pálido, azul, marrom ou vermelho | | 500 GP gemstones | Descrição | | --- | --- | | alexandrita | verde escuro transparente | | água-marinha | transparente azul-esverdeado transparente | | Pérola Negra | Preto puro opaco | | espinélio azul | Azul profundo transparente | | peridoto | verde oliva rico transparente | | topázio | amarelo dourado transparente | | 1000 GP gemstones | Descrição | | --- | --- | | Opala negra | Translúcido verde escuro com manchas pretas e manchas douradas | | safira azul | azul-branco transparente a azul médio | | Esmeralda | verde transparente brilhante profundo | | Fogo Opal | vermelho ardente translúcido | | Opala | Translúcido azul claro com manchas verdes e douradas | | Estrela Ruby | Rubi translúcido com centro branco em forma de estrela | | Safira estrela | Safira azul translúcida com centro branco em forma de estrela | | Amarelo-safira | Amarelo ardente transparente ou amarelo-verde transparente | | 5000 GP gemstones | Descrição | | --- | --- | | safira preta | Preto brilhante translúcido com destaques brilhantes | | diamante | Azul-branco transparente, canário, rosa, marrom ou azul | | Jacinth | Laranja ardente transparente | | rubi | Vermelho transparente transparente a carmesim profundo |",
+      "tabelas": [
+        {
+          "ordem_global": 3,
+          "ordem_na_secao": 1,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "10 GP GEMATOS",
+          "colunas_originais": [
+            "10 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 10 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 1787,
+          "indice_fim_exclusivo": 2449,
+          "markdown_integral_original": "| 10 GP GEMSTONES | Descrição | | --- | --- | | Azurita | Opaco manchado de azul profundo | | ágata com bandas | Translúcido marrom listrado, azul, branco ou vermelho | | Quartzo azul | Azul claro transparente | | ágata dos olhos | Círculos translúcidos de cinza, branco, marrom, azul ou verde | | hematita | opaco cinza-preto | | lápis-lazúli | Azul claro e opaco com manchas amarelas | | Malaquita | Opaco estriado claro e verde escuro | | Ágata de musgo | Translúcido rosa ou amarelo-branco com marcas de musgo cinza ou verde | | obsidiana | Preto opaco | | rodocrosita | rosa claro opaco | | olho de tigre | Castanho translúcido com Golden Center | | Turquesa | opaco azul-esverdeado |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "10 gp Gemstones": "Azurita",
+                "Description": "Azul profundo opaco"
+              },
+              "linha_markdown_original": "| Azurita | Opaco manchado de azul profundo |",
+              "linha_no_registro_original": 41
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "10 gp Gemstones": "ágata com bandas",
+                "Description": "Castanho listrado translúcido, azul, branco ou vermelho"
+              },
+              "linha_markdown_original": "| ágata com bandas | Translúcido marrom listrado, azul, branco ou vermelho |",
+              "linha_no_registro_original": 42
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "10 gp Gemstones": "Quartzo azul",
+                "Description": "Azul claro transparente"
+              },
+              "linha_markdown_original": "| Quartzo azul | Azul claro transparente |",
+              "linha_no_registro_original": 43
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "10 gp Gemstones": "ágata do olho",
+                "Description": "Círculos translúcidos de cinza, branco, marrom, azul ou verde"
+              },
+              "linha_markdown_original": "| ágata dos olhos | Círculos translúcidos de cinza, branco, marrom, azul ou verde |",
+              "linha_no_registro_original": 44
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "10 gp Gemstones": "Hematita",
+                "Description": "Opaco cinza-preto"
+              },
+              "linha_markdown_original": "| hematita | opaco cinza-preto |",
+              "linha_no_registro_original": 45
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "10 gp Gemstones": "lápis lazuli",
+                "Description": "Azul claro e opaco com manchas amarelas"
+              },
+              "linha_markdown_original": "| lápis-lazúli | Azul claro e opaco com manchas amarelas |",
+              "linha_no_registro_original": 46
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "10 gp Gemstones": "Malaquita",
+                "Description": "Opaco estriado claro e verde escuro"
+              },
+              "linha_markdown_original": "| Malaquita | Opaco estriado claro e verde escuro |",
+              "linha_no_registro_original": 47
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "10 gp Gemstones": "ágata de musgo",
+                "Description": "Translúcido rosa ou amarelo-branco com marcas de cinza musgoso ou verde"
+              },
+              "linha_markdown_original": "| Ágata de musgo | Translúcido rosa ou amarelo-branco com marcas de musgo cinza ou verde |",
+              "linha_no_registro_original": 48
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "10 gp Gemstones": "Obsidiana",
+                "Description": "Preto opaco"
+              },
+              "linha_markdown_original": "| obsidiana | Preto opaco |",
+              "linha_no_registro_original": 49
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "10 gp Gemstones": "rodocrosita",
+                "Description": "Rosa claro opaco"
+              },
+              "linha_markdown_original": "| rodocrosita | rosa claro opaco |",
+              "linha_no_registro_original": 50
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "10 gp Gemstones": "olho de tigres",
+                "Description": "Castanho translúcido com centro dourado"
+              },
+              "linha_markdown_original": "| olho de tigre | Castanho translúcido com Golden Center |",
+              "linha_no_registro_original": 51
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "10 gp Gemstones": "Turquesa",
+                "Description": "Opaco claro azul-esverdeado"
+              },
+              "linha_markdown_original": "| Turquesa | opaco azul-esverdeado |",
+              "linha_no_registro_original": 52
+            }
+          ]
+        },
+        {
+          "ordem_global": 4,
+          "ordem_na_secao": 2,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "50 GP GEMATOS",
+          "colunas_originais": [
+            "50 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 50 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 2450,
+          "indice_fim_exclusivo": 3081,
+          "markdown_integral_original": "| 50 GP GEMSTONES | Descrição | | --- | --- | | Bloodstone | cinza escuro opaco com flocos vermelhos | | cornalina | Laranja opaco a vermelho-marrom | | Calcedônia | Branco opaco | | Crisoprase | verde translúcido | | citrino | transparente amarelo-acastanhado transparente | | Jasper | Azul opaco, preto ou marrom | | Pedra da Lua | Branco translúcido com brilho azul claro | | Onyx | Bandas opacas de preto e branco, ou preto e branco puro | | Quartzo | Branco transparente, cinza esfumado ou amarelo | | Sardonyx | Bandas opacas de vermelho e branco | | Estrela Rosa Quartzo | Pedra rosada translúcida com centro branco em forma de estrela | | Zircão | transparente azul-esverdeado transparente |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "50 gp Gemstones": "Plasma",
+                "Description": "Cinza escuro opaco com flocos vermelhos"
+              },
+              "linha_markdown_original": "| Bloodstone | cinza escuro opaco com flocos vermelhos |",
+              "linha_no_registro_original": 56
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "50 gp Gemstones": "cornalina",
+                "Description": "Laranja opaco a marrom-avermelhado"
+              },
+              "linha_markdown_original": "| cornalina | Laranja opaco a vermelho-marrom |",
+              "linha_no_registro_original": 57
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "50 gp Gemstones": "Calcedônia",
+                "Description": "Branco opaco"
+              },
+              "linha_markdown_original": "| Calcedônia | Branco opaco |",
+              "linha_no_registro_original": 58
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "50 gp Gemstones": "Crisoprase",
+                "Description": "verde translúcido"
+              },
+              "linha_markdown_original": "| Crisoprase | verde translúcido |",
+              "linha_no_registro_original": 59
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "50 gp Gemstones": "Citrina",
+                "Description": "Transparente amarelo-amarelado"
+              },
+              "linha_markdown_original": "| citrino | transparente amarelo-acastanhado transparente |",
+              "linha_no_registro_original": 60
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "50 gp Gemstones": "Jaspe",
+                "Description": "Azul opaco, preto ou marrom"
+              },
+              "linha_markdown_original": "| Jasper | Azul opaco, preto ou marrom |",
+              "linha_no_registro_original": 61
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "50 gp Gemstones": "Selenite",
+                "Description": "Branco translúcido com brilho azul claro"
+              },
+              "linha_markdown_original": "| Pedra da Lua | Branco translúcido com brilho azul claro |",
+              "linha_no_registro_original": 62
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "50 gp Gemstones": "Ônix",
+                "Description": "Bandas opacas de preto e branco ou preto e branco puro"
+              },
+              "linha_markdown_original": "| Onyx | Bandas opacas de preto e branco, ou preto e branco puro |",
+              "linha_no_registro_original": 63
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "50 gp Gemstones": "Quartzo",
+                "Description": "Branco transparente, cinza esfumado ou amarelo"
+              },
+              "linha_markdown_original": "| Quartzo | Branco transparente, cinza esfumado ou amarelo |",
+              "linha_no_registro_original": 64
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "50 gp Gemstones": "Sardônica",
+                "Description": "Bandas opacas de vermelho e branco"
+              },
+              "linha_markdown_original": "| Sardonyx | Bandas opacas de vermelho e branco |",
+              "linha_no_registro_original": 65
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "50 gp Gemstones": "Estrela Rosa Quartzo",
+                "Description": "Pedra rosada translúcida com centro branco em forma de estrela"
+              },
+              "linha_markdown_original": "| Estrela Rosa Quartzo | Pedra rosada translúcida com centro branco em forma de estrela |",
+              "linha_no_registro_original": 66
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "50 gp Gemstones": "Zircão",
+                "Description": "transparente azul-esverdeado transparente"
+              },
+              "linha_markdown_original": "| Zircão | transparente azul-esverdeado transparente |",
+              "linha_no_registro_original": 67
+            }
+          ]
+        },
+        {
+          "ordem_global": 5,
+          "ordem_na_secao": 3,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "100 GP GEMATOS",
+          "colunas_originais": [
+            "100 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 100 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3082,
+          "indice_fim_exclusivo": 3608,
+          "markdown_integral_original": "| 100 GP GEMSTONES | Descrição | | --- | --- | | âmbar | Ouro aquático transparente para ouro rico | | Ametista | Roxo profundo transparente | | Crisoberilo | transparente amarelo-esverdeado a verde claro | | Coral | Carmesim opaco | | granada | Vermelho transparente, marrom-esverdeado ou violeta | | Jade | Translúcido verde claro, verde profundo ou branco | | jato | Preto profundo opaco | | Pérola | Branco lustroso opaco, amarelo ou rosa | | espinélio | Vermelho transparente, marrom-avermelhado ou verde escuro | | Turmalina | Transparente verde pálido, azul, marrom ou vermelho |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "100 gp Gemstones": "Âmbar",
+                "Description": "Ouro aquático transparente a ouro rico"
+              },
+              "linha_markdown_original": "| âmbar | Ouro aquático transparente para ouro rico |",
+              "linha_no_registro_original": 71
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "100 gp Gemstones": "Ametista",
+                "Description": "Roxo profundo transparente"
+              },
+              "linha_markdown_original": "| Ametista | Roxo profundo transparente |",
+              "linha_no_registro_original": 72
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "100 gp Gemstones": "Crisoberilo",
+                "Description": "Amarelo-verde transparente a verde pálido"
+              },
+              "linha_markdown_original": "| Crisoberilo | transparente amarelo-esverdeado a verde claro |",
+              "linha_no_registro_original": 73
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "100 gp Gemstones": "Coral",
+                "Description": "Carmesim opaco"
+              },
+              "linha_markdown_original": "| Coral | Carmesim opaco |",
+              "linha_no_registro_original": 74
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "100 gp Gemstones": "Granada",
+                "Description": "Vermelho transparente, marrom-esverdeado ou violeta"
+              },
+              "linha_markdown_original": "| granada | Vermelho transparente, marrom-esverdeado ou violeta |",
+              "linha_no_registro_original": 75
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "100 gp Gemstones": "Jade",
+                "Description": "Translúcido verde claro, verde profundo ou branco"
+              },
+              "linha_markdown_original": "| Jade | Translúcido verde claro, verde profundo ou branco |",
+              "linha_no_registro_original": 76
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "100 gp Gemstones": "Jato",
+                "Description": "Preto profundo opaco"
+              },
+              "linha_markdown_original": "| jato | Preto profundo opaco |",
+              "linha_no_registro_original": 77
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "100 gp Gemstones": "Pérola",
+                "Description": "Branco brilhante, amarelo ou rosa opaco"
+              },
+              "linha_markdown_original": "| Pérola | Branco lustroso opaco, amarelo ou rosa |",
+              "linha_no_registro_original": 78
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "100 gp Gemstones": "Espinela",
+                "Description": "Vermelho transparente, marrom-avermelhado ou verde profundo"
+              },
+              "linha_markdown_original": "| espinélio | Vermelho transparente, marrom-avermelhado ou verde escuro |",
+              "linha_no_registro_original": 79
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "100 gp Gemstones": "Turmalina",
+                "Description": "Verde transparente, azul, marrom ou vermelho transparente"
+              },
+              "linha_markdown_original": "| Turmalina | Transparente verde pálido, azul, marrom ou vermelho |",
+              "linha_no_registro_original": 80
+            }
+          ]
+        },
+        {
+          "ordem_global": 6,
+          "ordem_na_secao": 4,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "500 GP GEMATOS",
+          "colunas_originais": [
+            "500 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 500 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3609,
+          "indice_fim_exclusivo": 3901,
+          "markdown_integral_original": "| 500 GP GEMSTONES | Descrição | | --- | --- | | alexandrita | verde escuro transparente | | água-marinha | transparente azul-esverdeado transparente | | Pérola Negra | Preto puro opaco | | espinélio azul | Azul profundo transparente | | peridoto | verde oliva rico transparente | | topázio | amarelo dourado transparente |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "500 gp Gemstones": "Alexandrite",
+                "Description": "verde escuro transparente"
+              },
+              "linha_markdown_original": "| alexandrita | verde escuro transparente |",
+              "linha_no_registro_original": 84
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "500 gp Gemstones": "Verde azulado",
+                "Description": "transparente azul-esverdeado transparente"
+              },
+              "linha_markdown_original": "| água-marinha | transparente azul-esverdeado transparente |",
+              "linha_no_registro_original": 85
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "500 gp Gemstones": "Pérola Negra",
+                "Description": "Preto puro opaco"
+              },
+              "linha_markdown_original": "| Pérola Negra | Preto puro opaco |",
+              "linha_no_registro_original": 86
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "500 gp Gemstones": "Espinho azul",
+                "Description": "Azul profundo transparente"
+              },
+              "linha_markdown_original": "| espinélio azul | Azul profundo transparente |",
+              "linha_no_registro_original": 87
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "500 gp Gemstones": "Peridoto",
+                "Description": "verde oliva rico transparente"
+              },
+              "linha_markdown_original": "| peridoto | verde oliva rico transparente |",
+              "linha_no_registro_original": 88
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "500 gp Gemstones": "Topázio",
+                "Description": "Amarelo dourado transparente"
+              },
+              "linha_markdown_original": "| topázio | amarelo dourado transparente |",
+              "linha_no_registro_original": 89
+            }
+          ]
+        },
+        {
+          "ordem_global": 7,
+          "ordem_na_secao": 5,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "1000 GP GEMATOS",
+          "colunas_originais": [
+            "1000 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 1000 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3902,
+          "indice_fim_exclusivo": 4436,
+          "markdown_integral_original": "| 1000 GP GEMSTONES | Descrição | | --- | --- | | Opala negra | Translúcido verde escuro com manchas pretas e manchas douradas | | safira azul | azul-branco transparente a azul médio | | Esmeralda | verde transparente brilhante profundo | | Fogo Opal | vermelho ardente translúcido | | Opala | Translúcido azul claro com manchas verdes e douradas | | Estrela Ruby | Rubi translúcido com centro branco em forma de estrela | | Safira estrela | Safira azul translúcida com centro branco em forma de estrela | | Amarelo-safira | Amarelo ardente transparente ou amarelo-verde transparente |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "1000 gp Gemstones": "Opala negra",
+                "Description": "verde escuro translúcido com manchas pretas e manchas douradas"
+              },
+              "linha_markdown_original": "| Opala negra | Translúcido verde escuro com manchas pretas e manchas douradas |",
+              "linha_no_registro_original": 93
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "1000 gp Gemstones": "safira azul",
+                "Description": "azul-branco transparente a azul médio"
+              },
+              "linha_markdown_original": "| safira azul | azul-branco transparente a azul médio |",
+              "linha_no_registro_original": 94
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "1000 gp Gemstones": "Esmeralda",
+                "Description": "verde transparente brilhante profundo"
+              },
+              "linha_markdown_original": "| Esmeralda | verde transparente brilhante profundo |",
+              "linha_no_registro_original": 95
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "1000 gp Gemstones": "Fogo Opala",
+                "Description": "Vermelho ardente translúcido"
+              },
+              "linha_markdown_original": "| Fogo Opal | vermelho ardente translúcido |",
+              "linha_no_registro_original": 96
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "1000 gp Gemstones": "Opala",
+                "Description": "Azul claro translúcido com manchas verdes e douradas"
+              },
+              "linha_markdown_original": "| Opala | Translúcido azul claro com manchas verdes e douradas |",
+              "linha_no_registro_original": 97
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "1000 gp Gemstones": "estrela rubi",
+                "Description": "Rubi translúcido com centro branco em forma de estrela"
+              },
+              "linha_markdown_original": "| Estrela Ruby | Rubi translúcido com centro branco em forma de estrela |",
+              "linha_no_registro_original": 98
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "1000 gp Gemstones": "Safira estrela",
+                "Description": "Safira azul translúcida com centro em forma de estrela branca"
+              },
+              "linha_markdown_original": "| Safira estrela | Safira azul translúcida com centro branco em forma de estrela |",
+              "linha_no_registro_original": 99
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "1000 gp Gemstones": "Safira Amarela",
+                "Description": "Amarelo ardente transparente ou amarelo-verde transparente"
+              },
+              "linha_markdown_original": "| Amarelo-safira | Amarelo ardente transparente ou amarelo-verde transparente |",
+              "linha_no_registro_original": 100
+            }
+          ]
+        },
+        {
+          "ordem_global": 8,
+          "ordem_na_secao": 6,
+          "secao": "pedras preciosas",
+          "titulo_tabela_original": "5000 GP GEMATOS",
+          "colunas_originais": [
+            "5000 GP GEMATOS",
+            "Descrição"
+          ],
+          "linha_cabecalho_original": "| 5000 GP GEMSTONES | Descrição |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 4437,
+          "indice_fim_exclusivo": 4713,
+          "markdown_integral_original": "| 5000 GP GEMSTONES | Descrição | | --- | --- | | safira preta | Preto brilhante translúcido com destaques brilhantes | | diamante | Azul-branco transparente, canário, rosa, marrom ou azul | | Jacinth | Laranja ardente transparente | | rubi | Vermelho transparente transparente a carmesim profundo |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "5000 gp Gemstones": "safira preta",
+                "Description": "Preto brilhante translúcido com destaques brilhantes"
+              },
+              "linha_markdown_original": "| safira preta | Preto brilhante translúcido com destaques brilhantes |",
+              "linha_no_registro_original": 104
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "5000 gp Gemstones": "Diamante",
+                "Description": "Azul-branco transparente, canário, rosa, marrom ou azul"
+              },
+              "linha_markdown_original": "| diamante | Azul-branco transparente, canário, rosa, marrom ou azul |",
+              "linha_no_registro_original": 105
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "5000 gp Gemstones": "Jacinto",
+                "Description": "Laranja ardente transparente"
+              },
+              "linha_markdown_original": "| Jacinth | Laranja ardente transparente |",
+              "linha_no_registro_original": 106
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "5000 gp Gemstones": "Rubi",
+                "Description": "Vermelho transparente transparente a carmesim profundo"
+              },
+              "linha_markdown_original": "| rubi | Vermelho transparente transparente a carmesim profundo |",
+              "linha_no_registro_original": 107
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "moedas": [
+    {
+      "nome_original": "Cobre",
+      "valores_equivalentes_originais": {
+        "Cp": "1",
+        "Sp": "1/10",
+        "Ep": "1/50",
+        "Gp": "1/100",
+        "Pp": "1/1000"
+      },
+      "linha_markdown_original": "| cobre | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |",
+      "linha_no_registro_original": 7
+    },
+    {
+      "nome_original": "Prata",
+      "valores_equivalentes_originais": {
+        "Cp": "10",
+        "Sp": "1",
+        "Ep": "1/5",
+        "Gp": "1/10",
+        "Pp": "1/100"
+      },
+      "linha_markdown_original": "| prata | 10  | 1   | 1/5 | 1/10 | 1/100 |",
+      "linha_no_registro_original": 8
+    },
+    {
+      "nome_original": "electro",
+      "valores_equivalentes_originais": {
+        "Cp": "50",
+        "Sp": "5",
+        "Ep": "1",
+        "Gp": "1/2",
+        "Pp": "1/20"
+      },
+      "linha_markdown_original": "| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |",
+      "linha_no_registro_original": 9
+    },
+    {
+      "nome_original": "Ouro",
+      "valores_equivalentes_originais": {
+        "Cp": "100",
+        "Sp": "10",
+        "Ep": "2",
+        "Gp": "1",
+        "Pp": "1/10"
+      },
+      "linha_markdown_original": "| ouro | 100 | 10  | 2   | 1   | 1/10 |",
+      "linha_no_registro_original": 10
+    },
+    {
+      "nome_original": "Platina",
+      "valores_equivalentes_originais": {
+        "Cp": "1,000",
+        "Sp": "100",
+        "Ep": "50",
+        "Gp": "10",
+        "Pp": "1"
+      },
+      "linha_markdown_original": "| Platina | 1,000 | 100 | 50  | 10  | 1   |",
+      "linha_no_registro_original": 11
+    }
+  ],
+  "mercadorias_comerciais": [
+    {
+      "custo_original": "1 CP",
+      "mercadoria_original": "0,454 kg de trigo",
+      "linha_markdown_original": "| 1 CP | 0,454 kg de trigo |",
+      "linha_no_registro_original": 21
+    },
+    {
+      "custo_original": "2 CP",
+      "mercadoria_original": "0,454 kg de farinha ou um frango",
+      "linha_markdown_original": "| 2 CP | 0,454 kg de farinha ou um frango |",
+      "linha_no_registro_original": 22
+    },
+    {
+      "custo_original": "5 CP",
+      "mercadoria_original": "0,454 kg de sal",
+      "linha_markdown_original": "| 5 CP | 0,454 kg de sal |",
+      "linha_no_registro_original": 23
+    },
+    {
+      "custo_original": "1 SP",
+      "mercadoria_original": "0,454 kg de ferro ou 1 sq. yd. de tela",
+      "linha_markdown_original": "| 1 sp | 0,454 kg de ferro ou 1 sq. yd. de tela |",
+      "linha_no_registro_original": 24
+    },
+    {
+      "custo_original": "5 SP",
+      "mercadoria_original": "0,454 kg de cobre ou 1 sq. yd. de pano de algodão",
+      "linha_markdown_original": "| 5 sp | 0,454 kg de cobre ou 1 sq. yd. de pano de algodão |",
+      "linha_no_registro_original": 25
+    },
+    {
+      "custo_original": "1 GP",
+      "mercadoria_original": "0,454 kg de gengibre ou uma cabra",
+      "linha_markdown_original": "| 1 GP | 0,454 kg de gengibre ou uma cabra |",
+      "linha_no_registro_original": 26
+    },
+    {
+      "custo_original": "2 GP",
+      "mercadoria_original": "0,454 kg de canela ou pimenta, ou uma ovelha",
+      "linha_markdown_original": "| 2 GP | 0,454 kg de canela ou pimenta, ou uma ovelha |",
+      "linha_no_registro_original": 27
+    },
+    {
+      "custo_original": "3 GP",
+      "mercadoria_original": "0,454 kg de cravo ou um porco",
+      "linha_markdown_original": "| 3 GP | 0,454 kg de cravo ou um porco |",
+      "linha_no_registro_original": 28
+    },
+    {
+      "custo_original": "5 GP",
+      "mercadoria_original": "0,454 kg de prata ou 1 sq. yd. de linho",
+      "linha_markdown_original": "| 5 GP | 0,454 kg de prata ou 1 sq. yd. de linho |",
+      "linha_no_registro_original": 29
+    },
+    {
+      "custo_original": "10 GP",
+      "mercadoria_original": "1 sq. yd. de seda ou uma vaca",
+      "linha_markdown_original": "| 10 GP | 1 sq. yd. de seda ou uma vaca |",
+      "linha_no_registro_original": 30
+    },
+    {
+      "custo_original": "15 GP",
+      "mercadoria_original": "0,454 kg de açafrão ou um boi",
+      "linha_markdown_original": "| 15 GP | 0,454 kg de açafrão ou um boi |",
+      "linha_no_registro_original": 31
+    },
+    {
+      "custo_original": "50 GP",
+      "mercadoria_original": "0,454 kg de ouro",
+      "linha_markdown_original": "| 50 GP | 0,454 kg de ouro |",
+      "linha_no_registro_original": 32
+    },
+    {
+      "custo_original": "500 GP",
+      "mercadoria_original": "0,454 kg de platina",
+      "linha_markdown_original": "| 500 GP | 0,454 kg de platina |",
+      "linha_no_registro_original": 33
+    }
+  ],
+  "gemas": [
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Azurita",
+      "descricao_original": "Azul profundo opaco",
+      "linha_markdown_original": "| Azurita | Opaco manchado de azul profundo |",
+      "linha_no_registro_original": 41
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "ágata com bandas",
+      "descricao_original": "Castanho listrado translúcido, azul, branco ou vermelho",
+      "linha_markdown_original": "| ágata com bandas | Translúcido marrom listrado, azul, branco ou vermelho |",
+      "linha_no_registro_original": 42
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Quartzo azul",
+      "descricao_original": "Azul claro transparente",
+      "linha_markdown_original": "| Quartzo azul | Azul claro transparente |",
+      "linha_no_registro_original": 43
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "ágata do olho",
+      "descricao_original": "Círculos translúcidos de cinza, branco, marrom, azul ou verde",
+      "linha_markdown_original": "| ágata dos olhos | Círculos translúcidos de cinza, branco, marrom, azul ou verde |",
+      "linha_no_registro_original": 44
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Hematita",
+      "descricao_original": "Opaco cinza-preto",
+      "linha_markdown_original": "| hematita | opaco cinza-preto |",
+      "linha_no_registro_original": 45
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "lápis lazuli",
+      "descricao_original": "Azul claro e opaco com manchas amarelas",
+      "linha_markdown_original": "| lápis-lazúli | Azul claro e opaco com manchas amarelas |",
+      "linha_no_registro_original": 46
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Malaquita",
+      "descricao_original": "Opaco estriado claro e verde escuro",
+      "linha_markdown_original": "| Malaquita | Opaco estriado claro e verde escuro |",
+      "linha_no_registro_original": 47
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "ágata de musgo",
+      "descricao_original": "Translúcido rosa ou amarelo-branco com marcas de cinza musgoso ou verde",
+      "linha_markdown_original": "| Ágata de musgo | Translúcido rosa ou amarelo-branco com marcas de musgo cinza ou verde |",
+      "linha_no_registro_original": 48
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Obsidiana",
+      "descricao_original": "Preto opaco",
+      "linha_markdown_original": "| obsidiana | Preto opaco |",
+      "linha_no_registro_original": 49
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "rodocrosita",
+      "descricao_original": "Rosa claro opaco",
+      "linha_markdown_original": "| rodocrosita | rosa claro opaco |",
+      "linha_no_registro_original": 50
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "olho de tigres",
+      "descricao_original": "Castanho translúcido com centro dourado",
+      "linha_markdown_original": "| olho de tigre | Castanho translúcido com Golden Center |",
+      "linha_no_registro_original": 51
+    },
+    {
+      "categoria_original": "10 GP GEMATOS",
+      "gema_original": "Turquesa",
+      "descricao_original": "Opaco claro azul-esverdeado",
+      "linha_markdown_original": "| Turquesa | opaco azul-esverdeado |",
+      "linha_no_registro_original": 52
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Plasma",
+      "descricao_original": "Cinza escuro opaco com flocos vermelhos",
+      "linha_markdown_original": "| Bloodstone | cinza escuro opaco com flocos vermelhos |",
+      "linha_no_registro_original": 56
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "cornalina",
+      "descricao_original": "Laranja opaco a marrom-avermelhado",
+      "linha_markdown_original": "| cornalina | Laranja opaco a vermelho-marrom |",
+      "linha_no_registro_original": 57
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Calcedônia",
+      "descricao_original": "Branco opaco",
+      "linha_markdown_original": "| Calcedônia | Branco opaco |",
+      "linha_no_registro_original": 58
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Crisoprase",
+      "descricao_original": "verde translúcido",
+      "linha_markdown_original": "| Crisoprase | verde translúcido |",
+      "linha_no_registro_original": 59
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Citrina",
+      "descricao_original": "Transparente amarelo-amarelado",
+      "linha_markdown_original": "| citrino | transparente amarelo-acastanhado transparente |",
+      "linha_no_registro_original": 60
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Jaspe",
+      "descricao_original": "Azul opaco, preto ou marrom",
+      "linha_markdown_original": "| Jasper | Azul opaco, preto ou marrom |",
+      "linha_no_registro_original": 61
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Selenite",
+      "descricao_original": "Branco translúcido com brilho azul claro",
+      "linha_markdown_original": "| Pedra da Lua | Branco translúcido com brilho azul claro |",
+      "linha_no_registro_original": 62
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Ônix",
+      "descricao_original": "Bandas opacas de preto e branco ou preto e branco puro",
+      "linha_markdown_original": "| Onyx | Bandas opacas de preto e branco, ou preto e branco puro |",
+      "linha_no_registro_original": 63
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Quartzo",
+      "descricao_original": "Branco transparente, cinza esfumado ou amarelo",
+      "linha_markdown_original": "| Quartzo | Branco transparente, cinza esfumado ou amarelo |",
+      "linha_no_registro_original": 64
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Sardônica",
+      "descricao_original": "Bandas opacas de vermelho e branco",
+      "linha_markdown_original": "| Sardonyx | Bandas opacas de vermelho e branco |",
+      "linha_no_registro_original": 65
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Estrela Rosa Quartzo",
+      "descricao_original": "Pedra rosada translúcida com centro branco em forma de estrela",
+      "linha_markdown_original": "| Estrela Rosa Quartzo | Pedra rosada translúcida com centro branco em forma de estrela |",
+      "linha_no_registro_original": 66
+    },
+    {
+      "categoria_original": "50 GP GEMATOS",
+      "gema_original": "Zircão",
+      "descricao_original": "transparente azul-esverdeado transparente",
+      "linha_markdown_original": "| Zircão | transparente azul-esverdeado transparente |",
+      "linha_no_registro_original": 67
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Âmbar",
+      "descricao_original": "Ouro aquático transparente a ouro rico",
+      "linha_markdown_original": "| âmbar | Ouro aquático transparente para ouro rico |",
+      "linha_no_registro_original": 71
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Ametista",
+      "descricao_original": "Roxo profundo transparente",
+      "linha_markdown_original": "| Ametista | Roxo profundo transparente |",
+      "linha_no_registro_original": 72
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Crisoberilo",
+      "descricao_original": "Amarelo-verde transparente a verde pálido",
+      "linha_markdown_original": "| Crisoberilo | transparente amarelo-esverdeado a verde claro |",
+      "linha_no_registro_original": 73
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Coral",
+      "descricao_original": "Carmesim opaco",
+      "linha_markdown_original": "| Coral | Carmesim opaco |",
+      "linha_no_registro_original": 74
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Granada",
+      "descricao_original": "Vermelho transparente, marrom-esverdeado ou violeta",
+      "linha_markdown_original": "| granada | Vermelho transparente, marrom-esverdeado ou violeta |",
+      "linha_no_registro_original": 75
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Jade",
+      "descricao_original": "Translúcido verde claro, verde profundo ou branco",
+      "linha_markdown_original": "| Jade | Translúcido verde claro, verde profundo ou branco |",
+      "linha_no_registro_original": 76
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Jato",
+      "descricao_original": "Preto profundo opaco",
+      "linha_markdown_original": "| jato | Preto profundo opaco |",
+      "linha_no_registro_original": 77
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Pérola",
+      "descricao_original": "Branco brilhante, amarelo ou rosa opaco",
+      "linha_markdown_original": "| Pérola | Branco lustroso opaco, amarelo ou rosa |",
+      "linha_no_registro_original": 78
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Espinela",
+      "descricao_original": "Vermelho transparente, marrom-avermelhado ou verde profundo",
+      "linha_markdown_original": "| espinélio | Vermelho transparente, marrom-avermelhado ou verde escuro |",
+      "linha_no_registro_original": 79
+    },
+    {
+      "categoria_original": "100 GP GEMATOS",
+      "gema_original": "Turmalina",
+      "descricao_original": "Verde transparente, azul, marrom ou vermelho transparente",
+      "linha_markdown_original": "| Turmalina | Transparente verde pálido, azul, marrom ou vermelho |",
+      "linha_no_registro_original": 80
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Alexandrite",
+      "descricao_original": "verde escuro transparente",
+      "linha_markdown_original": "| alexandrita | verde escuro transparente |",
+      "linha_no_registro_original": 84
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Verde azulado",
+      "descricao_original": "transparente azul-esverdeado transparente",
+      "linha_markdown_original": "| água-marinha | transparente azul-esverdeado transparente |",
+      "linha_no_registro_original": 85
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Pérola Negra",
+      "descricao_original": "Preto puro opaco",
+      "linha_markdown_original": "| Pérola Negra | Preto puro opaco |",
+      "linha_no_registro_original": 86
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Espinho azul",
+      "descricao_original": "Azul profundo transparente",
+      "linha_markdown_original": "| espinélio azul | Azul profundo transparente |",
+      "linha_no_registro_original": 87
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Peridoto",
+      "descricao_original": "verde oliva rico transparente",
+      "linha_markdown_original": "| peridoto | verde oliva rico transparente |",
+      "linha_no_registro_original": 88
+    },
+    {
+      "categoria_original": "500 GP GEMATOS",
+      "gema_original": "Topázio",
+      "descricao_original": "Amarelo dourado transparente",
+      "linha_markdown_original": "| topázio | amarelo dourado transparente |",
+      "linha_no_registro_original": 89
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Opala negra",
+      "descricao_original": "verde escuro translúcido com manchas pretas e manchas douradas",
+      "linha_markdown_original": "| Opala negra | Translúcido verde escuro com manchas pretas e manchas douradas |",
+      "linha_no_registro_original": 93
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "safira azul",
+      "descricao_original": "azul-branco transparente a azul médio",
+      "linha_markdown_original": "| safira azul | azul-branco transparente a azul médio |",
+      "linha_no_registro_original": 94
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Esmeralda",
+      "descricao_original": "verde transparente brilhante profundo",
+      "linha_markdown_original": "| Esmeralda | verde transparente brilhante profundo |",
+      "linha_no_registro_original": 95
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Fogo Opala",
+      "descricao_original": "Vermelho ardente translúcido",
+      "linha_markdown_original": "| Fogo Opal | vermelho ardente translúcido |",
+      "linha_no_registro_original": 96
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Opala",
+      "descricao_original": "Azul claro translúcido com manchas verdes e douradas",
+      "linha_markdown_original": "| Opala | Translúcido azul claro com manchas verdes e douradas |",
+      "linha_no_registro_original": 97
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "estrela rubi",
+      "descricao_original": "Rubi translúcido com centro branco em forma de estrela",
+      "linha_markdown_original": "| Estrela Ruby | Rubi translúcido com centro branco em forma de estrela |",
+      "linha_no_registro_original": 98
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Safira estrela",
+      "descricao_original": "Safira azul translúcida com centro em forma de estrela branca",
+      "linha_markdown_original": "| Safira estrela | Safira azul translúcida com centro branco em forma de estrela |",
+      "linha_no_registro_original": 99
+    },
+    {
+      "categoria_original": "1000 GP GEMATOS",
+      "gema_original": "Safira Amarela",
+      "descricao_original": "Amarelo ardente transparente ou amarelo-verde transparente",
+      "linha_markdown_original": "| Amarelo-safira | Amarelo ardente transparente ou amarelo-verde transparente |",
+      "linha_no_registro_original": 100
+    },
+    {
+      "categoria_original": "5000 GP GEMATOS",
+      "gema_original": "safira preta",
+      "descricao_original": "Preto brilhante translúcido com destaques brilhantes",
+      "linha_markdown_original": "| safira preta | Preto brilhante translúcido com destaques brilhantes |",
+      "linha_no_registro_original": 104
+    },
+    {
+      "categoria_original": "5000 GP GEMATOS",
+      "gema_original": "Diamante",
+      "descricao_original": "Azul-branco transparente, canário, rosa, marrom ou azul",
+      "linha_markdown_original": "| diamante | Azul-branco transparente, canário, rosa, marrom ou azul |",
+      "linha_no_registro_original": 105
+    },
+    {
+      "categoria_original": "5000 GP GEMATOS",
+      "gema_original": "Jacinto",
+      "descricao_original": "Laranja ardente transparente",
+      "linha_markdown_original": "| Jacinth | Laranja ardente transparente |",
+      "linha_no_registro_original": 106
+    },
+    {
+      "categoria_original": "5000 GP GEMATOS",
+      "gema_original": "Rubi",
+      "descricao_original": "Vermelho transparente transparente a carmesim profundo",
+      "linha_markdown_original": "| rubi | Vermelho transparente transparente a carmesim profundo |",
+      "linha_no_registro_original": 107
+    }
+  ],
+  "totais": {
+    "registros_de_origem": 1,
+    "secoes": 3,
+    "tabelas": 8,
+    "tipos_de_moeda": 5,
+    "mercadorias_comerciais": 13,
+    "categorias_de_gemas": 6,
+    "gemas": 52,
+    "linhas_de_dados": 70
+  },
+  "observacoes_de_fidelidade": [
+    "o Texto Integral está em fonte.markdown_original.content e é reconstruir pela concatenação das seções.",
+    "Todas como Quantidades, Proporções Monetárias e Descrição Permanecem na Grafia e Unidade Originais.",
+    "a página não especiﬁca sua livro de origem; Não foi inferido um Livro.",
+    "A Auditoria de Integridade Confere com o Json Original, Não com a Edição Impressa.",
+    "Eventuais Erros Tipográficos da Captura Foram Original Preservados, sem Correção Silenciosa."
+  ]
+}

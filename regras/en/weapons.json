@@ -1,0 +1,1009 @@
+{
+  "tipo_lote": "armas_weapons",
+  "modulo_hub": "3. Armas",
+  "sistema": "Dungeons & Dragons 5e (conteúdo do arquivo de origem)",
+  "idioma_original": "en",
+  "estado": "extraido_em_ingles_sem_conversao_de_medidas",
+  "politica_extracao": "Cópia literal integral da página Weapons do crawler. Estruturação adicional não substitui nem altera o texto de origem. Nada foi acrescentado de livros externos.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 315,
+    "titulo_no_indice": "Weapons",
+    "livro_da_secao_geral": "Não explicitado no registro; as seções de cenário identificam livros próprios.",
+    "hash_md5_original": "df7664ea6d9a67edc333599b7285b8da",
+    "bytes_utf8_texto_original": 10628,
+    "caracteres_texto_original": 10602,
+    "markdown_original": {
+      "hash": "df7664ea6d9a67edc333599b7285b8da",
+      "bytes": 10628,
+      "content": "Your class grants proficiency in certain weapons, reflecting both the class's focus and the tools you are most likely to use. Whether you favor a longsword or a longbow, your weapon and your ability to wield it effectively can mean the difference between life and death while adventuring.\n\nThe Weapons tables below show the most common weapons used in the worlds of D&D, their price and weight, the damage they deal when they hit, and any special properties they possess. Every weapon is classified as either melee or ranged. A **melee weapon** is used to attack a target within 5 feet of you, whereas a **ranged weapon** is used to attack a target at a distance.\n\n# Simple Weapons\n\n| Simple Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Club | 1 sp | 1d4 bludgeoning | 2 lb. | Light |\n| Dagger | 2 gp | 1d4 piercing | 1 lb. | Finesse, light, thrown (20/60) |\n| Greatclub | 2 sp | 1d8 bludgeoning | 10 lb. | Two-handed |\n| Handaxe | 5 gp | 1d6 slashing | 2 lb. | Light, thrown (20/60) |\n| Javelin | 5 sp | 1d6 piercing | 2 lb. | Thrown (30/120) |\n| Light hammer | 2 gp | 1d4 bludgeoning | 2 lb. | Light, thrown (20/60) |\n| Mace | 5 gp | 1d6 bludgeoning | 4 lb. | —   |\n| Quarterstaff | 2 sp | 1d6 bludgeoning | 4 lb. | Versatile (1d8) |\n| Sickle | 1 gp | 1d4 slashing | 2 lb. | Light |\n| Spear | 1 gp | 1d6 piercing | 3 lb. | Thrown (20/60), versatile (1d8) |\n| Simple Ranged Weapons |     |     |     |     |\n| Name | Cost | Damage | Weight | Properties |\n| Crossbow, light | 25 gp | 1d8 piercing | 5 lb. | Ammunition, range (80/320), loading, two-handed |\n| Dart | 5 cp | 1d4 piercing | 1/4 lb. | Finesse, thrown (20/60) |\n| Shortbow | 25 gp | 1d6 piercing | 2 lb. | Ammunition, range (80/320), two-handed |\n| Sling | 1 sp | 1d4 bludgeoning | —   | Ammunition, range (30/120) |\n\n# Martial Weapons\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Battleaxe | 10 gp | 1d8 slashing | 4 lb. | Versatile (1d10) |\n| Flail | 10 gp | 1d8 bludgeoning | 2 lb. | —   |\n| Glaive | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |\n| Greataxe | 30 gp | 1d12 slashing | 7 lb. | Heavy, two-handed |\n| Greatsword | 50 gp | 2d6 slashing | 6 lb. | Heavy, two-handed |\n| Halberd | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |\n| Lance | 10 gp | 1d12 piercing | 6 lb. | Reach, special |\n| Longsword | 15 gp | 1d8 slashing | 3 lb. | Versatile (1d10) |\n| Maul | 10 gp | 2d6 bludgeoning | 10 lb. | Heavy, two-handed |\n| Morningstar | 15 gp | 1d8 piercing | 4 lb. | —   |\n| Pike | 5 gp | 1d10 piercing | 18 lb. | Heavy, reach, two-handed |\n| Rapier | 25 gp | 1d8 piercing | 2 lb. | Finesse |\n| Scimitar | 25 gp | 1d6 slashing | 3 lb. | Finesse, light |\n| Shortsword | 10 gp | 1d6 piercing | 2 lb. | Finesse, light |\n| Trident | 5 gp | 1d6 piercing | 4 lb. | Thrown (20/60), versatile (1d8) |\n| War pick | 5 gp | 1d8 piercing | 2 lb. | —   |\n| Warhammer | 15 gp | 1d8 bludgeoning | 2 lb. | Versatile (1d10) |\n| Whip | 2 gp | 1d4 slashing | 3 lb. | Finesse, reach |\n| Martial Ranged Weapons |     |     |     |     |\n| Name | Cost | Damage | Weight | Properties |\n| Blowgun | 10 gp | 1 piercing | 1 lb. | Ammunition, range (25/100), loading |\n| Crossbow, hand | 75 gp | 1d6 piercing | 3 lb. | Ammunition, range (30/120), light, loading |\n| Crossbow, heavy | 50 gp | 1d10 piercing | 18 lb. | Ammunition, range (100/400), heavy, loading, two-handed |\n| Longbow | 50 gp | 1d8 piercing | 2 lb. | Ammunition, range (150/600), heavy, two-Handed |\n| Net | 1 gp | —   | 3 lb. | Special, thrown (5/15) |\n\n# Ammunition\n\n| Ammunition | Cost | Weight |\n| --- | --- | --- |\n| Arrows (20) | 1 gp | 1 lb. |\n| Blowgun needles (50) | 1 gp | 1 lb. |\n| Crossbow bolts (20) | 1 gp | 1½ lb. |\n| Sling bullets (20) | 4 cp | 1½ lb. |\n\n# Setting Specific Weapons\n\n## Forgotten Realms\n\nSource: Tomb of Annihilation\n\n| Simple Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Yklwa | 1 gp | 1d8 Piercing | 3 lb. | Thrown (10/30) |\n\n## Dragonlance\n\nSource: Dragonlance: Shadow of the Dragon Queen\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Hoopak<br><br>\\*<br><br>_A hoopak is a sturdy stick with a sling at one end and a pointed tip at the other._ | 1 gp | 1d6 piercing (melee) or 1d4 bludgeoning (ranged) | 2 lb. | Ammunition (range 40/160), finesse, special, two-handed |\n\n## Eberron\n\nSource: Eberron: Rising from the Last War\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Double-Bladed Scimitar | 100 gp | 2d4 Slashing | 6 lb. | Special, two-handed |\n\n# Weapon Properties\n\n_Many weapons have special properties related to their use, as shown in the Weapons tables above._\n\n| Property | Description |\n| --- | --- |\n| Ammunition | You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack. Loading a one-handed weapon requires a free hand. At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield. If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way. |\n| Finesse | When making an attack with a finesse weapon, you use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls. |\n| Heavy | Creatures that are Small or Tiny have disadvantage on attack rolls with heavy weapons. A heavy weapon's size and bulk make it too large for a Small or Tiny creature to use effectively. |\n| Light | A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons. |\n| Loading | Because of the time required to load this weapon, you can fire only one piece of ammunition from it when you use an action, bonus action, or reaction to fire it, regardless of the number of attacks you can normally make. |\n| Range | A weapon that can be used to make a ranged attack has a range shown in parentheses after the ammunition or thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second indicates the weapon’s maximum range. When attacking a target beyond normal range, you have disadvantage on the attack roll. You can’t attack a target beyond the weapon’s long range. |\n| Reach | This weapon adds 5 feet to your reach when you attack with it. This property also determines your reach for opportunity attacks with a reach weapon. |\n| Special | A weapon with the special property has unusual rules governing its use, explained in the weapon's description (See below) |\n| Thrown | If a weapon has the thrown property, you can throw the weapon to make a ranged attack. If the weapon is a melee weapon, you use the same ability modifier for that attack roll and damage roll that you would use for a melee attack with the weapon. For example, if you throw a handaxe, you use your Strength, but if you throw a dagger, you can use either your Strength or your Dexterity, since the dagger has the finesse property. |\n| Two-Handed | This weapon requires two hands to use. This property is relevant only when you attack with the weapon, not when you simply hold it. |\n| Versatile | This weapon can be used with one or two hands. A damage value in parentheses appears with the property—the damage when the weapon is used with two hands to make a melee attack. |\n\n## Improvised Weapons\n\nSometimes characters don't have their weapons and have to attack with whatever is close at hand. An improvised weapon includes any object you can wield in one or two hands, such as broken glass, a table leg, a frying pan, a wagon wheel, or a dead goblin.\n\nIn many cases, an improvised weapon is similar to an actual weapon and can be treated as such. For example, a table leg is akin to a club. At the DM's option, a character proficient with a weapon can use a similar object as if it were that weapon and use his or her proficiency bonus.\n\nAn object that bears no resemblance to a weapon deals 1d4 damage (the DM assigns a damage type appropriate to the object). If a character uses a ranged weapon to make a melee attack, or throws a melee weapon that does not have the thrown property, it also deals 1d4 damage. An improvised thrown weapon has a normal range of 20 feet and a long range of 60 feet.\n\n## Silvered Weapons\n\nSome monsters that have immunity or resistance to non-magical weapons are susceptible to silver weapons, so cautious adventurers invest extra coin to plate their weapons with silver. You can silver a single weapon or ten pieces of ammunition for 100 gp. This cost represents not only the price of the silver, but the time and expertise needed to add silver to the weapon without making it less effective.\n\n## Special Weapons\n\nWeapons with special rules are described here.\n\n-   **_Lance._** You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren’t mounted.\n\n-   **_Net._** A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make.\n\n-   **_Hoopak._** When you make a melee attack with this weapon, you ignore its ammunition property. You can use the hoopak as a martial ranged weapon. If you do, it uses the ammunition property, uses sling bullets, and deals 1d4 bludgeoning damage on a hit.\n\n-   **_Double-Bladed Scimitar._** If you attack with a double-bladed scimitar as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4."
+    }
+  },
+  "introducao_integral": "Your class grants proficiency in certain weapons, reflecting both the class's focus and the tools you are most likely to use. Whether you favor a longsword or a longbow, your weapon and your ability to wield it effectively can mean the difference between life and death while adventuring.\n\nThe Weapons tables below show the most common weapons used in the worlds of D&D, their price and weight, the damage they deal when they hit, and any special properties they possess. Every weapon is classified as either melee or ranged. A **melee weapon** is used to attack a target within 5 feet of you, whereas a **ranged weapon** is used to attack a target at a distance.\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo": "Simple Weapons",
+      "nivel_cabecalho": 1,
+      "inicio_caractere": 665,
+      "fim_caractere_exclusivo": 1856,
+      "markdown_integral": "# Simple Weapons\n\n| Simple Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Club | 1 sp | 1d4 bludgeoning | 2 lb. | Light |\n| Dagger | 2 gp | 1d4 piercing | 1 lb. | Finesse, light, thrown (20/60) |\n| Greatclub | 2 sp | 1d8 bludgeoning | 10 lb. | Two-handed |\n| Handaxe | 5 gp | 1d6 slashing | 2 lb. | Light, thrown (20/60) |\n| Javelin | 5 sp | 1d6 piercing | 2 lb. | Thrown (30/120) |\n| Light hammer | 2 gp | 1d4 bludgeoning | 2 lb. | Light, thrown (20/60) |\n| Mace | 5 gp | 1d6 bludgeoning | 4 lb. | —   |\n| Quarterstaff | 2 sp | 1d6 bludgeoning | 4 lb. | Versatile (1d8) |\n| Sickle | 1 gp | 1d4 slashing | 2 lb. | Light |\n| Spear | 1 gp | 1d6 piercing | 3 lb. | Thrown (20/60), versatile (1d8) |\n| Simple Ranged Weapons |     |     |     |     |\n| Name | Cost | Damage | Weight | Properties |\n| Crossbow, light | 25 gp | 1d8 piercing | 5 lb. | Ammunition, range (80/320), loading, two-handed |\n| Dart | 5 cp | 1d4 piercing | 1/4 lb. | Finesse, thrown (20/60) |\n| Shortbow | 25 gp | 1d6 piercing | 2 lb. | Ammunition, range (80/320), two-handed |\n| Sling | 1 sp | 1d4 bludgeoning | —   | Ammunition, range (30/120) |\n\n"
+    },
+    {
+      "ordem": 2,
+      "titulo": "Martial Weapons",
+      "nivel_cabecalho": 1,
+      "inicio_caractere": 1856,
+      "fim_caractere_exclusivo": 3652,
+      "markdown_integral": "# Martial Weapons\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Battleaxe | 10 gp | 1d8 slashing | 4 lb. | Versatile (1d10) |\n| Flail | 10 gp | 1d8 bludgeoning | 2 lb. | —   |\n| Glaive | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |\n| Greataxe | 30 gp | 1d12 slashing | 7 lb. | Heavy, two-handed |\n| Greatsword | 50 gp | 2d6 slashing | 6 lb. | Heavy, two-handed |\n| Halberd | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |\n| Lance | 10 gp | 1d12 piercing | 6 lb. | Reach, special |\n| Longsword | 15 gp | 1d8 slashing | 3 lb. | Versatile (1d10) |\n| Maul | 10 gp | 2d6 bludgeoning | 10 lb. | Heavy, two-handed |\n| Morningstar | 15 gp | 1d8 piercing | 4 lb. | —   |\n| Pike | 5 gp | 1d10 piercing | 18 lb. | Heavy, reach, two-handed |\n| Rapier | 25 gp | 1d8 piercing | 2 lb. | Finesse |\n| Scimitar | 25 gp | 1d6 slashing | 3 lb. | Finesse, light |\n| Shortsword | 10 gp | 1d6 piercing | 2 lb. | Finesse, light |\n| Trident | 5 gp | 1d6 piercing | 4 lb. | Thrown (20/60), versatile (1d8) |\n| War pick | 5 gp | 1d8 piercing | 2 lb. | —   |\n| Warhammer | 15 gp | 1d8 bludgeoning | 2 lb. | Versatile (1d10) |\n| Whip | 2 gp | 1d4 slashing | 3 lb. | Finesse, reach |\n| Martial Ranged Weapons |     |     |     |     |\n| Name | Cost | Damage | Weight | Properties |\n| Blowgun | 10 gp | 1 piercing | 1 lb. | Ammunition, range (25/100), loading |\n| Crossbow, hand | 75 gp | 1d6 piercing | 3 lb. | Ammunition, range (30/120), light, loading |\n| Crossbow, heavy | 50 gp | 1d10 piercing | 18 lb. | Ammunition, range (100/400), heavy, loading, two-handed |\n| Longbow | 50 gp | 1d8 piercing | 2 lb. | Ammunition, range (150/600), heavy, two-Handed |\n| Net | 1 gp | —   | 3 lb. | Special, thrown (5/15) |\n\n"
+    },
+    {
+      "ordem": 3,
+      "titulo": "Ammunition",
+      "nivel_cabecalho": 1,
+      "inicio_caractere": 3652,
+      "fim_caractere_exclusivo": 3868,
+      "markdown_integral": "# Ammunition\n\n| Ammunition | Cost | Weight |\n| --- | --- | --- |\n| Arrows (20) | 1 gp | 1 lb. |\n| Blowgun needles (50) | 1 gp | 1 lb. |\n| Crossbow bolts (20) | 1 gp | 1½ lb. |\n| Sling bullets (20) | 4 cp | 1½ lb. |\n\n"
+    },
+    {
+      "ordem": 4,
+      "titulo": "Setting Specific Weapons",
+      "nivel_cabecalho": 1,
+      "inicio_caractere": 3868,
+      "fim_caractere_exclusivo": 3896,
+      "markdown_integral": "# Setting Specific Weapons\n\n"
+    },
+    {
+      "ordem": 5,
+      "titulo": "Forgotten Realms",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 3896,
+      "fim_caractere_exclusivo": 4133,
+      "markdown_integral": "## Forgotten Realms\n\nSource: Tomb of Annihilation\n\n| Simple Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Yklwa | 1 gp | 1d8 Piercing | 3 lb. | Thrown (10/30) |\n\n"
+    },
+    {
+      "ordem": 6,
+      "titulo": "Dragonlance",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 4133,
+      "fim_caractere_exclusivo": 4565,
+      "markdown_integral": "## Dragonlance\n\nSource: Dragonlance: Shadow of the Dragon Queen\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Hoopak<br><br>\\*<br><br>_A hoopak is a sturdy stick with a sling at one end and a pointed tip at the other._ | 1 gp | 1d6 piercing (melee) or 1d4 bludgeoning (ranged) | 2 lb. | Ammunition (range 40/160), finesse, special, two-handed |\n\n"
+    },
+    {
+      "ordem": 7,
+      "titulo": "Eberron",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 4565,
+      "fim_caractere_exclusivo": 4831,
+      "markdown_integral": "## Eberron\n\nSource: Eberron: Rising from the Last War\n\n| Martial Melee Weapons |     |     |     |     |\n| --- | --- | --- | --- | --- |\n| Name | Cost | Damage | Weight | Properties |\n| Double-Bladed Scimitar | 100 gp | 2d4 Slashing | 6 lb. | Special, two-handed |\n\n"
+    },
+    {
+      "ordem": 8,
+      "titulo": "Weapon Properties",
+      "nivel_cabecalho": 1,
+      "inicio_caractere": 4831,
+      "fim_caractere_exclusivo": 7891,
+      "markdown_integral": "# Weapon Properties\n\n_Many weapons have special properties related to their use, as shown in the Weapons tables above._\n\n| Property | Description |\n| --- | --- |\n| Ammunition | You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack. Loading a one-handed weapon requires a free hand. At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield. If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way. |\n| Finesse | When making an attack with a finesse weapon, you use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls. |\n| Heavy | Creatures that are Small or Tiny have disadvantage on attack rolls with heavy weapons. A heavy weapon's size and bulk make it too large for a Small or Tiny creature to use effectively. |\n| Light | A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons. |\n| Loading | Because of the time required to load this weapon, you can fire only one piece of ammunition from it when you use an action, bonus action, or reaction to fire it, regardless of the number of attacks you can normally make. |\n| Range | A weapon that can be used to make a ranged attack has a range shown in parentheses after the ammunition or thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second indicates the weapon’s maximum range. When attacking a target beyond normal range, you have disadvantage on the attack roll. You can’t attack a target beyond the weapon’s long range. |\n| Reach | This weapon adds 5 feet to your reach when you attack with it. This property also determines your reach for opportunity attacks with a reach weapon. |\n| Special | A weapon with the special property has unusual rules governing its use, explained in the weapon's description (See below) |\n| Thrown | If a weapon has the thrown property, you can throw the weapon to make a ranged attack. If the weapon is a melee weapon, you use the same ability modifier for that attack roll and damage roll that you would use for a melee attack with the weapon. For example, if you throw a handaxe, you use your Strength, but if you throw a dagger, you can use either your Strength or your Dexterity, since the dagger has the finesse property. |\n| Two-Handed | This weapon requires two hands to use. This property is relevant only when you attack with the weapon, not when you simply hold it. |\n| Versatile | This weapon can be used with one or two hands. A damage value in parentheses appears with the property—the damage when the weapon is used with two hands to make a melee attack. |\n\n"
+    },
+    {
+      "ordem": 9,
+      "titulo": "Improvised Weapons",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 7891,
+      "fim_caractere_exclusivo": 8818,
+      "markdown_integral": "## Improvised Weapons\n\nSometimes characters don't have their weapons and have to attack with whatever is close at hand. An improvised weapon includes any object you can wield in one or two hands, such as broken glass, a table leg, a frying pan, a wagon wheel, or a dead goblin.\n\nIn many cases, an improvised weapon is similar to an actual weapon and can be treated as such. For example, a table leg is akin to a club. At the DM's option, a character proficient with a weapon can use a similar object as if it were that weapon and use his or her proficiency bonus.\n\nAn object that bears no resemblance to a weapon deals 1d4 damage (the DM assigns a damage type appropriate to the object). If a character uses a ranged weapon to make a melee attack, or throws a melee weapon that does not have the thrown property, it also deals 1d4 damage. An improvised thrown weapon has a normal range of 20 feet and a long range of 60 feet.\n\n"
+    },
+    {
+      "ordem": 10,
+      "titulo": "Silvered Weapons",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 8818,
+      "fim_caractere_exclusivo": 9245,
+      "markdown_integral": "## Silvered Weapons\n\nSome monsters that have immunity or resistance to non-magical weapons are susceptible to silver weapons, so cautious adventurers invest extra coin to plate their weapons with silver. You can silver a single weapon or ten pieces of ammunition for 100 gp. This cost represents not only the price of the silver, but the time and expertise needed to add silver to the weapon without making it less effective.\n\n"
+    },
+    {
+      "ordem": 11,
+      "titulo": "Special Weapons",
+      "nivel_cabecalho": 2,
+      "inicio_caractere": 9245,
+      "fim_caractere_exclusivo": 10602,
+      "markdown_integral": "## Special Weapons\n\nWeapons with special rules are described here.\n\n-   **_Lance._** You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren’t mounted.\n\n-   **_Net._** A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make.\n\n-   **_Hoopak._** When you make a melee attack with this weapon, you ignore its ammunition property. You can use the hoopak as a martial ranged weapon. If you do, it uses the ammunition property, uses sling bullets, and deals 1d4 bludgeoning damage on a hit.\n\n-   **_Double-Bladed Scimitar._** If you attack with a double-bladed scimitar as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4."
+    }
+  ],
+  "tabelas_de_armas": [
+    {
+      "categoria_de_pagina": "Simple Weapons",
+      "categoria_tabela": "Simple Melee Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_cabecalho_categoria_original": "| Simple Melee Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "club",
+        "dagger",
+        "greatclub",
+        "handaxe",
+        "javelin",
+        "light-hammer",
+        "mace",
+        "quarterstaff",
+        "sickle",
+        "spear"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Simple Weapons",
+      "categoria_tabela": "Simple Ranged Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_cabecalho_categoria_original": "| Simple Ranged Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "crossbow-light",
+        "dart",
+        "shortbow",
+        "sling"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Martial Weapons",
+      "categoria_tabela": "Martial Melee Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_cabecalho_categoria_original": "| Martial Melee Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "battleaxe",
+        "flail",
+        "glaive",
+        "greataxe",
+        "greatsword",
+        "halberd",
+        "lance",
+        "longsword",
+        "maul",
+        "morningstar",
+        "pike",
+        "rapier",
+        "scimitar",
+        "shortsword",
+        "trident",
+        "war-pick",
+        "warhammer",
+        "whip"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Martial Weapons",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_cabecalho_categoria_original": "| Martial Ranged Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "blowgun",
+        "crossbow-hand",
+        "crossbow-heavy",
+        "longbow",
+        "net"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "categoria_tabela": "Simple Melee Weapons",
+      "cenario": "Forgotten Realms",
+      "livro_explicitamente_identificado": "Tomb of Annihilation",
+      "linha_cabecalho_categoria_original": "| Simple Melee Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "yklwa"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "categoria_tabela": "Martial Melee Weapons",
+      "cenario": "Dragonlance",
+      "livro_explicitamente_identificado": "Dragonlance: Shadow of the Dragon Queen",
+      "linha_cabecalho_categoria_original": "| Martial Melee Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "hoopak-a-hoopak-is-a-sturdy-stick-with-a-sling-at-one-end-and-a-pointed-tip-at-the-other"
+      ]
+    },
+    {
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "categoria_tabela": "Martial Melee Weapons",
+      "cenario": "Eberron",
+      "livro_explicitamente_identificado": "Eberron: Rising from the Last War",
+      "linha_cabecalho_categoria_original": "| Martial Melee Weapons |     |     |     |     |",
+      "linha_cabecalho_colunas_original": "| Name | Cost | Damage | Weight | Properties |",
+      "linha_separadora_original": null,
+      "armas": [
+        "double-bladed-scimitar"
+      ]
+    }
+  ],
+  "armas": [
+    {
+      "id": "club",
+      "nome_original": "Club",
+      "custo_original": "1 sp",
+      "dano_original": "1d4 bludgeoning",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Light",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Club | 1 sp | 1d4 bludgeoning | 2 lb. | Light |",
+      "linha_no_registro_original": 10,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "dagger",
+      "nome_original": "Dagger",
+      "custo_original": "2 gp",
+      "dano_original": "1d4 piercing",
+      "peso_original": "1 lb.",
+      "propriedades_originais": "Finesse, light, thrown (20/60)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Dagger | 2 gp | 1d4 piercing | 1 lb. | Finesse, light, thrown (20/60) |",
+      "linha_no_registro_original": 11,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "greatclub",
+      "nome_original": "Greatclub",
+      "custo_original": "2 sp",
+      "dano_original": "1d8 bludgeoning",
+      "peso_original": "10 lb.",
+      "propriedades_originais": "Two-handed",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Greatclub | 2 sp | 1d8 bludgeoning | 10 lb. | Two-handed |",
+      "linha_no_registro_original": 12,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "handaxe",
+      "nome_original": "Handaxe",
+      "custo_original": "5 gp",
+      "dano_original": "1d6 slashing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Light, thrown (20/60)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Handaxe | 5 gp | 1d6 slashing | 2 lb. | Light, thrown (20/60) |",
+      "linha_no_registro_original": 13,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "javelin",
+      "nome_original": "Javelin",
+      "custo_original": "5 sp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Thrown (30/120)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Javelin | 5 sp | 1d6 piercing | 2 lb. | Thrown (30/120) |",
+      "linha_no_registro_original": 14,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "light-hammer",
+      "nome_original": "Light hammer",
+      "custo_original": "2 gp",
+      "dano_original": "1d4 bludgeoning",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Light, thrown (20/60)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Light hammer | 2 gp | 1d4 bludgeoning | 2 lb. | Light, thrown (20/60) |",
+      "linha_no_registro_original": 15,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "mace",
+      "nome_original": "Mace",
+      "custo_original": "5 gp",
+      "dano_original": "1d6 bludgeoning",
+      "peso_original": "4 lb.",
+      "propriedades_originais": "—",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Mace | 5 gp | 1d6 bludgeoning | 4 lb. | —   |",
+      "linha_no_registro_original": 16,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "quarterstaff",
+      "nome_original": "Quarterstaff",
+      "custo_original": "2 sp",
+      "dano_original": "1d6 bludgeoning",
+      "peso_original": "4 lb.",
+      "propriedades_originais": "Versatile (1d8)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Quarterstaff | 2 sp | 1d6 bludgeoning | 4 lb. | Versatile (1d8) |",
+      "linha_no_registro_original": 17,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "sickle",
+      "nome_original": "Sickle",
+      "custo_original": "1 gp",
+      "dano_original": "1d4 slashing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Light",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Sickle | 1 gp | 1d4 slashing | 2 lb. | Light |",
+      "linha_no_registro_original": 18,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "spear",
+      "nome_original": "Spear",
+      "custo_original": "1 gp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Thrown (20/60), versatile (1d8)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Spear | 1 gp | 1d6 piercing | 3 lb. | Thrown (20/60), versatile (1d8) |",
+      "linha_no_registro_original": 19,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "crossbow-light",
+      "nome_original": "Crossbow, light",
+      "custo_original": "25 gp",
+      "dano_original": "1d8 piercing",
+      "peso_original": "5 lb.",
+      "propriedades_originais": "Ammunition, range (80/320), loading, two-handed",
+      "categoria_tabela": "Simple Ranged Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Crossbow, light | 25 gp | 1d8 piercing | 5 lb. | Ammunition, range (80/320), loading, two-handed |",
+      "linha_no_registro_original": 22,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "dart",
+      "nome_original": "Dart",
+      "custo_original": "5 cp",
+      "dano_original": "1d4 piercing",
+      "peso_original": "1/4 lb.",
+      "propriedades_originais": "Finesse, thrown (20/60)",
+      "categoria_tabela": "Simple Ranged Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Dart | 5 cp | 1d4 piercing | 1/4 lb. | Finesse, thrown (20/60) |",
+      "linha_no_registro_original": 23,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "shortbow",
+      "nome_original": "Shortbow",
+      "custo_original": "25 gp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Ammunition, range (80/320), two-handed",
+      "categoria_tabela": "Simple Ranged Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Shortbow | 25 gp | 1d6 piercing | 2 lb. | Ammunition, range (80/320), two-handed |",
+      "linha_no_registro_original": 24,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "sling",
+      "nome_original": "Sling",
+      "custo_original": "1 sp",
+      "dano_original": "1d4 bludgeoning",
+      "peso_original": "—",
+      "propriedades_originais": "Ammunition, range (30/120)",
+      "categoria_tabela": "Simple Ranged Weapons",
+      "categoria_de_pagina": "Simple Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Sling | 1 sp | 1d4 bludgeoning | —   | Ammunition, range (30/120) |",
+      "linha_no_registro_original": 25,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "battleaxe",
+      "nome_original": "Battleaxe",
+      "custo_original": "10 gp",
+      "dano_original": "1d8 slashing",
+      "peso_original": "4 lb.",
+      "propriedades_originais": "Versatile (1d10)",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Battleaxe | 10 gp | 1d8 slashing | 4 lb. | Versatile (1d10) |",
+      "linha_no_registro_original": 32,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "flail",
+      "nome_original": "Flail",
+      "custo_original": "10 gp",
+      "dano_original": "1d8 bludgeoning",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "—",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Flail | 10 gp | 1d8 bludgeoning | 2 lb. | —   |",
+      "linha_no_registro_original": 33,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "glaive",
+      "nome_original": "Glaive",
+      "custo_original": "20 gp",
+      "dano_original": "1d10 slashing",
+      "peso_original": "6 lb.",
+      "propriedades_originais": "Heavy, reach, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Glaive | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |",
+      "linha_no_registro_original": 34,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "greataxe",
+      "nome_original": "Greataxe",
+      "custo_original": "30 gp",
+      "dano_original": "1d12 slashing",
+      "peso_original": "7 lb.",
+      "propriedades_originais": "Heavy, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Greataxe | 30 gp | 1d12 slashing | 7 lb. | Heavy, two-handed |",
+      "linha_no_registro_original": 35,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "greatsword",
+      "nome_original": "Greatsword",
+      "custo_original": "50 gp",
+      "dano_original": "2d6 slashing",
+      "peso_original": "6 lb.",
+      "propriedades_originais": "Heavy, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Greatsword | 50 gp | 2d6 slashing | 6 lb. | Heavy, two-handed |",
+      "linha_no_registro_original": 36,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "halberd",
+      "nome_original": "Halberd",
+      "custo_original": "20 gp",
+      "dano_original": "1d10 slashing",
+      "peso_original": "6 lb.",
+      "propriedades_originais": "Heavy, reach, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Halberd | 20 gp | 1d10 slashing | 6 lb. | Heavy, reach, two-handed |",
+      "linha_no_registro_original": 37,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "lance",
+      "nome_original": "Lance",
+      "custo_original": "10 gp",
+      "dano_original": "1d12 piercing",
+      "peso_original": "6 lb.",
+      "propriedades_originais": "Reach, special",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Lance | 10 gp | 1d12 piercing | 6 lb. | Reach, special |",
+      "linha_no_registro_original": 38,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "longsword",
+      "nome_original": "Longsword",
+      "custo_original": "15 gp",
+      "dano_original": "1d8 slashing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Versatile (1d10)",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Longsword | 15 gp | 1d8 slashing | 3 lb. | Versatile (1d10) |",
+      "linha_no_registro_original": 39,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "maul",
+      "nome_original": "Maul",
+      "custo_original": "10 gp",
+      "dano_original": "2d6 bludgeoning",
+      "peso_original": "10 lb.",
+      "propriedades_originais": "Heavy, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Maul | 10 gp | 2d6 bludgeoning | 10 lb. | Heavy, two-handed |",
+      "linha_no_registro_original": 40,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "morningstar",
+      "nome_original": "Morningstar",
+      "custo_original": "15 gp",
+      "dano_original": "1d8 piercing",
+      "peso_original": "4 lb.",
+      "propriedades_originais": "—",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Morningstar | 15 gp | 1d8 piercing | 4 lb. | —   |",
+      "linha_no_registro_original": 41,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "pike",
+      "nome_original": "Pike",
+      "custo_original": "5 gp",
+      "dano_original": "1d10 piercing",
+      "peso_original": "18 lb.",
+      "propriedades_originais": "Heavy, reach, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Pike | 5 gp | 1d10 piercing | 18 lb. | Heavy, reach, two-handed |",
+      "linha_no_registro_original": 42,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "rapier",
+      "nome_original": "Rapier",
+      "custo_original": "25 gp",
+      "dano_original": "1d8 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Finesse",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Rapier | 25 gp | 1d8 piercing | 2 lb. | Finesse |",
+      "linha_no_registro_original": 43,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "scimitar",
+      "nome_original": "Scimitar",
+      "custo_original": "25 gp",
+      "dano_original": "1d6 slashing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Finesse, light",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Scimitar | 25 gp | 1d6 slashing | 3 lb. | Finesse, light |",
+      "linha_no_registro_original": 44,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "shortsword",
+      "nome_original": "Shortsword",
+      "custo_original": "10 gp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Finesse, light",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Shortsword | 10 gp | 1d6 piercing | 2 lb. | Finesse, light |",
+      "linha_no_registro_original": 45,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "trident",
+      "nome_original": "Trident",
+      "custo_original": "5 gp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "4 lb.",
+      "propriedades_originais": "Thrown (20/60), versatile (1d8)",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Trident | 5 gp | 1d6 piercing | 4 lb. | Thrown (20/60), versatile (1d8) |",
+      "linha_no_registro_original": 46,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "war-pick",
+      "nome_original": "War pick",
+      "custo_original": "5 gp",
+      "dano_original": "1d8 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "—",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| War pick | 5 gp | 1d8 piercing | 2 lb. | —   |",
+      "linha_no_registro_original": 47,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "warhammer",
+      "nome_original": "Warhammer",
+      "custo_original": "15 gp",
+      "dano_original": "1d8 bludgeoning",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Versatile (1d10)",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Warhammer | 15 gp | 1d8 bludgeoning | 2 lb. | Versatile (1d10) |",
+      "linha_no_registro_original": 48,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "whip",
+      "nome_original": "Whip",
+      "custo_original": "2 gp",
+      "dano_original": "1d4 slashing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Finesse, reach",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Whip | 2 gp | 1d4 slashing | 3 lb. | Finesse, reach |",
+      "linha_no_registro_original": 49,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "blowgun",
+      "nome_original": "Blowgun",
+      "custo_original": "10 gp",
+      "dano_original": "1 piercing",
+      "peso_original": "1 lb.",
+      "propriedades_originais": "Ammunition, range (25/100), loading",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Blowgun | 10 gp | 1 piercing | 1 lb. | Ammunition, range (25/100), loading |",
+      "linha_no_registro_original": 52,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "crossbow-hand",
+      "nome_original": "Crossbow, hand",
+      "custo_original": "75 gp",
+      "dano_original": "1d6 piercing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Ammunition, range (30/120), light, loading",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Crossbow, hand | 75 gp | 1d6 piercing | 3 lb. | Ammunition, range (30/120), light, loading |",
+      "linha_no_registro_original": 53,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "crossbow-heavy",
+      "nome_original": "Crossbow, heavy",
+      "custo_original": "50 gp",
+      "dano_original": "1d10 piercing",
+      "peso_original": "18 lb.",
+      "propriedades_originais": "Ammunition, range (100/400), heavy, loading, two-handed",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Crossbow, heavy | 50 gp | 1d10 piercing | 18 lb. | Ammunition, range (100/400), heavy, loading, two-handed |",
+      "linha_no_registro_original": 54,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "longbow",
+      "nome_original": "Longbow",
+      "custo_original": "50 gp",
+      "dano_original": "1d8 piercing",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Ammunition, range (150/600), heavy, two-Handed",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Longbow | 50 gp | 1d8 piercing | 2 lb. | Ammunition, range (150/600), heavy, two-Handed |",
+      "linha_no_registro_original": 55,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "net",
+      "nome_original": "Net",
+      "custo_original": "1 gp",
+      "dano_original": "—",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Special, thrown (5/15)",
+      "categoria_tabela": "Martial Ranged Weapons",
+      "categoria_de_pagina": "Martial Weapons",
+      "cenario": null,
+      "livro_explicitamente_identificado": null,
+      "linha_markdown_original": "| Net | 1 gp | —   | 3 lb. | Special, thrown (5/15) |",
+      "linha_no_registro_original": 56,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "yklwa",
+      "nome_original": "Yklwa",
+      "custo_original": "1 gp",
+      "dano_original": "1d8 Piercing",
+      "peso_original": "3 lb.",
+      "propriedades_originais": "Thrown (10/30)",
+      "categoria_tabela": "Simple Melee Weapons",
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "cenario": "Forgotten Realms",
+      "livro_explicitamente_identificado": "Tomb of Annihilation",
+      "linha_markdown_original": "| Yklwa | 1 gp | 1d8 Piercing | 3 lb. | Thrown (10/30) |",
+      "linha_no_registro_original": 76,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "hoopak-a-hoopak-is-a-sturdy-stick-with-a-sling-at-one-end-and-a-pointed-tip-at-the-other",
+      "nome_original": "Hoopak<br><br>\\*<br><br>_A hoopak is a sturdy stick with a sling at one end and a pointed tip at the other._",
+      "custo_original": "1 gp",
+      "dano_original": "1d6 piercing (melee) or 1d4 bludgeoning (ranged)",
+      "peso_original": "2 lb.",
+      "propriedades_originais": "Ammunition (range 40/160), finesse, special, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "cenario": "Dragonlance",
+      "livro_explicitamente_identificado": "Dragonlance: Shadow of the Dragon Queen",
+      "linha_markdown_original": "| Hoopak<br><br>\\*<br><br>_A hoopak is a sturdy stick with a sling at one end and a pointed tip at the other._ | 1 gp | 1d6 piercing (melee) or 1d4 bludgeoning (ranged) | 2 lb. | Ammunition (range 40/160), finesse, special, two-handed |",
+      "linha_no_registro_original": 85,
+      "indice_fonte_array": 315
+    },
+    {
+      "id": "double-bladed-scimitar",
+      "nome_original": "Double-Bladed Scimitar",
+      "custo_original": "100 gp",
+      "dano_original": "2d4 Slashing",
+      "peso_original": "6 lb.",
+      "propriedades_originais": "Special, two-handed",
+      "categoria_tabela": "Martial Melee Weapons",
+      "categoria_de_pagina": "Setting Specific Weapons",
+      "cenario": "Eberron",
+      "livro_explicitamente_identificado": "Eberron: Rising from the Last War",
+      "linha_markdown_original": "| Double-Bladed Scimitar | 100 gp | 2d4 Slashing | 6 lb. | Special, two-handed |",
+      "linha_no_registro_original": 94,
+      "indice_fonte_array": 315
+    }
+  ],
+  "municoes": {
+    "tabela": {
+      "cabecalho_original": "| Ammunition | Cost | Weight |"
+    },
+    "itens": [
+      {
+        "nome_original": "Arrows (20)",
+        "custo_original": "1 gp",
+        "peso_original": "1 lb.",
+        "linha_markdown_original": "| Arrows (20) | 1 gp | 1 lb. |",
+        "linha_no_registro_original": 62
+      },
+      {
+        "nome_original": "Blowgun needles (50)",
+        "custo_original": "1 gp",
+        "peso_original": "1 lb.",
+        "linha_markdown_original": "| Blowgun needles (50) | 1 gp | 1 lb. |",
+        "linha_no_registro_original": 63
+      },
+      {
+        "nome_original": "Crossbow bolts (20)",
+        "custo_original": "1 gp",
+        "peso_original": "1½ lb.",
+        "linha_markdown_original": "| Crossbow bolts (20) | 1 gp | 1½ lb. |",
+        "linha_no_registro_original": 64
+      },
+      {
+        "nome_original": "Sling bullets (20)",
+        "custo_original": "4 cp",
+        "peso_original": "1½ lb.",
+        "linha_markdown_original": "| Sling bullets (20) | 4 cp | 1½ lb. |",
+        "linha_no_registro_original": 65
+      }
+    ]
+  },
+  "propriedades_de_armas": {
+    "tabela": {
+      "cabecalho_original": "| Property | Description |"
+    },
+    "propriedades": [
+      {
+        "nome_original": "Ammunition",
+        "descricao_integral_original": "You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack. Loading a one-handed weapon requires a free hand. At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield. If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way.",
+        "linha_markdown_original": "| Ammunition | You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition to fire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack. Loading a one-handed weapon requires a free hand. At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield. If you use a weapon that has the ammunition property to make a melee attack, you treat the weapon as an improvised weapon. A sling must be loaded to deal any damage when used in this way. |",
+        "linha_no_registro_original": 102
+      },
+      {
+        "nome_original": "Finesse",
+        "descricao_integral_original": "When making an attack with a finesse weapon, you use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls.",
+        "linha_markdown_original": "| Finesse | When making an attack with a finesse weapon, you use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls. |",
+        "linha_no_registro_original": 103
+      },
+      {
+        "nome_original": "Heavy",
+        "descricao_integral_original": "Creatures that are Small or Tiny have disadvantage on attack rolls with heavy weapons. A heavy weapon's size and bulk make it too large for a Small or Tiny creature to use effectively.",
+        "linha_markdown_original": "| Heavy | Creatures that are Small or Tiny have disadvantage on attack rolls with heavy weapons. A heavy weapon's size and bulk make it too large for a Small or Tiny creature to use effectively. |",
+        "linha_no_registro_original": 104
+      },
+      {
+        "nome_original": "Light",
+        "descricao_integral_original": "A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons.",
+        "linha_markdown_original": "| Light | A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons. |",
+        "linha_no_registro_original": 105
+      },
+      {
+        "nome_original": "Loading",
+        "descricao_integral_original": "Because of the time required to load this weapon, you can fire only one piece of ammunition from it when you use an action, bonus action, or reaction to fire it, regardless of the number of attacks you can normally make.",
+        "linha_markdown_original": "| Loading | Because of the time required to load this weapon, you can fire only one piece of ammunition from it when you use an action, bonus action, or reaction to fire it, regardless of the number of attacks you can normally make. |",
+        "linha_no_registro_original": 106
+      },
+      {
+        "nome_original": "Range",
+        "descricao_integral_original": "A weapon that can be used to make a ranged attack has a range shown in parentheses after the ammunition or thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second indicates the weapon’s maximum range. When attacking a target beyond normal range, you have disadvantage on the attack roll. You can’t attack a target beyond the weapon’s long range.",
+        "linha_markdown_original": "| Range | A weapon that can be used to make a ranged attack has a range shown in parentheses after the ammunition or thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second indicates the weapon’s maximum range. When attacking a target beyond normal range, you have disadvantage on the attack roll. You can’t attack a target beyond the weapon’s long range. |",
+        "linha_no_registro_original": 107
+      },
+      {
+        "nome_original": "Reach",
+        "descricao_integral_original": "This weapon adds 5 feet to your reach when you attack with it. This property also determines your reach for opportunity attacks with a reach weapon.",
+        "linha_markdown_original": "| Reach | This weapon adds 5 feet to your reach when you attack with it. This property also determines your reach for opportunity attacks with a reach weapon. |",
+        "linha_no_registro_original": 108
+      },
+      {
+        "nome_original": "Special",
+        "descricao_integral_original": "A weapon with the special property has unusual rules governing its use, explained in the weapon's description (See below)",
+        "linha_markdown_original": "| Special | A weapon with the special property has unusual rules governing its use, explained in the weapon's description (See below) |",
+        "linha_no_registro_original": 109
+      },
+      {
+        "nome_original": "Thrown",
+        "descricao_integral_original": "If a weapon has the thrown property, you can throw the weapon to make a ranged attack. If the weapon is a melee weapon, you use the same ability modifier for that attack roll and damage roll that you would use for a melee attack with the weapon. For example, if you throw a handaxe, you use your Strength, but if you throw a dagger, you can use either your Strength or your Dexterity, since the dagger has the finesse property.",
+        "linha_markdown_original": "| Thrown | If a weapon has the thrown property, you can throw the weapon to make a ranged attack. If the weapon is a melee weapon, you use the same ability modifier for that attack roll and damage roll that you would use for a melee attack with the weapon. For example, if you throw a handaxe, you use your Strength, but if you throw a dagger, you can use either your Strength or your Dexterity, since the dagger has the finesse property. |",
+        "linha_no_registro_original": 110
+      },
+      {
+        "nome_original": "Two-Handed",
+        "descricao_integral_original": "This weapon requires two hands to use. This property is relevant only when you attack with the weapon, not when you simply hold it.",
+        "linha_markdown_original": "| Two-Handed | This weapon requires two hands to use. This property is relevant only when you attack with the weapon, not when you simply hold it. |",
+        "linha_no_registro_original": 111
+      },
+      {
+        "nome_original": "Versatile",
+        "descricao_integral_original": "This weapon can be used with one or two hands. A damage value in parentheses appears with the property—the damage when the weapon is used with two hands to make a melee attack.",
+        "linha_markdown_original": "| Versatile | This weapon can be used with one or two hands. A damage value in parentheses appears with the property—the damage when the weapon is used with two hands to make a melee attack. |",
+        "linha_no_registro_original": 112
+      }
+    ]
+  },
+  "regras_adicionais_integrais": {
+    "Improvised Weapons": {
+      "texto_markdown_integral": "## Improvised Weapons\n\nSometimes characters don't have their weapons and have to attack with whatever is close at hand. An improvised weapon includes any object you can wield in one or two hands, such as broken glass, a table leg, a frying pan, a wagon wheel, or a dead goblin.\n\nIn many cases, an improvised weapon is similar to an actual weapon and can be treated as such. For example, a table leg is akin to a club. At the DM's option, a character proficient with a weapon can use a similar object as if it were that weapon and use his or her proficiency bonus.\n\nAn object that bears no resemblance to a weapon deals 1d4 damage (the DM assigns a damage type appropriate to the object). If a character uses a ranged weapon to make a melee attack, or throws a melee weapon that does not have the thrown property, it also deals 1d4 damage. An improvised thrown weapon has a normal range of 20 feet and a long range of 60 feet.\n\n",
+      "inicio_caractere": 7891,
+      "fim_caractere_exclusivo": 8818
+    },
+    "Silvered Weapons": {
+      "texto_markdown_integral": "## Silvered Weapons\n\nSome monsters that have immunity or resistance to non-magical weapons are susceptible to silver weapons, so cautious adventurers invest extra coin to plate their weapons with silver. You can silver a single weapon or ten pieces of ammunition for 100 gp. This cost represents not only the price of the silver, but the time and expertise needed to add silver to the weapon without making it less effective.\n\n",
+      "inicio_caractere": 8818,
+      "fim_caractere_exclusivo": 9245
+    },
+    "Special Weapons": {
+      "texto_markdown_integral": "## Special Weapons\n\nWeapons with special rules are described here.\n\n-   **_Lance._** You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren’t mounted.\n\n-   **_Net._** A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make.\n\n-   **_Hoopak._** When you make a melee attack with this weapon, you ignore its ammunition property. You can use the hoopak as a martial ranged weapon. If you do, it uses the ammunition property, uses sling bullets, and deals 1d4 bludgeoning damage on a hit.\n\n-   **_Double-Bladed Scimitar._** If you attack with a double-bladed scimitar as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4.",
+      "inicio_caractere": 9245,
+      "fim_caractere_exclusivo": 10602
+    }
+  },
+  "regras_individuais_armas_especiais": [
+    {
+      "arma_nome_original": "Lance",
+      "descricao_integral_original": "You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren’t mounted.",
+      "linha_markdown_original": "-   **_Lance._** You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren’t mounted."
+    },
+    {
+      "arma_nome_original": "Net",
+      "descricao_integral_original": "A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make.",
+      "linha_markdown_original": "-   **_Net._** A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make."
+    },
+    {
+      "arma_nome_original": "Hoopak",
+      "descricao_integral_original": "When you make a melee attack with this weapon, you ignore its ammunition property. You can use the hoopak as a martial ranged weapon. If you do, it uses the ammunition property, uses sling bullets, and deals 1d4 bludgeoning damage on a hit.",
+      "linha_markdown_original": "-   **_Hoopak._** When you make a melee attack with this weapon, you ignore its ammunition property. You can use the hoopak as a martial ranged weapon. If you do, it uses the ammunition property, uses sling bullets, and deals 1d4 bludgeoning damage on a hit."
+    },
+    {
+      "arma_nome_original": "Double-Bladed Scimitar",
+      "descricao_integral_original": "If you attack with a double-bladed scimitar as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4.",
+      "linha_markdown_original": "-   **_Double-Bladed Scimitar._** If you attack with a double-bladed scimitar as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4."
+    }
+  ],
+  "paginas_distintas_na_fonte_nao_incorporadas": [
+    {
+      "nome": "Firearms",
+      "indice_array_json": 316,
+      "marcacao": "página distinta, não incorporada ao lote Weapons"
+    },
+    {
+      "nome": "Explosives",
+      "indice_array_json": 317,
+      "marcacao": "página distinta, não incorporada ao lote Weapons"
+    },
+    {
+      "nome": "Siege Equipment",
+      "indice_array_json": 322,
+      "marcacao": "página distinta, não incorporada ao lote Weapons"
+    }
+  ],
+  "totais": {
+    "armas_simples": 14,
+    "armas_marciais": 23,
+    "armas_especificas_cenarios": 3,
+    "armas_total": 40,
+    "tabelas_de_armas": 7,
+    "municoes": 4,
+    "propriedades_de_armas": 11,
+    "armas_com_regras_especiais": 4
+  },
+  "limite_da_cobertura": "A preservação integral foi comparada apenas à página Weapons do JSON do crawler, e não aos livros físicos. Firearms, Explosives e Siege Equipment são páginas separadas, não mescladas neste lote."
+}

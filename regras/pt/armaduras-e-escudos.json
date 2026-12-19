@@ -1,0 +1,426 @@
+{
+  "tipo_lote": "armaduras_e_escudos_armor_and_shields",
+  "modulo_hub": "2. Armaduras",
+  "sistema": "Dungeons & Dragons 5E (Conteúdo do Arquivo de Origem)",
+  "idioma_original": "pt",
+  "politica_extracao": "Cópia Literal de Toda a Página Armor do Crawler; Dados TabelAdos Estruturados Como Camada Adicional, sem Resumir nem Modificar o Conteúdo Original.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 313,
+    "titulo_na_pagina": "Armadura",
+    "titulo_no_indice": "Armadura e escudos",
+    "livro_de_origem": "Não indicado expressamente na página captada; Não Inferido.",
+    "hash_md5_texto_original": "e8um14EB4um9B7ef02um5um209estar196ré2fá33",
+    "bytes_utf8_texto_original": 2336,
+    "caracteres_texto_original": 2322,
+    "markdown_original": {
+      "hash": "e8a14eb4a9b7ef02a5a209be196d2f33",
+      "bytes": 2336,
+      "content": "Armadura ## Armadura Leve | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | acolchoado | 11 + Modificador Dex | \\- | Desvantagem | 3,629 kg | 5 GP | | couro | 11 + Modificador Dex | \\- | \\- | 4,536 kg | 10 GP | | couro cravejado | 12 + Modificador Dex | \\- | \\- | 5,897 kg | 45 GP | ## Armadura média | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Ocultar | 12 + Modificador DEX (máximo 2) | \\-  | \\-  | 5,443 kg | 10 GP | | Camisa da corrente | 13 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 50 GP | | Escala de correio | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 50 GP | | Armadura com pontas | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 75 GP | | Peitoral | 14 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 400 GP | | meia placa | 15 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 18,144 kg | 750 GP | ## Armadura pesada | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Correio do anel | 14  | \\-  | Desvantagem | 18,144 kg | 30 GP | | cota de malha | 16  | str 13 | Desvantagem | 24,948 kg | 75 GP | | tala | 17  | str 15 | Desvantagem | 27,216 kg | 200 GP | | placa | 18  | str 15 | Desvantagem | 29,484 kg | 1,500 GP | ## Escudo | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Escudo | +2  | \\-  | \\-  | 2,722 kg | 10 GP | #Don/Doff time | Categoria | Dom | Doff | | --- | --- | --- | | Armadura leve | 1 minuto | 1 minuto | | Armadura média | 5 minutos | 1 minuto | | Armadura pesada | 10 minutos | 5 minutos | | Escudo | 1 Ação | 1 Ação | # Proficiência - **Proficiência de armadura:** Qualquer pessoa pode vestir uma armadura ou amarrar um escudo em um braço. No entanto, apenas os proficientes no uso da armadura sabem como usá-la de forma eficaz. Sua classe oferece proficiência com certos tipos de armadura. Se você usa uma armadura com a qual não tem proficiência, você tem Desvantagem em qualquer Teste de Atributo, Salvaguarda, ou rolagem de ataque que envolve Força ou Destreza, e você não pode lançar feitiços. -**Força Requisito:** Se a tabela de armaduras mostrar “STR 13” ou “Str 15” no Força Coluna Para um tipo de armadura, a armadura reduz Deslocamento por 3 m A menos que o usuário tenha Força Pontuação igual ou superior à pontuação listada."
+    }
+  },
+  "introducao_antes_do_primeiro_cabecalho": "Armadura\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "armadura leve",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 7,
+      "fim_no_texto": 324,
+      "texto_original_integral": "## Armadura Leve | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | acolchoado | 11 + Modificador Dex | \\- | Desvantagem | 3,629 kg | 5 GP | | couro | 11 + Modificador Dex | \\- | \\- | 4,536 kg | 10 GP | | couro cravejado | 12 + Modificador Dex | \\- | \\- | 5,897 kg | 45 GP |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Nome",
+          "Classe de Armadura (AC)",
+          "Força",
+          "Furtividade",
+          "Peso",
+          "Custo"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 3
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_seção_01_Linha_01",
+          "ordem": 1,
+          "nome_original": "Acolchoado",
+          "campos_originais": {
+            "Name": "Acolchoado",
+            "Armor Class (AC)": "11 + Modificador de Dex",
+            "Strength": "\\-",
+            "Stealth": "Desvantagem",
+            "Weight": "3,629 kg",
+            "Cost": "5 GP"
+          },
+          "linha_markdown_original": "| acolchoado | 11 + Modificador Dex | \\- | Desvantagem | 3,629 kg | 5 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_01_Linha_02",
+          "ordem": 2,
+          "nome_original": "Couro",
+          "campos_originais": {
+            "Name": "Couro",
+            "Armor Class (AC)": "11 + Modificador de Dex",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "4,536 kg",
+            "Cost": "10 GP"
+          },
+          "linha_markdown_original": "| couro | 11 + Modificador Dex | \\- | \\- | 4,536 kg | 10 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_01_Linha_03",
+          "ordem": 3,
+          "nome_original": "couro cravejado",
+          "campos_originais": {
+            "Name": "couro cravejado",
+            "Armor Class (AC)": "12 + Modificador de Dex",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "5,897 kg",
+            "Cost": "45 GP"
+          },
+          "linha_markdown_original": "| couro cravejado | 12 + Modificador Dex | \\- | \\- | 5,897 kg | 45 GP |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Armadura média",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 324,
+      "fim_no_texto": 903,
+      "texto_original_integral": "## Armadura média | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Ocultar | 12 + Modificador DEX (máximo 2) | \\-  | \\-  | 5,443 kg | 10 GP | | Camisa da corrente | 13 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 50 GP | | Escala de correio | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 50 GP | | Armadura com pontas | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 75 GP | | Peitoral | 14 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 400 GP | | meia placa | 15 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 18,144 kg | 750 GP |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Nome",
+          "Classe de Armadura (AC)",
+          "Força",
+          "Furtividade",
+          "Peso",
+          "Custo"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 6
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_seção_02_Linha_01",
+          "ordem": 1,
+          "nome_original": "Ocultar",
+          "campos_originais": {
+            "Name": "Ocultar",
+            "Armor Class (AC)": "Modificador de 12 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "5,443 kg",
+            "Cost": "10 GP"
+          },
+          "linha_markdown_original": "| Ocultar | 12 + Modificador DEX (máximo 2) | \\-  | \\-  | 5,443 kg | 10 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_02_Linha_02",
+          "ordem": 2,
+          "nome_original": "Camisa da corrente",
+          "campos_originais": {
+            "Name": "Camisa da corrente",
+            "Armor Class (AC)": "Modificador de 13 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "9,072 kg",
+            "Cost": "50 GP"
+          },
+          "linha_markdown_original": "| Camisa da corrente | 13 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 50 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_02_Linha_03",
+          "ordem": 3,
+          "nome_original": "Escala de correio",
+          "campos_originais": {
+            "Name": "Escala de correio",
+            "Armor Class (AC)": "Modificador de 14 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "Desvantagem",
+            "Weight": "20,412 kg",
+            "Cost": "50 GP"
+          },
+          "linha_markdown_original": "| Escala de correio | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 50 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_02_Linha_04",
+          "ordem": 4,
+          "nome_original": "Armadura cravada",
+          "campos_originais": {
+            "Name": "Armadura cravada",
+            "Armor Class (AC)": "Modificador de 14 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "Desvantagem",
+            "Weight": "20,412 kg",
+            "Cost": "75 GP"
+          },
+          "linha_markdown_original": "| Armadura com pontas | 14 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 20,412 kg | 75 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_02_Linha_05",
+          "ordem": 5,
+          "nome_original": "Peitoral",
+          "campos_originais": {
+            "Name": "Peitoral",
+            "Armor Class (AC)": "Modificador de 14 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "9,072 kg",
+            "Cost": "400 GP"
+          },
+          "linha_markdown_original": "| Peitoral | 14 + Modificador DEX (máximo 2) | \\-  | \\-  | 9,072 kg | 400 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_02_Linha_06",
+          "ordem": 6,
+          "nome_original": "Meia placa",
+          "campos_originais": {
+            "Name": "Meia placa",
+            "Armor Class (AC)": "Modificador de 15 + DEX (máx 2)",
+            "Strength": "\\-",
+            "Stealth": "Desvantagem",
+            "Weight": "18,144 kg",
+            "Cost": "750 GP"
+          },
+          "linha_markdown_original": "| meia placa | 15 + Modificador DEX (máximo 2) | \\-  | Desvantagem | 18,144 kg | 750 GP |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "Armadura pesada",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 903,
+      "fim_no_texto": 1262,
+      "texto_original_integral": "## Armadura pesada | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Correio do anel | 14  | \\-  | Desvantagem | 18,144 kg | 30 GP | | cota de malha | 16  | str 13 | Desvantagem | 24,948 kg | 75 GP | | tala | 17  | str 15 | Desvantagem | 27,216 kg | 200 GP | | placa | 18  | str 15 | Desvantagem | 29,484 kg | 1,500 GP |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Nome",
+          "Classe de Armadura (AC)",
+          "Força",
+          "Furtividade",
+          "Peso",
+          "Custo"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 4
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_seção_03_Linha_01",
+          "ordem": 1,
+          "nome_original": "Anel de correio",
+          "campos_originais": {
+            "Name": "Anel de correio",
+            "Armor Class (AC)": "14",
+            "Strength": "\\-",
+            "Stealth": "Desvantagem",
+            "Weight": "18,144 kg",
+            "Cost": "30 GP"
+          },
+          "linha_markdown_original": "| Correio do anel | 14  | \\-  | Desvantagem | 18,144 kg | 30 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_03_Linha_02",
+          "ordem": 2,
+          "nome_original": "Mail Mail",
+          "campos_originais": {
+            "Name": "Mail Mail",
+            "Armor Class (AC)": "16",
+            "Strength": "str 13",
+            "Stealth": "Desvantagem",
+            "Weight": "24,948 kg",
+            "Cost": "75 GP"
+          },
+          "linha_markdown_original": "| cota de malha | 16  | str 13 | Desvantagem | 24,948 kg | 75 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_03_Linha_03",
+          "ordem": 3,
+          "nome_original": "Tala",
+          "campos_originais": {
+            "Name": "Tala",
+            "Armor Class (AC)": "17",
+            "Strength": "str 15",
+            "Stealth": "Desvantagem",
+            "Weight": "27,216 kg",
+            "Cost": "200 GP"
+          },
+          "linha_markdown_original": "| tala | 17  | str 15 | Desvantagem | 27,216 kg | 200 GP |"
+        },
+        {
+          "id_linha": "fonte_313_seção_03_Linha_04",
+          "ordem": 4,
+          "nome_original": "Prato",
+          "campos_originais": {
+            "Name": "Prato",
+            "Armor Class (AC)": "18",
+            "Strength": "str 15",
+            "Stealth": "Desvantagem",
+            "Weight": "29,484 kg",
+            "Cost": "1,500 GP"
+          },
+          "linha_markdown_original": "| placa | 18  | str 15 | Desvantagem | 29,484 kg | 1,500 GP |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 4,
+      "titulo_original": "Escudo",
+      "nivel_cabecalho_markdown": 2,
+      "inicio_no_texto": 1262,
+      "fim_no_texto": 1422,
+      "texto_original_integral": "## Escudo | Nome | Classe de Armadura (AC) | Força | Furtivo | Peso | Custo | | --- | --- | --- | --- | --- | --- | | Escudo | +2  | \\-  | \\-  | 2,722 kg | 10 GP |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Nome",
+          "Classe de Armadura (AC)",
+          "Força",
+          "Furtividade",
+          "Peso",
+          "Custo"
+        ],
+        "separador_original": "| --- | --- | --- | --- | --- | --- |",
+        "quantidade_linhas": 1
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_seção_04_Linha_01",
+          "ordem": 1,
+          "nome_original": "Escudo",
+          "campos_originais": {
+            "Name": "Escudo",
+            "Armor Class (AC)": "+2",
+            "Strength": "\\-",
+            "Stealth": "\\-",
+            "Weight": "2,722 kg",
+            "Cost": "10 GP"
+          },
+          "linha_markdown_original": "| Escudo | +2  | \\-  | \\-  | 2,722 kg | 10 GP |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 5,
+      "titulo_original": "Tempo de Don/Doff",
+      "nivel_cabecalho_markdown": 1,
+      "inicio_no_texto": 1422,
+      "fim_no_texto": 1638,
+      "texto_original_integral": "#Don/Doff time | Categoria | Dom | Doff | | --- | --- | --- | | Armadura leve | 1 minuto | 1 minuto | | Armadura média | 5 minutos | 1 minuto | | Armadura pesada | 10 minutos | 5 minutos | | Escudo | 1 Ação | 1 Ação |\n\n",
+      "tabela": {
+        "cabecalhos_originais": [
+          "Categoria",
+          "Vestir",
+          "Tirar"
+        ],
+        "separador_original": "| --- | --- | --- |",
+        "quantidade_linhas": 4
+      },
+      "entradas_da_tabela": [
+        {
+          "id_linha": "fonte_313_seção_05_Linha_01",
+          "ordem": 1,
+          "nome_original": "armadura leve",
+          "campos_originais": {
+            "Category": "armadura leve",
+            "Don": "1 Minuto",
+            "Doff": "1 Minuto"
+          },
+          "linha_markdown_original": "| Armadura leve | 1 minuto | 1 minuto |"
+        },
+        {
+          "id_linha": "fonte_313_seção_05_Linha_02",
+          "ordem": 2,
+          "nome_original": "Armadura média",
+          "campos_originais": {
+            "Category": "Armadura média",
+            "Don": "5 minutos",
+            "Doff": "1 Minuto"
+          },
+          "linha_markdown_original": "| Armadura média | 5 minutos | 1 minuto |"
+        },
+        {
+          "id_linha": "fonte_313_seção_05_Linha_03",
+          "ordem": 3,
+          "nome_original": "Armadura pesada",
+          "campos_originais": {
+            "Category": "Armadura pesada",
+            "Don": "10 minutos",
+            "Doff": "5 minutos"
+          },
+          "linha_markdown_original": "| Armadura pesada | 10 minutos | 5 minutos |"
+        },
+        {
+          "id_linha": "fonte_313_seção_05_Linha_04",
+          "ordem": 4,
+          "nome_original": "Escudo",
+          "campos_originais": {
+            "Category": "Escudo",
+            "Don": "1 açao",
+            "Doff": "1 açao"
+          },
+          "linha_markdown_original": "| Escudo | 1 Ação | 1 Ação |"
+        }
+      ],
+      "regras_textuais": []
+    },
+    {
+      "ordem": 6,
+      "titulo_original": "Proficiência",
+      "nivel_cabecalho_markdown": 1,
+      "inicio_no_texto": 1638,
+      "fim_no_texto": 2322,
+      "texto_original_integral": "# Proficiência - **Proficiência de armadura:** Qualquer pessoa pode vestir uma armadura ou amarrar um escudo em um braço. No entanto, apenas os proficientes no uso da armadura sabem como usá-la de forma eficaz. Sua classe oferece proficiência com certos tipos de armadura. Se você usa uma armadura com a qual não tem proficiência, você tem Desvantagem em qualquer Teste de Atributo, Salvaguarda, ou rolagem de ataque que envolve Força ou Destreza, e você não pode lançar feitiços. -**Força Requisito:** Se a tabela de armaduras mostrar “STR 13” ou “Str 15” no Força Coluna Para um tipo de armadura, a armadura reduz Deslocamento por 3 m A menos que o usuário tenha Força Pontuação igual ou superior à pontuação listada.",
+      "tabela": null,
+      "entradas_da_tabela": [],
+      "regras_textuais": [
+        {
+          "regra_original": "Proficiência de armadura",
+          "texto_original_integral": "Qualquer um pode colocar uma armadura ou amarrar um escudo em um braço. No entanto, apenas os proficientes no uso da armadura sabem como usá-la de forma eficaz. Sua classe oferece proficiência com certos tipos de armadura. Se você usa uma armadura com a qual não tem proficiência, você tem Desvantagem em qualquer Teste de Atributo, Salvaguarda, ou rolagem de ataque que envolve Força ou Destreza, e você não pode lançar feitiços.",
+          "linha_markdown_original": "- **Proficiência da armadura:** Qualquer pessoa pode vestir uma armadura ou amarrar um escudo em um braço. No entanto, apenas os proficientes no uso da armadura sabem como usá-la de forma eficaz. Sua classe oferece proficiência com certos tipos de armadura. Se você usa uma armadura com a qual não tem proficiência, você tem Desvantagem em qualquer Teste de Atributo, Salvaguarda, ou rolagem de ataque que envolve Força ou Destreza, e você não pode lançar feitiços."
+        },
+        {
+          "regra_original": "Força Requerimento",
+          "texto_original_integral": "Se a tabela de armaduras mostrar “STR 13” ou “Str 15” no Força Coluna Para um tipo de armadura, a armadura reduz Deslocamento por 3 m A menos que o usuário tenha Força Pontuação igual ou superior à pontuação listada.",
+          "linha_markdown_original": "-   **Força Requisito:** Se a tabela de armaduras mostrar “STR 13” ou “Str 15” no Força Coluna Para um tipo de armadura, a armadura reduz Deslocamento por 3 m A menos que o usuário tenha Força Pontuação igual ou superior à pontuação listada."
+        }
+      ]
+    }
+  ],
+  "totais": {
+    "paginas_origem": 1,
+    "secoes": 6,
+    "tabelas": 5,
+    "armaduras": 13,
+    "escudos": 1,
+    "entradas_equipamentos": 14,
+    "linhas_tempo_vestir_remover": 4,
+    "regras_em_proficiency": 2,
+    "distribuicao": {
+      "Light Armor": 3,
+      "Medium Armor": 6,
+      "Heavy Armor": 4,
+      "Shield": 1,
+      "Don/Doff Time": 4,
+      "Proficiency": 0
+    }
+  },
+  "observacoes_de_escopo_e_fidelidade": [
+    "o Texto Integral está conservado em fonte.markdown_original.content e, adicionalmente, reconstruir pela introdução e seções.",
+    "o Registro não Fornece Descrições Individuais Detalhadas Além das Tabelas para Cada Armadura e Escudo; Nenhuma descrição foi inventada.",
+    "Armor Spiked está presente na tabela Armor da Fonte; Foi conservado, sem Assumir Livro de Origem não Declarado.",
+    "A página Fonte Não Declara Livro/Edição Explicitamente; Não foi acrescentada Informação Editorial Externa.",
+    "Não Foram Misturados Itens Mágicos, Talentos, Magias ou Habilidades de Classe que Mencionem Armadura ou Escudo.",
+    "Preservados os Valores em Unidade Imperiais, Custos e Nomes em Inglês; Não Traduzidos Nem Convertidos.",
+    "Integridade Textual em Relação ao Json de Origem Não Equivale à Conferência Independente dos Livros Impressos."
+  ]
+}

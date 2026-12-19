@@ -1,0 +1,1367 @@
+{
+  "tipo_lote": "currency_texto_integral",
+  "modulo_hub": "6. Comércio e Despesas",
+  "sistema": "D&D 5e (edição não declarada na própria seção Currency)",
+  "idioma_original": "en",
+  "estado": "extraído e validado contra registro original; não traduzido",
+  "criterio": "Todas as seções da página Currency no arquivo original, sem alterações, inferências ou exclusões.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 318,
+    "titulo_no_indice": "Currency",
+    "url_no_indice": "https://dnd5e.wikidot.com/currency",
+    "livro_de_origem_explicitamente_declarado_no_registro": null,
+    "hash_md5_original": "228142ed07bc787257f63eade4f55db3",
+    "bytes_utf8_original": 4713,
+    "caracteres_originais": 4713,
+    "markdown_original": {
+      "hash": "228142ed07bc787257f63eade4f55db3",
+      "bytes": 4713,
+      "content": "# Coins\n\n_The most basic type of treasure is money, including copper pieces (cp), silver pieces (sp), electrum pieces (ep), gold pieces (gp), and platinum pieces (pp). Fifty coins of any type weigh 1 pound._\n\n| Coin | Cp  | Sp  | Ep  | Gp  | Pp  |\n| --- | --- | --- | --- | --- | --- |\n| Copper | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |\n| Silver | 10  | 1   | 1/5 | 1/10 | 1/100 |\n| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |\n| Gold | 100 | 10  | 2   | 1   | 1/10 |\n| Platinum | 1,000 | 100 | 50  | 10  | 1   |\n\n# Trade Goods\n\n_Most wealth is not in coins. It is measured in livestock, grain, land, rights to collect taxes, or rights to resources (such as a mine or a forest)._\n\n_Guilds, nobles, and royalty regulate trade. Chartered companies are granted rights to conduct trade along certain routes, to send merchant chips to various ports, or to buy and sell specific goods. Guilds set prices for the goods or services that they control, and determine who may or may not offer those goods and services. Merchants commonly exchange trade goods without using currency. The Trade Goods table shows the value of commonly exchanged goods._\n\n| Cost | Goods |\n| --- | --- |\n| 1 cp | 1 lb. of wheat |\n| 2 cp | 1 lb. of flour or one chicken |\n| 5 cp | 1 lb. of salt |\n| 1 sp | 1 lb. of iron or 1 sq. yd. of canvas |\n| 5 sp | 1 lb. of copper or 1 sq. yd. of cotton cloth |\n| 1 gp | 1 lb. of ginger or one goat |\n| 2 gp | 1 lb. of cinnamon or pepper, or one sheep |\n| 3 gp | 1 lb. of cloves or one pig |\n| 5 gp | 1 lb. of silver or 1 sq. yd. of linen |\n| 10 gp | 1 sq. yd. of silk or one cow |\n| 15 gp | 1 lb. of saffron or one ox |\n| 50 gp | 1 lb. of gold |\n| 500 gp | 1 lb. of platinum |\n\n# Gemstones\n\n_Gemstones are small, lightweight, and easily secured compared to their same value in coins._\n\n| 10 gp Gemstones | Description |\n| --- | --- |\n| Azurite | Opaque mottled deep blue |\n| Banded agate | Translucent striped brown, blue, white, or red |\n| Blue quartz | Transparent pale blue |\n| Eye agate | Translucent circles of gray, white, brown, blue, or green |\n| Hematite | Opaque gray-black |\n| Lapis lazuli | Opaque light and dark blue with yellow flecks |\n| Malachite | Opaque striated light and dark green |\n| Moss agate | Translucent pink or yellow-white with mossy gray or green markings |\n| Obsidian | Opaque black |\n| Rhodochrosite | Opaque light pink |\n| Tigers eye | Translucent brown with golden center |\n| Turquoise | Opaque light blue-green |\n\n| 50 gp Gemstones | Description |\n| --- | --- |\n| Bloodstone | Opaque dark gray with red flakes |\n| Carnelian | Opaque orange to red-brown |\n| Chalcedony | Opaque white |\n| Chrysoprase | Translucent green |\n| Citrine | Transparent pale yellow-brown |\n| Jasper | Opaque blue, black, or brown |\n| Moonstone | Translucent white with pale blue glow |\n| Onyx | Opaque bands of black and white, or pure black and white |\n| Quartz | Transparent white, smoky gray, or yellow |\n| Sardonyx | Opaque bands of red and white |\n| Star rose quartz | Translucent rosy stone with white star-shaped center |\n| Zircon | Transparent pale blue-green |\n\n| 100 gp Gemstones | Description |\n| --- | --- |\n| Amber | Transparent watery gold to rich gold |\n| Amethyst | Transparent deep purple |\n| Chrysoberyl | Transparent yellow-green to pale green |\n| Coral | Opaque crimson |\n| Garnet | Transparent red, brown-green, or violet |\n| Jade | Translucent light green, deep green, or white |\n| Jet | Opaque deep black |\n| Pearl | Opaque lustrous white, yellow, or pink |\n| Spinel | Transparent red, red-brown, or deep green |\n| Tourmaline | Transparent pale green, blue, brown, or red |\n\n| 500 gp Gemstones | Description |\n| --- | --- |\n| Alexandrite | Transparent dark green |\n| Aquamarine | Transparent pale blue-green |\n| Black pearl | Opaque pure black |\n| Blue spinel | Transparent deep blue |\n| Peridot | Transparent rich olive green |\n| Topaz | Transparent golden yellow |\n\n| 1000 gp Gemstones | Description |\n| --- | --- |\n| Black opal | Translucent dark green with black mottling and golden flecks |\n| Blue sapphire | Transparent blue-white to medium blue |\n| Emerald | Transparent deep bright green |\n| Fire opal | Translucent fiery red |\n| Opal | Translucent pale blue with green and golden mottling |\n| Star ruby | Translucent ruby with white star-shaped center |\n| Star sapphire | Translucent blue sapphire with white star-shaped center |\n| Yellow-sapphire | Transparent fiery yellow or yellow-green |\n\n| 5000 gp Gemstones | Description |\n| --- | --- |\n| Black sapphire | Translucent lustrous black with glowing highlights |\n| Diamond | Transparent blue-white, canary, pink, brown, or blue |\n| Jacinth | Transparent fiery orange |\n| Ruby | Transparent clear red to deep crimson |"
+    }
+  },
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "Coins",
+      "indice_inicio_inclusivo": 0,
+      "indice_fim_exclusivo": 508,
+      "markdown_integral_original": "# Coins\n\n_The most basic type of treasure is money, including copper pieces (cp), silver pieces (sp), electrum pieces (ep), gold pieces (gp), and platinum pieces (pp). Fifty coins of any type weigh 1 pound._\n\n| Coin | Cp  | Sp  | Ep  | Gp  | Pp  |\n| --- | --- | --- | --- | --- | --- |\n| Copper | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |\n| Silver | 10  | 1   | 1/5 | 1/10 | 1/100 |\n| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |\n| Gold | 100 | 10  | 2   | 1   | 1/10 |\n| Platinum | 1,000 | 100 | 50  | 10  | 1   |\n\n",
+      "tabelas": [
+        {
+          "ordem_global": 1,
+          "ordem_na_secao": 1,
+          "secao": "Coins",
+          "titulo_tabela_original": "Coin",
+          "colunas_originais": [
+            "Coin",
+            "Cp",
+            "Sp",
+            "Ep",
+            "Gp",
+            "Pp"
+          ],
+          "linha_cabecalho_original": "| Coin | Cp  | Sp  | Ep  | Gp  | Pp  |",
+          "linha_separadora_original": "| --- | --- | --- | --- | --- | --- |",
+          "indice_inicio_inclusivo": 209,
+          "indice_fim_exclusivo": 507,
+          "markdown_integral_original": "| Coin | Cp  | Sp  | Ep  | Gp  | Pp  |\n| --- | --- | --- | --- | --- | --- |\n| Copper | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |\n| Silver | 10  | 1   | 1/5 | 1/10 | 1/100 |\n| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |\n| Gold | 100 | 10  | 2   | 1   | 1/10 |\n| Platinum | 1,000 | 100 | 50  | 10  | 1   |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "Coin": "Copper",
+                "Cp": "1",
+                "Sp": "1/10",
+                "Ep": "1/50",
+                "Gp": "1/100",
+                "Pp": "1/1000"
+              },
+              "linha_markdown_original": "| Copper | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |",
+              "linha_no_registro_original": 7
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "Coin": "Silver",
+                "Cp": "10",
+                "Sp": "1",
+                "Ep": "1/5",
+                "Gp": "1/10",
+                "Pp": "1/100"
+              },
+              "linha_markdown_original": "| Silver | 10  | 1   | 1/5 | 1/10 | 1/100 |",
+              "linha_no_registro_original": 8
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "Coin": "Electrum",
+                "Cp": "50",
+                "Sp": "5",
+                "Ep": "1",
+                "Gp": "1/2",
+                "Pp": "1/20"
+              },
+              "linha_markdown_original": "| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |",
+              "linha_no_registro_original": 9
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "Coin": "Gold",
+                "Cp": "100",
+                "Sp": "10",
+                "Ep": "2",
+                "Gp": "1",
+                "Pp": "1/10"
+              },
+              "linha_markdown_original": "| Gold | 100 | 10  | 2   | 1   | 1/10 |",
+              "linha_no_registro_original": 10
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "Coin": "Platinum",
+                "Cp": "1,000",
+                "Sp": "100",
+                "Ep": "50",
+                "Gp": "10",
+                "Pp": "1"
+              },
+              "linha_markdown_original": "| Platinum | 1,000 | 100 | 50  | 10  | 1   |",
+              "linha_no_registro_original": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Trade Goods",
+      "indice_inicio_inclusivo": 508,
+      "indice_fim_exclusivo": 1679,
+      "markdown_integral_original": "# Trade Goods\n\n_Most wealth is not in coins. It is measured in livestock, grain, land, rights to collect taxes, or rights to resources (such as a mine or a forest)._\n\n_Guilds, nobles, and royalty regulate trade. Chartered companies are granted rights to conduct trade along certain routes, to send merchant chips to various ports, or to buy and sell specific goods. Guilds set prices for the goods or services that they control, and determine who may or may not offer those goods and services. Merchants commonly exchange trade goods without using currency. The Trade Goods table shows the value of commonly exchanged goods._\n\n| Cost | Goods |\n| --- | --- |\n| 1 cp | 1 lb. of wheat |\n| 2 cp | 1 lb. of flour or one chicken |\n| 5 cp | 1 lb. of salt |\n| 1 sp | 1 lb. of iron or 1 sq. yd. of canvas |\n| 5 sp | 1 lb. of copper or 1 sq. yd. of cotton cloth |\n| 1 gp | 1 lb. of ginger or one goat |\n| 2 gp | 1 lb. of cinnamon or pepper, or one sheep |\n| 3 gp | 1 lb. of cloves or one pig |\n| 5 gp | 1 lb. of silver or 1 sq. yd. of linen |\n| 10 gp | 1 sq. yd. of silk or one cow |\n| 15 gp | 1 lb. of saffron or one ox |\n| 50 gp | 1 lb. of gold |\n| 500 gp | 1 lb. of platinum |\n\n",
+      "tabelas": [
+        {
+          "ordem_global": 2,
+          "ordem_na_secao": 1,
+          "secao": "Trade Goods",
+          "titulo_tabela_original": "Cost",
+          "colunas_originais": [
+            "Cost",
+            "Goods"
+          ],
+          "linha_cabecalho_original": "| Cost | Goods |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 1135,
+          "indice_fim_exclusivo": 1678,
+          "markdown_integral_original": "| Cost | Goods |\n| --- | --- |\n| 1 cp | 1 lb. of wheat |\n| 2 cp | 1 lb. of flour or one chicken |\n| 5 cp | 1 lb. of salt |\n| 1 sp | 1 lb. of iron or 1 sq. yd. of canvas |\n| 5 sp | 1 lb. of copper or 1 sq. yd. of cotton cloth |\n| 1 gp | 1 lb. of ginger or one goat |\n| 2 gp | 1 lb. of cinnamon or pepper, or one sheep |\n| 3 gp | 1 lb. of cloves or one pig |\n| 5 gp | 1 lb. of silver or 1 sq. yd. of linen |\n| 10 gp | 1 sq. yd. of silk or one cow |\n| 15 gp | 1 lb. of saffron or one ox |\n| 50 gp | 1 lb. of gold |\n| 500 gp | 1 lb. of platinum |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "Cost": "1 cp",
+                "Goods": "1 lb. of wheat"
+              },
+              "linha_markdown_original": "| 1 cp | 1 lb. of wheat |",
+              "linha_no_registro_original": 21
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "Cost": "2 cp",
+                "Goods": "1 lb. of flour or one chicken"
+              },
+              "linha_markdown_original": "| 2 cp | 1 lb. of flour or one chicken |",
+              "linha_no_registro_original": 22
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "Cost": "5 cp",
+                "Goods": "1 lb. of salt"
+              },
+              "linha_markdown_original": "| 5 cp | 1 lb. of salt |",
+              "linha_no_registro_original": 23
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "Cost": "1 sp",
+                "Goods": "1 lb. of iron or 1 sq. yd. of canvas"
+              },
+              "linha_markdown_original": "| 1 sp | 1 lb. of iron or 1 sq. yd. of canvas |",
+              "linha_no_registro_original": 24
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "Cost": "5 sp",
+                "Goods": "1 lb. of copper or 1 sq. yd. of cotton cloth"
+              },
+              "linha_markdown_original": "| 5 sp | 1 lb. of copper or 1 sq. yd. of cotton cloth |",
+              "linha_no_registro_original": 25
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "Cost": "1 gp",
+                "Goods": "1 lb. of ginger or one goat"
+              },
+              "linha_markdown_original": "| 1 gp | 1 lb. of ginger or one goat |",
+              "linha_no_registro_original": 26
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "Cost": "2 gp",
+                "Goods": "1 lb. of cinnamon or pepper, or one sheep"
+              },
+              "linha_markdown_original": "| 2 gp | 1 lb. of cinnamon or pepper, or one sheep |",
+              "linha_no_registro_original": 27
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "Cost": "3 gp",
+                "Goods": "1 lb. of cloves or one pig"
+              },
+              "linha_markdown_original": "| 3 gp | 1 lb. of cloves or one pig |",
+              "linha_no_registro_original": 28
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "Cost": "5 gp",
+                "Goods": "1 lb. of silver or 1 sq. yd. of linen"
+              },
+              "linha_markdown_original": "| 5 gp | 1 lb. of silver or 1 sq. yd. of linen |",
+              "linha_no_registro_original": 29
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "Cost": "10 gp",
+                "Goods": "1 sq. yd. of silk or one cow"
+              },
+              "linha_markdown_original": "| 10 gp | 1 sq. yd. of silk or one cow |",
+              "linha_no_registro_original": 30
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "Cost": "15 gp",
+                "Goods": "1 lb. of saffron or one ox"
+              },
+              "linha_markdown_original": "| 15 gp | 1 lb. of saffron or one ox |",
+              "linha_no_registro_original": 31
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "Cost": "50 gp",
+                "Goods": "1 lb. of gold"
+              },
+              "linha_markdown_original": "| 50 gp | 1 lb. of gold |",
+              "linha_no_registro_original": 32
+            },
+            {
+              "ordem": 13,
+              "campos_originais": {
+                "Cost": "500 gp",
+                "Goods": "1 lb. of platinum"
+              },
+              "linha_markdown_original": "| 500 gp | 1 lb. of platinum |",
+              "linha_no_registro_original": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "Gemstones",
+      "indice_inicio_inclusivo": 1679,
+      "indice_fim_exclusivo": 4713,
+      "markdown_integral_original": "# Gemstones\n\n_Gemstones are small, lightweight, and easily secured compared to their same value in coins._\n\n| 10 gp Gemstones | Description |\n| --- | --- |\n| Azurite | Opaque mottled deep blue |\n| Banded agate | Translucent striped brown, blue, white, or red |\n| Blue quartz | Transparent pale blue |\n| Eye agate | Translucent circles of gray, white, brown, blue, or green |\n| Hematite | Opaque gray-black |\n| Lapis lazuli | Opaque light and dark blue with yellow flecks |\n| Malachite | Opaque striated light and dark green |\n| Moss agate | Translucent pink or yellow-white with mossy gray or green markings |\n| Obsidian | Opaque black |\n| Rhodochrosite | Opaque light pink |\n| Tigers eye | Translucent brown with golden center |\n| Turquoise | Opaque light blue-green |\n\n| 50 gp Gemstones | Description |\n| --- | --- |\n| Bloodstone | Opaque dark gray with red flakes |\n| Carnelian | Opaque orange to red-brown |\n| Chalcedony | Opaque white |\n| Chrysoprase | Translucent green |\n| Citrine | Transparent pale yellow-brown |\n| Jasper | Opaque blue, black, or brown |\n| Moonstone | Translucent white with pale blue glow |\n| Onyx | Opaque bands of black and white, or pure black and white |\n| Quartz | Transparent white, smoky gray, or yellow |\n| Sardonyx | Opaque bands of red and white |\n| Star rose quartz | Translucent rosy stone with white star-shaped center |\n| Zircon | Transparent pale blue-green |\n\n| 100 gp Gemstones | Description |\n| --- | --- |\n| Amber | Transparent watery gold to rich gold |\n| Amethyst | Transparent deep purple |\n| Chrysoberyl | Transparent yellow-green to pale green |\n| Coral | Opaque crimson |\n| Garnet | Transparent red, brown-green, or violet |\n| Jade | Translucent light green, deep green, or white |\n| Jet | Opaque deep black |\n| Pearl | Opaque lustrous white, yellow, or pink |\n| Spinel | Transparent red, red-brown, or deep green |\n| Tourmaline | Transparent pale green, blue, brown, or red |\n\n| 500 gp Gemstones | Description |\n| --- | --- |\n| Alexandrite | Transparent dark green |\n| Aquamarine | Transparent pale blue-green |\n| Black pearl | Opaque pure black |\n| Blue spinel | Transparent deep blue |\n| Peridot | Transparent rich olive green |\n| Topaz | Transparent golden yellow |\n\n| 1000 gp Gemstones | Description |\n| --- | --- |\n| Black opal | Translucent dark green with black mottling and golden flecks |\n| Blue sapphire | Transparent blue-white to medium blue |\n| Emerald | Transparent deep bright green |\n| Fire opal | Translucent fiery red |\n| Opal | Translucent pale blue with green and golden mottling |\n| Star ruby | Translucent ruby with white star-shaped center |\n| Star sapphire | Translucent blue sapphire with white star-shaped center |\n| Yellow-sapphire | Transparent fiery yellow or yellow-green |\n\n| 5000 gp Gemstones | Description |\n| --- | --- |\n| Black sapphire | Translucent lustrous black with glowing highlights |\n| Diamond | Transparent blue-white, canary, pink, brown, or blue |\n| Jacinth | Transparent fiery orange |\n| Ruby | Transparent clear red to deep crimson |",
+      "tabelas": [
+        {
+          "ordem_global": 3,
+          "ordem_na_secao": 1,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "10 gp Gemstones",
+          "colunas_originais": [
+            "10 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 10 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 1787,
+          "indice_fim_exclusivo": 2449,
+          "markdown_integral_original": "| 10 gp Gemstones | Description |\n| --- | --- |\n| Azurite | Opaque mottled deep blue |\n| Banded agate | Translucent striped brown, blue, white, or red |\n| Blue quartz | Transparent pale blue |\n| Eye agate | Translucent circles of gray, white, brown, blue, or green |\n| Hematite | Opaque gray-black |\n| Lapis lazuli | Opaque light and dark blue with yellow flecks |\n| Malachite | Opaque striated light and dark green |\n| Moss agate | Translucent pink or yellow-white with mossy gray or green markings |\n| Obsidian | Opaque black |\n| Rhodochrosite | Opaque light pink |\n| Tigers eye | Translucent brown with golden center |\n| Turquoise | Opaque light blue-green |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "10 gp Gemstones": "Azurite",
+                "Description": "Opaque mottled deep blue"
+              },
+              "linha_markdown_original": "| Azurite | Opaque mottled deep blue |",
+              "linha_no_registro_original": 41
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "10 gp Gemstones": "Banded agate",
+                "Description": "Translucent striped brown, blue, white, or red"
+              },
+              "linha_markdown_original": "| Banded agate | Translucent striped brown, blue, white, or red |",
+              "linha_no_registro_original": 42
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "10 gp Gemstones": "Blue quartz",
+                "Description": "Transparent pale blue"
+              },
+              "linha_markdown_original": "| Blue quartz | Transparent pale blue |",
+              "linha_no_registro_original": 43
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "10 gp Gemstones": "Eye agate",
+                "Description": "Translucent circles of gray, white, brown, blue, or green"
+              },
+              "linha_markdown_original": "| Eye agate | Translucent circles of gray, white, brown, blue, or green |",
+              "linha_no_registro_original": 44
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "10 gp Gemstones": "Hematite",
+                "Description": "Opaque gray-black"
+              },
+              "linha_markdown_original": "| Hematite | Opaque gray-black |",
+              "linha_no_registro_original": 45
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "10 gp Gemstones": "Lapis lazuli",
+                "Description": "Opaque light and dark blue with yellow flecks"
+              },
+              "linha_markdown_original": "| Lapis lazuli | Opaque light and dark blue with yellow flecks |",
+              "linha_no_registro_original": 46
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "10 gp Gemstones": "Malachite",
+                "Description": "Opaque striated light and dark green"
+              },
+              "linha_markdown_original": "| Malachite | Opaque striated light and dark green |",
+              "linha_no_registro_original": 47
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "10 gp Gemstones": "Moss agate",
+                "Description": "Translucent pink or yellow-white with mossy gray or green markings"
+              },
+              "linha_markdown_original": "| Moss agate | Translucent pink or yellow-white with mossy gray or green markings |",
+              "linha_no_registro_original": 48
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "10 gp Gemstones": "Obsidian",
+                "Description": "Opaque black"
+              },
+              "linha_markdown_original": "| Obsidian | Opaque black |",
+              "linha_no_registro_original": 49
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "10 gp Gemstones": "Rhodochrosite",
+                "Description": "Opaque light pink"
+              },
+              "linha_markdown_original": "| Rhodochrosite | Opaque light pink |",
+              "linha_no_registro_original": 50
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "10 gp Gemstones": "Tigers eye",
+                "Description": "Translucent brown with golden center"
+              },
+              "linha_markdown_original": "| Tigers eye | Translucent brown with golden center |",
+              "linha_no_registro_original": 51
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "10 gp Gemstones": "Turquoise",
+                "Description": "Opaque light blue-green"
+              },
+              "linha_markdown_original": "| Turquoise | Opaque light blue-green |",
+              "linha_no_registro_original": 52
+            }
+          ]
+        },
+        {
+          "ordem_global": 4,
+          "ordem_na_secao": 2,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "50 gp Gemstones",
+          "colunas_originais": [
+            "50 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 50 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 2450,
+          "indice_fim_exclusivo": 3081,
+          "markdown_integral_original": "| 50 gp Gemstones | Description |\n| --- | --- |\n| Bloodstone | Opaque dark gray with red flakes |\n| Carnelian | Opaque orange to red-brown |\n| Chalcedony | Opaque white |\n| Chrysoprase | Translucent green |\n| Citrine | Transparent pale yellow-brown |\n| Jasper | Opaque blue, black, or brown |\n| Moonstone | Translucent white with pale blue glow |\n| Onyx | Opaque bands of black and white, or pure black and white |\n| Quartz | Transparent white, smoky gray, or yellow |\n| Sardonyx | Opaque bands of red and white |\n| Star rose quartz | Translucent rosy stone with white star-shaped center |\n| Zircon | Transparent pale blue-green |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "50 gp Gemstones": "Bloodstone",
+                "Description": "Opaque dark gray with red flakes"
+              },
+              "linha_markdown_original": "| Bloodstone | Opaque dark gray with red flakes |",
+              "linha_no_registro_original": 56
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "50 gp Gemstones": "Carnelian",
+                "Description": "Opaque orange to red-brown"
+              },
+              "linha_markdown_original": "| Carnelian | Opaque orange to red-brown |",
+              "linha_no_registro_original": 57
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "50 gp Gemstones": "Chalcedony",
+                "Description": "Opaque white"
+              },
+              "linha_markdown_original": "| Chalcedony | Opaque white |",
+              "linha_no_registro_original": 58
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "50 gp Gemstones": "Chrysoprase",
+                "Description": "Translucent green"
+              },
+              "linha_markdown_original": "| Chrysoprase | Translucent green |",
+              "linha_no_registro_original": 59
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "50 gp Gemstones": "Citrine",
+                "Description": "Transparent pale yellow-brown"
+              },
+              "linha_markdown_original": "| Citrine | Transparent pale yellow-brown |",
+              "linha_no_registro_original": 60
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "50 gp Gemstones": "Jasper",
+                "Description": "Opaque blue, black, or brown"
+              },
+              "linha_markdown_original": "| Jasper | Opaque blue, black, or brown |",
+              "linha_no_registro_original": 61
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "50 gp Gemstones": "Moonstone",
+                "Description": "Translucent white with pale blue glow"
+              },
+              "linha_markdown_original": "| Moonstone | Translucent white with pale blue glow |",
+              "linha_no_registro_original": 62
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "50 gp Gemstones": "Onyx",
+                "Description": "Opaque bands of black and white, or pure black and white"
+              },
+              "linha_markdown_original": "| Onyx | Opaque bands of black and white, or pure black and white |",
+              "linha_no_registro_original": 63
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "50 gp Gemstones": "Quartz",
+                "Description": "Transparent white, smoky gray, or yellow"
+              },
+              "linha_markdown_original": "| Quartz | Transparent white, smoky gray, or yellow |",
+              "linha_no_registro_original": 64
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "50 gp Gemstones": "Sardonyx",
+                "Description": "Opaque bands of red and white"
+              },
+              "linha_markdown_original": "| Sardonyx | Opaque bands of red and white |",
+              "linha_no_registro_original": 65
+            },
+            {
+              "ordem": 11,
+              "campos_originais": {
+                "50 gp Gemstones": "Star rose quartz",
+                "Description": "Translucent rosy stone with white star-shaped center"
+              },
+              "linha_markdown_original": "| Star rose quartz | Translucent rosy stone with white star-shaped center |",
+              "linha_no_registro_original": 66
+            },
+            {
+              "ordem": 12,
+              "campos_originais": {
+                "50 gp Gemstones": "Zircon",
+                "Description": "Transparent pale blue-green"
+              },
+              "linha_markdown_original": "| Zircon | Transparent pale blue-green |",
+              "linha_no_registro_original": 67
+            }
+          ]
+        },
+        {
+          "ordem_global": 5,
+          "ordem_na_secao": 3,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "100 gp Gemstones",
+          "colunas_originais": [
+            "100 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 100 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3082,
+          "indice_fim_exclusivo": 3608,
+          "markdown_integral_original": "| 100 gp Gemstones | Description |\n| --- | --- |\n| Amber | Transparent watery gold to rich gold |\n| Amethyst | Transparent deep purple |\n| Chrysoberyl | Transparent yellow-green to pale green |\n| Coral | Opaque crimson |\n| Garnet | Transparent red, brown-green, or violet |\n| Jade | Translucent light green, deep green, or white |\n| Jet | Opaque deep black |\n| Pearl | Opaque lustrous white, yellow, or pink |\n| Spinel | Transparent red, red-brown, or deep green |\n| Tourmaline | Transparent pale green, blue, brown, or red |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "100 gp Gemstones": "Amber",
+                "Description": "Transparent watery gold to rich gold"
+              },
+              "linha_markdown_original": "| Amber | Transparent watery gold to rich gold |",
+              "linha_no_registro_original": 71
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "100 gp Gemstones": "Amethyst",
+                "Description": "Transparent deep purple"
+              },
+              "linha_markdown_original": "| Amethyst | Transparent deep purple |",
+              "linha_no_registro_original": 72
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "100 gp Gemstones": "Chrysoberyl",
+                "Description": "Transparent yellow-green to pale green"
+              },
+              "linha_markdown_original": "| Chrysoberyl | Transparent yellow-green to pale green |",
+              "linha_no_registro_original": 73
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "100 gp Gemstones": "Coral",
+                "Description": "Opaque crimson"
+              },
+              "linha_markdown_original": "| Coral | Opaque crimson |",
+              "linha_no_registro_original": 74
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "100 gp Gemstones": "Garnet",
+                "Description": "Transparent red, brown-green, or violet"
+              },
+              "linha_markdown_original": "| Garnet | Transparent red, brown-green, or violet |",
+              "linha_no_registro_original": 75
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "100 gp Gemstones": "Jade",
+                "Description": "Translucent light green, deep green, or white"
+              },
+              "linha_markdown_original": "| Jade | Translucent light green, deep green, or white |",
+              "linha_no_registro_original": 76
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "100 gp Gemstones": "Jet",
+                "Description": "Opaque deep black"
+              },
+              "linha_markdown_original": "| Jet | Opaque deep black |",
+              "linha_no_registro_original": 77
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "100 gp Gemstones": "Pearl",
+                "Description": "Opaque lustrous white, yellow, or pink"
+              },
+              "linha_markdown_original": "| Pearl | Opaque lustrous white, yellow, or pink |",
+              "linha_no_registro_original": 78
+            },
+            {
+              "ordem": 9,
+              "campos_originais": {
+                "100 gp Gemstones": "Spinel",
+                "Description": "Transparent red, red-brown, or deep green"
+              },
+              "linha_markdown_original": "| Spinel | Transparent red, red-brown, or deep green |",
+              "linha_no_registro_original": 79
+            },
+            {
+              "ordem": 10,
+              "campos_originais": {
+                "100 gp Gemstones": "Tourmaline",
+                "Description": "Transparent pale green, blue, brown, or red"
+              },
+              "linha_markdown_original": "| Tourmaline | Transparent pale green, blue, brown, or red |",
+              "linha_no_registro_original": 80
+            }
+          ]
+        },
+        {
+          "ordem_global": 6,
+          "ordem_na_secao": 4,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "500 gp Gemstones",
+          "colunas_originais": [
+            "500 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 500 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3609,
+          "indice_fim_exclusivo": 3901,
+          "markdown_integral_original": "| 500 gp Gemstones | Description |\n| --- | --- |\n| Alexandrite | Transparent dark green |\n| Aquamarine | Transparent pale blue-green |\n| Black pearl | Opaque pure black |\n| Blue spinel | Transparent deep blue |\n| Peridot | Transparent rich olive green |\n| Topaz | Transparent golden yellow |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "500 gp Gemstones": "Alexandrite",
+                "Description": "Transparent dark green"
+              },
+              "linha_markdown_original": "| Alexandrite | Transparent dark green |",
+              "linha_no_registro_original": 84
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "500 gp Gemstones": "Aquamarine",
+                "Description": "Transparent pale blue-green"
+              },
+              "linha_markdown_original": "| Aquamarine | Transparent pale blue-green |",
+              "linha_no_registro_original": 85
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "500 gp Gemstones": "Black pearl",
+                "Description": "Opaque pure black"
+              },
+              "linha_markdown_original": "| Black pearl | Opaque pure black |",
+              "linha_no_registro_original": 86
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "500 gp Gemstones": "Blue spinel",
+                "Description": "Transparent deep blue"
+              },
+              "linha_markdown_original": "| Blue spinel | Transparent deep blue |",
+              "linha_no_registro_original": 87
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "500 gp Gemstones": "Peridot",
+                "Description": "Transparent rich olive green"
+              },
+              "linha_markdown_original": "| Peridot | Transparent rich olive green |",
+              "linha_no_registro_original": 88
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "500 gp Gemstones": "Topaz",
+                "Description": "Transparent golden yellow"
+              },
+              "linha_markdown_original": "| Topaz | Transparent golden yellow |",
+              "linha_no_registro_original": 89
+            }
+          ]
+        },
+        {
+          "ordem_global": 7,
+          "ordem_na_secao": 5,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "1000 gp Gemstones",
+          "colunas_originais": [
+            "1000 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 1000 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 3902,
+          "indice_fim_exclusivo": 4436,
+          "markdown_integral_original": "| 1000 gp Gemstones | Description |\n| --- | --- |\n| Black opal | Translucent dark green with black mottling and golden flecks |\n| Blue sapphire | Transparent blue-white to medium blue |\n| Emerald | Transparent deep bright green |\n| Fire opal | Translucent fiery red |\n| Opal | Translucent pale blue with green and golden mottling |\n| Star ruby | Translucent ruby with white star-shaped center |\n| Star sapphire | Translucent blue sapphire with white star-shaped center |\n| Yellow-sapphire | Transparent fiery yellow or yellow-green |\n",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "1000 gp Gemstones": "Black opal",
+                "Description": "Translucent dark green with black mottling and golden flecks"
+              },
+              "linha_markdown_original": "| Black opal | Translucent dark green with black mottling and golden flecks |",
+              "linha_no_registro_original": 93
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "1000 gp Gemstones": "Blue sapphire",
+                "Description": "Transparent blue-white to medium blue"
+              },
+              "linha_markdown_original": "| Blue sapphire | Transparent blue-white to medium blue |",
+              "linha_no_registro_original": 94
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "1000 gp Gemstones": "Emerald",
+                "Description": "Transparent deep bright green"
+              },
+              "linha_markdown_original": "| Emerald | Transparent deep bright green |",
+              "linha_no_registro_original": 95
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "1000 gp Gemstones": "Fire opal",
+                "Description": "Translucent fiery red"
+              },
+              "linha_markdown_original": "| Fire opal | Translucent fiery red |",
+              "linha_no_registro_original": 96
+            },
+            {
+              "ordem": 5,
+              "campos_originais": {
+                "1000 gp Gemstones": "Opal",
+                "Description": "Translucent pale blue with green and golden mottling"
+              },
+              "linha_markdown_original": "| Opal | Translucent pale blue with green and golden mottling |",
+              "linha_no_registro_original": 97
+            },
+            {
+              "ordem": 6,
+              "campos_originais": {
+                "1000 gp Gemstones": "Star ruby",
+                "Description": "Translucent ruby with white star-shaped center"
+              },
+              "linha_markdown_original": "| Star ruby | Translucent ruby with white star-shaped center |",
+              "linha_no_registro_original": 98
+            },
+            {
+              "ordem": 7,
+              "campos_originais": {
+                "1000 gp Gemstones": "Star sapphire",
+                "Description": "Translucent blue sapphire with white star-shaped center"
+              },
+              "linha_markdown_original": "| Star sapphire | Translucent blue sapphire with white star-shaped center |",
+              "linha_no_registro_original": 99
+            },
+            {
+              "ordem": 8,
+              "campos_originais": {
+                "1000 gp Gemstones": "Yellow-sapphire",
+                "Description": "Transparent fiery yellow or yellow-green"
+              },
+              "linha_markdown_original": "| Yellow-sapphire | Transparent fiery yellow or yellow-green |",
+              "linha_no_registro_original": 100
+            }
+          ]
+        },
+        {
+          "ordem_global": 8,
+          "ordem_na_secao": 6,
+          "secao": "Gemstones",
+          "titulo_tabela_original": "5000 gp Gemstones",
+          "colunas_originais": [
+            "5000 gp Gemstones",
+            "Description"
+          ],
+          "linha_cabecalho_original": "| 5000 gp Gemstones | Description |",
+          "linha_separadora_original": "| --- | --- |",
+          "indice_inicio_inclusivo": 4437,
+          "indice_fim_exclusivo": 4713,
+          "markdown_integral_original": "| 5000 gp Gemstones | Description |\n| --- | --- |\n| Black sapphire | Translucent lustrous black with glowing highlights |\n| Diamond | Transparent blue-white, canary, pink, brown, or blue |\n| Jacinth | Transparent fiery orange |\n| Ruby | Transparent clear red to deep crimson |",
+          "entradas": [
+            {
+              "ordem": 1,
+              "campos_originais": {
+                "5000 gp Gemstones": "Black sapphire",
+                "Description": "Translucent lustrous black with glowing highlights"
+              },
+              "linha_markdown_original": "| Black sapphire | Translucent lustrous black with glowing highlights |",
+              "linha_no_registro_original": 104
+            },
+            {
+              "ordem": 2,
+              "campos_originais": {
+                "5000 gp Gemstones": "Diamond",
+                "Description": "Transparent blue-white, canary, pink, brown, or blue"
+              },
+              "linha_markdown_original": "| Diamond | Transparent blue-white, canary, pink, brown, or blue |",
+              "linha_no_registro_original": 105
+            },
+            {
+              "ordem": 3,
+              "campos_originais": {
+                "5000 gp Gemstones": "Jacinth",
+                "Description": "Transparent fiery orange"
+              },
+              "linha_markdown_original": "| Jacinth | Transparent fiery orange |",
+              "linha_no_registro_original": 106
+            },
+            {
+              "ordem": 4,
+              "campos_originais": {
+                "5000 gp Gemstones": "Ruby",
+                "Description": "Transparent clear red to deep crimson"
+              },
+              "linha_markdown_original": "| Ruby | Transparent clear red to deep crimson |",
+              "linha_no_registro_original": 107
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "moedas": [
+    {
+      "nome_original": "Copper",
+      "valores_equivalentes_originais": {
+        "Cp": "1",
+        "Sp": "1/10",
+        "Ep": "1/50",
+        "Gp": "1/100",
+        "Pp": "1/1000"
+      },
+      "linha_markdown_original": "| Copper | 1   | 1/10 | 1/50 | 1/100 | 1/1000 |",
+      "linha_no_registro_original": 7
+    },
+    {
+      "nome_original": "Silver",
+      "valores_equivalentes_originais": {
+        "Cp": "10",
+        "Sp": "1",
+        "Ep": "1/5",
+        "Gp": "1/10",
+        "Pp": "1/100"
+      },
+      "linha_markdown_original": "| Silver | 10  | 1   | 1/5 | 1/10 | 1/100 |",
+      "linha_no_registro_original": 8
+    },
+    {
+      "nome_original": "Electrum",
+      "valores_equivalentes_originais": {
+        "Cp": "50",
+        "Sp": "5",
+        "Ep": "1",
+        "Gp": "1/2",
+        "Pp": "1/20"
+      },
+      "linha_markdown_original": "| Electrum | 50  | 5   | 1   | 1/2 | 1/20 |",
+      "linha_no_registro_original": 9
+    },
+    {
+      "nome_original": "Gold",
+      "valores_equivalentes_originais": {
+        "Cp": "100",
+        "Sp": "10",
+        "Ep": "2",
+        "Gp": "1",
+        "Pp": "1/10"
+      },
+      "linha_markdown_original": "| Gold | 100 | 10  | 2   | 1   | 1/10 |",
+      "linha_no_registro_original": 10
+    },
+    {
+      "nome_original": "Platinum",
+      "valores_equivalentes_originais": {
+        "Cp": "1,000",
+        "Sp": "100",
+        "Ep": "50",
+        "Gp": "10",
+        "Pp": "1"
+      },
+      "linha_markdown_original": "| Platinum | 1,000 | 100 | 50  | 10  | 1   |",
+      "linha_no_registro_original": 11
+    }
+  ],
+  "mercadorias_comerciais": [
+    {
+      "custo_original": "1 cp",
+      "mercadoria_original": "1 lb. of wheat",
+      "linha_markdown_original": "| 1 cp | 1 lb. of wheat |",
+      "linha_no_registro_original": 21
+    },
+    {
+      "custo_original": "2 cp",
+      "mercadoria_original": "1 lb. of flour or one chicken",
+      "linha_markdown_original": "| 2 cp | 1 lb. of flour or one chicken |",
+      "linha_no_registro_original": 22
+    },
+    {
+      "custo_original": "5 cp",
+      "mercadoria_original": "1 lb. of salt",
+      "linha_markdown_original": "| 5 cp | 1 lb. of salt |",
+      "linha_no_registro_original": 23
+    },
+    {
+      "custo_original": "1 sp",
+      "mercadoria_original": "1 lb. of iron or 1 sq. yd. of canvas",
+      "linha_markdown_original": "| 1 sp | 1 lb. of iron or 1 sq. yd. of canvas |",
+      "linha_no_registro_original": 24
+    },
+    {
+      "custo_original": "5 sp",
+      "mercadoria_original": "1 lb. of copper or 1 sq. yd. of cotton cloth",
+      "linha_markdown_original": "| 5 sp | 1 lb. of copper or 1 sq. yd. of cotton cloth |",
+      "linha_no_registro_original": 25
+    },
+    {
+      "custo_original": "1 gp",
+      "mercadoria_original": "1 lb. of ginger or one goat",
+      "linha_markdown_original": "| 1 gp | 1 lb. of ginger or one goat |",
+      "linha_no_registro_original": 26
+    },
+    {
+      "custo_original": "2 gp",
+      "mercadoria_original": "1 lb. of cinnamon or pepper, or one sheep",
+      "linha_markdown_original": "| 2 gp | 1 lb. of cinnamon or pepper, or one sheep |",
+      "linha_no_registro_original": 27
+    },
+    {
+      "custo_original": "3 gp",
+      "mercadoria_original": "1 lb. of cloves or one pig",
+      "linha_markdown_original": "| 3 gp | 1 lb. of cloves or one pig |",
+      "linha_no_registro_original": 28
+    },
+    {
+      "custo_original": "5 gp",
+      "mercadoria_original": "1 lb. of silver or 1 sq. yd. of linen",
+      "linha_markdown_original": "| 5 gp | 1 lb. of silver or 1 sq. yd. of linen |",
+      "linha_no_registro_original": 29
+    },
+    {
+      "custo_original": "10 gp",
+      "mercadoria_original": "1 sq. yd. of silk or one cow",
+      "linha_markdown_original": "| 10 gp | 1 sq. yd. of silk or one cow |",
+      "linha_no_registro_original": 30
+    },
+    {
+      "custo_original": "15 gp",
+      "mercadoria_original": "1 lb. of saffron or one ox",
+      "linha_markdown_original": "| 15 gp | 1 lb. of saffron or one ox |",
+      "linha_no_registro_original": 31
+    },
+    {
+      "custo_original": "50 gp",
+      "mercadoria_original": "1 lb. of gold",
+      "linha_markdown_original": "| 50 gp | 1 lb. of gold |",
+      "linha_no_registro_original": 32
+    },
+    {
+      "custo_original": "500 gp",
+      "mercadoria_original": "1 lb. of platinum",
+      "linha_markdown_original": "| 500 gp | 1 lb. of platinum |",
+      "linha_no_registro_original": 33
+    }
+  ],
+  "gemas": [
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Azurite",
+      "descricao_original": "Opaque mottled deep blue",
+      "linha_markdown_original": "| Azurite | Opaque mottled deep blue |",
+      "linha_no_registro_original": 41
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Banded agate",
+      "descricao_original": "Translucent striped brown, blue, white, or red",
+      "linha_markdown_original": "| Banded agate | Translucent striped brown, blue, white, or red |",
+      "linha_no_registro_original": 42
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Blue quartz",
+      "descricao_original": "Transparent pale blue",
+      "linha_markdown_original": "| Blue quartz | Transparent pale blue |",
+      "linha_no_registro_original": 43
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Eye agate",
+      "descricao_original": "Translucent circles of gray, white, brown, blue, or green",
+      "linha_markdown_original": "| Eye agate | Translucent circles of gray, white, brown, blue, or green |",
+      "linha_no_registro_original": 44
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Hematite",
+      "descricao_original": "Opaque gray-black",
+      "linha_markdown_original": "| Hematite | Opaque gray-black |",
+      "linha_no_registro_original": 45
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Lapis lazuli",
+      "descricao_original": "Opaque light and dark blue with yellow flecks",
+      "linha_markdown_original": "| Lapis lazuli | Opaque light and dark blue with yellow flecks |",
+      "linha_no_registro_original": 46
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Malachite",
+      "descricao_original": "Opaque striated light and dark green",
+      "linha_markdown_original": "| Malachite | Opaque striated light and dark green |",
+      "linha_no_registro_original": 47
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Moss agate",
+      "descricao_original": "Translucent pink or yellow-white with mossy gray or green markings",
+      "linha_markdown_original": "| Moss agate | Translucent pink or yellow-white with mossy gray or green markings |",
+      "linha_no_registro_original": 48
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Obsidian",
+      "descricao_original": "Opaque black",
+      "linha_markdown_original": "| Obsidian | Opaque black |",
+      "linha_no_registro_original": 49
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Rhodochrosite",
+      "descricao_original": "Opaque light pink",
+      "linha_markdown_original": "| Rhodochrosite | Opaque light pink |",
+      "linha_no_registro_original": 50
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Tigers eye",
+      "descricao_original": "Translucent brown with golden center",
+      "linha_markdown_original": "| Tigers eye | Translucent brown with golden center |",
+      "linha_no_registro_original": 51
+    },
+    {
+      "categoria_original": "10 gp Gemstones",
+      "gema_original": "Turquoise",
+      "descricao_original": "Opaque light blue-green",
+      "linha_markdown_original": "| Turquoise | Opaque light blue-green |",
+      "linha_no_registro_original": 52
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Bloodstone",
+      "descricao_original": "Opaque dark gray with red flakes",
+      "linha_markdown_original": "| Bloodstone | Opaque dark gray with red flakes |",
+      "linha_no_registro_original": 56
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Carnelian",
+      "descricao_original": "Opaque orange to red-brown",
+      "linha_markdown_original": "| Carnelian | Opaque orange to red-brown |",
+      "linha_no_registro_original": 57
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Chalcedony",
+      "descricao_original": "Opaque white",
+      "linha_markdown_original": "| Chalcedony | Opaque white |",
+      "linha_no_registro_original": 58
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Chrysoprase",
+      "descricao_original": "Translucent green",
+      "linha_markdown_original": "| Chrysoprase | Translucent green |",
+      "linha_no_registro_original": 59
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Citrine",
+      "descricao_original": "Transparent pale yellow-brown",
+      "linha_markdown_original": "| Citrine | Transparent pale yellow-brown |",
+      "linha_no_registro_original": 60
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Jasper",
+      "descricao_original": "Opaque blue, black, or brown",
+      "linha_markdown_original": "| Jasper | Opaque blue, black, or brown |",
+      "linha_no_registro_original": 61
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Moonstone",
+      "descricao_original": "Translucent white with pale blue glow",
+      "linha_markdown_original": "| Moonstone | Translucent white with pale blue glow |",
+      "linha_no_registro_original": 62
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Onyx",
+      "descricao_original": "Opaque bands of black and white, or pure black and white",
+      "linha_markdown_original": "| Onyx | Opaque bands of black and white, or pure black and white |",
+      "linha_no_registro_original": 63
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Quartz",
+      "descricao_original": "Transparent white, smoky gray, or yellow",
+      "linha_markdown_original": "| Quartz | Transparent white, smoky gray, or yellow |",
+      "linha_no_registro_original": 64
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Sardonyx",
+      "descricao_original": "Opaque bands of red and white",
+      "linha_markdown_original": "| Sardonyx | Opaque bands of red and white |",
+      "linha_no_registro_original": 65
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Star rose quartz",
+      "descricao_original": "Translucent rosy stone with white star-shaped center",
+      "linha_markdown_original": "| Star rose quartz | Translucent rosy stone with white star-shaped center |",
+      "linha_no_registro_original": 66
+    },
+    {
+      "categoria_original": "50 gp Gemstones",
+      "gema_original": "Zircon",
+      "descricao_original": "Transparent pale blue-green",
+      "linha_markdown_original": "| Zircon | Transparent pale blue-green |",
+      "linha_no_registro_original": 67
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Amber",
+      "descricao_original": "Transparent watery gold to rich gold",
+      "linha_markdown_original": "| Amber | Transparent watery gold to rich gold |",
+      "linha_no_registro_original": 71
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Amethyst",
+      "descricao_original": "Transparent deep purple",
+      "linha_markdown_original": "| Amethyst | Transparent deep purple |",
+      "linha_no_registro_original": 72
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Chrysoberyl",
+      "descricao_original": "Transparent yellow-green to pale green",
+      "linha_markdown_original": "| Chrysoberyl | Transparent yellow-green to pale green |",
+      "linha_no_registro_original": 73
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Coral",
+      "descricao_original": "Opaque crimson",
+      "linha_markdown_original": "| Coral | Opaque crimson |",
+      "linha_no_registro_original": 74
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Garnet",
+      "descricao_original": "Transparent red, brown-green, or violet",
+      "linha_markdown_original": "| Garnet | Transparent red, brown-green, or violet |",
+      "linha_no_registro_original": 75
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Jade",
+      "descricao_original": "Translucent light green, deep green, or white",
+      "linha_markdown_original": "| Jade | Translucent light green, deep green, or white |",
+      "linha_no_registro_original": 76
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Jet",
+      "descricao_original": "Opaque deep black",
+      "linha_markdown_original": "| Jet | Opaque deep black |",
+      "linha_no_registro_original": 77
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Pearl",
+      "descricao_original": "Opaque lustrous white, yellow, or pink",
+      "linha_markdown_original": "| Pearl | Opaque lustrous white, yellow, or pink |",
+      "linha_no_registro_original": 78
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Spinel",
+      "descricao_original": "Transparent red, red-brown, or deep green",
+      "linha_markdown_original": "| Spinel | Transparent red, red-brown, or deep green |",
+      "linha_no_registro_original": 79
+    },
+    {
+      "categoria_original": "100 gp Gemstones",
+      "gema_original": "Tourmaline",
+      "descricao_original": "Transparent pale green, blue, brown, or red",
+      "linha_markdown_original": "| Tourmaline | Transparent pale green, blue, brown, or red |",
+      "linha_no_registro_original": 80
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Alexandrite",
+      "descricao_original": "Transparent dark green",
+      "linha_markdown_original": "| Alexandrite | Transparent dark green |",
+      "linha_no_registro_original": 84
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Aquamarine",
+      "descricao_original": "Transparent pale blue-green",
+      "linha_markdown_original": "| Aquamarine | Transparent pale blue-green |",
+      "linha_no_registro_original": 85
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Black pearl",
+      "descricao_original": "Opaque pure black",
+      "linha_markdown_original": "| Black pearl | Opaque pure black |",
+      "linha_no_registro_original": 86
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Blue spinel",
+      "descricao_original": "Transparent deep blue",
+      "linha_markdown_original": "| Blue spinel | Transparent deep blue |",
+      "linha_no_registro_original": 87
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Peridot",
+      "descricao_original": "Transparent rich olive green",
+      "linha_markdown_original": "| Peridot | Transparent rich olive green |",
+      "linha_no_registro_original": 88
+    },
+    {
+      "categoria_original": "500 gp Gemstones",
+      "gema_original": "Topaz",
+      "descricao_original": "Transparent golden yellow",
+      "linha_markdown_original": "| Topaz | Transparent golden yellow |",
+      "linha_no_registro_original": 89
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Black opal",
+      "descricao_original": "Translucent dark green with black mottling and golden flecks",
+      "linha_markdown_original": "| Black opal | Translucent dark green with black mottling and golden flecks |",
+      "linha_no_registro_original": 93
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Blue sapphire",
+      "descricao_original": "Transparent blue-white to medium blue",
+      "linha_markdown_original": "| Blue sapphire | Transparent blue-white to medium blue |",
+      "linha_no_registro_original": 94
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Emerald",
+      "descricao_original": "Transparent deep bright green",
+      "linha_markdown_original": "| Emerald | Transparent deep bright green |",
+      "linha_no_registro_original": 95
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Fire opal",
+      "descricao_original": "Translucent fiery red",
+      "linha_markdown_original": "| Fire opal | Translucent fiery red |",
+      "linha_no_registro_original": 96
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Opal",
+      "descricao_original": "Translucent pale blue with green and golden mottling",
+      "linha_markdown_original": "| Opal | Translucent pale blue with green and golden mottling |",
+      "linha_no_registro_original": 97
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Star ruby",
+      "descricao_original": "Translucent ruby with white star-shaped center",
+      "linha_markdown_original": "| Star ruby | Translucent ruby with white star-shaped center |",
+      "linha_no_registro_original": 98
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Star sapphire",
+      "descricao_original": "Translucent blue sapphire with white star-shaped center",
+      "linha_markdown_original": "| Star sapphire | Translucent blue sapphire with white star-shaped center |",
+      "linha_no_registro_original": 99
+    },
+    {
+      "categoria_original": "1000 gp Gemstones",
+      "gema_original": "Yellow-sapphire",
+      "descricao_original": "Transparent fiery yellow or yellow-green",
+      "linha_markdown_original": "| Yellow-sapphire | Transparent fiery yellow or yellow-green |",
+      "linha_no_registro_original": 100
+    },
+    {
+      "categoria_original": "5000 gp Gemstones",
+      "gema_original": "Black sapphire",
+      "descricao_original": "Translucent lustrous black with glowing highlights",
+      "linha_markdown_original": "| Black sapphire | Translucent lustrous black with glowing highlights |",
+      "linha_no_registro_original": 104
+    },
+    {
+      "categoria_original": "5000 gp Gemstones",
+      "gema_original": "Diamond",
+      "descricao_original": "Transparent blue-white, canary, pink, brown, or blue",
+      "linha_markdown_original": "| Diamond | Transparent blue-white, canary, pink, brown, or blue |",
+      "linha_no_registro_original": 105
+    },
+    {
+      "categoria_original": "5000 gp Gemstones",
+      "gema_original": "Jacinth",
+      "descricao_original": "Transparent fiery orange",
+      "linha_markdown_original": "| Jacinth | Transparent fiery orange |",
+      "linha_no_registro_original": 106
+    },
+    {
+      "categoria_original": "5000 gp Gemstones",
+      "gema_original": "Ruby",
+      "descricao_original": "Transparent clear red to deep crimson",
+      "linha_markdown_original": "| Ruby | Transparent clear red to deep crimson |",
+      "linha_no_registro_original": 107
+    }
+  ],
+  "totais": {
+    "registros_de_origem": 1,
+    "secoes": 3,
+    "tabelas": 8,
+    "tipos_de_moeda": 5,
+    "mercadorias_comerciais": 13,
+    "categorias_de_gemas": 6,
+    "gemas": 52,
+    "linhas_de_dados": 70
+  },
+  "observacoes_de_fidelidade": [
+    "O texto integral está em fonte.markdown_original.content e é reconstruível pela concatenação das seções.",
+    "Todas as quantidades, proporções monetárias e descrições permanecem na grafia e unidade originais.",
+    "A página não especifica seu livro de origem; não foi inferido um livro.",
+    "A auditoria de integridade confere com o JSON original, não com a edição impressa.",
+    "Eventuais erros tipográficos da captura original foram preservados, sem correção silenciosa."
+  ]
+}

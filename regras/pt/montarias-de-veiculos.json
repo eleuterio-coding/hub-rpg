@@ -1,0 +1,469 @@
+{
+  "tipo_lote": "mounts_and_vehicles_sem_spelljammer",
+  "modulo_hub": "14. Montarias e Veículos",
+  "sistema": "Dungeons & Dragons 5E (conforme json do crawler)",
+  "idioma_original": "pt",
+  "estado": "EXTRAIDO_TEXTO_ORIGINAL_INGLES_MEDICAS_ORIGINAIS",
+  "criterio": "Conteúdo Integral Capturado das Seções de Montarias, Arreios e Veículos Terres/Aquáticos. Removida Integralmente A Seção de Veículos Spelljammer do Registro de Origem. Texto Original Preservado, Sem tradução ou Alteração de Regras.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 456,
+    "referencia_no_indice": "Montagens e veículos",
+    "url_na_pagina_de_indice": "https://dnd5e.wikidot.com/mounts-vehicles",
+    "livro_no_cabecalho_da_pagina": "Manual do Jogador",
+    "observacao_de_proveniencia": "o Registro Original inclui Outras Seções, excluídas deste lote por solicitação expressa. o Hash e o tamanho em fonte referem-se à página original, antes do recorte.",
+    "hash_md5_original": "62AECE35B36de2473fá2733BD9fá05e690",
+    "bytes_utf8_original": 6278,
+    "caracteres_do_conteudo": 6276
+  },
+  "texto_original_integral": "Fonte: Manual do Jogador Uma boa montagem pode ajudá-lo a se mover mais rapidamente pelo deserto, mas seu objetivo principal é carregar a engrenagem que de outra forma o atrasasse. A tabela Mounts and Other Animals mostra a Deslocamento e capacidade de carga básica. Um animal puxando uma carruagem, um carrinho, uma carruagem, um trenó ou um vagão pode mover o peso até cinco vezes sua capacidade de base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, eles podem somar sua capacidade de carga. As montagens diferentes das listadas aqui estão disponíveis nos mundos de D&D, mas são raras e normalmente não estão disponíveis para compra. Isso inclui montarias voadoras (pegasos, grifos, hipogrifos e animais semelhantes) e até mesmo montagens aquáticas (cavalos marinhos gigantes, por exemplo). Adquirir essa montaria geralmente significa proteger um ovo e criar a criatura, fazendo uma barganha com uma entidade poderosa ou negociando com o próprio monte. **_Barding._** Barding é uma armadura projetada para proteger a cabeça, o pescoço, o tórax e o corpo de um animal. Qualquer tipo de [armadura](https://dnd5e.wikidot.com/armor) Mostrado na mesa de armadura pode ser comprado como barding. O custo é quatro vezes a armadura equivalente feita para humanóides e pesa o dobro. **_selas._** Uma sela militar apoia o piloto, ajudando você a manter seu assento em uma montagem ativa na batalha. ele te dá Vantagem Em qualquer verificação que você fizer para permanecer montado. É necessária uma sela exótica para montar qualquer montagem aquática ou voadora. **_Proficiência no veículo._** Se você tem proficiência em um determinado tipo de veículo (terra ou água), você pode Bônus de Proficiência a qualquer verificação que você fizer para controlar esse tipo de veículo em circunstâncias difíceis. **_navios remados._** Barcos de quilha e barcos a remo são usados em lagos e rios. Se for a jusante, adicione o Deslocamento da corrente (normalmente 4,828 km por hora) ao Deslocamento do veículo. Esses veículos não podem ser remados contra qualquer corrente significativa, mas podem ser puxados rio acima por animais de tração nas margens. Um barco a remo pesa 45,359 kg, caso os aventureiros o carreguem sobre a terra. ## montagens e outros animais | Item | Custo | Deslocamento | Capacidade de carga | | --- | --- | --- | --- | | camelo | 50 GP | 15 m | 217,724 kg | | burro ou mula | 8 GP | 12 m | 190,509 kg | | elefante | 200 GP | 12 m | 598,742 kg | | Cavalo, rascunho | 50 GP | 12 m | 244,94 kg | | Cavalo, cavalgando | 75 GP | 18 m | 217,724 kg | | Mastim | 25 GP | 12 m | 88,451 kg | | Pônei | 30 GP | 12 m | 102,058 kg | | Cavalo de guerra | 400 GP | 18 m | 244,94 kg | ## Aderência, arnês e veículos desenhados | Item | Custo | Peso | | --- | --- | --- | | bardo | x4  | x2  | | Bit and Bridle | 2 GP | 0,454 kg | | carruagem | 100 GP | 272,155 kg | | carrinho | 15 GP | 90,718 kg | | carruagem | 250 GP | 45,359 kg | | Alimentação (por dia) | 5 CP | 4,536 kg | | **sela** | | | | _exótico_ | 60 GP | 18,144 kg | | _militar_ | 20 GP | 13,608 kg | | _pack_ | 5 GP | 6,804 kg | | _cavalgando_ | 10 GP | 11,34 kg | | alforjes | 4 GP | 3,629 kg | | trenó | 20 GP | 136,078 kg | | Estábulo (por dia) | 5 sp | — | | vagão | 35 GP | 181,437 kg | ## Veículos aquáticos | Item | Custo | Deslocamento | | --- | --- | --- | | Galeria | 30,000 GP | 4 MPH | | Barco de quilha | 3,000 GP | 1 MPH | | Longship | 10,000 GP | 3 MPH | | barco a remo | 50 GP | 1.5 MPH | | veleiro | 10,000 GP | 2 MPH | | navio de guerra | 25,000 GP | 2.5 MPH |\n\n",
+  "introducao_e_regras_gerais_integral": "Fonte: Manual do Jogador Uma boa montagem pode ajudá-lo a se mover mais rapidamente pelo deserto, mas seu objetivo principal é carregar a engrenagem que de outra forma o atrasasse. A tabela Mounts and Other Animals mostra a Deslocamento e capacidade de carga básica. Um animal puxando uma carruagem, um carrinho, uma carruagem, um trenó ou um vagão pode mover o peso até cinco vezes sua capacidade de base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, eles podem somar sua capacidade de carga. As montagens diferentes das listadas aqui estão disponíveis nos mundos de D&D, mas são raras e normalmente não estão disponíveis para compra. Isso inclui montarias voadoras (pegasos, grifos, hipogrifos e animais semelhantes) e até mesmo montagens aquáticas (cavalos marinhos gigantes, por exemplo). Adquirir essa montaria geralmente significa proteger um ovo e criar a criatura, fazendo uma barganha com uma entidade poderosa ou negociando com o próprio monte. **_Barding._** Barding é uma armadura projetada para proteger a cabeça, o pescoço, o tórax e o corpo de um animal. Qualquer tipo de [armadura](https://dnd5e.wikidot.com/armor) Mostrado na mesa de armadura pode ser comprado como barding. O custo é quatro vezes a armadura equivalente feita para humanóides e pesa o dobro. **_selas._** Uma sela militar apoia o piloto, ajudando você a manter seu assento em uma montagem ativa na batalha. ele te dá Vantagem Em qualquer verificação que você fizer para permanecer montado. É necessária uma sela exótica para montar qualquer montagem aquática ou voadora. **_Proficiência no veículo._** Se você tem proficiência em um determinado tipo de veículo (terra ou água), você pode Bônus de Proficiência a qualquer verificação que você fizer para controlar esse tipo de veículo em circunstâncias difíceis. **_navios remados._** Barcos de quilha e barcos a remo são usados em lagos e rios. Se for a jusante, adicione o Deslocamento da corrente (normalmente 4,828 km por hora) ao Deslocamento do veículo. Esses veículos não podem ser remados contra qualquer corrente significativa, mas podem ser puxados rio acima por animais de tração nas margens. Um barco a remo pesa 45,359 kg, caso os aventureiros o carreguem sobre a terra.\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "Montagens e outros animais",
+      "conteudo_markdown_integral": "## montagens e outros animais | Item | Custo | Deslocamento | Capacidade de carga | | --- | --- | --- | --- | | camelo | 50 GP | 15 m | 217,724 kg | | burro ou mula | 8 GP | 12 m | 190,509 kg | | elefante | 200 GP | 12 m | 598,742 kg | | Cavalo, rascunho | 50 GP | 12 m | 244,94 kg | | Cavalo, cavalgando | 75 GP | 18 m | 217,724 kg | | Mastim | 25 GP | 12 m | 88,451 kg | | Pônei | 30 GP | 12 m | 102,058 kg | | Cavalo de guerra | 400 GP | 18 m | 244,94 kg |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Custo | Deslocamento | Capacidade de carga |",
+        "separador_original": "| --- | --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Custo",
+          "Deslocamento",
+          "capacidade de carga"
+        ],
+        "linhas_originais": [
+          "| Item | Custo | Deslocamento | Capacidade de carga |",
+          "| --- | --- | --- | --- |",
+          "| camelo | 50 GP | 15 m | 217,724 kg |",
+          "| burro ou mula | 8 GP | 12 m | 190,509 kg |",
+          "| elefante | 200 GP | 12 m | 598,742 kg |",
+          "| Cavalo, rascunho | 50 GP | 12 m | 244,94 kg |",
+          "| Cavalo, cavalgando | 75 GP | 18 m | 217,724 kg |",
+          "| Mastim | 25 GP | 12 m | 88,451 kg |",
+          "| Pônei | 30 GP | 12 m | 102,058 kg |",
+          "| Cavalo de guerra | 400 GP | 18 m | 244,94 kg |"
+        ],
+        "quantidade_linhas_de_dados": 8,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "Camelo",
+            "campos_originais": {
+              "Item": "Camelo",
+              "Cost": "50 GP",
+              "Speed": "15 m",
+              "Carrying Capacity": "217,724 kg"
+            },
+            "linha_markdown_original": "| camelo | 50 GP | 15 m | 217,724 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "burro ou mula",
+            "campos_originais": {
+              "Item": "burro ou mula",
+              "Cost": "8 GP",
+              "Speed": "12 m",
+              "Carrying Capacity": "190,509 kg"
+            },
+            "linha_markdown_original": "| burro ou mula | 8 GP | 12 m | 190,509 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Elefante",
+            "campos_originais": {
+              "Item": "Elefante",
+              "Cost": "200 GP",
+              "Speed": "12 m",
+              "Carrying Capacity": "598,742 kg"
+            },
+            "linha_markdown_original": "| elefante | 200 GP | 12 m | 598,742 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "Cavalo, rascunho",
+            "campos_originais": {
+              "Item": "Cavalo, rascunho",
+              "Cost": "50 GP",
+              "Speed": "12 m",
+              "Carrying Capacity": "244,94 kg"
+            },
+            "linha_markdown_original": "| Cavalo, rascunho | 50 GP | 12 m | 244,94 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "Cavalo, cavalgando",
+            "campos_originais": {
+              "Item": "Cavalo, cavalgando",
+              "Cost": "75 GP",
+              "Speed": "18 m",
+              "Carrying Capacity": "217,724 kg"
+            },
+            "linha_markdown_original": "| Cavalo, cavalgando | 75 GP | 18 m | 217,724 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Mastim",
+            "campos_originais": {
+              "Item": "Mastim",
+              "Cost": "25 GP",
+              "Speed": "12 m",
+              "Carrying Capacity": "88,451 kg"
+            },
+            "linha_markdown_original": "| Mastim | 25 GP | 12 m | 88,451 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 7,
+            "nome_original": "Pónei",
+            "campos_originais": {
+              "Item": "Pónei",
+              "Cost": "30 GP",
+              "Speed": "12 m",
+              "Carrying Capacity": "102,058 kg"
+            },
+            "linha_markdown_original": "| Pônei | 30 GP | 12 m | 102,058 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 8,
+            "nome_original": "Cavalo de guerra",
+            "campos_originais": {
+              "Item": "Cavalo de guerra",
+              "Cost": "400 GP",
+              "Speed": "18 m",
+              "Carrying Capacity": "244,94 kg"
+            },
+            "linha_markdown_original": "| Cavalo de guerra | 400 GP | 18 m | 244,94 kg |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "Montarias_e_outros_animais"
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Aderência, arnês e veículos desenhados",
+      "conteudo_markdown_integral": "## Aderência, arnês e veículos desenhados | Item | Custo | Peso | | --- | --- | --- | | bardo | x4  | x2  | | Bit and Bridle | 2 GP | 0,454 kg | | carruagem | 100 GP | 272,155 kg | | carrinho | 15 GP | 90,718 kg | | carruagem | 250 GP | 45,359 kg | | Alimentação (por dia) | 5 CP | 4,536 kg | | **sela** | | | | _exótico_ | 60 GP | 18,144 kg | | _militar_ | 20 GP | 13,608 kg | | _pack_ | 5 GP | 6,804 kg | | _cavalgando_ | 10 GP | 11,34 kg | | alforjes | 4 GP | 3,629 kg | | trenó | 20 GP | 136,078 kg | | Estábulo (por dia) | 5 sp | — | | vagão | 35 GP | 181,437 kg |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Custo | Peso |",
+        "separador_original": "| --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Custo",
+          "Peso"
+        ],
+        "linhas_originais": [
+          "| Item | Custo | Peso |",
+          "| --- | --- | --- |",
+          "| bardo | x4  | x2  |",
+          "| Bit and Bridle | 2 GP | 0,454 kg |",
+          "| carruagem | 100 GP | 272,155 kg |",
+          "| carrinho | 15 GP | 90,718 kg |",
+          "| carruagem | 250 GP | 45,359 kg |",
+          "| Alimentação (por dia) | 5 CP | 4,536 kg |",
+          "| **sela** | | |",
+          "| _exótico_ | 60 GP | 18,144 kg |",
+          "| _militar_ | 20 GP | 13,608 kg |",
+          "| _pack_ | 5 GP | 6,804 kg |",
+          "| _cavalgando_ | 10 GP | 11,34 kg |",
+          "| alforjes | 4 GP | 3,629 kg |",
+          "| trenó | 20 GP | 136,078 kg |",
+          "| Estábulo (por dia) | 5 sp | — |",
+          "| vagão | 35 GP | 181,437 kg |"
+        ],
+        "quantidade_linhas_de_dados": 15,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "bardo",
+            "campos_originais": {
+              "Item": "bardo",
+              "Cost": "x4",
+              "Weight": "x2"
+            },
+            "linha_markdown_original": "| bardo | x4  | x2  |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "Bit e Bridle",
+            "campos_originais": {
+              "Item": "Bit e Bridle",
+              "Cost": "2 GP",
+              "Weight": "0,454 kg"
+            },
+            "linha_markdown_original": "| Bit and Bridle | 2 GP | 0,454 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Transporte",
+            "campos_originais": {
+              "Item": "Transporte",
+              "Cost": "100 GP",
+              "Weight": "272,155 kg"
+            },
+            "linha_markdown_original": "| carruagem | 100 GP | 272,155 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "Carrinho",
+            "campos_originais": {
+              "Item": "Carrinho",
+              "Cost": "15 GP",
+              "Weight": "90,718 kg"
+            },
+            "linha_markdown_original": "| carrinho | 15 GP | 90,718 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "Biga",
+            "campos_originais": {
+              "Item": "Biga",
+              "Cost": "250 GP",
+              "Weight": "45,359 kg"
+            },
+            "linha_markdown_original": "| carruagem | 250 GP | 45,359 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Alimentação (por dia)",
+            "campos_originais": {
+              "Item": "Alimentação (por dia)",
+              "Cost": "5 CP",
+              "Weight": "4,536 kg"
+            },
+            "linha_markdown_original": "| Alimentação (por dia) | 5 CP | 4,536 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 7,
+            "nome_original": "**sela**",
+            "campos_originais": {
+              "Item": "**sela**",
+              "Cost": "",
+              "Weight": ""
+            },
+            "linha_markdown_original": "| **sela** | | |",
+            "tipo_linha": "aglomerado"
+          },
+          {
+            "ordem_na_tabela": 8,
+            "nome_original": "_exótico_",
+            "campos_originais": {
+              "Item": "_exótico_",
+              "Cost": "60 GP",
+              "Weight": "18,144 kg"
+            },
+            "linha_markdown_original": "| _exótico_ | 60 GP | 18,144 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 9,
+            "nome_original": "_militar_",
+            "campos_originais": {
+              "Item": "_militar_",
+              "Cost": "20 GP",
+              "Weight": "13,608 kg"
+            },
+            "linha_markdown_original": "| _militar_ | 20 GP | 13,608 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 10,
+            "nome_original": "_pacote_",
+            "campos_originais": {
+              "Item": "_pacote_",
+              "Cost": "5 GP",
+              "Weight": "6,804 kg"
+            },
+            "linha_markdown_original": "| _pack_ | 5 GP | 6,804 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 11,
+            "nome_original": "_andando_",
+            "campos_originais": {
+              "Item": "_andando_",
+              "Cost": "10 GP",
+              "Weight": "11,34 kg"
+            },
+            "linha_markdown_original": "| _cavalgando_ | 10 GP | 11,34 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 12,
+            "nome_original": "alforjes",
+            "campos_originais": {
+              "Item": "alforjes",
+              "Cost": "4 GP",
+              "Weight": "3,629 kg"
+            },
+            "linha_markdown_original": "| alforjes | 4 GP | 3,629 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 13,
+            "nome_original": "Trenó",
+            "campos_originais": {
+              "Item": "Trenó",
+              "Cost": "20 GP",
+              "Weight": "136,078 kg"
+            },
+            "linha_markdown_original": "| trenó | 20 GP | 136,078 kg |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 14,
+            "nome_original": "Estabelecimento (por dia)",
+            "campos_originais": {
+              "Item": "Estabelecimento (por dia)",
+              "Cost": "5 SP",
+              "Weight": "—"
+            },
+            "linha_markdown_original": "| Estábulo (por dia) | 5 sp | — |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 15,
+            "nome_original": "Vagão",
+            "campos_originais": {
+              "Item": "Vagão",
+              "Cost": "35 GP",
+              "Weight": "181,437 kg"
+            },
+            "linha_markdown_original": "| vagão | 35 GP | 181,437 kg |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "arreios_acessorios_e_veiculos_de_tracao"
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "Veículos aquáticos",
+      "conteudo_markdown_integral": "## Veículos aquáticos | Item | Custo | Deslocamento | | --- | --- | --- | | Galeria | 30,000 GP | 4 MPH | | Barco de quilha | 3,000 GP | 1 MPH | | Longship | 10,000 GP | 3 MPH | | barco a remo | 50 GP | 1.5 MPH | | veleiro | 10,000 GP | 2 MPH | | navio de guerra | 25,000 GP | 2.5 MPH |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Custo | Deslocamento |",
+        "separador_original": "| --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Custo",
+          "Deslocamento"
+        ],
+        "linhas_originais": [
+          "| Item | Custo | Deslocamento |",
+          "| --- | --- | --- |",
+          "| Galeria | 30,000 GP | 4 MPH |",
+          "| Barco de quilha | 3,000 GP | 1 MPH |",
+          "| Longship | 10,000 GP | 3 MPH |",
+          "| barco a remo | 50 GP | 1.5 MPH |",
+          "| veleiro | 10,000 GP | 2 MPH |",
+          "| navio de guerra | 25,000 GP | 2.5 MPH |"
+        ],
+        "quantidade_linhas_de_dados": 6,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "Galera",
+            "campos_originais": {
+              "Item": "Galera",
+              "Cost": "30,000 GP",
+              "Speed": "4 MPH"
+            },
+            "linha_markdown_original": "| Galeria | 30,000 GP | 4 MPH |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "Barco de quilha",
+            "campos_originais": {
+              "Item": "Barco de quilha",
+              "Cost": "3,000 GP",
+              "Speed": "1 MPH"
+            },
+            "linha_markdown_original": "| Barco de quilha | 3,000 GP | 1 MPH |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Longship",
+            "campos_originais": {
+              "Item": "Longship",
+              "Cost": "10,000 GP",
+              "Speed": "3 MPH"
+            },
+            "linha_markdown_original": "| Longship | 10,000 GP | 3 MPH |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "barco a remo",
+            "campos_originais": {
+              "Item": "barco a remo",
+              "Cost": "50 GP",
+              "Speed": "1.5 MPH"
+            },
+            "linha_markdown_original": "| barco a remo | 50 GP | 1.5 MPH |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "veleiro",
+            "campos_originais": {
+              "Item": "veleiro",
+              "Cost": "10,000 GP",
+              "Speed": "2 MPH"
+            },
+            "linha_markdown_original": "| veleiro | 10,000 GP | 2 MPH |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Navio de guerra",
+            "campos_originais": {
+              "Item": "Navio de guerra",
+              "Cost": "25,000 GP",
+              "Speed": "2.5 MPH"
+            },
+            "linha_markdown_original": "| navio de guerra | 25,000 GP | 2.5 MPH |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "veiculos_aquaticos"
+    }
+  ],
+  "totais": {
+    "montarias_e_outros_animais": 8,
+    "arreios_acessorios_e_veiculos_de_tracao": 15,
+    "veiculos_aquaticos": 6,
+    "linhas_de_dados_total": 29,
+    "itens_excluindo_linha_agrupadora_saddle": 28,
+    "tabelas": 3
+  },
+  "pendencias_da_fonte": [
+    {
+      "tipo": "referencia_externa_nao_incorporada",
+      "local": "bardo",
+      "descricao": "a página remete à tabela de armaduras por url; o conteúdo completo de armadura não é repetado neste lote porque pertence ao módulo armaduras.",
+      "url": "https://dnd5e.wikidot.com/armor"
+    }
+  ],
+  "limite_da_validacao": "Integridade Verificada Contra como Três Seções Mantidas do Registro 456 json do crawler. o Texto Eliminado foi Excluído por Escolha de Escopo, E os Livros Originais Não Foram Auditados.",
+  "trecho_exportado": {
+    "caracteres": 3312,
+    "bytes_utf8": 3314,
+    "md5": "e186180BCE629e531BF94um28fá139705um",
+    "relacao_com_a_fonte": "Prefixo Integral do Registro Original Antes da Seção Excluída; Texto Remanescente idêntico, caractere por caractére."
+  }
+}

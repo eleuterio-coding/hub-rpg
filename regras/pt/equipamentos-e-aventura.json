@@ -1,0 +1,1492 @@
+{
+  "tipo_lote": "Equipamentos_de_aventura_adventuring_gear",
+  "modulo_hub": "7. Equipamentos de Aventura",
+  "sistema": "Dungeons & Dragons 5E (Conteúdo do Arquivo de Origem)",
+  "idioma_original": "pt",
+  "politica": "Preservação Literal Integral da Seção Engrenagem Aventureira do Rastreador, Sem Tradução, Conversa de Unidades ou Correções.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 312,
+    "titulo_pagina": "equipamento de aventura",
+    "livro_geral": "Não explicitado no texto desta página; A Subseção Dragonlance identifica sua Fonte.",
+    "hash_md5_texto_original": "3B51c8AA4estar6CC9163ré02901089FD834",
+    "bytes_utf8_texto_original": 17103,
+    "caracteres_texto_original": 17091,
+    "markdown_original": {
+      "hash": "3b51c8aa4be6cc9163d02901089fd834",
+      "bytes": 17103,
+      "content": "Equipamento de Aventureiro, Pacotes de Equipamentos _O equipamento inicial que você obtém de sua classe inclui uma coleção de equipamentos úteis de aventura, montados em um pacote. O conteúdo desses pacotes está listado aqui. Se você está comprando seu equipamento inicial, pode comprar um pacote pelo preço indicado, que pode ser mais barato do que comprar os itens individualmente._ | Pacote de Equipamentos | Custo | Conteúdo | | --- | --- | --- | | Pacote de ladrões | 16 GP | mochila, um saco de 1,000 rolamentos de esferas, 3 m de corda, um sino, 5 Velas, um pé-de-cabra, um martelo, 10 Pitons, uma lanterna com capuz, 2 frascos de óleo, 5 Rações de dias, uma caixa de isca e odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote de diplomatas | 39 GP | peito, 2 Estojos para mapas e pergaminhos, um conjunto de roupas finas, uma garrafa de tinta, uma caneta de tinta, uma lâmpada, 2 frascos de óleo, 5 Folhas de papel, um frasco de perfume, cera de vedação e sabonete. | | Pacote de Dungeoneer | 12 GP | mochila, um pé-de-cabra, um martelo, 10 pitons, 10 tochas, uma caixa de isca, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote do Animador | 40 GP | mochila, um rolo de cama, 2 fantasias, 5 velas, 5 Dias de rações, pele d'água e um kit de disfarce. | | Pacote do Explorador | 10 GP | mochila, um saco de dormir, um kit de bagunça, uma caixa de isca, 10 tochas, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote do Sacerdote | 19 GP | mochila, um cobertor, 10 Velas, uma caixa de esmolas, uma caixa de esmola, 2 blocos de incenso, um incensário, vestimentas, 2 dias de rações e uma odre. | | Pacote do Acadêmico | 40 GP | Mochila, um livro de conhecimento, uma garrafa de tinta, uma caneta de tinta, 10 Folhas de pergaminho, um saquinho de areia e uma pequena faca. | # Itens comuns | Item comum | Custo | Peso | | --- | --- | --- | | ábaco | 2 GP | 0,907 kg | | Rolo de dormir | 1 GP | 3,175 kg | | sino | 1 GP | \\- | | cobertor | 5 sp | 1,361 kg | | bloquear e atacar<br><br>\\*<br><br>_Um conjunto de polias com um cabo rosqueado por elas e um gancho para prender a objetos, um bloco e um tackle permitem que você içar até quatro vezes o peso que você normalmente pode levantar._ | 1 GP | 2,268 kg | | Livro<br><br>\\*<br><br>_Um livro pode conter poesia, relatos históricos, informações relativas a um campo particular de conhecimento, diagramas e notas sobre engenhocas gnomos, ou qualquer outra coisa que possa ser representada usando texto ou imagens. Um livro de feitiços é um livro de feitiços._ | 25 GP | 2,268 kg | | Vela<br><br>\\*<br><br>_para 1 hora, uma vela lança luz forte em um 1,5 m Raio e luz fraca para outro 1,5 m._ | 1 CP | \\- | | cadeia (3 m)<br><br>\\*<br><br>_Uma cadeia tem 10 Pontos de Vida. pode ser estourado com um DC de sucesso 20 Força cheque._ | 5 GP | 4,536 kg | | giz (1 PC) | 1 CP | \\- | | Bolsa de componentes<br><br>\\*<br><br>_Uma bolsa componente é uma pequena bolsa de couro estanque que possui compartimentos para armazenar todos os componentes de materiais e outros itens especiais necessários para lançar seus feitiços, exceto para os componentes que têm um custo específico (conforme indicado na descrição de um feitiço)._ | 25 GP | 0,907 kg | | Equipamento de pesca<br><br>\\*<br><br>_Este kit inclui uma haste de madeira, linha de seda, bobbers em cortiça, ganchos de aço, chumbadas, iscas de veludo e redes estreitas._ | 1 GP | 1,814 kg | | Gancho de agarrar | 2 GP | 1,814 kg | | martelo | 1 GP | 1,361 kg | | Ampulheta | 25 GP | 0,454 kg | | tinta (28,35 g) | 10 GP | \\- | | caneta de tinta | 2 CP | \\- | | escada (3 m) | 1 sp | 11,34 kg | | Fechadura<br><br>\\*<br><br>_Uma chave é fornecida com o bloqueio. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher essa fechadura com um DC de sucesso 15 Destreza Verifique. Seu DM pode decidir que fechaduras melhores estão disponíveis por preços mais altos._ | 10 GP | 0,454 kg | | lupa<br><br>\\*<br><br>_Esta lente permite uma visão mais detalhada de objetos pequenos. Também é útil como substituto ou pederneira e aço ao iniciar incêndios. Acender uma fogueira com uma lupa requer luz tão brilhante quanto a luz do sol para se concentrar, o isqueiro para acender e sobre 5 minutos para o fogo se acender. Uma lupa concede Vantagem em qualquer Teste de Atributo Feito para avaliar ou inspecionar um item pequeno ou altamente detalhado._ | 100 GP | \\- | | algemas<br><br>\\*<br><br>_Estas restrições de metal podem prender uma pequena ou média criatura. Escapar das algemas requer um DC bem-sucedido 20 Destreza Verifique. Quebrá-los requer um DC de sucesso 20 Força Verifique. Cada conjunto de algemas vem com uma chave. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher a fechadura dos algemas com um DC de sucesso 15 Destreza Verifique. algemas têm 15 Pontos de Vida._ | 2 GP | 2,722 kg | | Kit de bagunça<br><br>\\*<br><br>_Esta caixa de lata contém um copo e talheres simples. A caixa se encaixa e um lado pode ser usado como uma panela e o outro como um prato ou uma tigela rasa._ | 2 sp | 0,454 kg | | escolha do mineiro | 2 GP | 4,536 kg | | papel (papel)1 folha) | 2 sp | \\- | | Pergaminho (1 folha) | 1 sp | \\- | | Perfume (frasco) | 5 GP | \\- | | Piton | 5 CP | 0,113 kg | | poste (3 m) | 5 CP | 3,175 kg | | Ram, portátil<br><br>\\*<br><br>_Você pode usar uma RAM portátil para quebrar as portas. Ao fazer isso, você ganha um +4 Bônus no Força Verifique. Um outro personagem pode ajudá-lo a usar a RAM, dando-lhe Vantagem nesta verificação._ | 4 GP | 15,876 kg | | rações (1 dia)<br><br>\\*<br><br>_As rações consistem em alimentos secos adequados para viagens prolongadas, incluindo carne seca, frutas secas, hardtack e nozes._ | 5 sp | 0,907 kg | | Corda<br><br>\\*<br><br>_corda, seja de cânhamo ou seda, tem 2 Pontos de Vida e pode ser estourado com um dc 17 Força verifique._<br><br>\\- cânhamo (15 m)<br><br>\\- seda (15 m) | 1 GP<br><br>10 GP | 4,536 kg<br><br>2,268 kg | | cera de vedação | 5 sp | \\- | | pá | 2 GP | 2,268 kg | | Apito de sinal | 5 CP | \\- | | Anel de sinete | 5 GP | \\- | | marreta | 2 GP | 4,536 kg | | livro de feitiços<br><br>\\*<br><br>_Essential para a Wizards, um livro de feitiços é um tomo encadernado em couro com 100 Páginas de velino em branco adequadas para gravar feitiços._ | 50 GP | 1,361 kg | | espigas, ferro (10) | 1 GP | 2,268 kg | | Óculo<br><br>\\*<br><br>_Objetos vistos por meio de uma luneta são ampliados para o dobro do tamanho._ | 1000 GP | 0,454 kg | | Tenda, duas pessoas | 2 GP | 9,072 kg | | pedra de amolar | 1 CP | 0,454 kg | # itens utilizáveis | itens utilizáveis | Custo | Peso | | --- | --- | --- | | ácido (vário)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue o frasco até 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura ou objeto, tratando o ácido como uma arma improvisada. Em um golpe, o alvo leva 2d6 dano ácido._ | 25 GP | 0,454 kg | | Fogo do Alquimista (frasco)<br><br>\\*<br><br>_Este fluido adesivo pegajoso inflama quando exposto ao ar. Como ação, você pode jogar este frasco para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto, tratando o fogo do alquimista como uma arma improvisada. Em um golpe, o alvo leva 1d4 Dano de fogo no início de cada uma das suas voltas. Uma criatura pode acabar com esse dano usando sua ação para fazer um DC 10 Destreza Verifique para extinguir as chamas._ | 50 GP | 0,454 kg | | Antitoxina (frasco)<br><br>\\*<br><br>_Uma criatura que bebe este frasco de ganhos líquidos Vantagem sobre Salvaguardas Contra veneno para 1 hora. Não confere nenhum benefício a mortos-vivos ou construções._ | 50 GP | \\- | | rolamentos de esferas (saco de 1,000)<br><br>\\*<br><br>_Como ação, você pode derramar essas pequenas bolas da bolsa para cobrir uma área plana 3 m quadrado. Uma criatura que se move pela área coberta deve ter sucesso em um DC 10 Destreza Salvaguarda ou cair propenso. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg | | Caltrops (saco de 20)<br><br>\\*<br><br>_Como ação, você pode espalhar um único saco de Caltrops para cobrir um 1,5 m-Área quadrada. Qualquer criatura que entrar na área deve ter sucesso em um DC 15 Destreza Salvaguarda ou pare de se mover e tome 1 Danos perfurantes. até que a criatura recupere pelo menos 1 Ponto de vida, está andando Deslocamento é reduzido por 3 m. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg | | Kit do alpinista<br><br>\\*<br><br>_O kit de alpinista inclui pitons especiais, pontas de bota, luvas e arnês. Você pode usar o kit do alpinista como uma ação para se ancorar; Quando você faz isso, você não pode cair mais do que 7,5 m A partir do ponto em que você se ancorou e não pode escalar mais do que 7,5 m longe desse ponto sem desfazer a âncora._ | 25 GP | 5,443 kg | | Pé de cabra<br><br>\\*<br><br>_Usando um Crowbar concede Vantagem para Força Verifica onde a alavancagem do pé de cabra pode ser aplicada._ | 2 GP | 2,268 kg | | Kit do curandeiro<br><br>\\*<br><br>_Este kit é uma bolsa de couro contendo bandagens, pomadas e talas. O kit tem dez usos. Como ação, você pode gastar um uso do kit para estabilizar uma criatura que tenha 0 Pontos de Vida, sem precisar fazer uma Sabedoria (remédio) cheque._ | 5 GP | 1,361 kg | | Água benta (frasco)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura alvo, tratando a água benta como uma arma improvisada. Se o alvo for um viciado ou morto-vivo, é preciso 2d6 dano radiante._<br><br>\\*<br><br>_Um clérigo ou paladino pode criar água benta realizando um ritual especial. O ritual leva 1 hora para realizar, usa 25 GP no valor de prata em pó e exige que o lançador gaste um 1Nível ST Espaço de Magia._ | 25 GP | 0,454 kg | | Armadilha de caça<br><br>\\*<br><br>_Quando você usa sua ação para configurá-la, essa armadilha forma um anel de dentes de serra que fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é afixada por uma corrente pesada a um objeto imóvel, como uma árvore ou um espigão enfiado no solo. Uma criatura que pisa na placa deve ter sucesso em um DC 13 Destreza Salvaguarda ou pegue 1d4 Perfurando danos e pare de se mover. Em seguida, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 0,9 m longo). Uma criatura pode usar sua ação para fazer um DC 13 Força Verifique, liberando a si mesmo ou outra criatura ao seu alcance em um sucesso. Cada cheque com falha 1 Dano penetrante na criatura aprisionada._ | 5 GP | 11,34 kg | | Lâmpada<br><br>\\*<br><br>_Uma lâmpada lança luz brilhante em um 4,5 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 5 sp | 0,454 kg | | Lanterna - Bullseye<br><br>\\*<br><br>_uma lanterna de bullsee lança luz brilhante em um 18 m cone e luz fraca para um adicional 18 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 10 GP | 0,907 kg | | Lanterna - capuz<br><br>\\*<br><br>_uma lanterna com capuz lança luz brilhante em um 9 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo. Como ação, você pode abaixar o capô, reduzindo a luz a uma luz fraca em um 1,5 m raio._ | 5 GP | 0,907 kg | | óleo (frasco)<br><br>\\*<br><br>_O óleo geralmente vem em um frasco de argila que contém 1 cerveja. Como ação, você pode jogar o óleo neste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto alvo, tratando o óleo como uma arma improvisada. Em um golpe, o alvo é coberto de óleo. Se o alvo sofrer algum dano de fogo antes que o óleo seque (após 1 minuto), o alvo leva um adicional 5 Danos causados pelo fogo do óleo em chamas. Você também pode derramar uma garrafa de óleo no chão para cobrir um 1,5 m-Área quadrada, desde que a superfície esteja nivelada. Se aceso, o óleo queima por 2 Rodadas e ofertas 5 Dano de fogo a qualquer criatura que entre na área ou termine seu turno na área. Uma criatura pode sofrer esse dano apenas uma vez por turno._ | 1 sp | 0,454 kg | | veneno, básico (frasco)<br><br>\\*<br><br>_Você pode usar o veneno deste frasco para revestir uma arma cortante ou perfurante ou até três munições. Aplicar o veneno requer uma ação. Uma criatura atingida pela arma ou munição envenenada deve fazer um DC 10 Constituição Salvaguarda ou pegue 1d4 dano de veneno. Uma vez aplicado, o veneno retém a potência de 1 minuto antes de secar._ | 100 GP | \\- | | [Poção de cura (comum)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 GP | 0,227 kg | | Tinderbox<br><br>\\*<br><br>_Este pequeno recipiente contém pederneira, aço de fogo, um tinder (geralmente pano seco embebido em óleo leve) usado para acender o fogo. Usá-lo para acender uma tocha – ou qualquer outra coisa com combustível abundante e exposto – faz uma ação. Acender qualquer outro fogo leva 1 minutos._ | 5 sp | 0,454 kg | | Tocha<br><br>\\*<br><br>_uma tocha queima para 1 hora, fornecendo luz brilhante em um 6 m raio e luz fraca para um adicional 6 m. Se você fizer um ataque corpo a corpo com uma tocha em chamas e bater, ele trata 1 Danos ao fogo._ | 1 CP | 0,454 kg | #roupas | roupas | Custo | Peso | | --- | --- | --- | | roupas comuns | 5 sp | 1,361 kg | | fantasia | 5 GP | 1,814 kg | | roupas finas | 15 GP | 2,722 kg | | roupão | 1 GP | 1,814 kg | | Roupas do viajante | 2 GP | 1,814 kg | # Foco Arcano _Um foco arcano é um item especial — um orbe, um cristal, uma vara, um cajado especificamente construído, um comprimento de madeira semelhante a uma varinha ou algum item semelhante — projetado para canalizar o poder dos feitiços arcanos. Um feiticeiro, feiticeiro ou feiticeiro pode usar esse item como um foco de conjuração._ | Foco Arcano | Custo | Peso | | --- | --- | --- | | Cristal | 10 GP | 0,454 kg | | Orb | 20 GP | 1,361 kg | | vara | 10 GP | 0,907 kg | | Pessoal | 5 GP | 1,814 kg | | varinha | 10 GP | 0,454 kg | # Foco Druídico _Um foco druídico pode ser um raminho de visco ou azevinho, uma varinha ou cetro feito de teixo ou outra madeira especial, um cajado puxado para fora de uma árvore viva ou um objeto totem incorporando penas, peles, Ossos e dentes de animais sagrados. Um druida pode usar esse objeto como um foco de conjuração._ | Foco Druídico | Custo | Peso | | --- | --- | --- | | ramo de visco | 1 GP | \\- | | totem | 1 GP | \\- | | Equipe de madeira | 5 GP | 1,814 kg | | varinha de teixo | 10 GP | 0,454 kg | # Símbolos Sagrados _Um símbolo sagrado é uma representação de um deus ou panteão. Pode ser um amuleto representando um símbolo representando uma divindade, o mesmo símbolo gravado ou gravado cuidadosamente como um emblema em um escudo, ou uma pequena caixa segurando um fragmento de uma relíquia sagrada. Um clérigo ou paladino pode usar um símbolo sagrado como foco de conjuração. Para usar o símbolo dessa maneira, o rodízio deve segurá-lo na mão, usá-lo visivelmente ou carregá-lo em um escudo._ | símbolos sagrados | Custo | Peso | | --- | --- | --- | | amuleto | 5 GP | 0,454 kg | | Emblema | 5 GP | \\- | | Relicário | 5 GP | 0,907 kg | # Contêineres | Recipientes | Custo | Capacidade | Peso | | --- | --- | --- | --- | | mochila\\*<br><br>\\*<br><br>_Você também pode amarrar itens, como um rolo ou uma bobina de corda, na parte externa de uma mochila._ | 2 GP | 1 pé cúbico/13,608 kg da engrenagem | 2,268 kg | | barril | 2 GP | 40 galões líquidos, 4 pés cúbicos sólidos | 31,751 kg | | cesta | 4 sp | 2 pés cúbicos/18,144 kg da engrenagem | 0,907 kg | | balde | 5 CP | 3 galões líquidos, 1/2 Pé cúbico sólido | 0,907 kg | | caso, parafuso besta | 1 GP | 20 Parafusos de besta | 0,454 kg | | caso, mapa/rolar | 1 GP | Dez folhas de papel enroladas ou cinco folhas de pergaminho enroladas | 0,454 kg | | peito | 5 GP | 12 pés cúbicos/136,078 kg da engrenagem | 11,34 kg | | frasco ou caneca | 2 CP | 1 liquido liquido | 0,454 kg | | garrafa de vidro | 2 GP | 1.5 liquido liquido | 0,907 kg | | jarro ou jarro | 2 CP | 1 galão líquido | 1,814 kg | | panela, ferro | 2 GP | 1 galão líquido | 4,536 kg | | Bolsa<br><br>\\*<br><br>_Um pano ou bolsa de couro pode suportar 20 balas de funda ou 50 Agulhas de zanga, entre outras coisas. Uma bolsa compartimentada para armazenar componentes de feitiços é chamada de bolsa de componentes._ | 5 sp | 1/5 pé cúbico/2,722 kg da engrenagem | 0,454 kg | | tremer | 1 GP | 20 setas | 0,454 kg | | saco | 1 CP | 1 pé cúbico/13,608 kg da engrenagem | 0,227 kg | | frasco | 1 GP | 113,398 g Líquido | \\- | | Pedreiro | 2 sp | 4 liquido liquido | 2,268 kg(completo) | # Configurando equipamentos de aventuras específicos ## Dragonlance Fonte: Dragonlance: Shadow of the Dragon Queen | itens | Custo | Peso | | --- | --- | --- | | Fargab<br><br>\\*<br><br>_Esses dispositivos do tamanho de uma mochila são criados em pares, com números correspondentes gravados neles e permitem a comunicação por uma longa distância usando frequências de rádio. Enquanto usa um FarGab, você pode usar uma ação para falar no bocal do dispositivo e enviar uma mensagem curta de vinte e cinco palavras ou menos para outra criatura vestindo o fargab combinado enquanto ele estiver dentro 28,968 km de você. A mensagem é emitida pelos alto-falantes do dispositivo e pode ser ouvida até 3 m longe do dispositivo. Se nenhuma criatura estiver usando o Fargab, os alto-falantes fazem ruídos estáticos._ | \\- | \\- | | Narycrash<br><br>\\*<br><br>_Este dispositivo do tamanho de uma mochila contém um pára-quedas à base de balão. Se você cair enquanto estiver usando este dispositivo, você pode usar seu Reação para implantar o pára-quedas. Uma vez implantado, o paraquedas infla rapidamente e você desce 18 m por rodada e nenhum dano de cair. Quando você é 3 m longe do solo, role um d20. Se você rolar um 5 Ou menos, o pára-quedas cede e você começa a cair normalmente._ | \\- | \\- |"
+    }
+  },
+  "texto_antes_do_primeiro_cabecalho": "Conteúdo da engrenagem de aventura\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "indice_secao": 1,
+      "titulo_original": "pacotes de equipamentos",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 37,
+      "fim_no_texto": 1765,
+      "texto_integral": "# Pacotes de Equipamentos _O equipamento inicial que você obtém de sua classe inclui uma coleção de equipamentos úteis para aventurar-se em um pacote. O conteúdo desses pacotes está listado aqui. Se você está comprando seu equipamento inicial, pode comprar um pacote pelo preço indicado, que pode ser mais barato do que comprar os itens individualmente._ | Pacote de Equipamentos | Custo | Conteúdo | | --- | --- | --- | | Pacote de ladrões | 16 GP | mochila, um saco de 1,000 rolamentos de esferas, 3 m de corda, um sino, 5 Velas, um pé-de-cabra, um martelo, 10 Pitons, uma lanterna com capuz, 2 frascos de óleo, 5 Rações de dias, uma caixa de isca e odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote de diplomatas | 39 GP | peito, 2 Estojos para mapas e pergaminhos, um conjunto de roupas finas, uma garrafa de tinta, uma caneta de tinta, uma lâmpada, 2 frascos de óleo, 5 Folhas de papel, um frasco de perfume, cera de vedação e sabonete. | | Pacote de Dungeoneer | 12 GP | mochila, um pé-de-cabra, um martelo, 10 pitons, 10 tochas, uma caixa de isca, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote do Animador | 40 GP | mochila, um rolo de cama, 2 fantasias, 5 velas, 5 Dias de rações, pele d'água e um kit de disfarce. | | Pacote do Explorador | 10 GP | mochila, um saco de dormir, um kit de bagunça, uma caixa de isca, 10 tochas, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. | | Pacote do Sacerdote | 19 GP | mochila, um cobertor, 10 Velas, uma caixa de esmolas, uma caixa de esmola, 2 blocos de incenso, um incensário, vestimentas, 2 dias de rações e uma odre. | | Pacote do Acadêmico | 40 GP | Mochila, um livro de conhecimento, uma garrafa de tinta, uma caneta de tinta, 10 Folhas de pergaminho, um saquinho de areia e uma pequena faca. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Pacote de equipamentos",
+        "Custo",
+        "Conteúdo"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 7,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_01_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Pacote de ladrões",
+          "celula_nome_original_integral": "Pacote de ladrões",
+          "campos_originais": {
+            "Equipment Pack": "Pacote de ladrões",
+            "Cost": "16 GP",
+            "Contents": "mochila, um saco de 1,000 rolamentos de esferas, 3 m de corda, um sino, 5 Velas, um pé-de-cabra, um martelo, 10 Pitons, uma lanterna com capuz, 2 frascos de óleo, 5 Rações de dias, uma caixa de isca e odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela."
+          },
+          "linha_markdown_integral": "| Pacote de ladrões | 16 GP | mochila, um saco de 1,000 rolamentos de esferas, 3 m de corda, um sino, 5 Velas, um pé-de-cabra, um martelo, 10 Pitons, uma lanterna com capuz, 2 frascos de óleo, 5 Rações de dias, uma caixa de isca e odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Pacote do diplomata",
+          "celula_nome_original_integral": "Pacote do diplomata",
+          "campos_originais": {
+            "Equipment Pack": "Pacote do diplomata",
+            "Cost": "39 GP",
+            "Contents": "Peito, caixas 2 para mapas e pergaminhos, um conjunto de roupas finas, uma garrafa de tinta, uma caneta de tinta, uma lâmpada, frascos 2 de óleo, 5 folhas de papel, um frasco de Perfume, cera de vedação e sabão."
+          },
+          "linha_markdown_integral": "| Pacote de diplomatas | 39 GP | Peito, caixas 2 para mapas e pergaminhos, um conjunto de roupas finas, uma garrafa de tinta, uma caneta de tinta, uma lâmpada, um frasco de papel 2 de óleo, 5 Perfume, cera de vedação e sabão. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Pacote de Dungeoneer",
+          "celula_nome_original_integral": "Pacote de Dungeoneer",
+          "campos_originais": {
+            "Equipment Pack": "Pacote de Dungeoneer",
+            "Cost": "12 GP",
+            "Contents": "mochila, um pé-de-cabra, um martelo, 10 pitons, 10 tochas, uma caixa de isca, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela."
+          },
+          "linha_markdown_integral": "| Pacote de Dungeoneer | 12 GP | mochila, um pé-de-cabra, um martelo, 10 pitons, 10 tochas, uma caixa de isca, 10 dias de rações e uma odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado dela. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Pacote do Animador",
+          "celula_nome_original_integral": "Pacote do Animador",
+          "campos_originais": {
+            "Equipment Pack": "Pacote do Animador",
+            "Cost": "40 GP",
+            "Contents": "Mochila, um saco de dormir, fantasias 2, velas 5, 5 dias de rações, pele d'água e um kit de disfarce."
+          },
+          "linha_markdown_integral": "| Pacote do Animador | 40 GP | Mochila, um saco de dormir, fantasias 2, velas 5, 5 dias de rações, pele d'água e um kit de disfarce. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Pacote do Explorador",
+          "celula_nome_original_integral": "Pacote do Explorador",
+          "campos_originais": {
+            "Equipment Pack": "Pacote do Explorador",
+            "Cost": "10 GP",
+            "Contents": "Mochila, um saco de macacão, um kit de bagunça, uma caixa de isca, tochas 10, 10 dias de rações e uma oleadoria. O pacote também possui 15 m de corda de cânhamo amarrada ao lado."
+          },
+          "linha_markdown_integral": "| Pacote do Explorador | 10 GP | Mochila, um saco de dormir, um kit de bagunça, uma caixa de isca, tochas 10, 10 dias de rações e odre. O pacote também possui 15 m de corda de cânhamo amarrada ao lado. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Pacote do Sacerdote",
+          "celula_nome_original_integral": "Pacote do Sacerdote",
+          "campos_originais": {
+            "Equipment Pack": "Pacote do Sacerdote",
+            "Cost": "19 GP",
+            "Contents": "Mochila, um cobertor, velas 10, uma caixa de isqueiro, uma caixa de esmolas, blocos 2, um incensário, vestimentas, 2 dias de rações e uma pele d'água."
+          },
+          "linha_markdown_integral": "| Pacote do Sacerdote | 19 GP | mochila, um cobertor, 10 Velas, uma caixa de esmolas, uma caixa de esmola, 2 blocos de incenso, um incensário, vestimentas, 2 dias de rações e uma odre. |"
+        },
+        {
+          "id_linha": "fonte_312_seção_01_Linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Pacote do Acadêmico",
+          "celula_nome_original_integral": "Pacote do Acadêmico",
+          "campos_originais": {
+            "Equipment Pack": "Pacote do Acadêmico",
+            "Cost": "40 GP",
+            "Contents": "Mochila, um livro de conhecimento, uma garrafa de tinta, uma caneta de tinta, uma folha de pergaminho 10, um saquinho de areia e uma faca pequena."
+          },
+          "linha_markdown_integral": "| Pacote do Acadêmico | 40 GP | Mochila, um livro de conhecimento, uma garrafa de tinta, uma caneta de tinta, uma folha de pergaminho 10, um saquinho de areia e uma pequena faca. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 2,
+      "titulo_original": "itens comuns",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 1765,
+      "fim_no_texto": 6156,
+      "texto_integral": "# Itens comuns | Item comum | Custo | Peso | | --- | --- | --- | | ábaco | 2 GP | 0,907 kg | | Rolo de dormir | 1 GP | 3,175 kg | | sino | 1 GP | \\- | | cobertor | 5 sp | 1,361 kg | | bloquear e atacar<br><br>\\*<br><br>_Um conjunto de polias com um cabo rosqueado por elas e um gancho para prender a objetos, um bloco e um tackle permitem que você içar até quatro vezes o peso que você normalmente pode levantar._ | 1 GP | 2,268 kg | | Livro<br><br>\\*<br><br>_Um livro pode conter poesia, relatos históricos, informações relativas a um campo particular de conhecimento, diagramas e notas sobre engenhocas gnomos, ou qualquer outra coisa que possa ser representada usando texto ou imagens. Um livro de feitiços é um livro de feitiços._ | 25 GP | 2,268 kg | | Vela<br><br>\\*<br><br>_para 1 hora, uma vela lança luz forte em um 1,5 m Raio e luz fraca para outro 1,5 m._ | 1 CP | \\- | | cadeia (3 m)<br><br>\\*<br><br>_Uma cadeia tem 10 Pontos de Vida. pode ser estourado com um DC de sucesso 20 Força cheque._ | 5 GP | 4,536 kg | | giz (1 PC) | 1 CP | \\- | | Bolsa de componentes<br><br>\\*<br><br>_Uma bolsa componente é uma pequena bolsa de couro estanque que possui compartimentos para armazenar todos os componentes de materiais e outros itens especiais necessários para lançar seus feitiços, exceto para os componentes que têm um custo específico (conforme indicado na descrição de um feitiço)._ | 25 GP | 0,907 kg | | Equipamento de pesca<br><br>\\*<br><br>_Este kit inclui uma haste de madeira, linha de seda, bobbers em cortiça, ganchos de aço, chumbadas, iscas de veludo e redes estreitas._ | 1 GP | 1,814 kg | | Gancho de agarrar | 2 GP | 1,814 kg | | martelo | 1 GP | 1,361 kg | | Ampulheta | 25 GP | 0,454 kg | | tinta (28,35 g) | 10 GP | \\- | | caneta de tinta | 2 CP | \\- | | escada (3 m) | 1 sp | 11,34 kg | | Fechadura<br><br>\\*<br><br>_Uma chave é fornecida com o bloqueio. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher essa fechadura com um DC de sucesso 15 Destreza Verifique. Seu DM pode decidir que fechaduras melhores estão disponíveis por preços mais altos._ | 10 GP | 0,454 kg | | lupa<br><br>\\*<br><br>_Esta lente permite uma visão mais detalhada de objetos pequenos. Também é útil como substituto ou pederneira e aço ao iniciar incêndios. Acender uma fogueira com uma lupa requer luz tão brilhante quanto a luz do sol para se concentrar, o isqueiro para acender e sobre 5 minutos para o fogo se acender. Uma lupa concede Vantagem em qualquer Teste de Atributo Feito para avaliar ou inspecionar um item pequeno ou altamente detalhado._ | 100 GP | \\- | | algemas<br><br>\\*<br><br>_Estas restrições de metal podem prender uma pequena ou média criatura. Escapar das algemas requer um DC bem-sucedido 20 Destreza Verifique. Quebrá-los requer um DC de sucesso 20 Força Verifique. Cada conjunto de algemas vem com uma chave. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher a fechadura dos algemas com um DC de sucesso 15 Destreza Verifique. algemas têm 15 Pontos de Vida._ | 2 GP | 2,722 kg | | Kit de bagunça<br><br>\\*<br><br>_Esta caixa de lata contém um copo e talheres simples. A caixa se encaixa e um lado pode ser usado como uma panela e o outro como um prato ou uma tigela rasa._ | 2 sp | 0,454 kg | | escolha do mineiro | 2 GP | 4,536 kg | | papel (papel)1 folha) | 2 sp | \\- | | Pergaminho (1 folha) | 1 sp | \\- | | Perfume (frasco) | 5 GP | \\- | | Piton | 5 CP | 0,113 kg | | poste (3 m) | 5 CP | 3,175 kg | | Ram, portátil<br><br>\\*<br><br>_Você pode usar uma RAM portátil para quebrar as portas. Ao fazer isso, você ganha um +4 Bônus no Força Verifique. Um outro personagem pode ajudá-lo a usar a RAM, dando-lhe Vantagem nesta verificação._ | 4 GP | 15,876 kg | | rações (1 dia)<br><br>\\*<br><br>_As rações consistem em alimentos secos adequados para viagens prolongadas, incluindo carne seca, frutas secas, hardtack e nozes._ | 5 sp | 0,907 kg | | Corda<br><br>\\*<br><br>_corda, seja de cânhamo ou seda, tem 2 Pontos de Vida e pode ser estourado com um dc 17 Força verifique._<br><br>\\- cânhamo (15 m)<br><br>\\- seda (15 m) | 1 GP<br><br>10 GP | 4,536 kg<br><br>2,268 kg | | cera de vedação | 5 sp | \\- | | pá | 2 GP | 2,268 kg | | Apito de sinal | 5 CP | \\- | | Anel de sinete | 5 GP | \\- | | marreta | 2 GP | 4,536 kg | | livro de feitiços<br><br>\\*<br><br>_Essential para a Wizards, um livro de feitiços é um tomo encadernado em couro com 100 Páginas de velino em branco adequadas para gravar feitiços._ | 50 GP | 1,361 kg | | espigas, ferro (10) | 1 GP | 2,268 kg | | Óculo<br><br>\\*<br><br>_Objetos vistos por meio de uma luneta são ampliados para o dobro do tamanho._ | 1000 GP | 0,454 kg | | Tenda, duas pessoas | 2 GP | 9,072 kg | | pedra de amolar | 1 CP | 0,454 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "item comum",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 40,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_02_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Ábaco",
+          "celula_nome_original_integral": "Ábaco",
+          "campos_originais": {
+            "Common Item": "Ábaco",
+            "Cost": "2 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| ábaco | 2 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Apocalipse",
+          "celula_nome_original_integral": "Apocalipse",
+          "campos_originais": {
+            "Common Item": "Apocalipse",
+            "Cost": "1 GP",
+            "Weight": "3,175 kg"
+          },
+          "linha_markdown_integral": "| Rolo de dormir | 1 GP | 3,175 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Sino",
+          "celula_nome_original_integral": "Sino",
+          "campos_originais": {
+            "Common Item": "Sino",
+            "Cost": "1 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| sino | 1 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Cobertor",
+          "celula_nome_original_integral": "Cobertor",
+          "campos_originais": {
+            "Common Item": "Cobertor",
+            "Cost": "5 SP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| cobertor | 5 sp | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "bloquear e atacar",
+          "celula_nome_original_integral": "bloquear e atacar<br><br>\\*<br><br>_Um conjunto de polias com um cabo rosqueado por elas e um gancho para prender a objetos, um bloco e um tackle permitem que você içar até quatro vezes o peso que você normalmente pode levantar._",
+          "campos_originais": {
+            "Common Item": "bloquear e atacar<br><br>\\*<br><br>_Um conjunto de polias com um cabo rosqueado por elas e um gancho para prender a objetos, um bloco e um tackle permitem que você içar até quatro vezes o peso que você normalmente pode levantar._",
+            "Cost": "1 GP",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| bloquear e atacar<br><br>\\*<br><br>_Um conjunto de polias com um cabo rosqueado por elas e um gancho para prender a objetos, um bloco e um tackle permitem que você içar até quatro vezes o peso que você normalmente pode levantar._ | 1 GP | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Livro",
+          "celula_nome_original_integral": "Livro<br><br>\\*<br><br>_Um livro pode conter poesia, relatos históricos, informações relativas a um campo particular de conhecimento, diagramas e notas sobre engenhocas gnomos, ou qualquer outra coisa que possa ser representada usando texto ou imagens. Um livro de feitiços é um livro de feitiços._",
+          "campos_originais": {
+            "Common Item": "Livro<br><br>\\*<br><br>_Um livro pode conter poesia, relatos históricos, informações relativas a um campo particular de conhecimento, diagramas e notas sobre engenhocas gnomos, ou qualquer outra coisa que possa ser representada usando texto ou imagens. Um livro de feitiços é um livro de feitiços._",
+            "Cost": "25 GP",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| Livro<br><br>\\*<br><br>_Um livro pode conter poesia, relatos históricos, informações relativas a um campo particular de conhecimento, diagramas e notas sobre engenhocas gnomos, ou qualquer outra coisa que possa ser representada usando texto ou imagens. Um livro de feitiços é um livro de feitiços._ | 25 GP | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Vela",
+          "celula_nome_original_integral": "Vela<br><br>\\*<br><br>_para 1 hora, uma vela lança luz forte em um 1,5 m Raio e luz fraca para outro 1,5 m._",
+          "campos_originais": {
+            "Common Item": "Vela<br><br>\\*<br><br>_para 1 hora, uma vela lança luz forte em um 1,5 m Raio e luz fraca para outro 1,5 m._",
+            "Cost": "1 CP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Vela<br><br>\\*<br><br>_para 1 hora, uma vela lança luz forte em um 1,5 m Raio e luz fraca para outro 1,5 m._ | 1 CP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "cadeia (3 m)",
+          "celula_nome_original_integral": "cadeia (3 m)<br><br>\\*<br><br>_Uma cadeia tem 10 Pontos de Vida. pode ser estourado com um DC de sucesso 20 Força verifique._",
+          "campos_originais": {
+            "Common Item": "cadeia (3 m)<br><br>\\*<br><br>_Uma cadeia tem 10 Pontos de Vida. pode ser estourado com um DC de sucesso 20 Força verifique._",
+            "Cost": "5 GP",
+            "Weight": "4,536 kg"
+          },
+          "linha_markdown_integral": "| cadeia (3 m)<br><br>\\*<br><br>_Uma cadeia tem 10 Pontos de Vida. pode ser estourado com um DC de sucesso 20 Força cheque._ | 5 GP | 4,536 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "giz (1 PC)",
+          "celula_nome_original_integral": "giz (1 PC)",
+          "campos_originais": {
+            "Common Item": "giz (1 PC)",
+            "Cost": "1 CP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| giz (1 PC) | 1 CP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "Bolsa de componentes",
+          "celula_nome_original_integral": "Bolsa de componentes<br><br>\\*<br><br>_Uma bolsa de componente é uma pequena bolsa de couro estanque que possui compartimentos para armazenar todos os componentes do material e outros itens especiais necessários para lançar seus feitiços, exceto para os componentes que têm um custo específico (conforme indicado na descrição de um feitiço).",
+          "campos_originais": {
+            "Common Item": "Bolsa de componentes<br><br>\\*<br><br>_Uma bolsa de componente é uma pequena bolsa de couro estanque que possui compartimentos para armazenar todos os componentes do material e outros itens especiais necessários para lançar seus feitiços, exceto para os componentes que têm um custo específico (conforme indicado na descrição de um feitiço).",
+            "Cost": "25 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| Bolsa de componentes<br><br>\\*<br><br>_Uma bolsa componente é uma pequena bolsa de couro estanque que possui compartimentos para armazenar todos os componentes de materiais e outros itens especiais necessários para lançar seus feitiços, exceto para os componentes que têm um custo específico (conforme indicado na descrição de um feitiço)._ | 25 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "Equipamento de pesca",
+          "celula_nome_original_integral": "Equipamento de pesca<br><br>\\*<br><br>_Este kit inclui uma vara de madeira, uma linha de seda, bobbers em cortiça, ganchos de aço, chumbadas, iscas de veludo e redes estreitas._",
+          "campos_originais": {
+            "Common Item": "Equipamento de pesca<br><br>\\*<br><br>_Este kit inclui uma vara de madeira, uma linha de seda, bobbers em cortiça, ganchos de aço, chumbadas, iscas de veludo e redes estreitas._",
+            "Cost": "1 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| Equipamento de pesca<br><br>\\*<br><br>_Este kit inclui uma haste de madeira, linha de seda, bobbers em cortiça, ganchos de aço, chumbadas, iscas de veludo e redes estreitas._ | 1 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Gancho de agarrar",
+          "celula_nome_original_integral": "Gancho de agarrar",
+          "campos_originais": {
+            "Common Item": "Gancho de agarrar",
+            "Cost": "2 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| Gancho de agarrar | 2 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Martelo",
+          "celula_nome_original_integral": "Martelo",
+          "campos_originais": {
+            "Common Item": "Martelo",
+            "Cost": "1 GP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| martelo | 1 GP | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "Ampulheta",
+          "celula_nome_original_integral": "Ampulheta",
+          "campos_originais": {
+            "Common Item": "Ampulheta",
+            "Cost": "25 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Ampulheta | 25 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "tinta (28,35 g)",
+          "celula_nome_original_integral": "tinta (28,35 g)",
+          "campos_originais": {
+            "Common Item": "tinta (28,35 g)",
+            "Cost": "10 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| tinta (28,35 g) | 10 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "caneta de tinta",
+          "celula_nome_original_integral": "caneta de tinta",
+          "campos_originais": {
+            "Common Item": "caneta de tinta",
+            "Cost": "2 CP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| caneta de tinta | 2 CP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_017",
+          "ordem_na_tabela": 17,
+          "nome_original": "escada (3 m)",
+          "celula_nome_original_integral": "escada (3 m)",
+          "campos_originais": {
+            "Common Item": "escada (3 m)",
+            "Cost": "1 SP",
+            "Weight": "11,34 kg"
+          },
+          "linha_markdown_integral": "| escada (3 m) | 1 sp | 11,34 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_018",
+          "ordem_na_tabela": 18,
+          "nome_original": "Fechadura",
+          "celula_nome_original_integral": "Fechadura<br><br>\\*<br><br>_Uma chave é fornecida com o bloqueio. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher essa fechadura com um DC de sucesso 15 Destreza Verifique. Seu DM pode decidir que fechaduras melhores estão disponíveis por preços mais altos._",
+          "campos_originais": {
+            "Common Item": "Fechadura<br><br>\\*<br><br>_Uma chave é fornecida com o bloqueio. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher essa fechadura com um DC de sucesso 15 Destreza Verifique. Seu DM pode decidir que fechaduras melhores estão disponíveis por preços mais altos._",
+            "Cost": "10 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Fechadura<br><br>\\*<br><br>_Uma chave é fornecida com o bloqueio. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher essa fechadura com um DC de sucesso 15 Destreza Verifique. Seu DM pode decidir que fechaduras melhores estão disponíveis por preços mais altos._ | 10 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_019",
+          "ordem_na_tabela": 19,
+          "nome_original": "lupa",
+          "celula_nome_original_integral": "lupa<br><br>\\*<br><br>_Esta lente permite uma visão mais detalhada de objetos pequenos. Também é útil como substituto ou pederneira e aço ao iniciar incêndios. Acender uma fogueira com uma lupa requer luz tão brilhante quanto a luz do sol para se concentrar, o isqueiro para acender e sobre 5 minutos para o fogo se acender. Uma lupa concede Vantagem em qualquer Teste de Atributo Feito para avaliar ou inspecionar um item pequeno ou altamente detalhado._",
+          "campos_originais": {
+            "Common Item": "lupa<br><br>\\*<br><br>_Esta lente permite uma visão mais detalhada de objetos pequenos. Também é útil como substituto ou pederneira e aço ao iniciar incêndios. Acender uma fogueira com uma lupa requer luz tão brilhante quanto a luz do sol para se concentrar, o isqueiro para acender e sobre 5 minutos para o fogo se acender. Uma lupa concede Vantagem em qualquer Teste de Atributo Feito para avaliar ou inspecionar um item pequeno ou altamente detalhado._",
+            "Cost": "100 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| lupa<br><br>\\*<br><br>_Esta lente permite uma visão mais detalhada de objetos pequenos. Também é útil como substituto ou pederneira e aço ao iniciar incêndios. Acender uma fogueira com uma lupa requer luz tão brilhante quanto a luz do sol para se concentrar, o isqueiro para acender e sobre 5 minutos para o fogo se acender. Uma lupa concede Vantagem em qualquer Teste de Atributo Feito para avaliar ou inspecionar um item pequeno ou altamente detalhado._ | 100 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_020",
+          "ordem_na_tabela": 20,
+          "nome_original": "algemas",
+          "celula_nome_original_integral": "algemas<br><br>\\*<br><br>_Estas restrições de metal podem prender uma pequena ou média criatura. Escapar das algemas requer um DC bem-sucedido 20 Destreza Verifique. Quebrá-los requer um DC de sucesso 20 Força Verifique. Cada conjunto de algemas vem com uma chave. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher a fechadura dos algemas com um DC de sucesso 15 Destreza Verifique. algemas têm 15 Pontos de Vida._",
+          "campos_originais": {
+            "Common Item": "algemas<br><br>\\*<br><br>_Estas restrições de metal podem prender uma pequena ou média criatura. Escapar das algemas requer um DC bem-sucedido 20 Destreza Verifique. Quebrá-los requer um DC de sucesso 20 Força Verifique. Cada conjunto de algemas vem com uma chave. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher a fechadura dos algemas com um DC de sucesso 15 Destreza Verifique. algemas têm 15 Pontos de Vida._",
+            "Cost": "2 GP",
+            "Weight": "2,722 kg"
+          },
+          "linha_markdown_integral": "| algemas<br><br>\\*<br><br>_Estas restrições de metal podem prender uma pequena ou média criatura. Escapar das algemas requer um DC bem-sucedido 20 Destreza Verifique. Quebrá-los requer um DC de sucesso 20 Força Verifique. Cada conjunto de algemas vem com uma chave. Sem a chave, uma criatura proficiente com as ferramentas dos ladrões pode escolher a fechadura dos algemas com um DC de sucesso 15 Destreza Verifique. algemas têm 15 Pontos de Vida._ | 2 GP | 2,722 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_021",
+          "ordem_na_tabela": 21,
+          "nome_original": "Kit de bagunça",
+          "celula_nome_original_integral": "Kit de bagunça<br><br>\\*<br><br>_Esta caixa de lata contém um copo e talheres simples. A caixa se encaixa e um lado pode ser usado como uma panela e o outro como um prato ou uma tigela rasa._",
+          "campos_originais": {
+            "Common Item": "Kit de bagunça<br><br>\\*<br><br>_Esta caixa de lata contém um copo e talheres simples. A caixa se encaixa e um lado pode ser usado como uma panela e o outro como um prato ou uma tigela rasa._",
+            "Cost": "2 SP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Kit de bagunça<br><br>\\*<br><br>_Esta caixa de lata contém um copo e talheres simples. A caixa se encaixa e um lado pode ser usado como uma panela e o outro como um prato ou uma tigela rasa._ | 2 sp | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_022",
+          "ordem_na_tabela": 22,
+          "nome_original": "Escolha do Mineiro",
+          "celula_nome_original_integral": "Escolha do Mineiro",
+          "campos_originais": {
+            "Common Item": "Escolha do Mineiro",
+            "Cost": "2 GP",
+            "Weight": "4,536 kg"
+          },
+          "linha_markdown_integral": "| escolha do mineiro | 2 GP | 4,536 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_023",
+          "ordem_na_tabela": 23,
+          "nome_original": "Papel (folha 1)",
+          "celula_nome_original_integral": "Papel (folha 1)",
+          "campos_originais": {
+            "Common Item": "Papel (folha 1)",
+            "Cost": "2 SP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| papel (papel)1 folha) | 2 sp | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_024",
+          "ordem_na_tabela": 24,
+          "nome_original": "Pergaminho (folha 1)",
+          "celula_nome_original_integral": "Pergaminho (folha 1)",
+          "campos_originais": {
+            "Common Item": "Pergaminho (folha 1)",
+            "Cost": "1 SP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Pergaminho (1 folha) | 1 sp | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_025",
+          "ordem_na_tabela": 25,
+          "nome_original": "perfume (frasco)",
+          "celula_nome_original_integral": "perfume (frasco)",
+          "campos_originais": {
+            "Common Item": "perfume (frasco)",
+            "Cost": "5 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Perfume (frasco) | 5 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_026",
+          "ordem_na_tabela": 26,
+          "nome_original": "Esracador",
+          "celula_nome_original_integral": "Esracador",
+          "campos_originais": {
+            "Common Item": "Esracador",
+            "Cost": "5 CP",
+            "Weight": "0,113 kg"
+          },
+          "linha_markdown_integral": "| Piton | 5 CP | 0,113 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_027",
+          "ordem_na_tabela": 27,
+          "nome_original": "poste (3 m)",
+          "celula_nome_original_integral": "poste (3 m)",
+          "campos_originais": {
+            "Common Item": "poste (3 m)",
+            "Cost": "5 CP",
+            "Weight": "3,175 kg"
+          },
+          "linha_markdown_integral": "| poste (3 m) | 5 CP | 3,175 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_028",
+          "ordem_na_tabela": 28,
+          "nome_original": "Ram, portátil",
+          "celula_nome_original_integral": "Ram, portátil<br><br>\\*<br><br>_Você pode usar uma RAM portátil para quebrar as portas. Ao fazer isso, você ganha um +4 Bônus no Força Verifique. Um outro personagem pode ajudá-lo a usar a RAM, dando-lhe Vantagem nesta verificação._",
+          "campos_originais": {
+            "Common Item": "Ram, portátil<br><br>\\*<br><br>_Você pode usar uma RAM portátil para quebrar as portas. Ao fazer isso, você ganha um +4 Bônus no Força Verifique. Um outro personagem pode ajudá-lo a usar a RAM, dando-lhe Vantagem nesta verificação._",
+            "Cost": "4 GP",
+            "Weight": "15,876 kg"
+          },
+          "linha_markdown_integral": "| Ram, portátil<br><br>\\*<br><br>_Você pode usar uma RAM portátil para quebrar as portas. Ao fazer isso, você ganha um +4 Bônus no Força Verifique. Um outro personagem pode ajudá-lo a usar a RAM, dando-lhe Vantagem nesta verificação._ | 4 GP | 15,876 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_029",
+          "ordem_na_tabela": 29,
+          "nome_original": "Rações (Dia 1)",
+          "celula_nome_original_integral": "rações (1 dia)<br><br>\\*<br><br>_As rações consistem em alimentos secos adequados para viagens prolongadas, incluindo carne seca, frutas secas, hardtack e nozes._",
+          "campos_originais": {
+            "Common Item": "rações (1 dia)<br><br>\\*<br><br>_As rações consistem em alimentos secos adequados para viagens prolongadas, incluindo carne seca, frutas secas, hardtack e nozes._",
+            "Cost": "5 SP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| rações (1 dia)<br><br>\\*<br><br>_As rações consistem em alimentos secos adequados para viagens prolongadas, incluindo carne seca, frutas secas, hardtack e nozes._ | 5 sp | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_030",
+          "ordem_na_tabela": 30,
+          "nome_original": "Corda",
+          "celula_nome_original_integral": "Corda<br><br>\\*<br><br>_corda, seja de cânhamo ou seda, tem 2 Pontos de Vida e pode ser estourado com um dc 17 Força verifique._<br><br>\\- cânhamo (15 m)<br><br>\\- seda (15 m)",
+          "campos_originais": {
+            "Common Item": "Corda<br><br>\\*<br><br>_corda, seja de cânhamo ou seda, tem 2 Pontos de Vida e pode ser estourado com um dc 17 Força verifique._<br><br>\\- cânhamo (15 m)<br><br>\\- seda (15 m)",
+            "Cost": "1 GP<br><br>10 GP",
+            "Weight": "4,536 kg<br><br>2,268 kg"
+          },
+          "linha_markdown_integral": "| Corda<br><br>\\*<br><br>_corda, seja de cânhamo ou seda, tem 2 Pontos de Vida e pode ser estourado com um dc 17 Força verifique._<br><br>\\- cânhamo (15 m)<br><br>\\- seda (15 m) | 1 GP<br><br>10 GP | 4,536 kg<br><br>2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_031",
+          "ordem_na_tabela": 31,
+          "nome_original": "cera de vedação",
+          "celula_nome_original_integral": "cera de vedação",
+          "campos_originais": {
+            "Common Item": "cera de vedação",
+            "Cost": "5 SP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| cera de vedação | 5 sp | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_032",
+          "ordem_na_tabela": 32,
+          "nome_original": "Pá",
+          "celula_nome_original_integral": "Pá",
+          "campos_originais": {
+            "Common Item": "Pá",
+            "Cost": "2 GP",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| pá | 2 GP | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_033",
+          "ordem_na_tabela": 33,
+          "nome_original": "Apito de sinal",
+          "celula_nome_original_integral": "Apito de sinal",
+          "campos_originais": {
+            "Common Item": "Apito de sinal",
+            "Cost": "5 CP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Apito de sinal | 5 CP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_034",
+          "ordem_na_tabela": 34,
+          "nome_original": "Anel de sinete",
+          "celula_nome_original_integral": "Anel de sinete",
+          "campos_originais": {
+            "Common Item": "Anel de sinete",
+            "Cost": "5 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Anel de sinete | 5 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_035",
+          "ordem_na_tabela": 35,
+          "nome_original": "Marreta",
+          "celula_nome_original_integral": "Marreta",
+          "campos_originais": {
+            "Common Item": "Marreta",
+            "Cost": "2 GP",
+            "Weight": "4,536 kg"
+          },
+          "linha_markdown_integral": "| marreta | 2 GP | 4,536 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_036",
+          "ordem_na_tabela": 36,
+          "nome_original": "livro de feitiços",
+          "celula_nome_original_integral": "livro de feitiços<br><br>\\*<br><br>_Essential para a Wizards, um livro de feitiços é um tomo encadernado em couro com 100 Páginas de velino em branco adequadas para gravar feitiços._",
+          "campos_originais": {
+            "Common Item": "livro de feitiços<br><br>\\*<br><br>_Essential para a Wizards, um livro de feitiços é um tomo encadernado em couro com 100 Páginas de velino em branco adequadas para gravar feitiços._",
+            "Cost": "50 GP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| livro de feitiços<br><br>\\*<br><br>_Essential para a Wizards, um livro de feitiços é um tomo encadernado em couro com 100 Páginas de velino em branco adequadas para gravar feitiços._ | 50 GP | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_037",
+          "ordem_na_tabela": 37,
+          "nome_original": "espigas, ferro (10)",
+          "celula_nome_original_integral": "espigas, ferro (10)",
+          "campos_originais": {
+            "Common Item": "espigas, ferro (10)",
+            "Cost": "1 GP",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| espigas, ferro (10) | 1 GP | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_038",
+          "ordem_na_tabela": 38,
+          "nome_original": "Óculo",
+          "celula_nome_original_integral": "Óculo<br><br>\\*<br><br>_Objetos vistos por meio de um spyglass são ampliados para o dobro do tamanho._",
+          "campos_originais": {
+            "Common Item": "Óculo<br><br>\\*<br><br>_Objetos vistos por meio de um spyglass são ampliados para o dobro do tamanho._",
+            "Cost": "1000 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Óculo<br><br>\\*<br><br>_Objetos vistos por meio de uma luneta são ampliados para o dobro do tamanho._ | 1000 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_039",
+          "ordem_na_tabela": 39,
+          "nome_original": "Tenda, duas pessoas",
+          "celula_nome_original_integral": "Tenda, duas pessoas",
+          "campos_originais": {
+            "Common Item": "Tenda, duas pessoas",
+            "Cost": "2 GP",
+            "Weight": "9,072 kg"
+          },
+          "linha_markdown_integral": "| Tenda, duas pessoas | 2 GP | 9,072 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_02_Linha_040",
+          "ordem_na_tabela": 40,
+          "nome_original": "Pedra de amolar",
+          "celula_nome_original_integral": "Pedra de amolar",
+          "campos_originais": {
+            "Common Item": "Pedra de amolar",
+            "Cost": "1 CP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| pedra de amolar | 1 CP | 0,454 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 3,
+      "titulo_original": "itens utilizáveis",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 6156,
+      "fim_no_texto": 12820,
+      "texto_integral": "# itens utilizáveis | itens utilizáveis | Custo | Peso | | --- | --- | --- | | ácido (vário)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue o frasco até 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura ou objeto, tratando o ácido como uma arma improvisada. Em um golpe, o alvo leva 2d6 dano ácido._ | 25 GP | 0,454 kg | | Fogo do Alquimista (frasco)<br><br>\\*<br><br>_Este fluido adesivo pegajoso inflama quando exposto ao ar. Como ação, você pode jogar este frasco para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto, tratando o fogo do alquimista como uma arma improvisada. Em um golpe, o alvo leva 1d4 Dano de fogo no início de cada uma das suas voltas. Uma criatura pode acabar com esse dano usando sua ação para fazer um DC 10 Destreza Verifique para extinguir as chamas._ | 50 GP | 0,454 kg | | Antitoxina (frasco)<br><br>\\*<br><br>_Uma criatura que bebe este frasco de ganhos líquidos Vantagem sobre Salvaguardas Contra veneno para 1 hora. Não confere nenhum benefício a mortos-vivos ou construções._ | 50 GP | \\- | | rolamentos de esferas (saco de 1,000)<br><br>\\*<br><br>_Como ação, você pode derramar essas pequenas bolas da bolsa para cobrir uma área plana 3 m quadrado. Uma criatura que se move pela área coberta deve ter sucesso em um DC 10 Destreza Salvaguarda ou cair propenso. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg | | Caltrops (saco de 20)<br><br>\\*<br><br>_Como ação, você pode espalhar um único saco de Caltrops para cobrir um 1,5 m-Área quadrada. Qualquer criatura que entrar na área deve ter sucesso em um DC 15 Destreza Salvaguarda ou pare de se mover e tome 1 Danos perfurantes. até que a criatura recupere pelo menos 1 Ponto de vida, está andando Deslocamento é reduzido por 3 m. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg | | Kit do alpinista<br><br>\\*<br><br>_O kit de alpinista inclui pitons especiais, pontas de bota, luvas e arnês. Você pode usar o kit do alpinista como uma ação para se ancorar; Quando você faz isso, você não pode cair mais do que 7,5 m A partir do ponto em que você se ancorou e não pode escalar mais do que 7,5 m longe desse ponto sem desfazer a âncora._ | 25 GP | 5,443 kg | | Pé de cabra<br><br>\\*<br><br>_Usando um Crowbar concede Vantagem para Força Verifica onde a alavancagem do pé de cabra pode ser aplicada._ | 2 GP | 2,268 kg | | Kit do curandeiro<br><br>\\*<br><br>_Este kit é uma bolsa de couro contendo bandagens, pomadas e talas. O kit tem dez usos. Como ação, você pode gastar um uso do kit para estabilizar uma criatura que tenha 0 Pontos de Vida, sem precisar fazer uma Sabedoria (remédio) cheque._ | 5 GP | 1,361 kg | | Água benta (frasco)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura alvo, tratando a água benta como uma arma improvisada. Se o alvo for um viciado ou morto-vivo, é preciso 2d6 dano radiante._<br><br>\\*<br><br>_Um clérigo ou paladino pode criar água benta realizando um ritual especial. O ritual leva 1 hora para realizar, usa 25 GP no valor de prata em pó e exige que o lançador gaste um 1Nível ST Espaço de Magia._ | 25 GP | 0,454 kg | | Armadilha de caça<br><br>\\*<br><br>_Quando você usa sua ação para configurá-la, essa armadilha forma um anel de dentes de serra que fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é afixada por uma corrente pesada a um objeto imóvel, como uma árvore ou um espigão enfiado no solo. Uma criatura que pisa na placa deve ter sucesso em um DC 13 Destreza Salvaguarda ou pegue 1d4 Perfurando danos e pare de se mover. Em seguida, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 0,9 m longo). Uma criatura pode usar sua ação para fazer um DC 13 Força Verifique, liberando a si mesmo ou outra criatura ao seu alcance em um sucesso. Cada cheque com falha 1 Dano penetrante na criatura aprisionada._ | 5 GP | 11,34 kg | | Lâmpada<br><br>\\*<br><br>_Uma lâmpada lança luz brilhante em um 4,5 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 5 sp | 0,454 kg | | Lanterna - Bullseye<br><br>\\*<br><br>_uma lanterna de bullsee lança luz brilhante em um 18 m cone e luz fraca para um adicional 18 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 10 GP | 0,907 kg | | Lanterna - capuz<br><br>\\*<br><br>_uma lanterna com capuz lança luz brilhante em um 9 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo. Como ação, você pode abaixar o capô, reduzindo a luz a uma luz fraca em um 1,5 m raio._ | 5 GP | 0,907 kg | | óleo (frasco)<br><br>\\*<br><br>_O óleo geralmente vem em um frasco de argila que contém 1 cerveja. Como ação, você pode jogar o óleo neste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto alvo, tratando o óleo como uma arma improvisada. Em um golpe, o alvo é coberto de óleo. Se o alvo sofrer algum dano de fogo antes que o óleo seque (após 1 minuto), o alvo leva um adicional 5 Danos causados pelo fogo do óleo em chamas. Você também pode derramar uma garrafa de óleo no chão para cobrir um 1,5 m-Área quadrada, desde que a superfície esteja nivelada. Se aceso, o óleo queima por 2 Rodadas e ofertas 5 Dano de fogo a qualquer criatura que entre na área ou termine seu turno na área. Uma criatura pode sofrer esse dano apenas uma vez por turno._ | 1 sp | 0,454 kg | | veneno, básico (frasco)<br><br>\\*<br><br>_Você pode usar o veneno deste frasco para revestir uma arma cortante ou perfurante ou até três munições. Aplicar o veneno requer uma ação. Uma criatura atingida pela arma ou munição envenenada deve fazer um DC 10 Constituição Salvaguarda ou pegue 1d4 dano de veneno. Uma vez aplicado, o veneno retém a potência de 1 minuto antes de secar._ | 100 GP | \\- | | [Poção de cura (comum)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 GP | 0,227 kg | | Tinderbox<br><br>\\*<br><br>_Este pequeno recipiente contém pederneira, aço de fogo, um tinder (geralmente pano seco embebido em óleo leve) usado para acender o fogo. Usá-lo para acender uma tocha – ou qualquer outra coisa com combustível abundante e exposto – faz uma ação. Acender qualquer outro fogo leva 1 minutos._ | 5 sp | 0,454 kg | | Tocha<br><br>\\*<br><br>_uma tocha queima para 1 hora, fornecendo luz brilhante em um 6 m raio e luz fraca para um adicional 6 m. Se você fizer um ataque corpo a corpo com uma tocha em chamas e bater, ele trata 1 Danos ao fogo._ | 1 CP | 0,454 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "itens utilizáveis",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 18,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_03_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "ácido (vário)",
+          "celula_nome_original_integral": "ácido (vário)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue o frasco até 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura ou objeto, tratando o ácido como uma arma improvisada. Em um golpe, o alvo leva 2d6 danos ácidos._",
+          "campos_originais": {
+            "Usable Items": "ácido (vário)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue o frasco até 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura ou objeto, tratando o ácido como uma arma improvisada. Em um golpe, o alvo leva 2d6 danos ácidos._",
+            "Cost": "25 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| ácido (vário)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue o frasco até 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura ou objeto, tratando o ácido como uma arma improvisada. Em um golpe, o alvo leva 2d6 dano ácido._ | 25 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Fogo do Alquimista (frasco)",
+          "celula_nome_original_integral": "Fogo do Alquimista (frasco)<br><br>\\*<br><br>_Este fluido adesivo pegajoso inflama quando exposto ao ar. Como ação, você pode jogar este frasco para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto, tratando o fogo do alquimista como uma arma improvisada. Em um golpe, o alvo leva 1d4 Dano de fogo no início de cada uma das suas voltas. Uma criatura pode acabar com esse dano usando sua ação para fazer um DC 10 Destreza Verifique para extinguir as chamas._",
+          "campos_originais": {
+            "Usable Items": "Fogo do Alquimista (frasco)<br><br>\\*<br><br>_Este fluido adesivo pegajoso inflama quando exposto ao ar. Como ação, você pode jogar este frasco para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto, tratando o fogo do alquimista como uma arma improvisada. Em um golpe, o alvo leva 1d4 Dano de fogo no início de cada uma das suas voltas. Uma criatura pode acabar com esse dano usando sua ação para fazer um DC 10 Destreza Verifique para extinguir as chamas._",
+            "Cost": "50 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Fogo do Alquimista (frasco)<br><br>\\*<br><br>_Este fluido adesivo pegajoso inflama quando exposto ao ar. Como ação, você pode jogar este frasco para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto, tratando o fogo do alquimista como uma arma improvisada. Em um golpe, o alvo leva 1d4 Dano de fogo no início de cada uma das suas voltas. Uma criatura pode acabar com esse dano usando sua ação para fazer um DC 10 Destreza Verifique para extinguir as chamas._ | 50 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Antitoxina (frasco)",
+          "celula_nome_original_integral": "Antitoxina (frasco)<br><br>\\*<br><br>_Uma criatura que bebe este frasco de ganhos líquidos Vantagem sobre Salvaguardas Contra veneno para 1 hora. Não confere nenhum benefício a mortos-vivos ou construções._",
+          "campos_originais": {
+            "Usable Items": "Antitoxina (frasco)<br><br>\\*<br><br>_Uma criatura que bebe este frasco de ganhos líquidos Vantagem sobre Salvaguardas Contra veneno para 1 hora. Não confere nenhum benefício a mortos-vivos ou construções._",
+            "Cost": "50 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Antitoxina (frasco)<br><br>\\*<br><br>_Uma criatura que bebe este frasco de ganhos líquidos Vantagem sobre Salvaguardas Contra veneno para 1 hora. Não confere nenhum benefício a mortos-vivos ou construções._ | 50 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Rolamentos de esferas (saco de 1,000)",
+          "celula_nome_original_integral": "rolamentos de esferas (saco de 1,000)<br><br>\\*<br><br>_Como ação, você pode derramar essas pequenas bolas da bolsa para cobrir uma área plana 3 m quadrado. Uma criatura que se move pela área coberta deve ter sucesso em um DC 10 Destreza Salvaguarda ou cair propenso. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._",
+          "campos_originais": {
+            "Usable Items": "rolamentos de esferas (saco de 1,000)<br><br>\\*<br><br>_Como ação, você pode derramar essas pequenas bolas da bolsa para cobrir uma área plana 3 m quadrado. Uma criatura que se move pela área coberta deve ter sucesso em um DC 10 Destreza Salvaguarda ou cair propenso. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._",
+            "Cost": "1 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| rolamentos de esferas (saco de 1,000)<br><br>\\*<br><br>_Como ação, você pode derramar essas pequenas bolas da bolsa para cobrir uma área plana 3 m quadrado. Uma criatura que se move pela área coberta deve ter sucesso em um DC 10 Destreza Salvaguarda ou cair propenso. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Caltrops (saco de 20)",
+          "celula_nome_original_integral": "Caltrops (saco de 20)<br><br>\\*<br><br>_Como ação, você pode espalhar um único saco de Caltrops para cobrir um 1,5 m-Área quadrada. Qualquer criatura que entrar na área deve ter sucesso em um DC 15 Destreza Salvaguarda ou pare de se mover e tome 1 Danos perfurantes. até que a criatura recupere pelo menos 1 Ponto de vida, está andando Deslocamento é reduzido por 3 m. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._",
+          "campos_originais": {
+            "Usable Items": "Caltrops (saco de 20)<br><br>\\*<br><br>_Como ação, você pode espalhar um único saco de Caltrops para cobrir um 1,5 m-Área quadrada. Qualquer criatura que entrar na área deve ter sucesso em um DC 15 Destreza Salvaguarda ou pare de se mover e tome 1 Danos perfurantes. até que a criatura recupere pelo menos 1 Ponto de vida, está andando Deslocamento é reduzido por 3 m. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._",
+            "Cost": "1 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| Caltrops (saco de 20)<br><br>\\*<br><br>_Como ação, você pode espalhar um único saco de Caltrops para cobrir um 1,5 m-Área quadrada. Qualquer criatura que entrar na área deve ter sucesso em um DC 15 Destreza Salvaguarda ou pare de se mover e tome 1 Danos perfurantes. até que a criatura recupere pelo menos 1 Ponto de vida, está andando Deslocamento é reduzido por 3 m. Uma criatura que se move pela área pela metade Deslocamento não precisa fazer o Salvaguarda._ | 1 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Kit do alpinista",
+          "celula_nome_original_integral": "Kit do alpinista<br><br>\\*<br><br>_O kit de alpinista inclui pitons especiais, pontas de bota, luvas e arnês. Você pode usar o kit do alpinista como uma ação para se ancorar; Quando você faz isso, você não pode cair mais do que 7,5 m A partir do ponto em que você se ancorou e não pode escalar mais do que 7,5 m longe desse ponto sem desfazer a âncora._",
+          "campos_originais": {
+            "Usable Items": "Kit do alpinista<br><br>\\*<br><br>_O kit de alpinista inclui pitons especiais, pontas de bota, luvas e arnês. Você pode usar o kit do alpinista como uma ação para se ancorar; Quando você faz isso, você não pode cair mais do que 7,5 m A partir do ponto em que você se ancorou e não pode escalar mais do que 7,5 m longe desse ponto sem desfazer a âncora._",
+            "Cost": "25 GP",
+            "Weight": "5,443 kg"
+          },
+          "linha_markdown_integral": "| Kit do alpinista<br><br>\\*<br><br>_O kit de alpinista inclui pitons especiais, pontas de bota, luvas e arnês. Você pode usar o kit do alpinista como uma ação para se ancorar; Quando você faz isso, você não pode cair mais do que 7,5 m A partir do ponto em que você se ancorou e não pode escalar mais do que 7,5 m longe desse ponto sem desfazer a âncora._ | 25 GP | 5,443 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Pé de cabra",
+          "celula_nome_original_integral": "Pé de cabra<br><br>\\*<br><br>_Usando um Crowbar concede Vantagem para Força Verifica onde a alavancagem do pé de cabra pode ser aplicada._",
+          "campos_originais": {
+            "Usable Items": "Pé de cabra<br><br>\\*<br><br>_Usando um Crowbar concede Vantagem para Força Verifica onde a alavancagem do pé de cabra pode ser aplicada._",
+            "Cost": "2 GP",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| Pé de cabra<br><br>\\*<br><br>_Usando um Crowbar concede Vantagem para Força Verifica onde a alavancagem do pé de cabra pode ser aplicada._ | 2 GP | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "Kit do curandeiro",
+          "celula_nome_original_integral": "Kit do curandeiro<br><br>\\*<br><br>_Este kit é uma bolsa de couro contendo bandagens, pomadas e talas. O kit tem dez usos. Como ação, você pode gastar um uso do kit para estabilizar uma criatura que tenha 0 Pontos de Vida, sem precisar fazer uma Sabedoria (medicina) cheque._",
+          "campos_originais": {
+            "Usable Items": "Kit do curandeiro<br><br>\\*<br><br>_Este kit é uma bolsa de couro contendo bandagens, pomadas e talas. O kit tem dez usos. Como ação, você pode gastar um uso do kit para estabilizar uma criatura que tenha 0 Pontos de Vida, sem precisar fazer uma Sabedoria (medicina) cheque._",
+            "Cost": "5 GP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| Kit do curandeiro<br><br>\\*<br><br>_Este kit é uma bolsa de couro contendo bandagens, pomadas e talas. O kit tem dez usos. Como ação, você pode gastar um uso do kit para estabilizar uma criatura que tenha 0 Pontos de Vida, sem precisar fazer uma Sabedoria (remédio) cheque._ | 5 GP | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "Água benta (frasco)",
+          "celula_nome_original_integral": "Água benta (frasco)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura alvo, tratando a água benta como uma arma improvisada. Se o alvo for um viciado ou morto-vivo, é preciso 2d6 dano radiante._<br><br>\\*<br><br>_Um clérigo ou paladino pode criar água benta realizando um ritual especial. O ritual leva 1 hora para realizar, usa 25 GP no valor de prata em pó e exige que o lançador gaste um 1Nível ST Espaço de Magia._",
+          "campos_originais": {
+            "Usable Items": "Água benta (frasco)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura alvo, tratando a água benta como uma arma improvisada. Se o alvo for um viciado ou morto-vivo, é preciso 2d6 dano radiante._<br><br>\\*<br><br>_Um clérigo ou paladino pode criar água benta realizando um ritual especial. O ritual leva 1 hora para realizar, usa 25 GP no valor de prata em pó e exige que o lançador gaste um 1Nível ST Espaço de Magia._",
+            "Cost": "25 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Água benta (frasco)<br><br>\\*<br><br>_Como uma ação, você pode jogar o conteúdo deste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Em ambos os casos, faça um ataque à distância contra uma criatura alvo, tratando a água benta como uma arma improvisada. Se o alvo for um viciado ou morto-vivo, é preciso 2d6 dano radiante._<br><br>\\*<br><br>_Um clérigo ou paladino pode criar água benta realizando um ritual especial. O ritual leva 1 hora para realizar, usa 25 GP no valor de prata em pó e exige que o lançador gaste um 1Nível ST Espaço de Magia._ | 25 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "Armadilha de caça",
+          "celula_nome_original_integral": "Armadilha de caça<br><br>\\*<br><br>_Quando você usa sua ação para configurá-la, essa armadilha forma um anel de dentes de serra que fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é afixada por uma corrente pesada a um objeto imóvel, como uma árvore ou um espigão enfiado no solo. Uma criatura que pisa na placa deve ter sucesso em um DC 13 Destreza Salvaguarda ou pegue 1d4 Perfurando danos e pare de se mover. Em seguida, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 0,9 m longo). Uma criatura pode usar sua ação para fazer um DC 13 Força Verifique, liberando a si mesmo ou outra criatura ao seu alcance em um sucesso. Cada cheque com falha 1 Dano penetrante na criatura presa._",
+          "campos_originais": {
+            "Usable Items": "Armadilha de caça<br><br>\\*<br><br>_Quando você usa sua ação para configurá-la, essa armadilha forma um anel de dentes de serra que fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é afixada por uma corrente pesada a um objeto imóvel, como uma árvore ou um espigão enfiado no solo. Uma criatura que pisa na placa deve ter sucesso em um DC 13 Destreza Salvaguarda ou pegue 1d4 Perfurando danos e pare de se mover. Em seguida, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 0,9 m longo). Uma criatura pode usar sua ação para fazer um DC 13 Força Verifique, liberando a si mesmo ou outra criatura ao seu alcance em um sucesso. Cada cheque com falha 1 Dano penetrante na criatura presa._",
+            "Cost": "5 GP",
+            "Weight": "11,34 kg"
+          },
+          "linha_markdown_integral": "| Armadilha de caça<br><br>\\*<br><br>_Quando você usa sua ação para configurá-la, essa armadilha forma um anel de dentes de serra que fecha quando uma criatura pisa em uma placa de pressão no centro. A armadilha é afixada por uma corrente pesada a um objeto imóvel, como uma árvore ou um espigão enfiado no solo. Uma criatura que pisa na placa deve ter sucesso em um DC 13 Destreza Salvaguarda ou pegue 1d4 Perfurando danos e pare de se mover. Em seguida, até que a criatura se liberte da armadilha, seu movimento é limitado pelo comprimento da corrente (normalmente 0,9 m longo). Uma criatura pode usar sua ação para fazer um DC 13 Força Verifique, liberando a si mesmo ou outra criatura ao seu alcance em um sucesso. Cada cheque com falha 1 Dano penetrante na criatura aprisionada._ | 5 GP | 11,34 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "Lâmpada",
+          "celula_nome_original_integral": "Lâmpada<br><br>\\*<br><br>_Uma lâmpada lança luz brilhante em um 4,5 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._",
+          "campos_originais": {
+            "Usable Items": "Lâmpada<br><br>\\*<br><br>_Uma lâmpada lança luz brilhante em um 4,5 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._",
+            "Cost": "5 SP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Lâmpada<br><br>\\*<br><br>_Uma lâmpada lança luz brilhante em um 4,5 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 5 sp | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Lanterna - Bullseye",
+          "celula_nome_original_integral": "Lanterna - Bullseye<br><br>\\*<br><br>_uma lanterna de bullsee lança luz brilhante em um 18 m cone e luz fraca para um adicional 18 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._",
+          "campos_originais": {
+            "Usable Items": "Lanterna - Bullseye<br><br>\\*<br><br>_uma lanterna de bullsee lança luz brilhante em um 18 m cone e luz fraca para um adicional 18 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._",
+            "Cost": "10 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| Lanterna - Bullseye<br><br>\\*<br><br>_uma lanterna de bullsee lança luz brilhante em um 18 m cone e luz fraca para um adicional 18 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo._ | 10 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Lanterna - capuz",
+          "celula_nome_original_integral": "Lanterna - capuz<br><br>\\*<br><br>_uma lanterna com capuz lança luz brilhante em um 9 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo. Como ação, você pode abaixar o capô, reduzindo a luz a uma luz fraca em um 1,5 m raio._",
+          "campos_originais": {
+            "Usable Items": "Lanterna - capuz<br><br>\\*<br><br>_uma lanterna com capuz lança luz brilhante em um 9 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo. Como ação, você pode abaixar o capô, reduzindo a luz a uma luz fraca em um 1,5 m raio._",
+            "Cost": "5 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| Lanterna - capuz<br><br>\\*<br><br>_uma lanterna com capuz lança luz brilhante em um 9 m raio e luz fraca para um adicional 9 m. Uma vez aceso, ele queima por 6 horas em um frasco (1 litro) de óleo. Como ação, você pode abaixar o capô, reduzindo a luz a uma luz fraca em um 1,5 m raio._ | 5 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "óleo (frasco)",
+          "celula_nome_original_integral": "óleo (frasco)<br><br>\\*<br><br>_O óleo geralmente vem em um frasco de argila que contém 1 cerveja. Como ação, você pode jogar o óleo neste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto alvo, tratando o óleo como uma arma improvisada. Em um golpe, o alvo é coberto de óleo. Se o alvo sofrer algum dano de fogo antes que o óleo seque (após 1 minuto), o alvo leva um adicional 5 Danos causados pelo fogo do óleo em chamas. Você também pode derramar uma garrafa de óleo no chão para cobrir um 1,5 m-Área quadrada, desde que a superfície esteja nivelada. Se aceso, o óleo queima por 2 Rodadas e ofertas 5 Dano de fogo a qualquer criatura que entre na área ou termine seu turno na área. Uma criatura pode sofrer esse dano apenas uma vez por turno._",
+          "campos_originais": {
+            "Usable Items": "óleo (frasco)<br><br>\\*<br><br>_O óleo geralmente vem em um frasco de argila que contém 1 cerveja. Como ação, você pode jogar o óleo neste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto alvo, tratando o óleo como uma arma improvisada. Em um golpe, o alvo é coberto de óleo. Se o alvo sofrer algum dano de fogo antes que o óleo seque (após 1 minuto), o alvo leva um adicional 5 Danos causados pelo fogo do óleo em chamas. Você também pode derramar uma garrafa de óleo no chão para cobrir um 1,5 m-Área quadrada, desde que a superfície esteja nivelada. Se aceso, o óleo queima por 2 Rodadas e ofertas 5 Dano de fogo a qualquer criatura que entre na área ou termine seu turno na área. Uma criatura pode sofrer esse dano apenas uma vez por turno._",
+            "Cost": "1 SP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| óleo (frasco)<br><br>\\*<br><br>_O óleo geralmente vem em um frasco de argila que contém 1 cerveja. Como ação, você pode jogar o óleo neste frasco em uma criatura dentro 1,5 m de você ou jogue-o para 6 m, quebrando-o no impacto. Faça um ataque à distância contra uma criatura ou objeto alvo, tratando o óleo como uma arma improvisada. Em um golpe, o alvo é coberto de óleo. Se o alvo sofrer algum dano de fogo antes que o óleo seque (após 1 minuto), o alvo leva um adicional 5 Danos causados pelo fogo do óleo em chamas. Você também pode derramar uma garrafa de óleo no chão para cobrir um 1,5 m-Área quadrada, desde que a superfície esteja nivelada. Se aceso, o óleo queima por 2 Rodadas e ofertas 5 Dano de fogo a qualquer criatura que entre na área ou termine seu turno na área. Uma criatura pode sofrer esse dano apenas uma vez por turno._ | 1 sp | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "veneno, básico (frasco)",
+          "celula_nome_original_integral": "veneno, básico (frasco)<br><br>\\*<br><br>_Você pode usar o veneno deste frasco para revestir uma arma cortante ou perfurante ou até três munições. Aplicar o veneno requer uma ação. Uma criatura atingida pela arma ou munição envenenada deve fazer um DC 10 Constituição Salvaguarda ou pegue 1d4 dano de veneno. Uma vez aplicado, o veneno retém a potência de 1 minuto antes de secar._",
+          "campos_originais": {
+            "Usable Items": "veneno, básico (frasco)<br><br>\\*<br><br>_Você pode usar o veneno deste frasco para revestir uma arma cortante ou perfurante ou até três munições. Aplicar o veneno requer uma ação. Uma criatura atingida pela arma ou munição envenenada deve fazer um DC 10 Constituição Salvaguarda ou pegue 1d4 dano de veneno. Uma vez aplicado, o veneno retém a potência de 1 minuto antes de secar._",
+            "Cost": "100 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| veneno, básico (frasco)<br><br>\\*<br><br>_Você pode usar o veneno deste frasco para revestir uma arma cortante ou perfurante ou até três munições. Aplicar o veneno requer uma ação. Uma criatura atingida pela arma ou munição envenenada deve fazer um DC 10 Constituição Salvaguarda ou pegue 1d4 dano de veneno. Uma vez aplicado, o veneno retém a potência de 1 minuto antes de secar._ | 100 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "Poção de cura (comum)",
+          "celula_nome_original_integral": "[Poção de cura (comum)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing)",
+          "campos_originais": {
+            "Usable Items": "[Poção de cura (comum)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing)",
+            "Cost": "50 GP",
+            "Weight": "0,227 kg"
+          },
+          "linha_markdown_integral": "| [Poção de cura (comum)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 GP | 0,227 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_017",
+          "ordem_na_tabela": 17,
+          "nome_original": "Tinderbox",
+          "celula_nome_original_integral": "Tinderbox<br><br>\\*<br><br>_Este pequeno recipiente contém pederneira, aço de fogo, um tinder (geralmente pano seco embebido em óleo leve) usado para acender o fogo. Usá-lo para acender uma tocha – ou qualquer outra coisa com combustível abundante e exposto – faz uma ação. Acender qualquer outro fogo leva 1 minutos._",
+          "campos_originais": {
+            "Usable Items": "Tinderbox<br><br>\\*<br><br>_Este pequeno recipiente contém pederneira, aço de fogo, um tinder (geralmente pano seco embebido em óleo leve) usado para acender o fogo. Usá-lo para acender uma tocha – ou qualquer outra coisa com combustível abundante e exposto – faz uma ação. Acender qualquer outro fogo leva 1 minutos._",
+            "Cost": "5 SP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Tinderbox<br><br>\\*<br><br>_Este pequeno recipiente contém pederneira, aço de fogo, um tinder (geralmente pano seco embebido em óleo leve) usado para acender o fogo. Usá-lo para acender uma tocha – ou qualquer outra coisa com combustível abundante e exposto – faz uma ação. Acender qualquer outro fogo leva 1 minutos._ | 5 sp | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_03_Linha_018",
+          "ordem_na_tabela": 18,
+          "nome_original": "Tocha",
+          "celula_nome_original_integral": "Tocha<br><br>\\*<br><br>_uma tocha queima para 1 hora, fornecendo luz brilhante em um 6 m raio e luz fraca para um adicional 6 m. Se você fizer um ataque corpo a corpo com uma tocha em chamas e bater, ele trata 1 danos causados pelo fogo._",
+          "campos_originais": {
+            "Usable Items": "Tocha<br><br>\\*<br><br>_uma tocha queima para 1 hora, fornecendo luz brilhante em um 6 m raio e luz fraca para um adicional 6 m. Se você fizer um ataque corpo a corpo com uma tocha em chamas e bater, ele trata 1 danos causados pelo fogo._",
+            "Cost": "1 CP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Tocha<br><br>\\*<br><br>_uma tocha queima para 1 hora, fornecendo luz brilhante em um 6 m raio e luz fraca para um adicional 6 m. Se você fizer um ataque corpo a corpo com uma tocha em chamas e bater, ele trata 1 Danos ao fogo._ | 1 CP | 0,454 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 4,
+      "titulo_original": "Roupa",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 12820,
+      "fim_no_texto": 13037,
+      "texto_integral": "#roupas | roupas | Custo | Peso | | --- | --- | --- | | roupas comuns | 5 sp | 1,361 kg | | fantasia | 5 GP | 1,814 kg | | roupas finas | 15 GP | 2,722 kg | | roupão | 1 GP | 1,814 kg | | Roupas do viajante | 2 GP | 1,814 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Roupa",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 5,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_04_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "roupas comuns",
+          "celula_nome_original_integral": "roupas comuns",
+          "campos_originais": {
+            "Clothes": "roupas comuns",
+            "Cost": "5 SP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| roupas comuns | 5 sp | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_04_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Traje",
+          "celula_nome_original_integral": "Traje",
+          "campos_originais": {
+            "Clothes": "Traje",
+            "Cost": "5 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| fantasia | 5 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_04_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "roupas finas",
+          "celula_nome_original_integral": "roupas finas",
+          "campos_originais": {
+            "Clothes": "roupas finas",
+            "Cost": "15 GP",
+            "Weight": "2,722 kg"
+          },
+          "linha_markdown_integral": "| roupas finas | 15 GP | 2,722 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_04_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Roupas",
+          "celula_nome_original_integral": "Roupas",
+          "campos_originais": {
+            "Clothes": "Roupas",
+            "Cost": "1 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| roupão | 1 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_04_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Roupas de viajante",
+          "celula_nome_original_integral": "Roupas de viajante",
+          "campos_originais": {
+            "Clothes": "Roupas de viajante",
+            "Cost": "2 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| Roupas do viajante | 2 GP | 1,814 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 5,
+      "titulo_original": "Foco Arcano",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13037,
+      "fim_no_texto": 13508,
+      "texto_integral": "# Foco Arcano _Um foco arcano é um item especial — um orbe, um cristal, uma vara, um cajado especificamente construído, um comprimento de madeira semelhante a uma varinha ou algum item semelhante — projetado para canalizar o poder dos feitiços arcanos. Um feiticeiro, feiticeiro ou feiticeiro pode usar esse item como um foco de conjuração._ | Foco Arcano | Custo | Peso | | --- | --- | --- | | Cristal | 10 GP | 0,454 kg | | Orb | 20 GP | 1,361 kg | | vara | 10 GP | 0,907 kg | | Pessoal | 5 GP | 1,814 kg | | varinha | 10 GP | 0,454 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Foco Arcano",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 5,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_05_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Cristal",
+          "celula_nome_original_integral": "Cristal",
+          "campos_originais": {
+            "Arcane Focus": "Cristal",
+            "Cost": "10 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Cristal | 10 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_05_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Esfera",
+          "celula_nome_original_integral": "Esfera",
+          "campos_originais": {
+            "Arcane Focus": "Esfera",
+            "Cost": "20 GP",
+            "Weight": "1,361 kg"
+          },
+          "linha_markdown_integral": "| Orb | 20 GP | 1,361 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_05_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Haste",
+          "celula_nome_original_integral": "Haste",
+          "campos_originais": {
+            "Arcane Focus": "Haste",
+            "Cost": "10 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| vara | 10 GP | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_05_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Pessoal",
+          "celula_nome_original_integral": "Pessoal",
+          "campos_originais": {
+            "Arcane Focus": "Pessoal",
+            "Cost": "5 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| Pessoal | 5 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_05_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Varinha",
+          "celula_nome_original_integral": "Varinha",
+          "campos_originais": {
+            "Arcane Focus": "Varinha",
+            "Cost": "10 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| varinha | 10 GP | 0,454 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 6,
+      "titulo_original": "Foco druídico",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13508,
+      "fim_no_texto": 13997,
+      "texto_integral": "# Foco Druídico _Um foco druídico pode ser um raminho de visco ou azevinho, uma varinha ou cetro feito de teixo ou outra madeira especial, um cajado puxado para fora de uma árvore viva ou um objeto totem incorporando penas, peles, Ossos e dentes de animais sagrados. Um druida pode usar esse objeto como um foco de conjuração._ | Foco Druídico | Custo | Peso | | --- | --- | --- | | ramo de visco | 1 GP | \\- | | totem | 1 GP | \\- | | Equipe de madeira | 5 GP | 1,814 kg | | varinha de teixo | 10 GP | 0,454 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Foco druídico",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 4,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_06_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Rapolho de visco",
+          "celula_nome_original_integral": "Rapolho de visco",
+          "campos_originais": {
+            "Druidic Focus": "Rapolho de visco",
+            "Cost": "1 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| ramo de visco | 1 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_06_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Totem",
+          "celula_nome_original_integral": "Totem",
+          "campos_originais": {
+            "Druidic Focus": "Totem",
+            "Cost": "1 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| totem | 1 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_06_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Cajado de madeira",
+          "celula_nome_original_integral": "Cajado de madeira",
+          "campos_originais": {
+            "Druidic Focus": "Cajado de madeira",
+            "Cost": "5 GP",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| Equipe de madeira | 5 GP | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_06_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Varinha de teixo",
+          "celula_nome_original_integral": "Varinha de teixo",
+          "campos_originais": {
+            "Druidic Focus": "Varinha de teixo",
+            "Cost": "10 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| varinha de teixo | 10 GP | 0,454 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 7,
+      "titulo_original": "símbolos sagrados",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13997,
+      "fim_no_texto": 14563,
+      "texto_integral": "# Símbolos Sagrados _Um símbolo sagrado é uma representação de um deus ou panteão. Pode ser um amuleto representando um símbolo representando uma divindade, o mesmo símbolo gravado ou gravado cuidadosamente como um emblema em um escudo, ou uma pequena caixa segurando um fragmento de uma relíquia sagrada. Um clérigo ou paladino pode usar um símbolo sagrado como foco de conjuração. Para usar o símbolo dessa maneira, o rodízio deve segurá-lo na mão, usá-lo visivelmente ou carregá-lo em um escudo._ | símbolos sagrados | Custo | Peso | | --- | --- | --- | | amuleto | 5 GP | 0,454 kg | | Emblema | 5 GP | \\- | | Relicário | 5 GP | 0,907 kg |\n\n",
+      "cabecalhos_tabela_originais": [
+        "símbolos sagrados",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 3,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_07_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Amuleto",
+          "celula_nome_original_integral": "Amuleto",
+          "campos_originais": {
+            "Holy Symbols": "Amuleto",
+            "Cost": "5 GP",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| amuleto | 5 GP | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_07_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Emblema",
+          "celula_nome_original_integral": "Emblema",
+          "campos_originais": {
+            "Holy Symbols": "Emblema",
+            "Cost": "5 GP",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Emblema | 5 GP | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_07_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Relicário",
+          "celula_nome_original_integral": "Relicário",
+          "campos_originais": {
+            "Holy Symbols": "Relicário",
+            "Cost": "5 GP",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| Relicário | 5 GP | 0,907 kg |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 8,
+      "titulo_original": "Recipientes",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 14563,
+      "fim_no_texto": 15893,
+      "texto_integral": "# Contêineres | Recipientes | Custo | Capacidade | Peso | | --- | --- | --- | --- | | mochila\\*<br><br>\\*<br><br>_Você também pode amarrar itens, como um rolo ou uma bobina de corda, na parte externa de uma mochila._ | 2 GP | 1 pé cúbico/13,608 kg da engrenagem | 2,268 kg | | barril | 2 GP | 40 galões líquidos, 4 pés cúbicos sólidos | 31,751 kg | | cesta | 4 sp | 2 pés cúbicos/18,144 kg da engrenagem | 0,907 kg | | balde | 5 CP | 3 galões líquidos, 1/2 Pé cúbico sólido | 0,907 kg | | caso, parafuso besta | 1 GP | 20 Parafusos de besta | 0,454 kg | | caso, mapa/rolar | 1 GP | Dez folhas de papel enroladas ou cinco folhas de pergaminho enroladas | 0,454 kg | | peito | 5 GP | 12 pés cúbicos/136,078 kg da engrenagem | 11,34 kg | | frasco ou caneca | 2 CP | 1 liquido liquido | 0,454 kg | | garrafa de vidro | 2 GP | 1.5 liquido liquido | 0,907 kg | | jarro ou jarro | 2 CP | 1 galão líquido | 1,814 kg | | panela, ferro | 2 GP | 1 galão líquido | 4,536 kg | | Bolsa<br><br>\\*<br><br>_Um pano ou bolsa de couro pode suportar 20 balas de funda ou 50 Agulhas de zanga, entre outras coisas. Uma bolsa compartimentada para armazenar componentes de feitiços é chamada de bolsa de componentes._ | 5 sp | 1/5 pé cúbico/2,722 kg da engrenagem | 0,454 kg | | tremer | 1 GP | 20 setas | 0,454 kg | | saco | 1 CP | 1 pé cúbico/13,608 kg da engrenagem | 0,227 kg | | frasco | 1 GP | 113,398 g Líquido | \\- | | Pedreiro | 2 sp | 4 liquido liquido | 2,268 kg(completo) |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Recipientes",
+        "Custo",
+        "Capacidade",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 16,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_08_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Mochila",
+          "celula_nome_original_integral": "mochila\\*<br><br>\\*<br><br>_Você também pode amarrar itens, como um rolo ou um rolo de corda, na parte externa de uma mochila._",
+          "campos_originais": {
+            "Containers": "mochila\\*<br><br>\\*<br><br>_Você também pode amarrar itens, como um rolo ou um rolo de corda, na parte externa de uma mochila._",
+            "Cost": "2 GP",
+            "Capacity": "1 pé cúbico/13,608 kg de engrenagem",
+            "Weight": "2,268 kg"
+          },
+          "linha_markdown_integral": "| mochila\\*<br><br>\\*<br><br>_Você também pode amarrar itens, como um rolo ou uma bobina de corda, na parte externa de uma mochila._ | 2 GP | 1 pé cúbico/13,608 kg da engrenagem | 2,268 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Barril",
+          "celula_nome_original_integral": "Barril",
+          "campos_originais": {
+            "Containers": "Barril",
+            "Cost": "2 GP",
+            "Capacity": "40 galões líquidos, 4 pés cúbicos sólidos",
+            "Weight": "31,751 kg"
+          },
+          "linha_markdown_integral": "| barril | 2 GP | 40 galões líquidos, 4 pés cúbicos sólidos | 31,751 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Cesta",
+          "celula_nome_original_integral": "Cesta",
+          "campos_originais": {
+            "Containers": "Cesta",
+            "Cost": "4 SP",
+            "Capacity": "2 pés cúbicos/18,144 kg de engrenagem",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| cesta | 4 sp | 2 pés cúbicos/18,144 kg da engrenagem | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Balde",
+          "celula_nome_original_integral": "Balde",
+          "campos_originais": {
+            "Containers": "Balde",
+            "Cost": "5 CP",
+            "Capacity": "3 galões líquidos, 1/2 Pé cúbico sólido",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| balde | 5 CP | 3 galões líquidos, 1/2 Pé cúbico sólido | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "caso, parafuso de besta",
+          "celula_nome_original_integral": "caso, parafuso de besta",
+          "campos_originais": {
+            "Containers": "caso, parafuso de besta",
+            "Cost": "1 GP",
+            "Capacity": "Parafusos de besta 20",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| caso, parafuso besta | 1 GP | 20 Parafusos de besta | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "caso, mapa/rolamento",
+          "celula_nome_original_integral": "caso, mapa/rolamento",
+          "campos_originais": {
+            "Containers": "caso, mapa/rolamento",
+            "Cost": "1 GP",
+            "Capacity": "Dez folhas de papel enroladas ou cinco folhas de pergaminho enroladas",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| caso, mapa/rolar | 1 GP | Dez folhas de papel enroladas ou cinco folhas de pergaminho enroladas | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Peito",
+          "celula_nome_original_integral": "Peito",
+          "campos_originais": {
+            "Containers": "Peito",
+            "Cost": "5 GP",
+            "Capacity": "12 pés cúbicos/136,078 kg de engrenagem",
+            "Weight": "11,34 kg"
+          },
+          "linha_markdown_integral": "| peito | 5 GP | 12 pés cúbicos/136,078 kg da engrenagem | 11,34 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "frasco ou tanque",
+          "celula_nome_original_integral": "frasco ou tanque",
+          "campos_originais": {
+            "Containers": "frasco ou tanque",
+            "Cost": "2 CP",
+            "Capacity": "1 liquido de litro",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| frasco ou caneca | 2 CP | 1 liquido liquido | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "Garrafa de vidro",
+          "celula_nome_original_integral": "Garrafa de vidro",
+          "campos_originais": {
+            "Containers": "Garrafa de vidro",
+            "Cost": "2 GP",
+            "Capacity": "1.5 liquido de liquido",
+            "Weight": "0,907 kg"
+          },
+          "linha_markdown_integral": "| garrafa de vidro | 2 GP | 1.5 liquido liquido | 0,907 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "jarro ou jarro",
+          "celula_nome_original_integral": "jarro ou jarro",
+          "campos_originais": {
+            "Containers": "jarro ou jarro",
+            "Cost": "2 CP",
+            "Capacity": "1 líquido de galão",
+            "Weight": "1,814 kg"
+          },
+          "linha_markdown_integral": "| jarro ou jarro | 2 CP | 1 galão líquido | 1,814 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "panela, ferro",
+          "celula_nome_original_integral": "panela, ferro",
+          "campos_originais": {
+            "Containers": "panela, ferro",
+            "Cost": "2 GP",
+            "Capacity": "1 líquido de galão",
+            "Weight": "4,536 kg"
+          },
+          "linha_markdown_integral": "| panela, ferro | 2 GP | 1 galão líquido | 4,536 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Bolsa",
+          "celula_nome_original_integral": "Bolsa<br><br>\\*<br><br>_Um pano ou bolsa de couro pode suportar 20 balas de funda ou 50 Agulhas de zanga, entre outras coisas. Uma bolsa compartimentada para armazenar componentes de feitiços é chamada de bolsa de componentes._",
+          "campos_originais": {
+            "Containers": "Bolsa<br><br>\\*<br><br>_Um pano ou bolsa de couro pode suportar 20 balas de funda ou 50 Agulhas de zanga, entre outras coisas. Uma bolsa compartimentada para armazenar componentes de feitiços é chamada de bolsa de componentes._",
+            "Cost": "5 SP",
+            "Capacity": "1/5 pé cúbico/2,722 kg de engrenagem",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| Bolsa<br><br>\\*<br><br>_Um pano ou bolsa de couro pode suportar 20 balas de funda ou 50 Agulhas de zanga, entre outras coisas. Uma bolsa compartimentada para armazenar componentes de feitiços é chamada de bolsa de componentes._ | 5 sp | 1/5 pé cúbico/2,722 kg da engrenagem | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Aljava",
+          "celula_nome_original_integral": "Aljava",
+          "campos_originais": {
+            "Containers": "Aljava",
+            "Cost": "1 GP",
+            "Capacity": "20 setas",
+            "Weight": "0,454 kg"
+          },
+          "linha_markdown_integral": "| tremer | 1 GP | 20 setas | 0,454 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "Saco",
+          "celula_nome_original_integral": "Saco",
+          "campos_originais": {
+            "Containers": "Saco",
+            "Cost": "1 CP",
+            "Capacity": "1 pé cúbico/13,608 kg de engrenagem",
+            "Weight": "0,227 kg"
+          },
+          "linha_markdown_integral": "| saco | 1 CP | 1 pé cúbico/13,608 kg da engrenagem | 0,227 kg |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "Frasco pequeno",
+          "celula_nome_original_integral": "Frasco pequeno",
+          "campos_originais": {
+            "Containers": "Frasco pequeno",
+            "Cost": "1 GP",
+            "Capacity": "Líquido 113,398 g",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| frasco | 1 GP | 113,398 g Líquido | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_08_Linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "Pele aquática",
+          "celula_nome_original_integral": "Pele aquática",
+          "campos_originais": {
+            "Containers": "Pele aquática",
+            "Cost": "2 SP",
+            "Capacity": "4 liquido de liquido",
+            "Weight": "2,268 kg(completo)"
+          },
+          "linha_markdown_integral": "| Pedreiro | 2 sp | 4 liquido liquido | 2,268 kg(completo) |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 9,
+      "titulo_original": "Configurando equipamentos de aventura específicos",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "Geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 15893,
+      "fim_no_texto": 15930,
+      "texto_integral": "# Configurando equipamentos de aventura específicos\n\n",
+      "cabecalhos_tabela_originais": [],
+      "separador_tabela_original": [],
+      "quantidade_linhas_de_itens": 0,
+      "itens": []
+    },
+    {
+      "indice_secao": 10,
+      "titulo_original": "Dragonlance",
+      "nivel_cabecalho_markdown": 2,
+      "separacao_por_fonte": "Dragonlance",
+      "livro_declarado_no_bloco": "Dragonlance: sombra da rainha do dragão",
+      "inicio_no_texto": 15930,
+      "fim_no_texto": 17091,
+      "texto_integral": "## Dragonlance Fonte: Dragonlance: Shadow of the Dragon Queen | itens | Custo | Peso | | --- | --- | --- | | Fargab<br><br>\\*<br><br>_Esses dispositivos do tamanho de uma mochila são criados em pares, com números correspondentes gravados neles e permitem a comunicação por uma longa distância usando frequências de rádio. Enquanto usa um FarGab, você pode usar uma ação para falar no bocal do dispositivo e enviar uma mensagem curta de vinte e cinco palavras ou menos para outra criatura vestindo o fargab combinado enquanto ele estiver dentro 28,968 km de você. A mensagem é emitida pelos alto-falantes do dispositivo e pode ser ouvida até 3 m longe do dispositivo. Se nenhuma criatura estiver usando o Fargab, os alto-falantes fazem ruídos estáticos._ | \\- | \\- | | Narycrash<br><br>\\*<br><br>_Este dispositivo do tamanho de uma mochila contém um pára-quedas à base de balão. Se você cair enquanto estiver usando este dispositivo, você pode usar seu Reação para implantar o pára-quedas. Uma vez implantado, o paraquedas infla rapidamente e você desce 18 m por rodada e nenhum dano de cair. Quando você é 3 m longe do solo, role um d20. Se você rolar um 5 Ou menos, o pára-quedas cede e você começa a cair normalmente._ | \\- | \\- |",
+      "cabecalhos_tabela_originais": [
+        "itens",
+        "Custo",
+        "Peso"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 2,
+      "itens": [
+        {
+          "id_linha": "fonte_312_seção_10_Linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Fargab",
+          "celula_nome_original_integral": "Fargab<br><br>\\*<br><br>_Esses dispositivos do tamanho de uma mochila são criados em pares, com números correspondentes gravados neles e permitem a comunicação por uma longa distância usando frequências de rádio. Enquanto usa um FarGab, você pode usar uma ação para falar no bocal do dispositivo e enviar uma mensagem curta de vinte e cinco palavras ou menos para outra criatura vestindo o fargab combinado enquanto ele estiver dentro 28,968 km de você. A mensagem é emitida pelos alto-falantes do dispositivo e pode ser ouvida até 3 m longe do dispositivo. Se nenhuma criatura estiver usando o Fargab, os alto-falantes fazem barulhos estáticos._",
+          "campos_originais": {
+            "Items": "Fargab<br><br>\\*<br><br>_Esses dispositivos do tamanho de uma mochila são criados em pares, com números correspondentes gravados neles e permitem a comunicação por uma longa distância usando frequências de rádio. Enquanto usa um FarGab, você pode usar uma ação para falar no bocal do dispositivo e enviar uma mensagem curta de vinte e cinco palavras ou menos para outra criatura vestindo o fargab combinado enquanto ele estiver dentro 28,968 km de você. A mensagem é emitida pelos alto-falantes do dispositivo e pode ser ouvida até 3 m longe do dispositivo. Se nenhuma criatura estiver usando o Fargab, os alto-falantes fazem barulhos estáticos._",
+            "Cost": "\\-",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Fargab<br><br>\\*<br><br>_Esses dispositivos do tamanho de uma mochila são criados em pares, com números correspondentes gravados neles e permitem a comunicação por uma longa distância usando frequências de rádio. Enquanto usa um FarGab, você pode usar uma ação para falar no bocal do dispositivo e enviar uma mensagem curta de vinte e cinco palavras ou menos para outra criatura vestindo o fargab combinado enquanto ele estiver dentro 28,968 km de você. A mensagem é emitida pelos alto-falantes do dispositivo e pode ser ouvida até 3 m longe do dispositivo. Se nenhuma criatura estiver usando o Fargab, os alto-falantes fazem ruídos estáticos._ | \\- | \\- |"
+        },
+        {
+          "id_linha": "fonte_312_seção_10_Linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Narycrash",
+          "celula_nome_original_integral": "Narycrash<br><br>\\*<br><br>_Este dispositivo do tamanho de uma mochila contém um pára-quedas à base de balão. Se você cair enquanto estiver usando este dispositivo, você pode usar seu Reação para implantar o pára-quedas. Uma vez implantado, o paraquedas infla rapidamente e você desce 18 m por rodada e nenhum dano de cair. Quando você é 3 m longe do solo, role um d20. Se você rolar um 5 Ou menos, o pára-quedas cede e você começa a cair normalmente._",
+          "campos_originais": {
+            "Items": "Narycrash<br><br>\\*<br><br>_Este dispositivo do tamanho de uma mochila contém um pára-quedas à base de balão. Se você cair enquanto estiver usando este dispositivo, você pode usar seu Reação para implantar o pára-quedas. Uma vez implantado, o paraquedas infla rapidamente e você desce 18 m por rodada e nenhum dano de cair. Quando você é 3 m longe do solo, role um d20. Se você rolar um 5 Ou menos, o pára-quedas cede e você começa a cair normalmente._",
+            "Cost": "\\-",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Narycrash<br><br>\\*<br><br>_Este dispositivo do tamanho de uma mochila contém um pára-quedas à base de balão. Se você cair enquanto estiver usando este dispositivo, você pode usar seu Reação para implantar o pára-quedas. Uma vez implantado, o paraquedas infla rapidamente e você desce 18 m por rodada e nenhum dano de cair. Quando você é 3 m longe do solo, role um d20. Se você rolar um 5 Ou menos, o pára-quedas cede e você começa a cair normalmente._ | \\- | \\- |"
+        }
+      ]
+    }
+  ],
+  "referencias_externas_no_conteudo": [
+    "https://dnd5e.wikidot.com/wondrous-items:potion-of-healing"
+  ],
+  "totais": {
+    "paginas_origem": 1,
+    "secoes_com_cabecalho": 10,
+    "secoes_com_tabela": 9,
+    "linhas_de_itens_ou_pacotes": 100,
+    "linhas_de_itens_por_secao": {
+      "Equipment Packs": 7,
+      "Common Items": 40,
+      "Usable Items": 18,
+      "Clothes": 5,
+      "Arcane Focus": 5,
+      "Druidic Focus": 4,
+      "Holy Symbols": 3,
+      "Containers": 16,
+      "Setting Specific Adventuring Gear": 0,
+      "Dragonlance": 2
+    },
+    "links_referenciados": 1
+  },
+  "observacoes_de_integridade": [
+    "A página integral permanece em fonte.markdown_original.content, Além dos Blocos e itens Estruturados.",
+    "Como descreve as embutidas nas Células da Tabela São Mantidas na íntegra, sem Descarte de Regras.",
+    "CADA LINHA DA TABELA ORIGINAL FOI PRESERDADA SEM ALTERAR Valores, Nomenclatura, Unidades, links ou formatação.",
+    "A Expansão de Páginas Referenciadas por Links Não Foi Realizada, Para Não Misturar Outras Categorias de Conteúdo.",
+    "o Arquivo do Crawler Não Comprova, Por Si Só, Completude em Relação Aos Livros Impressos."
+  ]
+}

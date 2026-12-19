@@ -1,0 +1,1069 @@
+{
+  "metadados": {
+    "nome_lote": "Maldições – Somente como 20 Maldições de Maldições.pdf",
+    "data_extracao": "2026-12-19",
+    "tipo_lote": "maldicoes_curses",
+    "modulo_hub_oficial": null,
+    "observacao_modulo": "Lote Temático Transversal: Maldições Não é um dos 17 Módulos officiais do hub. Nenhum Módulo Foi Criado, Renomeado ou Fundido.",
+    "idioma": "Português Brasileiro (original do pdf)",
+    "traducao_realizada": false,
+    "conversao_metrica_realizada": false,
+    "politica_extracao": "Somente Maldições.pdf: Texto Integral, Introdução, Créditos, 20 Descrições, Efeitos e Rituais de Quebra, Sem Regras, Magias, Itens outras Maldições Proveientes de Fontes Externas. como Normalizações em Campos de Leitura Removem Apenas Artefatos Tipográficos e Quebras de Linha; Os Blocos de Texto Bruto Estão Preservados.",
+    "fontes": [
+      {
+        "arquivo": "maldições.pdf",
+        "paginas": 3,
+        "bytes": 63390,
+        "sha256": "3e6fe5c68fefe528d8c75bf411e4c80f6510e24d85e3de1f1f88cfbc97047dfd",
+        "titulo_pdf_metadados": "Cópia de Melhores Regras 2024.docx - Google Docs",
+        "creditos_no_pdf": "Material Esse foi o produto por gruntar",
+        "url_canal_youtube": "https://www.youtube.com/gruntar",
+        "sistema_rpg": "Não especifico explicitado; Utilizar Terminologia Mecânica de D&D",
+        "tipo_de_material": "Material Autoral Fornecido Pelo Usuário; Não Atribuído à Magos da Costa"
+      }
+    ],
+    "quantidades": {
+      "maldicoes_pdf": 20,
+      "paginas_pdf": 3,
+      "registros_externos": 0,
+      "fontes_externas": 0
+    },
+    "limite_verificacao": "Preservação Conferida Contra como Três Páginas do PDF Enviado, Sem Afirmar Regras de Outra Publicação, Livro ou Suplemento."
+  },
+  "pagina_integral": {
+    "nome": "Maldições",
+    "origem": {
+      "arquivo": "maldições.pdf",
+      "paginas": 3,
+      "bytes": 63390,
+      "sha256": "3e6fe5c68fefe528d8c75bf411e4c80f6510e24d85e3de1f1f88cfbc97047dfd",
+      "titulo_pdf_metadados": "Cópia de Melhores Regras 2024.docx - Google Docs",
+      "creditos_no_pdf": "Material Esse foi o produto por gruntar",
+      "url_canal_youtube": "https://www.youtube.com/gruntar",
+      "sistema_rpg": "Não especifico explicitado; Utilizar Terminologia Mecânica de D&D",
+      "tipo_de_material": "Material Autoral Fornecido Pelo Usuário; Não Atribuído à Magos da Costa"
+    },
+    "paginas_em_ordem_de_leitura": [
+      {
+        "pagina": 1,
+        "texto_extraido_pdf_ordem_nativa": "Maldições Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:https://​drive.google.com/​drive/​folders/​1UxF-​\nzimnbopphy3xcja67KROE7Knanq?usp=Compartilhamento como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Espíritos Vingativos e O Próprio Rancor Mágico da Terra Poder Deixar Marcas Profundas Naqueles Queousamperturbá-los. Até Mesmo o Destino de Suas Vítimas. Seus Efeitos São Difíceis de Removedor. Somente depois, conjurar a Magia Remover Maldição. Você Pode Escolherumammaldição específicaoudeterminar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.1. Pele de Arkita Sua Pele Endurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.2. Sorte Traiçoeira Sua Sorte é distorcida nos momentos de Maior Glória, Transformando Triunfos Iminentes em Desasstres. Efeito: Todo 20 natural em um teste de d20 Conta como 1Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta Contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).3. Repúdio Solar O Sol Enfraquece Seu Corpo, Enquanta Sombra o Conforta. Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Voce Tem Vantagem em Testes de Percepção Baseados na Visão Quebra: Ungir a Pele com cinzas de Uma Criatura de Fogo ou Luz Sob o Sol do Meio-Dia em um altar sagrado.4. CARNE CADAVÉRICA SEU CORPO EXALA FRIO SEPULCAL E SEUS FERIMENTOS DEIXAM CICATRIZES CINZENTAS. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) E Longos. Vampiro destruido pelo sol.5. Mente Errante Seus Pensamentos Se Dispersam Como Fumaça nos Momentos Sob Pressão. USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória Mística6. Pesadelos Proféticos Você tem Pesadelos Vívidas e Sufocantes Que Misturam Terror e Presságio: Não Recuperar Dados de Vida em Descansos Longos. Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste ded20 de Qualquer Criatura a Até 18M Por Esse Valor Quebra: Dormir Uma Noite Inteira Sob o Teto de um Santuário Consagrado Após Beber Uma Infusão de Ervas Raras Que Induz Um Sono Sem Sonhos.7. Mão Sabotadora Um Azar Malicioso Envolve Suas Boas Intenções e Atrai Desasstres. 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudita a restaurar uma relíquia sagrada sem causar nenhum desastre.8. Banquete de Cinzas Você tem uma Fome Terrível o Tempo Todo, Porém Tudo o Que Come Tem o Gosto de Cinzas. Efeito: Resistência a Venenos E +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2Suprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.9. Estática da Trama Um Zumbido Arcano Contínuo Vibra em Sua Mente.1​\n",
+        "colunas_ordem_de_leitura": [
+          {
+            "coluna": "Esquerda",
+            "blocos": [
+              {
+                "y_pt": 36,
+                "x_pt": 91.41,
+                "texto_pdf_bruto": "Maldições\n",
+                "texto_legivel": "Maldições"
+              },
+              {
+                "y_pt": 89.284,
+                "x_pt": 52.95,
+                "texto_pdf_bruto": "📌Esse material foi produzido por gruntar\n",
+                "texto_legivel": "📌Esse material foi produzido por gruntar"
+              },
+              {
+                "y_pt": 105.918,
+                "x_pt": 48.45,
+                "texto_pdf_bruto": "Você pode acessar o canal do youtube www.youtube.com/gruntarpara Encontrar Mais conteúdo.\n",
+                "texto_legivel": "Você pode acessar o canal do youtube www.youtube.com/gruntarpara Encontrar Mais conteúdo."
+              },
+              {
+                "y_pt": 146.318,
+                "x_pt": 48.45,
+                "texto_pdf_bruto": "Outros Materiais e Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:\n",
+                "texto_legivel": "Outros Materiais e Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:"
+              },
+              {
+                "y_pt": 171.918,
+                "x_pt": 48.45,
+                "texto_pdf_bruto": "​https://​drive.google.com/​drive/​folders/​1UxF-​\nzimnbopphy3xcja67KROE7knanq?usp=compartilhamento\n",
+                "texto_legivel": "https://drive.google.com/drive/folders/1UxF-\nzIMnBoPphwy3XCJa67KrOe7kNAnQ?usp=sharing"
+              },
+              {
+                "y_pt": 229.568,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Próprio Rancor Mágico da Terra Podem Deixar Marcas Profundas Naqueles Queousamperturbá-los. Vítimas\n",
+                "texto_legivel": "como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Queousamperturbá-los."
+              },
+              {
+                "y_pt": 316.088,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, Énecessário Maldição\n",
+                "texto_legivel": "Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições,ÉnecessáriocumprirPrimeirooritualDequebra Indicado E, Somente Depois, Conjurar A Magia Remover Maldição."
+              },
+              {
+                "y_pt": 377.768,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Você pode escolher umamáldicaçãoespecticaoudeterminar uma aleatoriamente, Rolando 1d20 NAS OPÇÕES A SEGUIR.",
+                "texto_legivel": "Você pode escolher umamáldicaçãoespecticaoudeterminar uma aleatoriamente, Rolando 1d20 NAS OPÇÕES A SEGUIR."
+              },
+              {
+                "y_pt": 414.97,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​1. Pelé de Arkita\n",
+                "texto_legivel": "1. Pelé de Arkita"
+              },
+              {
+                "y_pt": 444.085,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Sua Pele Enurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.\n",
+                "texto_legivel": "Sua Pele Enurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: Mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística."
+              },
+              {
+                "y_pt": 518.547,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​2. Sorte Traiçoeira\n",
+                "texto_legivel": "2. Sorte Traiçoeira"
+              },
+              {
+                "y_pt": 547.662,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Sua sorte é distorcida nos moments de maior glória, transformando triunfos iminentes em desasstres. 20 natural em um teste de d20 Conta como 1Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta Contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).\n",
+                "texto_legivel": "Sua sorte é distorcida nos momentos de Maior Glória, transformando triunfos iminentes em desasstres. Efeito: todo 20 natural em um teste de d20 Conta como 1\nNatural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio)."
+              },
+              {
+                "y_pt": 646.964,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​3. Repúdio Solar\n",
+                "texto_legivel": "3. Repúdio Solar"
+              },
+              {
+                "y_pt": 676.08,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "O Sol Enfraquece Seu Corpo, Enquanta A Sombra o Conforta. Efeito: em Area Aberta durante Pela Metade e Voce tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Voce Tem Vantagem em Testes de Percepção Baseados na Visão Quebra: Ungir a Pele com cinzas de Uma Criatura de Fogo ou Luz Sob o Sol do Meio-Dia em Um altar sagrado\n",
+                "texto_legivel": "o sol enfraquece seu corpo, enquanto a Sombra o conforta. Efeito: Em Área Aberta Durante o Dia, Curas Recebidas por Você têm Seu Efeito Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Você tem Vantagem em Testes de Percepção Baseados na Visão. Quebra: ungir a pelé com cinzas de uma Criatura de fogo ou luz soluo sol do meio-dia em um altar sagrado."
+              }
+            ],
+            "texto_bruto_integral": "Maldições Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:https://​drive.google.com/​drive/​folders/​1UxF-​\nzimnbopphy3xcja67KROE7Knanq?usp=Compartilhamento como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Espíritos Vingativos e O Próprio Rancor Mágico da Terra Poder Deixar Marcas Profundas Naqueles Queousamperturbá-los. Até Mesmo o Destino de Suas Vítimas. Seus Efeitos São Difíceis de Removedor. Somente depois, conjurar a Magia Remover Maldição. Você Pode Escolherumammaldição específicaoudeterminar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.1. Pele de Arkita Sua Pele Endurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.2. Sorte Traiçoeira Sua Sorte é distorcida nos momentos de Maior Glória, Transformando Triunfos Iminentes em Desasstres. Efeito: Todo 20 natural em um teste de d20 Conta como 1Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta Contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).3. Repúdio Solar O Sol Enfraquece Seu Corpo, Enquanta Sombra o Conforta. Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Voce Tem Vantagem em Testes de Percepção Baseados na Visão Quebra: Ungir a Pele com cinzas de Uma Criatura de Fogo ou Luz Sob o Sol do Meio-Dia em Um altar sagrado\n",
+            "texto_legivel_integral": "Maldições Outros Materiais e Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:\nhttps://drive.google.com/drive/folders/1UxF-\nzimnbopphy3xcja67KROE7knanq?usp=Compartilhando como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Queousamperturbá-los. Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, ÉnecessáriocumprirPrimeirooritualDequebra Indicado E, Somente Depois, Conjurar A Magia Remover Maldição. Você Pode EscolherumaMaldiçãoEspecíficaOudeTerminar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.\n1. Pele de Arkita Sua Pele Endurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: Mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.\n2. Sorte Traiçoeira Sua Sorte é distorcida nos momentos de Maior Glória, Transformando Triunfos iminentes em desasstres. Efeito: todo 20 natural em um teste de d20 Conta como 1\nNatural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).\n3. Repúdio Solar O Sol Enfraquece Seu Corpo, enquanta a Sombra o conforta. Efeito: Em Área Aberta Durante o Dia, Curas Recebidas por Você têm Seu Efeito Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Você tem Vantagem em Testes de Percepção Baseados na Visão. Quebra: ungir a pelé com cinzas de uma Criatura de fogo ou luz soluo sol do meio-dia em um altar sagrado."
+          },
+          {
+            "coluna": "Direita",
+            "blocos": [
+              {
+                "y_pt": 36,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​4. Carne Cadavérica\n",
+                "texto_legivel": "4. Carne Cadavérica"
+              },
+              {
+                "y_pt": 65.115,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Seu Corpo Exala Frio Sepulcral e Seus Ferimentes Deixam Cicatrizes Cicatrizes. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV Em Descansos Curtos (AO Gastar Dados de Vida) e Longos Quebra: Beber um Elixir Preparado com a Lágrima de um Celestial OU As Cinzas de um Vampiro Destruído Pelo Sol.\n",
+                "texto_legivel": "SEU Corpo Exala Frio Sepulcral e Seus Ferimentos Deixam Cicatrizes Cicatrizes. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) e Longos. Quebra: Beber um elixir preparado com a lágrima de um celestial ou as cinzas de um vampiro destruído pelo sol."
+              },
+              {
+                "y_pt": 164.417,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​5. mente errante\n",
+                "texto_legivel": "5. mente errante"
+              },
+              {
+                "y_pt": 193.533,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Seus Pensamentos se dispersam como Fumaça nos momentos Sob Pressão. Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória Mística\n",
+                "texto_legivel": "SEUS PENSAMENTOS SE DISPERSAM COMO FUMAÇA NOS MOMOS SOB PRESSION. Efeito: iMune à Condição Enfeitiçado, Mas Rola Iniciativa com Desvantagem E, ao USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória (um Critério do Narrador). Quebra: meditar por uma noite inteira no centro de um labirintomístico."
+              },
+              {
+                "y_pt": 317.674,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​6. Pesadelos Proféticos\n",
+                "texto_legivel": "6. Pesadelos Proféticos"
+              },
+              {
+                "y_pt": 346.79,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Você tem Pesadelos Vívidas e Sufocantes que Misturam Terror e Presságio: Não Recuperar Dados de Vida em Descansos Longos. 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste ded20 de Qualquer Criatura a Até 18M Por Esse Valor Quebra: Dormir Uma Noite Inteira Sob o Teto de um Santuário Consagrado Após Beber Uma Infusão de Ervas Raras Que Induz Um Sono Sem Sonhos.\n",
+                "texto_legivel": "Você tem pesadelos vívidos e sufocantes que misturam terror e presságio. Efeito: Não Recuperar Dados de Vida em Descansos Longos. Ao Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste de\nd20 de Qualquer Criatura a Até 18m por esse valor. Quebra: Dormir Uma noite Inteira Sob o Teto de um Santuário Consagrado apóss Beber Uma infusão de Ervas Raras que Induz um Sono Sem Sonhos."
+              },
+              {
+                "y_pt": 470.932,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​7. Mão Sabotadora\n",
+                "texto_legivel": "7. Mão Sabotadora"
+              },
+              {
+                "y_pt": 500.047,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Um azar malícios envolver Suas Boas Intenções e Atrai Desasstres. 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudita a restaurar uma relíquia sagrada sem causar nenhum desastre.\n",
+                "texto_legivel": "Um azar malícia envolve Suas Boas Intenções e Atrai Desasstres. Efeito: Poder USAR a Ação Ajudar Como Ação Bônus em Aliados a Até 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudito a restaurar uma relíquia sagrada sem causar nenhum desastre."
+              },
+              {
+                "y_pt": 611.769,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​8. Banquete de Cinzas\n",
+                "texto_legivel": "8. Banquete de Cinzas"
+              },
+              {
+                "y_pt": 640.884,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Você tem uma peça terrrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2Suprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.\n",
+                "texto_legivel": "Você tem uma fome terrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2\nSuprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada."
+              },
+              {
+                "y_pt": 740.186,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​9. Estática da Trama\n",
+                "texto_legivel": "9. Estática da Trama"
+              },
+              {
+                "y_pt": 769.302,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Um Zumbido Arcano Contínuo Vibra em Sua Mente.\n",
+                "texto_legivel": "Um Zumbido Arcano Contínuo Vibra em Sua Mente."
+              }
+            ],
+            "texto_bruto_integral": "​4. CARNE CADAVÉRICA SEU CORPO EXALA FRIO SEPULCAL E SEUS FERIMENTOS DEIXAM CICATRIZES CINZENTAS. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) E Longos. Vampiro destruido pelo sol.5. Mente Errante Seus Pensamentos Se Dispersam Como Fumaça nos Momentos Sob Pressão. USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória Mística6. Pesadelos Proféticos Você tem Pesadelos Vívidas e Sufocantes Que Misturam Terror e Presságio: Não Recuperar Dados de Vida em Descansos Longos. Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste ded20 de Qualquer Criatura a Até 18M Por Esse Valor Quebra: Dormir Uma Noite Inteira Sob o Teto de um Santuário Consagrado Após Beber Uma Infusão de Ervas Raras Que Induz Um Sono Sem Sonhos.7. Mão Sabotadora Um Azar Malicioso Envolve Suas Boas Intenções e Atrai Desasstres. 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudita a restaurar uma relíquia sagrada sem causar nenhum desastre.8. Banquete de Cinzas Você tem uma Fome Terrível o Tempo Todo, Porém Tudo o Que Come Tem o Gosto de Cinzas. Efeito: Resistência a Venenos E +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2Suprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.9. Estática da Trama Um Zumbido Arcano Contínuo Vibra em Sua Mente.\n",
+            "texto_legivel_integral": "4. CARNE CADAVÉRICA SEU CORPO EXALA FRIO SEPULCAL E SEUS FERIMENTOS DEIXAM CICATRIZES CINZENTAS. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) e Longos. Quebra: Beber um elixir preparado com a lágrima de um celestial ou as cinzas de um vampiro destruído pelo sol.\n5. Mente Errante SEUS Pensamentos SE Dispersam Como Fumaça nos Moments Sob Pressão. Efeito: iMune à Condição Enfeitiçado, Mas Rola Iniciativa com Desvantagem E, ao USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória (um Critério do Narrador). Quebra: meditar por uma noite inteira no centro de um labirintomístico.\n6. Pesadelos Proféticos Você tem Pesadelos Vívidas e Sufocantes que Misturam Terror e Presságio. Efeito: Não Recuperar Dados de Vida em Descansos Longos. Ao Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste de\nd20 de Qualquer Criatura a Até 18m por esse valor. Quebra: Dormir Uma noite Inteira Sob o Teto de um Santuário Consagrado apóss Beber Uma infusão de Ervas Raras que Induz um Sono Sem Sonhos.\n7. Mão Sabotadora um azar malicioso envolver Suas Boas Intenções e Atrai Desasstres. Efeito: Poder USAR a Ação Ajudar Como Ação Bônus em Aliados a Até 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudito a restaurar uma relíquia sagrada sem causar nenhum desastre.\n8. Banquete de Cinzas você tem uma terrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2\nSuprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.\n9. Estática da Trama Um Zumbido Arcano Contínuo Vibra em Sua Mente."
+          }
+        ],
+        "numero_rodape": 1
+      },
+      {
+        "pagina": 2,
+        "texto_extraido_pdf_ordem_nativa": "Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1Na CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.10. Sorvedouro Místico Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Benéficos sobre você 1Rodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.11. Rejeição de Relíquias Sua Aura Entra em Conflito Com Objetos Encantados, Que Causam Espasmos em Seus Nervos Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1Em Toda como Salvaguardas Quebra: Oferendar um item Mágico Raro (OU Superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.12. CARNE DISTORCIDA SEU CORPO SE CONTORCE DE FORMA Antinatural, Com Ossos e Músculos Ganhando Formas Grotescas. Escapar de Agarrões/Amarras. SOFRE -2 Em Carisma, Desvantagem em Salvaguardas des e Testículos de Acrobacia, Furtividade, Prestidigitação, Persuasão, Atuação e Enganação. Quebra: Beber Uma Poção destilada com o sangue de um metamorfo (como um doppelganger ou licantropo) enquanto estiver banhado pelas águas de um oásis sagrado solb a luz da lua.13. Para-raios do azar sua má distorce o ambiente e converge desasstres para você. 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas14. Manto de Desolação Você Emana um Véu Sombrio que Abafa a Luz à Sua Volta e Entorpece Sua Mente. +1 na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: passar uma noite inteira Em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.15. Coração de Pedra Suas Emoções Secam e Você Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitício, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincera de Alguém Amado.16. Runas de Sangue Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) E Queimá-lo em um altar sagrado.17. Mãos de Polegares Todos os dedos de Suas Mãos Viram Polegares Gross e Desajeitados. 1d4 + para de dano contundente, porém tem desvantagem em prestidigitação, ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: costurar e tecer Com as Próprias Mãos um par de Luvas de Couro de Metamorfo (como um doppelganger ou licantropo) e Vesti-las Durante a Purificação da Magia Remover Maldição.18. Olhos da noite Seus olhos FICAM Completamente Negros, Refletindo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão 9M Como Penumbra, Porém em Área Aberta de Dia Tem desvantagem em Ataques e Testes Dependentes de Visão Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando diretamente para ele do amanhecer ao crepúsculo em um altar antigo ou local de poder.2​\n",
+        "colunas_ordem_de_leitura": [
+          {
+            "coluna": "Esquerda",
+            "blocos": [
+              {
+                "y_pt": 37.638,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Efeito: Sente a Presenta de Magia Ativa a até 9M e Ganha +1 NA CD DE SUAS MAGIAS, Mas Tem Desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demand Atenção e Foco (testes de Arcanismo, História, Medicina, etc). Quebra: Permanecer Isolado por 1 DIA EM UMA ZONA DE MAGIA MORTA OU EM UMA CAMARA Ancestral de Ruínas Mágicas.",
+                "texto_legivel": "Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1\nNa CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas."
+              },
+              {
+                "y_pt": 136.94,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​10. Sorvedouro Místico\n",
+                "texto_legivel": "10. Sorvedouro Místico"
+              },
+              {
+                "y_pt": 166.055,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Veias Azulas Brilham SOB Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. (exceto truques) têm duração, metade reduzida pela (Mínimo de 1Rodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.\n",
+                "texto_legivel": "Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Efeito: Efeitos Mágicos Benéficos sobre Você 1\nRodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano."
+              },
+              {
+                "y_pt": 265.357,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​11. Rejeição de Relíquias\n",
+                "texto_legivel": "11. Rejeição de Relíquias"
+              },
+              {
+                "y_pt": 294.473,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Sua aura entra em conflito com objetos Encantados, que causam espasmos em seus nervos. Efeito: seu limite de sintonização é reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1Em Toda como Salvaguardas Quebra: Oferendar um item Mágico Raro (OU Superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.\n",
+                "texto_legivel": "Sua aura entra em conflito com ojetos encantadas, que causam espasmos em seus nervos. Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1\nEm todas como Salvaguardas. Quebra: Oferendar um item Mágico Raro (OU superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto."
+              },
+              {
+                "y_pt": 431.034,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​12. Carne Distorcida\n",
+                "texto_legivel": "12. Carne Distorcida"
+              },
+              {
+                "y_pt": 460.15,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Seu corpo SE CONTORCE DE FORMA Antinatural, Com Ossos e Músculos Ganhando Formas Grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e testes para escapar de Agarrões/Amaras. SOFRE -2 EM CARISMA, DESVANTAGEM EM SALVAGUARDAS DES E TESTES DE ACROBACIA, FURTIVIDADE, PRESTIGITAÇÃO, PERSUASÃO, ATUAÇÃO E ENGANAÇÃO. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua.",
+                "texto_legivel": "Seu corpo se contorce de forma antinatural, com ossos e músculos ganhando formas grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e Testês para Escapar de Agarrões/Amarras. SOFRE -2 EM CARISMA, DESVANTAGEM EM SALVAGUARDAS DES E TESTES DE ACROBACIA, FURTIVIDADE, PRESTIGITAÇÃO, PERSUASÃO, ATUAÇÃO E ENGANAÇÃO. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua."
+              },
+              {
+                "y_pt": 609.132,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​13. Para-raios do Azar\n",
+                "texto_legivel": "13. Para-raios do Azar"
+              },
+              {
+                "y_pt": 638.247,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Sua Má Sorte Distorce o Ambiente e Converge Desesstres para Você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas\n",
+                "texto_legivel": "Sua Má Sorte Distorce o Ambiente e Converge Desesstres para Você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente Em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas."
+              }
+            ],
+            "texto_bruto_integral": "Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1Na CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.10. Sorvedouro Místico Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Benéficos sobre você 1Rodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.11. Rejeição de Relíquias Sua Aura Entra em Conflito Com Objetos Encantados, Que Causam Espasmos em Seus Nervos Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1Em Toda como Salvaguardas Quebra: Oferendar um item Mágico Raro (OU Superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.12. CARNE DISTORCIDA SEU CORPO SE CONTORCE DE FORMA Antinatural, Com Ossos e Músculos Ganhando Formas Grotescas. Escapar de Agarrões/Amarras. SOFRE -2 Em Carisma, Desvantagem em Salvaguardas des e Testículos de Acrobacia, Furtividade, Prestidigitação, Persuasão, Atuação e Enganação. Quebra: Beber Uma Poção destilada com o sangue de um metamorfo (como um doppelganger ou licantropo) enquanto estiver banhado pelas águas de um oásis sagrado solb a luz da lua.13. Para-raios do azar sua má distorce o ambiente e converge desasstres para você. 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas\n",
+            "texto_legivel_integral": "Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1\nNa CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.\n10. Sorvedouro Místico Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Efeito: Efeitos Mágicos Benéficos sobre Você 1\nRodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.\n11. Rejeição de Relíquias sua aura entra em conflito com objetos Encantados, que causam espasmos em seus Nervos. Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1\nEm todas como Salvaguardas. Quebra: Oferendar um item Mágico Raro (OU superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.\n12. CARNE DISTORCIDA SEU CORPO SE CONTORCE DE FORMA Antinatural, Com ossos e Músculos Ganhando Formas Grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e Testês para Escapar de Agarrões/Amarras. SOFRE -2 Em Carisma, Desvantagem em Salvaguardas des e Testês de Acrobacia, Furtividade, Prestidigitação, Persuasão, Atuação e Enganação. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua.\n13. Para-raios do azar sua má distorce o ambiente e converge desasstres para você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente Em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas."
+          },
+          {
+            "coluna": "Direita",
+            "blocos": [
+              {
+                "y_pt": 50,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​14. Manto de Desolação\n",
+                "texto_legivel": "14. Manto de Desolação"
+              },
+              {
+                "y_pt": 79.115,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Você emana um véu sombrio que abafa a luz à sua volta e entorpece sua mento. +1 na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: passar uma noite inteira Em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.\n",
+                "texto_legivel": "voce emana um véu sombrio que abafa a luz à sua volta e entorpece sua mente. Efeito: +1 Na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: Passar Uma Noite Inteira em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira."
+              },
+              {
+                "y_pt": 178.417,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​15. Coração de Pedra\n",
+                "texto_legivel": "15. Coração de Pedra"
+              },
+              {
+                "y_pt": 207.533,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Suas Emoções Secam e Voce FICA Melancólico, distante e Frio. -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincera de Alguém Amado.\n",
+                "texto_legivel": "Suas Emoções Secam e Voce FICA Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitiçado, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais. Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincer de Alguém Amado."
+              },
+              {
+                "y_pt": 294.415,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​16. Runas de Sangue\n",
+                "texto_legivel": "16. Runas de Sangue"
+              },
+              {
+                "y_pt": 323.53,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) E Queimá-lo em um altar sagrado.\n",
+                "texto_legivel": "Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre\n1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) e Queimá-lo em Um Altar Sagrado."
+              },
+              {
+                "y_pt": 447.672,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​17. Mãos de Polegares\n",
+                "texto_legivel": "17. Mãos de Polegares"
+              },
+              {
+                "y_pt": 476.787,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Todos os Dedos de Suas Mãos Viram Polegares Gross e Desajeitados Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + para de dano contundente, porém tem desvantagem em prestidigitação, ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: costurar e tecer Com as Próprias Mãos um par de Luvas de Couro de Metamorfo (como um doppelganger ou licantropo) e Vesti-las Durante a Purificação da Magia Remover Maldição.\n",
+                "texto_legivel": "Todos os dedos de Suas Mãos Viram Polegares Grossos e Desajeitados. Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + Para de dano contundente, porém tem desvantagem em prestidigitação, Ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: Costurar e Tecer com as Próprias Mãos um par de Luvas de Couro de Metamorfo Maldição."
+              },
+              {
+                "y_pt": 613.349,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "​18. Olhos da Noite\n",
+                "texto_legivel": "18. Olhos da Noite"
+              },
+              {
+                "y_pt": 642.464,
+                "x_pt": 304.95,
+                "texto_pdf_bruto": "Seus Olhos FICAM COMPLETAMENTE NEGROS, Refletindo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão 9M Como Penumbra, Porém em Área Aberta de Dia Tem desvantagem em Ataques e Testes Dependentes de Visão Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando diretamente para ele do amanhecer ao crepúsculo em um altar antigo ou local de poder.\n",
+                "texto_legivel": "Seu Olhos FICAM Completamente Negros, Refletinndo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão (inclusive Mágica) A Até 9M Como Penumbra, Porém em Área Aberta de dia tem desvantagem visão. Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando Diretamente para Ele do Amanhecer ao Crepúsculo em um Altar Antigo ou Local de Poder."
+              }
+            ],
+            "texto_bruto_integral": "​14. Manto de Desolação Você Emana um Véu Sombrio que Abafa a Luz à Sua Volta e Entorpece Sua Mente. +1 na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: passar uma noite inteira Em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.15. Coração de Pedra Suas Emoções Secam e Você Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitício, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincera de Alguém Amado.16. Runas de Sangue Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) E Queimá-lo em um altar sagrado.17. Mãos de Polegares Todos os dedos de Suas Mãos Viram Polegares Gross e Desajeitados. 1d4 + para de dano contundente, porém tem desvantagem em prestidigitação, ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: costurar e tecer Com as Próprias Mãos um par de Luvas de Couro de Metamorfo (como um doppelganger ou licantropo) e Vesti-las Durante a Purificação da Magia Remover Maldição.18. Olhos da noite Seus olhos FICAM Completamente Negros, Refletindo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão 9M Como Penumbra, Porém em Área Aberta de Dia Tem desvantagem em Ataques e Testes Dependentes de Visão Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando diretamente para ele do amanhecer ao crepúsculo em um altar antigo ou local de poder.\n",
+            "texto_legivel_integral": "14. Manto de Desolação Você emana um Véu Sombrio que Abafa a Luz à Sua Volta e Entorpece Sua Mente. Efeito: +1 Na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: Passar Uma Noite Inteira em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.\n15. Coração de Pedra Suas Emoções Secam e Você Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitiçado, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais. Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincer de Alguém Amado.\n16. Runas de Sangue Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre\n1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) e Queimá-lo em Um Altar Sagrado.\n17. Mãos de Polegares Todos os dedos de Suas Mãos Viram Polegares Grossos e Desajeitados. Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + Para de dano contundente, porém tem desvantagem em prestidigitação, Ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: Costurar e Tecer com as Próprias Mãos um par de Luvas de Couro de Metamorfo Maldição.\n18. Olhos da noite seus olhos FICAM Completamente Negros, Refletinndo a Escuridão e Ardendo Solb o Sol. Efeito: Enxerga na Escuridão (inclusive Mágica) A Até 9M Como Penumbra, Porém em Área Aberta de dia tem desvantagem em ataques e testígios dependentes de visão. Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando Diretamente para Ele do Amanhecer ao Crepúsculo em um Altar Antigo ou Local de Poder."
+          }
+        ],
+        "numero_rodape": 2
+      },
+      {
+        "pagina": 3,
+        "texto_extraido_pdf_ordem_nativa": "​19. Saldo de Azar Desasstres Cotidianos o Perseguem Enquanto Voce Tenta Forçar o Destino a Seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar20. Golpe Voraz Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais Efeito: Causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20Natural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15para soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.3​\n",
+        "colunas_ordem_de_leitura": [
+          {
+            "coluna": "Esquerda",
+            "blocos": [
+              {
+                "y_pt": 36,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​19. Saldo de Azar\n",
+                "texto_legivel": "19. Saldo de Azar"
+              },
+              {
+                "y_pt": 65.115,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Desasstres Cotidianos o Perseguem Enquanto Você Tenta Forçar o Destino a Seu favor. +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar\n",
+                "texto_legivel": "desasstres cotidianos o perseguem enquanto você tenta forçar o destino a seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem e Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar (sem trapaça ou magia) contra uma Criatura extraplanar ou um espírito Guardio."
+              },
+              {
+                "y_pt": 201.677,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "​20. Golpe Voraz\n",
+                "texto_legivel": "20. Golpe Voraz"
+              },
+              {
+                "y_pt": 230.793,
+                "x_pt": 43.2,
+                "texto_pdf_bruto": "Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: Causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20Natural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15para soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.\n",
+                "texto_legivel": "Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20\nNatural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15\npara soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra."
+              }
+            ],
+            "texto_bruto_integral": "​19. Saldo de Azar Desasstres Cotidianos o Perseguem Enquanto Voce Tenta Forçar o Destino a Seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar20. Golpe Voraz Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais Efeito: Causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20Natural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15para soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.\n",
+            "texto_legivel_integral": "19. Saldo de Azar Desasstres Cotidianos o Perseguem Enquanto Voce Tenta Forçar o Destino a Seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem e Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar (sem trapaça ou magia) contra uma Criatura extraplanar ou um espírito Guardio.\n20. Golpe Voraz Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20\nNatural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15\npara soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra."
+          },
+          {
+            "coluna": "Direita",
+            "blocos": [],
+            "texto_bruto_integral": "",
+            "texto_legivel_integral": ""
+          }
+        ],
+        "numero_rodape": 3
+      }
+    ],
+    "introducao_e_creditos_pdf_extraidos": "Maldições Outros Materiais e Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:\n\nhttps://drive.google.com/drive/folders/1UxF-\nzimnbopphy3xcja67KROE7knanq?usp=Compartilhando como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Queousamperturbá-los. Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, ÉnecessáriocumprirPrimeirooritualDequebra Indicado E, Somente Depois, Conjurar A Magia Remover Maldição. Você Pode EscolherumaMaldiçãoEspecíficaOudeTerminar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.",
+    "introducao_e_creditos_pdf_brutos": "Maldições Facilidades para Mestres e Jogadores Podem Ser Encontrados no Seguinte Link:https://​drive.google.com/​drive/​folders/​1UxF-​\nzimnbopphy3xcja67KROE7Knanq?usp=Compartilhamento como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Espíritos Vingativos e O Próprio Rancor Mágico da Terra Poder Deixar Marcas Profundas Naqueles Queousamperturbá-los. Até Mesmo o Destino de Suas Vítimas. Seus Efeitos São Difíceis de Removedor. Somente depois, conjurar a Magia Remover Maldição. Você Pode Escolherumammaldição específicaoudeterminar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.\n"
+  },
+  "introducao_integral": {
+    "regras_em_ordem": [
+      "como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Ousam Perturbá-Los. São Máculas que Distorcem o Corpo, A Mente ou Até Mesmo o Destino de Suas Vítimas.",
+      "Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, é necessário Cumprir Primeiro o Ritual de Quebra Indicado e, Somente Depois, Conjurar A Magia Remover Maldição.",
+      "Você Pode Escolher Uma Maldição Específica ou Determinar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir."
+    ],
+    "texto_reconstituido_por_inspecao_visual": "como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Ousam Perturbá-Los. São Máculas que Distorcem o Corpo, A Mente ou Até Mesmo o Destino de Suas Vítimas. Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, é necessário Cumprir Primeiro o Ritual de Quebra Indicado e, Somente Depois, Conjurar A Magia Remover Maldição. Você Pode Escolher Uma Maldição Específica ou Determinar Uma Aleatoriamente, Rolando 1d20 Nas Opções a Seguir.",
+    "texto_extraido_automaticamente_sem_correcao_de_espacos": "como Aventuras Guardam Perigos que Vão Muito Além de Monstros Famintos. Ruínas Profanadas de Eras Esquecidas, Relíquias Instáveis, Espíritos Vingativos e O Próprio Rancor Queousamperturbá-los. Seus Efeitos São Difíceis de Removedor. Para Quebrar Essas Maldições, ÉnecessáriocumprirPrimeirooritualDequebra Indicado E, Somente Depois, Conjurar A Magia Remover Maldição. Você pode escolher umamáldição especíﬁcaoudeterminar uma aleatoriamente, Rolando 1d20 NAS OPÇÕES A SEGUIR.",
+    "referencia": "Página 1, Coluna Esquerda; Textos Visualmente Conferidos Contra o PDF; Extração Bruta Também Preservada"
+  },
+  "regras_gerais": {
+    "rolagem_para_escolha": "1d20",
+    "processo_remocao_na_fonte": "É necessário o primeiro cumprir o ritual de quebra indicado e, somente depois, conjurar a magia removedor maldição.",
+    "fonte_dessa_regra": "Maldições.pdf, p. 1; Regra Própria Desta Fonte, Não Applica Automamente A Outras Origens"
+  },
+  "maldicoes": [
+    {
+      "numero_d20": 1,
+      "nome_original": "Pelé de Arkita",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​1. Pelé de Arkita\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Esquerda",
+        "y_pt": 414.97
+      },
+      "descricao_narrativa_integral": "Sua Pele Enurece Como Mármore.",
+      "efeito_mecanico_integral": "+1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des.",
+      "ritual_de_quebra_integral": "Mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.",
+      "texto_extraido_integral_com_quebras_de_linha": "Sua Pele Enurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: Mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.",
+      "texto_pdf_bruto": "Sua Pele Enurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.\n",
+      "texto_integral_leitura_continua": "1. Pele de Arkita Sua Pele Endurece Como Mármore. Efeito: +1 na ca, mas deslocamento -3 m (3 m) e desvantagem em testículos e salvaguardas de des. Quebra: Mergulhar por 1 Hora em uma nascente subterrânia ou fonte termal mística.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 2,
+      "nome_original": "Sorte Traiçoeira",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​2. Sorte Traiçoeira\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Esquerda",
+        "y_pt": 518.547
+      },
+      "descricao_narrativa_integral": "Sua sorte é distorcida nos momentos de Maior Glória, transformando triunfos iminentes em desasstres.",
+      "efeito_mecanico_integral": "TODO 20 natural em um teste de d20 Conta como 1 Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20.",
+      "ritual_de_quebra_integral": "Vencer Uma Aposta Contra Uma Criatura Extraplanar (Demónio, Fada ou Gênio).",
+      "texto_extraido_integral_com_quebras_de_linha": "Sua sorte é distorcida nos momentos de Maior Glória, transformando triunfos iminentes em desasstres. Efeito: todo 20 natural em um teste de d20 Conta como 1\nNatural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).",
+      "texto_pdf_bruto": "Sua sorte é distorcida nos moments de maior glória, transformando triunfos iminentes em desasstres. 20 natural em um teste de d20 Conta como 1Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta Contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).\n",
+      "texto_integral_leitura_continua": "2. Sorte Traiçoeira Sua Sorte é distorcida nos momentos de Maior Glória, Transformando Triunfos iminentes em desasstres. Efeito: todo 20 natural em um teste de d20 Conta como 1 Natural. Em Compensação, Todo 1 Natural concede +1ré4 Rolagem de Na Próxima de d20. Quebra: Vencer Uma aposta contra Uma Criatura Extraplanar (Demónio, Fada ou Gênnio).",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 3,
+      "nome_original": "Repúdio Solar",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​3. Repúdio Solar\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Esquerda",
+        "y_pt": 646.964
+      },
+      "descricao_narrativa_integral": "o sol enfraquece seu corpo, enquanto a Sombra o conforta.",
+      "efeito_mecanico_integral": "em Área visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Você tem Vantagem em Testes de Percepção Baseados na Visão.",
+      "ritual_de_quebra_integral": "ungir a pele com cinzas de uma criatura de fogo ou luz soluo sol do meio-dia em um altar sagrado.",
+      "texto_extraido_integral_com_quebras_de_linha": "o sol enfraquece seu corpo, enquanto a Sombra o conforta. Efeito: Em Área Aberta Durante o Dia, Curas Recebidas por Você têm Seu Efeito Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Você tem Vantagem em Testes de Percepção Baseados na Visão. Quebra: ungir a pelé com cinzas de uma Criatura de fogo ou luz soluo sol do meio-dia em um altar sagrado.",
+      "texto_pdf_bruto": "O Sol Enfraquece Seu Corpo, Enquanta A Sombra o Conforta. Efeito: em Area Aberta durante Pela Metade e Voce tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Voce Tem Vantagem em Testes de Percepção Baseados na Visão Quebra: Ungir a Pele com cinzas de Uma Criatura de Fogo ou Luz Sob o Sol do Meio-Dia em Um altar sagrado\n",
+      "texto_integral_leitura_continua": "3. Repúdio Solar O Sol Enfraquece Seu Corpo, enquanta a Sombra o conforta. Efeito: Em Área Aberta Durante o Dia, Curas Recebidas por Você têm Seu Efeito Reduzido Pela Metade e Você tem desvantagem em Testes de Percepção Baseados na Visão. Em Area Fechada à Noite, Curas Restauram +1ré4 PV Extras e Você tem Vantagem em Testes de Percepção Baseados na Visão. Quebra: ungir a pelé com cinzas de uma Criatura de fogo ou luz soluo sol do meio-dia em um altar sagrado.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 4,
+      "nome_original": "Carne Cadavérica",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​4. Carne Cadavérica\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 36
+      },
+      "descricao_narrativa_integral": "SEU Corpo Exala Frio Sepulcral e Seus Ferimentos Deixam Cicatrizes Cicatrizes.",
+      "efeito_mecanico_integral": "Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) e Longos.",
+      "ritual_de_quebra_integral": "Beber um elixir preparado com a lágrima de um celestial ou como cinzas de um vampiro destruido pelo sol.",
+      "texto_extraido_integral_com_quebras_de_linha": "SEU Corpo Exala Frio Sepulcral e Seus Ferimentos Deixam Cicatrizes Cicatrizes. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) e Longos. Quebra: Beber um elixir preparado com a lágrima de um celestial ou as cinzas de um vampiro destruído pelo sol.",
+      "texto_pdf_bruto": "Seu Corpo Exala Frio Sepulcral e Seus Ferimentes Deixam Cicatrizes Cicatrizes. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV Em Descansos Curtos (AO Gastar Dados de Vida) e Longos Quebra: Beber um Elixir Preparado com a Lágrima de um Celestial OU As Cinzas de um Vampiro Destruído Pelo Sol.\n",
+      "texto_integral_leitura_continua": "4. CARNE CADAVÉRICA SEU CORPO EXALA FRIO SEPULCAL E SEUS FERIMENTOS DEIXAM CICATRIZES CINZENTAS. Efeito: Resistência a Dano de Frio e Necrótico, Mas Recupera Apenas Metade dos PV em Descansos Curtos (AO Gastar Dados de Vida) e Longos. Quebra: Beber um elixir preparado com a lágrima de um celestial ou as cinzas de um vampiro destruído pelo sol.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 5,
+      "nome_original": "mente errante",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​5. mente errante\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 164.417
+      },
+      "descricao_narrativa_integral": "SEUS PENSAMENTOS SE DISPERSAM COMO FUMAÇA NOS MOMOS SOB PRESSION.",
+      "efeito_mecanico_integral": "Imune à Condição Enfeitiçado, Mas Rola Iniciativa com Desvantagem E, ao USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatinho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória (um Critério do Narrador).",
+      "ritual_de_quebra_integral": "Meditar por uma noite inteira no centro de um labirinto místico.",
+      "texto_extraido_integral_com_quebras_de_linha": "SEUS PENSAMENTOS SE DISPERSAM COMO FUMAÇA NOS MOMOS SOB PRESSION. Efeito: iMune à Condição Enfeitiçado, Mas Rola Iniciativa com Desvantagem E, ao USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória (um Critério do Narrador). Quebra: meditar por uma noite inteira no centro de um labirintomístico.",
+      "texto_pdf_bruto": "Seus Pensamentos se dispersam como Fumaça nos momentos Sob Pressão. Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória Mística\n",
+      "texto_integral_leitura_continua": "5. Mente Errante SEUS Pensamentos SE Dispersam Como Fumaça nos Moments Sob Pressão. Efeito: iMune à Condição Enfeitiçado, Mas Rola Iniciativa com Desvantagem E, ao USAR A Ação de Preparar, Precisa Passar em Salvaguarda de Sab (CD 12) ou perder o gatilho. Outras Sítuações Críticas Fora do Combate Também Podem Afetar Sua Memória (um Critério do Narrador). Quebra: meditar por uma noite inteira no centro de um labirintomístico.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 6,
+      "nome_original": "Pesadelos Proféticos",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​6. Pesadelos Proféticos\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 317.674
+      },
+      "descricao_narrativa_integral": "Você tem pesadelos vívidos e sufocantes que misturam terror e presságio.",
+      "efeito_mecanico_integral": "Não Recuperar Dados de Vida em Descansos Longos. Ao Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste de d20 de Qualquer Criatura a Até 18m por esse valor.",
+      "ritual_de_quebra_integral": "Dormir Uma noite inteira SOB o teto de um santuário consagrado após beber uma infusão de ervas raras que induz um sono sem Sonhos.",
+      "texto_extraido_integral_com_quebras_de_linha": "Você tem pesadelos vívidos e sufocantes que misturam terror e presságio. Efeito: Não Recuperar Dados de Vida em Descansos Longos. Ao Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste de\nd20 de Qualquer Criatura a Até 18m por esse valor. Quebra: Dormir Uma noite Inteira Sob o Teto de um Santuário Consagrado apóss Beber Uma infusão de Ervas Raras que Induz um Sono Sem Sonhos.",
+      "texto_pdf_bruto": "Você tem Pesadelos Vívidas e Sufocantes que Misturam Terror e Presságio: Não Recuperar Dados de Vida em Descansos Longos. 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste ded20 de Qualquer Criatura a Até 18M Por Esse Valor Quebra: Dormir Uma Noite Inteira Sob o Teto de um Santuário Consagrado Após Beber Uma Infusão de Ervas Raras Que Induz Um Sono Sem Sonhos.\n",
+      "texto_integral_leitura_continua": "6. Pesadelos Proféticos Você tem Pesadelos Vívidas e Sufocantes que Misturam Terror e Presságio. Efeito: Não Recuperar Dados de Vida em Descansos Longos. Ao Acordar, função 1d20 e anota o resultado. Uma Vez Até O Próximo Descanso, Você Pode Pode Substituir Qualquer Teste de d20 de Qualquer Criatura a Até 18m por esse valor. Quebra: Dormir Uma noite Inteira Sob o Teto de um Santuário Consagrado apóss Beber Uma infusão de Ervas Raras que Induz um Sono Sem Sonhos.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 7,
+      "nome_original": "Mão Sabotadora",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​7. Mão Sabotadora\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 470.932
+      },
+      "descricao_narrativa_integral": "Um azar malício envolve Suas Boas Intenções e Atrai Desasstres.",
+      "efeito_mecanico_integral": "Pode USAR A Ação Ajudar Como Ação Bônus em Aliados a Até 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem.",
+      "ritual_de_quebra_integral": "Ajudar um artesão ou erudito a restaurar uma relíquia sagrada sem causar nenhum desastre.",
+      "texto_extraido_integral_com_quebras_de_linha": "Um azar malícia envolve Suas Boas Intenções e Atrai Desasstres. Efeito: Poder USAR a Ação Ajudar Como Ação Bônus em Aliados a Até 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudito a restaurar uma relíquia sagrada sem causar nenhum desastre.",
+      "texto_pdf_bruto": "Um azar malícios envolver Suas Boas Intenções e Atrai Desasstres. 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudita a restaurar uma relíquia sagrada sem causar nenhum desastre.\n",
+      "texto_integral_leitura_continua": "7. Mão Sabotadora um azar malicioso envolver Suas Boas Intenções e Atrai Desasstres. Efeito: Poder USAR a Ação Ajudar Como Ação Bônus em Aliados a Até 9m. Sempre 1d20. em resultados de 1 um 10, Impuse desvantagem em vez de Vantagem. Quebra: ajudar um artesão ou erudito a restaurar uma relíquia sagrada sem causar nenhum desastre.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 8,
+      "nome_original": "Banquete de Cinzas",
+      "pagina_inicio": 1,
+      "pagina_fim": 1,
+      "cabecalho_pdf_bruto": "​8. Banquete de Cinzas\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 611.769
+      },
+      "descricao_narrativa_integral": "Você tem uma fome terrível o tempo todo, porém tudo o que vem tem o gosto de cinzas.",
+      "efeito_mecanico_integral": "Resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2 Suprimentos/Dia para Evitar Privação.",
+      "ritual_de_quebra_integral": "Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.",
+      "texto_extraido_integral_com_quebras_de_linha": "Você tem uma fome terrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2\nSuprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.",
+      "texto_pdf_bruto": "Você tem uma peça terrrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2Suprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.\n",
+      "texto_integral_leitura_continua": "8. Banquete de Cinzas você tem uma terrível o tempo todo, porém tudo o que vem tem o gosto de cinzas. Efeito: resistência a venenos e +2 Em Salvaguardas de Con, Mas Nunca Recusa Alimento e Precisa Consumir 2 Suprimentos/Dia para Evitar Privação. Quebra: Ficar 48 Horas sem se Alimentar e Depois Comer Um Fruto Colhido de Uma Árvore Sagrada.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 9,
+      "nome_original": "Estática da Trama",
+      "pagina_inicio": 1,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​9. Estática da Trama\n",
+      "posicao_titulo": {
+        "pagina": 1,
+        "coluna": "Direita",
+        "y_pt": 740.186
+      },
+      "descricao_narrativa_integral": "Um Zumbido Arcano Contínuo Vibra em Sua Mente.",
+      "efeito_mecanico_integral": "Sente a Presença de Magia Ativa a Até 9m e ganha +1 Na CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc).",
+      "ritual_de_quebra_integral": "Permanecer Isolado por 1 DIA EM UMA ZONA DE MAGIA MORTA OU EM UMA CAMARA Ancestral de Ruínas Mágicas.",
+      "texto_extraido_integral_com_quebras_de_linha": "Um Zumbido Arcano Contínuo Vibra em Sua Mente. Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1\nNa CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.",
+      "texto_pdf_bruto": "Um Zumbido Arcano Contínuo Vibra em Sua Mente. Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1Na CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.\n",
+      "texto_integral_leitura_continua": "9. Estática da Trama Um Zumbido Arcano Contínuo Vibra em Sua Mente. Efeito: Sente a Presença de Magia Ativa a Até 9m e ganha +1 Na CD de Suas Magias, Mas tem desvantagem em Ataques Mágicos, Salvaguardas de Concentração e Tarefas que Demandem Atenção e Foco (testes de arcanismo, historia, Medicina, etc). Quebra: Permanecer Isolado por 1 dia em uma zona de magia morta ou em uma casa ancestral de ruínas Mágicas.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          1,
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 10,
+      "nome_original": "Sorvedouro Místico",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​10. Sorvedouro Místico\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Esquerda",
+        "y_pt": 136.94
+      },
+      "descricao_narrativa_integral": "Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada.",
+      "efeito_mecanico_integral": "Efeitos Mágicos benéficos sobre você (exceto truques) têm duração 1 Rodada). Ao Encerrerem, Você Recupera 1d8 PV.",
+      "ritual_de_quebra_integral": "Drenar permanentemente a magia de um item Mágico Raro (ou superior), Tornando-o Mundano.",
+      "texto_extraido_integral_com_quebras_de_linha": "Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Efeito: Efeitos Mágicos Benéficos sobre Você 1\nRodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.",
+      "texto_pdf_bruto": "Veias Azulas Brilham SOB Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. (exceto truques) têm duração, metade reduzida pela (Mínimo de 1Rodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.\n",
+      "texto_integral_leitura_continua": "10. Sorvedouro Místico Veias Azuladas Brilham Sob Sua Pelé, Drenando Energia Mística de Forma Faminta e Descontrolada. Efeito: Efeitos Mágicos Benéficos sobre Você 1 Rodada). Ao Encerrerem, Você Recupera 1d8 PV. Quebra: Drenar permanentemente a magia de um item Mágico Raro (OU Superior), Tornando-o Mundano.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 11,
+      "nome_original": "Rejeição de Relíquias",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​11. Rejeição de Relíquias\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Esquerda",
+        "y_pt": 265.357
+      },
+      "descricao_narrativa_integral": "Sua aura entra em conflito com ojetos encantadas, que causam espasmos em seus nervos.",
+      "efeito_mecanico_integral": "Seu Limite de Sintonização é Reduzido Em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1 Em todas como Salvaguardas.",
+      "ritual_de_quebra_integral": "Oferendar um item Mágico Raro (OU Superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.",
+      "texto_extraido_integral_com_quebras_de_linha": "Sua aura entra em conflito com ojetos encantadas, que causam espasmos em seus nervos. Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1\nEm todas como Salvaguardas. Quebra: Oferendar um item Mágico Raro (OU superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.",
+      "texto_pdf_bruto": "Sua aura entra em conflito com objetos Encantados, que causam espasmos em seus nervos. Efeito: seu limite de sintonização é reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1Em Toda como Salvaguardas Quebra: Oferendar um item Mágico Raro (OU Superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.\n",
+      "texto_integral_leitura_continua": "11. Rejeição de Relíquias sua aura entra em conflito com objetos Encantados, que causam espasmos em seus Nervos. Efeito: Seu Limite de Sintonização é Reduzido em 1. Ativar um item MÁGICO OU ATACAR COM ARMA MÁGICA (1ª Vez no Turno) Reduziu Seu Deslocamento Pela Metade até o FM do Próximo Turno. Se você não carregar nenhum item Mágico, Ganha +1 Em todas como Salvaguardas. Quebra: Oferendar um item Mágico Raro (OU superior) em um altar Sagrado Escondido ou na Cova de um Antigo Guardião do Deserto.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 12,
+      "nome_original": "Carne Distorcida",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​12. Carne Distorcida\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Esquerda",
+        "y_pt": 431.034
+      },
+      "descricao_narrativa_integral": "Seu corpo se contorce de forma antinatural, com ossos e músculos ganhando formas grotescas.",
+      "efeito_mecanico_integral": "Vantagem em Intimidação, Salvaguardas de con e testes para escapar de Agarrões/Amarras. SOFRE -2 EM CARISMA, DESVANTAGEM EM SALVAGUARDAS DES E TESTES DE ACROBACIA, FURTIVIDADE, PRESTIGITAÇÃO, PERSUASÃO, ATUAÇÃO E ENGANAÇÃO.",
+      "ritual_de_quebra_integral": "Beber uma poção destilada com o sangue de um metamorfo (como um doppelganger ou licantropo) enquanto estiver banhado pelas águas de um oásis sagrado solb a luz da Lua.",
+      "texto_extraido_integral_com_quebras_de_linha": "Seu corpo se contorce de forma antinatural, com ossos e músculos ganhando formas grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e Testês para Escapar de Agarrões/Amarras. SOFRE -2 EM CARISMA, DESVANTAGEM EM SALVAGUARDAS DES E TESTES DE ACROBACIA, FURTIVIDADE, PRESTIGITAÇÃO, PERSUASÃO, ATUAÇÃO E ENGANAÇÃO. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua.",
+      "texto_pdf_bruto": "Seu corpo SE CONTORCE DE FORMA Antinatural, Com Ossos e Músculos Ganhando Formas Grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e testes para escapar de Agarrões/Amaras. SOFRE -2 EM CARISMA, DESVANTAGEM EM SALVAGUARDAS DES E TESTES DE ACROBACIA, FURTIVIDADE, PRESTIGITAÇÃO, PERSUASÃO, ATUAÇÃO E ENGANAÇÃO. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua.",
+      "texto_integral_leitura_continua": "12. CARNE DISTORCIDA SEU CORPO SE CONTORCE DE FORMA Antinatural, Com ossos e Músculos Ganhando Formas Grotescas. Efeito: Vantagem em Intimidação, Salvaguardas de con e Testês para Escapar de Agarrões/Amarras. SOFRE -2 Em Carisma, Desvantagem em Salvaguardas des e Testês de Acrobacia, Furtividade, Prestidigitação, Persuasão, Atuação e Enganação. Quebra: Beber Uma Poção Destilada com o Sangue de um Metamorfo (como um doppelganger ou licantropo) Enquanto Estiver Banhado Pelas Águas de Um Oásis Sagrado Sob A Luz da Lua.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 13,
+      "nome_original": "Para-raios do Azar",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​13. Para-raios do Azar\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Esquerda",
+        "y_pt": 609.132
+      },
+      "descricao_narrativa_integral": "Sua Má Sorte Distorce o Ambiente e Converge Desesstres para Você.",
+      "efeito_mecanico_integral": "1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural.",
+      "ritual_de_quebra_integral": "Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente em Um Local Revolution (no Deserto, Vulcão, Rocha, etc), Levá-lo intacto a um local Sagrado e Comer Suas Pétalas.",
+      "texto_extraido_integral_com_quebras_de_linha": "Sua Má Sorte Distorce o Ambiente e Converge Desesstres para Você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente Em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas.",
+      "texto_pdf_bruto": "Sua Má Sorte Distorce o Ambiente e Converge Desesstres para Você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas\n",
+      "texto_integral_leitura_continua": "13. Para-raios do azar sua má distorce o ambiente e converge desasstres para você. Efeito: 1/Dia (Recupera em Descanso Longo), Quando um Aliado a Até 1,5m Sofrer Dano, Você Pode USAR Sua Reação para Sofrer Todo o Dano no Lugar Dele (Sem Redução ou Prevenção). Ataques Contra Voce São Considerados Acertos Críticos em Resultados de 1, 19 ou 20 Natural. Quebra: Encontrar Um Trevo de Quatro Folhas Nascido Naturalmente Em Um Local Improvável (Sem Deserto, Vulcão, Rocha, etc), Levá-lo Intacto a Um Local Sagrado e Comer Suas Pétalas.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 14,
+      "nome_original": "Manto de Desolação",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​14. Manto de Desolação\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Direita",
+        "y_pt": 50
+      },
+      "descricao_narrativa_integral": "voce emana um véu sombrio que abafa a luz à sua volta e entorpece sua mente.",
+      "efeito_mecanico_integral": "+1 Na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab.",
+      "ritual_de_quebra_integral": "Passar Uma Noite Inteira em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.",
+      "texto_extraido_integral_com_quebras_de_linha": "voce emana um véu sombrio que abafa a luz à sua volta e entorpece sua mente. Efeito: +1 Na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: Passar Uma Noite Inteira em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.",
+      "texto_pdf_bruto": "Você emana um véu sombrio que abafa a luz à sua volta e entorpece sua mento. +1 na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: passar uma noite inteira Em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.\n",
+      "texto_integral_leitura_continua": "14. Manto de Desolação Você emana um Véu Sombrio que Abafa a Luz à Sua Volta e Entorpece Sua Mente. Efeito: +1 Na ca contra ataques à distância e vantagem em furtividade no escuro, mas sofre desvantagem em testículos de percepção e salvaguardas de sab. Quebra: Passar Uma Noite Inteira em Vigília no Topo de Uma Rocha Sagrada Mantendo Viva Uma Grande Fogueira.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 15,
+      "nome_original": "Coração de Pedra",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​15. Coração de Pedra\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Direita",
+        "y_pt": 178.417
+      },
+      "descricao_narrativa_integral": "Suas Emoções Secam e Voce FICA Melancólico, distante e Frio.",
+      "efeito_mecanico_integral": "Imune a Amedrontado e Enfeitiçado, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais.",
+      "ritual_de_quebra_integral": "Beber um Cálice de Vinho Abençoado Misturado com a Lágrima Sincera de Alguém Amado.",
+      "texto_extraido_integral_com_quebras_de_linha": "Suas Emoções Secam e Voce FICA Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitiçado, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais. Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincer de Alguém Amado.",
+      "texto_pdf_bruto": "Suas Emoções Secam e Voce FICA Melancólico, distante e Frio. -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincera de Alguém Amado.\n",
+      "texto_integral_leitura_continua": "15. Coração de Pedra Suas Emoções Secam e Você Melancólico, distante e Frio. Efeito: Imune a Amedrontado e Enfeitiçado, Mas Sofre -2 Em Carisma e Desvantagem em Testes de Persuasão, Enganação, Intimidação, Intuição e Lidar com Animais. Quebra: Beber um Cálice de Vinho Abeçoado Misturado com a Lágrima Sincer de Alguém Amado.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 16,
+      "nome_original": "Runas de Sangue",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​16. Runas de Sangue\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Direita",
+        "y_pt": 294.415
+      },
+      "descricao_narrativa_integral": "Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes.",
+      "efeito_mecanico_integral": "Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre 1d6 De Dano Necrótico.",
+      "ritual_de_quebra_integral": "Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) e Queimá-lo em Um Altar Sagrado.",
+      "texto_extraido_integral_com_quebras_de_linha": "Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre\n1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) e Queimá-lo em Um Altar Sagrado.",
+      "texto_pdf_bruto": "Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) E Queimá-lo em um altar sagrado.\n",
+      "texto_integral_leitura_continua": "16. Runas de Sangue Cada Magia Conjurada Rasga Sua Pelé, Deixando Runas Sangrentas e Brilhantes. Efeito: Suas Magias de 1º Círculo ou superior que causam dano ganham +1ré6 Necrótico, Mas ao Conjurá-Las Você Sofre 1d6 De Dano Necrótico. Quebra: Transcrever como Runas de Seu Próprio Corpo em Pergaminho Feito com o Couro de Uma Criatura Mística Regenerativa (Ex.: Troll ou Hidra) e Queimá-lo em Um Altar Sagrado.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 17,
+      "nome_original": "Mãos de Polegares",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​17. Mãos de Polegares\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Direita",
+        "y_pt": 447.672
+      },
+      "descricao_narrativa_integral": "Todos os dedos de Suas Mãos Viram Polegares Grossos e Desajeitados.",
+      "efeito_mecanico_integral": "Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + Para de dano contundente, porém tem desvantagem em prestidigitação, Ferramentas de precisão e qualquer tarefa delicada com objetos pequenos.",
+      "ritual_de_quebra_integral": "Costurar e Tecer com as Próprias Mãos um par de Luvas de Couro de Metamorfo Maldição.",
+      "texto_extraido_integral_com_quebras_de_linha": "Todos os dedos de Suas Mãos Viram Polegares Grossos e Desajeitados. Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + Para de dano contundente, porém tem desvantagem em prestidigitação, Ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: Costurar e Tecer com as Próprias Mãos um par de Luvas de Couro de Metamorfo Maldição.",
+      "texto_pdf_bruto": "Todos os Dedos de Suas Mãos Viram Polegares Gross e Desajeitados Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + para de dano contundente, porém tem desvantagem em prestidigitação, ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: costurar e tecer Com as Próprias Mãos um par de Luvas de Couro de Metamorfo (como um doppelganger ou licantropo) e Vesti-las Durante a Purificação da Magia Remover Maldição.\n",
+      "texto_integral_leitura_continua": "17. Mãos de Polegares Todos os dedos de Suas Mãos Viram Polegares Grossos e Desajeitados. Efeito: Vantagem em Atletismo e Seus Ataques Desarmados Causam 1d4 + Para de dano contundente, porém tem desvantagem em prestidigitação, Ferramentas de precisão e qualquer tarefa delicada com objetos pequenos. Quebra: Costurar e Tecer com as Próprias Mãos um par de Luvas de Couro de Metamorfo Maldição.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 18,
+      "nome_original": "Olhos da Noite",
+      "pagina_inicio": 2,
+      "pagina_fim": 2,
+      "cabecalho_pdf_bruto": "​18. Olhos da Noite\n",
+      "posicao_titulo": {
+        "pagina": 2,
+        "coluna": "Direita",
+        "y_pt": 613.349
+      },
+      "descricao_narrativa_integral": "Seu Olhos FICAM Completamente Negros, Refletinndo a Escuridão e Ardendo Soluo Sol.",
+      "efeito_mecanico_integral": "Enxerga na Escuridão (inclusive Mágica) A Até 9M Como Penumbra, Porém em Área Aberta de dia tem desvantagem em ataques e testígios dependentes de visão.",
+      "ritual_de_quebra_integral": "Suportar o Brilho do Sol a Céu Aberto, Olhando Diretamente para ele do Amanhecer ao Crepúsculo em um Altar Antigo ou Local de Poder.",
+      "texto_extraido_integral_com_quebras_de_linha": "Seu Olhos FICAM Completamente Negros, Refletinndo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão (inclusive Mágica) A Até 9M Como Penumbra, Porém em Área Aberta de dia tem desvantagem visão. Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando Diretamente para Ele do Amanhecer ao Crepúsculo em um Altar Antigo ou Local de Poder.",
+      "texto_pdf_bruto": "Seus Olhos FICAM COMPLETAMENTE NEGROS, Refletindo a Escuridão e Ardendo Soluo Sol. Efeito: Enxerga na Escuridão 9M Como Penumbra, Porém em Área Aberta de Dia Tem desvantagem em Ataques e Testes Dependentes de Visão Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando diretamente para ele do amanhecer ao crepúsculo em um altar antigo ou local de poder.\n",
+      "texto_integral_leitura_continua": "18. Olhos da noite seus olhos FICAM Completamente Negros, Refletinndo a Escuridão e Ardendo Solb o Sol. Efeito: Enxerga na Escuridão (inclusive Mágica) A Até 9M Como Penumbra, Porém em Área Aberta de dia tem desvantagem em ataques e testígios dependentes de visão. Quebra: Suportar o Brilho do Sol a Céu Aberto, Olhando Diretamente para Ele do Amanhecer ao Crepúsculo em um Altar Antigo ou Local de Poder.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          2
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 19,
+      "nome_original": "Saldo de Azar",
+      "pagina_inicio": 3,
+      "pagina_fim": 3,
+      "cabecalho_pdf_bruto": "​19. Saldo de Azar\n",
+      "posicao_titulo": {
+        "pagina": 3,
+        "coluna": "Esquerda",
+        "y_pt": 36
+      },
+      "descricao_narrativa_integral": "desasstres cotidianos o perseguem enquanto você tenta forçar o destino a seu favor.",
+      "efeito_mecanico_integral": "Você Pode Fazer Uma Jogada de Ataque com Vantagem e Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática.",
+      "ritual_de_quebra_integral": "Vencer um tesouro em jogo de azar (sem trapaça ou magia) contra uma Criatura extraplanar ou um espírito Guardio.",
+      "texto_extraido_integral_com_quebras_de_linha": "desasstres cotidianos o perseguem enquanto você tenta forçar o destino a seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem e Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar (sem trapaça ou magia) contra uma Criatura extraplanar ou um espírito Guardio.",
+      "texto_pdf_bruto": "Desasstres Cotidianos o Perseguem Enquanto Você Tenta Forçar o Destino a Seu favor. +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar\n",
+      "texto_integral_leitura_continua": "19. Saldo de Azar Desasstres Cotidianos o Perseguem Enquanto Voce Tenta Forçar o Destino a Seu favor. Efeito: Você Pode Fazer Uma Jogada de Ataque com Vantagem e Causar +2ré6 De Dano Extra. Esse Benefício Não Pode Ser USado Novamente Até Que O Narrador Cobre A Dívida Transformando Uma Rolagem de d20 Sua em Falha Automática. Quebra: Vencer um tesouro em jogo de azar (sem trapaça ou magia) contra uma Criatura extraplanar ou um espírito Guardio.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          3
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    },
+    {
+      "numero_d20": 20,
+      "nome_original": "Golpe Voraz",
+      "pagina_inicio": 3,
+      "pagina_fim": 3,
+      "cabecalho_pdf_bruto": "​20. Golpe Voraz\n",
+      "posicao_titulo": {
+        "pagina": 3,
+        "coluna": "Esquerda",
+        "y_pt": 201.677
+      },
+      "descricao_narrativa_integral": "Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais.",
+      "efeito_mecanico_integral": "Causa +1D6 DE DANO EXTRA EM 20 NATURAL DE UM ATAQUE CORPO A CORPO, PORÉM, SEMPER QUE ROLAR 1 OU 20 NESTES ATAQUES NATURAIS, SUA ARMA FICA PRESA (Atletismo CD 15 para soltá-la).",
+      "ritual_de_quebra_integral": "Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.",
+      "texto_extraido_integral_com_quebras_de_linha": "Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20\nNatural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15\npara soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.",
+      "texto_pdf_bruto": "Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: Causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20Natural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15para soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.\n",
+      "texto_integral_leitura_continua": "20. Golpe Voraz Uma Fúria Cega Guia Seus Golpes e Faz Suas Armas Cravarem Fundo Demais. Efeito: causa +1ré6 de dano extra em um 20 Natural de um ataque corpo a corpo, porém, semper que rolar 1 ou 20 Natural Nestes Ataques, Sua Arma Fica Presa (CD Atletismo 15 para soltá-la). Quebra: Quebrar Sua Arma Favorita Como Oferenda em Um Antigo Altar de Guerra.",
+      "origem": {
+        "arquivo": "maldições.pdf",
+        "paginas": [
+          3
+        ],
+        "autor_creditado": "Gruntar",
+        "tipo": "Material do Usuário, Não Identificado Como Publicação Oficial"
+      },
+      "status": "integrity_textual_verificada_no_pdf"
+    }
+  ],
+  "indices": {
+    "maldicoes_por_rolagem_d20": [
+      {
+        "resultado": 1,
+        "nome": "Pelé de Arkita",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 2,
+        "nome": "Sorte Traiçoeira",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 3,
+        "nome": "Repúdio Solar",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 4,
+        "nome": "Carne Cadavérica",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 5,
+        "nome": "mente errante",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 6,
+        "nome": "Pesadelos Proféticos",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 7,
+        "nome": "Mão Sabotadora",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 8,
+        "nome": "Banquete de Cinzas",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 9,
+        "nome": "Estática da Trama",
+        "pagina_inicio": 1
+      },
+      {
+        "resultado": 10,
+        "nome": "Sorvedouro Místico",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 11,
+        "nome": "Rejeição de Relíquias",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 12,
+        "nome": "Carne Distorcida",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 13,
+        "nome": "Para-raios do Azar",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 14,
+        "nome": "Manto de Desolação",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 15,
+        "nome": "Coração de Pedra",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 16,
+        "nome": "Runas de Sangue",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 17,
+        "nome": "Mãos de Polegares",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 18,
+        "nome": "Olhos da Noite",
+        "pagina_inicio": 2
+      },
+      {
+        "resultado": 19,
+        "nome": "Saldo de Azar",
+        "pagina_inicio": 3
+      },
+      {
+        "resultado": 20,
+        "nome": "Golpe Voraz",
+        "pagina_inicio": 3
+      }
+    ]
+  }
+}
