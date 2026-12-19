@@ -194,6 +194,7 @@ const SRD24_COUNTS={antecedentes:5,'armaduras-e-escudos':13,armas:38,bugigangas:
 const srdEdition=()=>{try{return localStorage.getItem('rpg.ruleset')==='2014'?'2014':'2024'}catch(e){return'2024'}};
 const srdOn=file=>srdEdition()==='2024'&&Object.prototype.hasOwnProperty.call(SRD24_COUNTS,file);
 const srdFiles=cat=>(CATS[cat]||[]).filter(x=>srdEdition()==='2014'||!['ajudantes','venenos','talentos-raciais'].includes(x[0]));
+const legacyCat=cat=>['Bênçãos','Encantos','Maldições'].includes(cat);
 /* ---------- regras de 2024 (dnd2024.wikidot.com), só em inglês ----------
    O texto completo fica no Firestore (coleção hub_rules), que só a mesa lê (mestre e jogadores aprovados).
    Cada módulo é um JSON em pedaços: hub_rules/<mod>__0, __1… ({mod, n, of, data}). Enquanto um módulo não
@@ -229,7 +230,7 @@ const ready=fs=>fs.every(f=>DATA[f]);
 const HOUSE='Regras da Casa';
 function sovereign(cat){
  const edition=srdEdition();
- const top=`<div class="rgsov"><b>Regras ativas: ${edition==='2024'?'2024 · SRD 5.2.1':'2014 · legado e suplementos'}</b> <button class="sm" data-rgedition="${edition==='2024'?'2014':'2024'}">${edition==='2024'?'Consultar legado de 2014':'Voltar às regras de 2024'}</button> ${edition==='2024'?'Fonte CC BY 4.0 (texto original em inglês); material além do SRD requer fonte específica.':'Este acervo não deve ser interpretado como edição de 2024.'}</div>`;
+ const top=`<div class="rgsov"><b>Regras ativas: ${edition==='2024'?'2024 · SRD 5.2.1':'2014 · legado e suplementos'}</b> <button class="sm" data-rgedition="${edition==='2024'?'2014':'2024'}">${edition==='2024'?'Consultar legado de 2014':'Voltar às regras de 2024'}</button> ${edition==='2024'?(legacyCat(cat)?'Conteúdo complementar legado (não pertence ao SRD 5.2.1); não é regra de 2024.':'Fonte CC BY 4.0 (texto original em inglês); material além do SRD requer fonte específica.'):'Este acervo não deve ser interpretado como edição de 2024.'}</div>`;
  return top+(cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Regras da Casa têm precedência quando ativadas.</div>`:`<div class="rgsov">As <a href="#biblioteca/${encodeURIComponent(HOUSE)}">Regras da Casa</a> valem acima destas regras quando adotadas pela mesa.</div>`);
 }
 const href=(cat,file,id)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`;
