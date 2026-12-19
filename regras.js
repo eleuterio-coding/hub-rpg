@@ -190,6 +190,11 @@ const CATS={'Antecedentes':[['antecedentes',49,'antecedente','antecedentes']],'A
  'Bênçãos':[['bencaos',7,'bênção','bênçãos']],'Encantos':[['encantos',74,'encanto','encantos']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skull'],['Regras da Casa','scroll']];
 
+const SRD24_COUNTS={antecedentes:5,'armaduras-e-escudos':13,armas:38,bugigangas:100,classes:12,'comercio-e-despesas':5,'equipamentos-e-aventura':76,ferramentas:2,idiomas:1,'itens-magicos':260,'maestrias-de-armas':8,magias:339,'montarias-de-veiculos':26,racas:9,subclasses:12,talentos:17};
+const srdEdition=()=>{try{return localStorage.getItem('rpg.ruleset')==='2014'?'2014':'2024'}catch(e){return'2024'}};
+const srdOn=file=>srdEdition()==='2024'&&Object.prototype.hasOwnProperty.call(SRD24_COUNTS,file);
+const srdFiles=cat=>(CATS[cat]||[]).filter(x=>srdEdition()==='2014'||!['ajudantes','venenos','talentos-raciais'].includes(x[0]));
+const legacyCat=cat=>['Bênçãos','Encantos','Maldições'].includes(cat);
 /* ---------- regras de 2024 (dnd2024.wikidot.com), só em inglês ----------
    O texto completo fica no Firestore (coleção hub_rules), que só a mesa lê (mestre e jogadores aprovados).
    Cada módulo é um JSON em pedaços: hub_rules/<mod>__0, __1… ({mod, n, of, data}). Enquanto um módulo não
@@ -218,12 +223,16 @@ const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
  const done=()=>{if(window.RGrender)window.RGrender()};const fail=e=>{console.error('regras',file,e);ST[file]='err'};
  const old=()=>I18N.json(file).then(j=>{try{DATA[file]=noUA(A[file](j));ST[file]='ok'}catch(e){fail(e)}});
- (w24on(file)?w24load(file).then(j=>{if(!j)return old();DATA[file]=noUA(A.w24(j));ST[file]='ok'},e=>{if(e&&e.code==='permission-denied'){ST[file]='deny';return}return old()}):old()).catch(fail).then(done)}
+ (srdOn(file)?fetch('regras/2024/'+encodeURIComponent(file)+'.json').then(r=>{if(!r.ok)throw Error('SRD 2024 HTTP '+r.status);return r.json()}).then(j=>{if(j.edition!=='2024'||!Array.isArray(j.entries))throw Error('Arquivo SRD 2024 inválido: '+file);DATA[file]={...j,intro:j.introMarkdown?md(j.introMarkdown):'',entries:j.entries.map(x=>({...x,md:x.md||''})),list:{title:j.title,paged:j.entries.length>35,filters:[]}};ST[file]='ok'}):w24on(file)&&srdEdition()==='2014'?old():old()).catch(fail).then(done)}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
 const HOUSE='Regras da Casa';
-function sovereign(cat){return cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Estas regras valem acima de qualquer outra regra do hub. Quando houver conflito, vale o que está aqui.</div>`:`<div class="rgsov">As <a href="#biblioteca/${encodeURIComponent(HOUSE)}">Regras da Casa</a> valem acima destas regras. Quando houver conflito, vale a Regra da Casa.</div>`}
+function sovereign(cat){
+ const edition=srdEdition();
+ const top=`<div class="rgsov"><b>Regras ativas: ${edition==='2024'?'2024 · SRD 5.2.1':'2014 · legado e suplementos'}</b> <button class="sm" data-rgedition="${edition==='2024'?'2014':'2024'}">${edition==='2024'?'Consultar legado de 2014':'Voltar às regras de 2024'}</button> ${edition==='2024'?(legacyCat(cat)?'Conteúdo complementar legado (não pertence ao SRD 5.2.1); não é regra de 2024.':'Fonte CC BY 4.0 (texto original em inglês); material além do SRD requer fonte específica.'):'Este acervo não deve ser interpretado como edição de 2024.'}</div>`;
+ return top+(cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Regras da Casa têm precedência quando ativadas.</div>`:`<div class="rgsov">As <a href="#biblioteca/${encodeURIComponent(HOUSE)}">Regras da Casa</a> valem acima destas regras quando adotadas pela mesa.</div>`);
+}
 const href=(cat,file,id)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`;
 const PG=60;
 function listHtml(cat,file,m,f){
@@ -245,7 +254,7 @@ function filtersHtml(file,m,f){const L=m.list||{};if(!L.filters)return'';return 
 function secsHtml(secs){return(secs||[]).filter(s=>s.html).map(s=>`<section class="rgsec">${s.t?`<h3 class="rgst">${esc(s.t)}${s.sub?` <small>${esc(s.sub)}</small>`:''}</h3>`:''}<div class="rgmd">${s.html}</div></section>`).join('')}
 function toc(secs){const t=(secs||[]).filter(s=>s.t&&s.html);return t.length>2?`<div class="rgtoc">${t.map((s,i)=>`<button data-rgjump="${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
 function catView(cat,f){
- const fs=(CATS[cat]||[]).map(x=>x[0]);if(!fs.length)return'';fs.forEach(need);
+ const fs=srdFiles(cat).map(x=>x[0]);if(!fs.length)return'';fs.forEach(need);
  if(fs.some(x=>ST[x]==='deny'))return`<div class="empty">Só quem entrou na mesa pode ler estas regras.</div>`;
  if(fs.some(x=>ST[x]==='err'))return`<div class="empty">Não consegui abrir as regras desta categoria. Recarregue a página para tentar de novo.</div>`;
  if(!ready(fs))return`<div class="rgload"><span class="rgspin"></span>Carregando regras…</div>`;
@@ -258,9 +267,9 @@ function catView(cat,f){
   if(!f.q){part+=toc(m.secs)+secsHtml(m.secs)}
   if(m.entries&&m.entries.length)part+=`<section class="rgsec">${many||m.secs?`<h3 class="rgst">${esc((m.list&&m.list.title)||m.title||cat)}</h3>`:''}${listHtml(cat,file,m,f)}</section>`;
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
- if(DATA[fs[0]].note)html+=`<p class="rgnote">${esc(DATA[fs[0]].note)}</p>`;
+ if(DATA[fs[0]].note)html+=`<p class="rgnote">${esc(DATA[fs[0]].note)}</p>`;if(DATA[fs[0]].attribution)html+=`<p class="rgnote">${esc(DATA[fs[0]].attribution)}</p>`;
  return`<div class="rg">${sovereign(cat)}${html}</div>`}
-function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!(CATS[cat]||[]).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]==='load'};
+function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!srdFiles(cat).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]==='load'};
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
 function statBlock(x){const c=x.c,o=x.o;const at=c.atributos||{};const AB=[['STR','FOR'],['DEX','DES'],['CON','CON'],['INT','INT'],['WIS','SAB'],['CHA','CAR']];
@@ -284,16 +293,17 @@ function entryView(cat,key){const e=getEntry(cat,key);
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
  return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}
-const cnt=x=>w24on(x[0])?[x[0],...W24[x[0]].slice(1)]:x;
-function count(cat){return(CATS[cat]||[]).reduce((a,x)=>a+cnt(x)[1],0)}
-function countTxt(cat){const c=CATS[cat];if(!c)return'';return c.map(x=>{x=cnt(x);return pl(x[1],x[2],x[3])}).join(' · ')}
+const cnt=x=>srdOn(x[0])?[x[0],SRD24_COUNTS[x[0]],'registro','registros']:w24on(x[0])&&srdEdition()==='2014'?[x[0],...W24[x[0]].slice(1)]:x;
+function count(cat){return srdFiles(cat).reduce((a,x)=>a+cnt(x)[1],0)}
+function countTxt(cat){const c=srdFiles(cat);if(!c.length)return'';return c.map(x=>{x=cnt(x);return pl(x[1],x[2],x[3])}).join(' · ')}
 
 /* interações próprias (não abrem nada: só rolam a página ou filtram) */
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],[data-rgletter],[data-rgmore]');if(!b)return;
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],[data-rgletter],[data-rgmore],[data-rgedition]');if(!b)return;
+ if(b.dataset.rgedition){try{localStorage.setItem('rpg.ruleset',b.dataset.rgedition)}catch(e){}for(const k of Object.keys(DATA))delete DATA[k];for(const k of Object.keys(ST))delete ST[k];if(typeof location!=='undefined'&&location.reload){location.reload();return}if(window.RGrender)window.RGrender();return}
  if(b.dataset.rgjump!=null){const s=[...document.querySelectorAll('#main .rgsec .rgst')].filter(x=>!x.closest('.rgent')||true);const want=b.textContent.trim();const t=s.find(x=>x.firstChild&&x.firstChild.textContent.trim()===want);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.rgletter){const t=document.querySelector(`#main .rggl[data-l="${b.dataset.rgletter}"]`);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={noUA,W24,w24on,sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
+window.RG={noUA,W24,w24on,sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,edition:srdEdition,has:c=>!!CATS[c],_A:A,_DATA:DATA};
 })();
