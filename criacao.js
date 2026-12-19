@@ -16,7 +16,7 @@ const CR=window.CR={D,esc,norm,cap,mod,sg};
 const RAW={},ST={},X={};
 CR.onload=null;
 CR.need=fs=>{let ok=true;for(const f of fs){if(RAW[f])continue;ok=false;if(ST[f])continue;ST[f]='load';
- fetch('regras/pt/'+f+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k]}).catch(e=>{console.error('criação',f,e);ST[f]='err'}).then(()=>{if(CR.onload)CR.onload()})}
+ I18N.json(f).then(j=>{RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k]}).catch(e=>{console.error('criação',f,e);ST[f]='err'}).then(()=>{if(CR.onload)CR.onload()})}
  return ok};
 CR.failed=fs=>fs.some(f=>ST[f]==='err');
 CR.raw=f=>RAW[f];
@@ -27,6 +27,8 @@ const slugOf=u=>String(u||'').split('/').pop().split(':').pop();
 /* divide um texto markdown em seções por título (## ou ###) */
 function parts(md,lvl){const re=new RegExp('(?:^|\\s)'+'#'.repeat(lvl)+' (?!#)');const p=String(md||'').split(re);return{pre:p[0],list:p.slice(1).map(t=>({t,k:norm(t.slice(0,80))}))}}
 CR.parts=parts;
+/* chaves para achar a característica no texto do módulo; em inglês também pelo nome traduzido ("Fúria" -> "rage") */
+CR.fkeys=(keys,name)=>{const ks=String(keys||'').split('|').map(norm);if(window.I18N&&I18N.en&&name){const en=I18N.t(String(name).replace(/\s*\(.*\)\s*$/,''));if(en)ks.unshift(norm(en))}return ks};
 
 const MODS={base:['racas','classes','subclasses','antecedentes','talentos','talentos-raciais'],spells:['magias'],gear:['armas','armaduras-e-escudos','equipamentos-e-aventura']};
 CR.MODS=MODS;
@@ -55,7 +57,7 @@ CR.annex=()=>memo('annex',()=>{const r=RAW.classes,s=RAW.subclasses;const o={inf
  const MAN=['Emboscada','Isca e troca','Preparar-se','Ataque do comandante','Presença de comando','Ataque desarmante','Golpe distrativo','Passo evasivo','Ataque fintado','Ataque provocante','Golpe agarrador','Ataque em investida','Ataque de manobra','Ataque ameaçador','Aparar','Ataque preciso','Ataque empurrão','Arremesso rápido','Reunir','Ripostar','Ataque giratório','Avaliação tática','Ataque derrubador'];
  const DIS=['Sopro do inverno','Garra do vento norte','Sintonia elemental','Defesa da montanha eterna','Presas da serpente de fogo','Punho dos quatro trovões','Punho do ar inquebrável','Chamas da fênix','Gongo do cume','Postura de névoa','Cavalgar o vento','Rio de chamas famintas','Ímpeto dos espíritos da ventania','Moldar o rio','Golpe de cinzas','Chicote d’água','Onda de terra'];
  (s.anexos_de_regras||[]).forEach((a,i)=>{const L=lib('Subclasses','subclasses','x'+i);const t=a.conteudo_integral.texto;
-  if(/manobra/i.test(a.nome))parts(t,2).list.forEach((x,j)=>o.maneuvers.push({id:'man'+j,n:MAN[j]||cap(x.t.split(' ').slice(0,3).join(' ')),md:x.t,lib:L}));
+  if(/manobra|maneuver/i.test(a.nome))parts(t,2).list.forEach((x,j)=>o.maneuvers.push({id:'man'+j,n:MAN[j]||cap(x.t.split(' ').slice(0,3).join(' ')),md:x.t,lib:L}));
   else if(/disciplin|elementa/i.test(a.nome))parts(t,3).list.forEach((x,j)=>{const lv=x.t.match(/(\d+)\s*(?:º|th)?\s*n[íi]vel|(\d+)(?:th|º)\s*level/i);o.disciplines.push({id:'dis'+j,n:DIS[j]||cap(x.t.split(' ').slice(0,3).join(' ')),lv:lv?+(lv[1]||lv[2]):0,md:x.t,lib:L})})});
  return o});
 CR.subclasses=slug=>memo('sub:'+slug,()=>{const s=RAW.subclasses;if(!s)return[];const out=[];
@@ -80,11 +82,11 @@ CR.spells=()=>memo('spells',()=>{const r=RAW.magias;const o={},lists={};if(!r)re
 const PO={cp:.01,pc:.01,sp:.1,pp:.1,ep:.5,pe:.5,gp:1,po:1,pp2:10,pl:10};
 const cost=s=>{let t=String(s||'');t=/\d,\d{3}\b/.test(t)?t.replace(/,/g,''):t.replace(/\./g,'').replace(',','.');const m=t.match(/([\d.]+)\s*(cp|sp|ep|gp|pp|pc|pe|po|pl)/i);if(!m)return null;const u=m[2].toLowerCase();return +m[1]*(u==='pp'&&/pp/.test(m[2])&&/sp/i.test(s)?.1:u==='pp'?10:PO[u]||1)};
 CR.cost=cost;
-CR.weapons=()=>memo('wpn',()=>{const r=RAW.armas;if(!r)return[];return r.armas.filter(a=>!/<br>/.test(a.nome_original)).map(a=>({id:a.id,n:D.NM.w[a.id]||cap(a.nome_original),dmg:a.dano_original,props:a.propriedades_originais||'',cat:/marc/i.test(a.categoria_tabela)?'marciais':'simples',rng:/dist[âa]ncia|longo alcance/i.test(a.categoria_tabela),cost:cost(a.custo_original),costT:a.custo_original}))});
+CR.weapons=()=>memo('wpn',()=>{const r=RAW.armas;if(!r)return[];return r.armas.filter(a=>!/<br>/.test(a.nome_original)).map(a=>({id:a.id,n:D.NM.w[a.id]||cap(a.nome_original),dmg:a.dano_original,props:a.propriedades_originais||'',cat:/marc|martial/i.test(a.categoria_tabela)?'marciais':'simples',rng:/dist[âa]ncia|longo alcance|ranged/i.test(a.categoria_tabela),cost:cost(a.custo_original),costT:a.custo_original}))});
 CR.armors=()=>memo('arm',()=>{const r=RAW['armaduras-e-escudos'];if(!r)return[];const out=[];
- r.secoes_integralmente_preservadas.forEach(s=>{const t=norm(s.titulo_original);const k=/leve/.test(t)?'L':/media/.test(t)?'M':/pesada/.test(t)?'H':/escudo/.test(t)?'S':'';if(!k)return;
+ r.secoes_integralmente_preservadas.forEach(s=>{const t=norm(s.titulo_original);const k=/leve|light/.test(t)?'L':/media|medium/.test(t)?'M':/pesada|heavy/.test(t)?'H':/escudo|shield/.test(t)?'S':'';if(!k)return;
   (s.entradas_da_tabela||[]).forEach(e=>{const v=Object.values(e.campos_originais).map(String);const acT=v[1]||'';const n=+(acT.match(/\d+/)||[0])[0];
-   out.push({id:k+out.length,n:D.NM.a[k+out.length]||cap(e.nome_original),k,ac:n,dex:k==='L'?99:k==='M'?2:0,str:+((v[2]||'').match(/\d+/)||[0])[0],stealth:/desvant/i.test(v[3]||''),cost:cost(v[5]),costT:v[5]||''})})});
+   out.push({id:k+out.length,n:D.NM.a[k+out.length]||cap(e.nome_original),k,ac:n,dex:k==='L'?99:k==='M'?2:0,str:+((v[2]||'').match(/\d+/)||[0])[0],stealth:/desvant|disadv/i.test(v[3]||''),cost:cost(v[5]),costT:v[5]||''})})});
  return out});
 CR.gear=()=>memo('gear',()=>{const r=RAW['equipamentos-e-aventura'];if(!r)return[];const out=[];
  r.secoes_integralmente_preservadas.forEach(s=>(s.itens||[]).forEach(it=>{const v=it.campos_originais||{};const ks=Object.keys(v);const nm=String(v[ks[0]]||'').split(/<br>|\\\*/)[0].replace(/\\\*|\*/g,'').trim();const c=cost(v.Cost||v.Custo||'');if(!nm||c==null)return;out.push({id:'g'+out.length,n:cap(nm),cost:c,costT:v.Cost||v.Custo,grp:cap(s.titulo_original)})}));

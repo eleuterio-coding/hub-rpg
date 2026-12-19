@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -661,6 +661,8 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .fvt button{display:inline-flex;align-items:center;gap:6px;width:auto!important;padding:0 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
 <script src="qrcode.js"></script>
 <script src="regras.js"></script>
 <script src="criacao-dados.js"></script>
@@ -986,7 +988,7 @@ function feedHtml(n=12){
  for(const r of S.localRolls)all.push({...r,o:S.me});
  all.sort((a,b)=>b.at-a.at);
  if(!all.length)return'<div class="empty">Nenhuma rolagem ainda.</div>';
- return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="pill">só você vê</span>':''}${r.m?` <span class="pill">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
+ return`<div class="feed">${all.slice(0,n).map(r=>`<div class="rl"><b class="${r.n===20?'crit':r.n===1?'fum':''}">${h(r.t)}</b><div><div>${h(r.c||nm(r.o))}${r.l?' · '+h(r.l):''}${r.sec?' <span class="pill">só você vê</span>':''}${r.m?` <span class="pill">${r.m==='v'?'vantagem':'desvantagem'}</span>`:''}</div><small>${h(r.e)} → ${h(r.d)} · ${new Date(r.at).toLocaleTimeString(I18N.loc,{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`}
 function curAdv(){const a=list('adventure');return a.find(x=>x.status==='Em andamento')||a.filter(x=>x.status!=='Concluída')[0]||a[a.length-1]}
 function curSes(){const s=list('session');return s.find(x=>x.status==='Em andamento')||s.filter(x=>x.status!=='Concluída').sort((a,b)=>String(a.date).localeCompare(b.date))[0]}
 function ctxCard(title,icon,it,tab,label,sub){return`<div class="box"><h3>${ic(icon)}${title}<a href="#${tab}">Ver todas</a></h3>${it?`<div class="ctx">${imCol(it)}<b>${h(it.name||'Sem nome')}</b>${sub?`<small>${h(sub)}</small>`:''}<div class="row">${it.status?pillSt(it.status):''}${visTag(it)}</div>${it.summary?`<p class="note" style="margin:0">${h(it.summary.slice(0,160))}${it.summary.length>160?'…':''}</p>`:''}<div class="go"><button class="sm" data-a="det" data-id="${h(it.id)}">${label}</button></div></div>`:`<div class="empty">Nada por aqui ainda.</div>`}</div>`}
@@ -1027,7 +1029,7 @@ function vCampanhas(){
   <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><h2 style="flex:1">${h(c.name||'Sem nome')}</h2>${stSel(c)}</div>
   ${c.setting?`<div class="mline">${ic('pin')}${h(c.setting)}</div>`:''}
   ${c.summary?`<p class="clamp">${h(c.summary)}</p>`:''}${asGM()&&c.secret?`<div class="secret">${h(c.secret)}</div>`:''}
-  <div class="mline">${ic('user')}Mestre: ${h(nm(S.gmUid)||'Mestre')}${created?`<i class="vsep"></i>${ic('cal')}Criada em: ${h(new Date(created).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}))}`:''}${asGM()?`<i class="vsep"></i>${visTag(c)}<button class="sm" data-a="rev" data-id="${h(c.id)}" style="margin-left:6px">${c.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}</div>
+  <div class="mline">${ic('user')}Mestre: ${h(nm(S.gmUid)||'Mestre')}${created?`<i class="vsep"></i>${ic('cal')}Criada em: ${h(new Date(created).toLocaleDateString(I18N.loc,{day:'numeric',month:'short',year:'numeric'}))}`:''}${asGM()?`<i class="vsep"></i>${visTag(c)}<button class="sm" data-a="rev" data-id="${h(c.id)}" style="margin-left:6px">${c.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}</div>
   <div class="mini2"><div>${ic('book')}<b>${advs.length}</b><small>Aventuras</small></div><div>${ic('cal')}<b>${ses.length}</b><small>Sessões</small></div></div>
   <div class="bt2"><button class="p lg" data-a="go" data-t="visao">${ic('out')}Abrir campanha</button>${asGM()?`<button class="lg" data-a="edit" data-id="${h(c.id)}">${ic('gear')}Gerenciar</button>`:''}</div>
  </div></div>`:'<div class="empty">Nenhuma campanha ainda.</div>'}
@@ -1382,7 +1384,7 @@ function logChange(owner,old,c){if(S.gm||!window.CR)return;const ch=!c?['Excluiu
  S.db.collection('hub_charlog').add({by:S.me,owner,cid:(c||old).id,name:(c||old).name||'Sem nome',at:Date.now(),ch:ch.slice(0,200).map(x=>String(x).slice(0,300))}).catch(()=>{})}
 function clogHtml(c){const l=(S.clog||[]).filter(x=>x.owner===c.owner&&x.cid===c.id);
  return`<section class="ngrp"><h2>Alterações feitas pelo jogador <span class="cnt2">(${l.length})</span></h2><div class="box clog">${l.length?l.map(x=>`<div class="clog-i"><div class="clog-h"><b>${h(nm(x.by))}</b><small>${h(fmtWhen(x.at))}</small></div><ul>${(x.ch||[]).map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>`).join(''):`<p class="note" style="margin:0">${c.owner===S.gmUid?'Personagem do mestre: não há registro.':'Nenhuma alteração do jogador registrada ainda.'}</p>`}</div></section>`}
-function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString(I18N.loc,{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString(I18N.loc,{hour:'2-digit',minute:'2-digit'})}
 
 /* ===== v10: locais, facções, NPCs da aventura, cenas, inimigos ===== */
 function foeOpts(cur){const np=allOf('npc').sort((a,b)=>String(a.name).localeCompare(b.name)),mo=allOf('lib').filter(x=>x.cat==='Monstros').sort((a,b)=>String(a.name).localeCompare(b.name));
@@ -1480,7 +1482,7 @@ function vBiblioteca(){
  <div class="rcol">${asGM()?cta('Adicionar conteúdo','data-a="newlib" data-v=""'):''}
  ${quickPanel('Ações rápidas','bolt',(asGM()?[qbF('download','Importar conteúdo','data-a="libimp"')]:[]).concat([qbF('upload','Exportar biblioteca','data-a="libexp"'),qbF('layers','Gerenciar módulos','data-a="libmods"'),qbF('tag','Tags e categorias','data-a="libtags"')]),'flat link')}
  ${recentPanel(rec,'det','<a href="#biblioteca" data-a="librec">Ver todos</a>')}
- <div class="pn"><h3>${ic('chart')}Estatísticas da Biblioteca</h3><div class="st3"><div>${ic('layers')}<b>${all.length.toLocaleString('pt-BR')}</b><small>Itens</small></div><div>${ic('book')}<b>${cats.length}</b><small>Categorias</small></div><div>${ic('puzzle')}<b>${mods.length}</b><small>Módulos</small></div></div></div>
+ <div class="pn"><h3>${ic('chart')}Estatísticas da Biblioteca</h3><div class="st3"><div>${ic('layers')}<b>${all.length.toLocaleString(I18N.loc)}</b><small>Itens</small></div><div>${ic('book')}<b>${cats.length}</b><small>Categorias</small></div><div>${ic('puzzle')}<b>${mods.length}</b><small>Módulos</small></div></div></div>
  </div></div></div>`}
 /* ----- Encontros ----- */
 function encCard(e){const gm=asGM();return`<div class="box card enc" id="enc-${h(e.id)}"><div class="row"><h3 style="flex:1;margin:0;font:700 21px var(--serif)">${h(e.name||'Sem nome')}</h3>${e.active?'<span class="pill on">Em combate</span>':''}${visTag(e)}</div>
@@ -1527,7 +1529,7 @@ function vJogadores(){
  const ms=players(),pend=Object.keys(S.members).filter(id=>!S.access[id]&&id!==S.me);
  return`<div class="vstack">${pageHead('Usuários','Perfis e permissões de acesso à mesa.','shield')}<div class="with"><div class="vstack">
  ${stats([['users',ms.length+1,'Usuários'],['user',ms.length,'Jogadores'],['clock',pend.length,'Pedidos pendentes'],['users',allChars().length,'Personagens']],pend.length?2:-1)}
- ${pend.length?`<div class="sec"><h2>Pedidos para entrar</h2></div><div class="grid3">${pend.map(id=>`<div class="box"><b>${h(S.members[id].name||'Sem nome')}</b><div class="note">Pediu em ${h(new Date(S.members[id].joined||0).toLocaleString('pt-BR'))}</div><div class="row" style="margin-top:8px"><button class="p sm" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm d" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div>`:''}
+ ${pend.length?`<div class="sec"><h2>Pedidos para entrar</h2></div><div class="grid3">${pend.map(id=>`<div class="box"><b>${h(S.members[id].name||'Sem nome')}</b><div class="note">Pediu em ${h(new Date(S.members[id].joined||0).toLocaleString(I18N.loc))}</div><div class="row" style="margin-top:8px"><button class="p sm" data-a="approve" data-id="${h(id)}">Aprovar</button><button class="sm d" data-a="kick" data-id="${h(id)}">Recusar</button></div></div>`).join('')}</div>`:''}
  <div class="pn"><h3>${ic('users')}Usuários da mesa</h3>
  <div class="scroll"><table class="stack"><thead><tr><th>Usuário</th><th>Papel</th><th>Personagens</th><th>Liberações individuais</th><th></th></tr></thead><tbody>
  <tr><td><b>${h(nm(S.me))}</b></td><td><span class="pill r1">Mestre</span></td><td>${h(allChars().filter(c=>c.owner===S.me).map(c=>c.name).join(', ')||'—')}</td><td>—</td><td></td></tr>

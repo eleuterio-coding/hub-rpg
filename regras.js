@@ -2,11 +2,10 @@
    Os arquivos são estáticos e públicos, então nada disso usa o Firestore. */
 (function(){
 'use strict';
-const BASE='regras/pt/';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pl=(n,a,b)=>`${n.toLocaleString('pt-BR')} ${n===1?a:b}`;
+const pl=(n,a,b)=>`${n.toLocaleString(I18N.loc)} ${n===1?a:b}`;
 
 /* ---------- Markdown (muitos textos vieram em uma linha só) ---------- */
 function htmlTables(s,keep){
@@ -190,7 +189,7 @@ const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skul
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
- fetch(BASE+file+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){console.error('regras',file,e);ST[file]='err'}}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
+ I18N.json(file).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){console.error('regras',file,e);ST[file]='err'}}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */

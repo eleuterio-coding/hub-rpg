@@ -65,9 +65,9 @@ function loadPdfLib(){return window.jspdf?Promise.resolve():new Promise((ok,no)=
 CR.pdf=async function(b,imgData){await loadPdfLib();const need=[...CR.MODS.base,...CR.MODS.gear,'magias'];if(!CR.need(need))await new Promise(r=>{const t=setInterval(()=>{if(CR.need(need)||CR.failed(need)){clearInterval(t);r()}},150)});
  const d=CR.derive(b);const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297,M=10;const det=b.det||{};
  const ink=[24,28,36],mute=[105,112,124],line=[170,178,190],acc=[37,120,210];
- const T=(t,x,y,o)=>{o=o||{};doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(...(o.c||ink));doc.text(Array.isArray(t)?t.map(String):String(t??''),x,y,{align:o.a||'left',maxWidth:o.w})};
+ const T=(t,x,y,o)=>{o=o||{};doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(...(o.c||ink));doc.text(Array.isArray(t)?t.map(v=>I18N.t(String(v))):I18N.t(String(t??'')),x,y,{align:o.a||'left',maxWidth:o.w})};
  const boxR=(x,y,w,h,label)=>{doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.6,1.6);if(label)T(label.toUpperCase(),x+w/2,y+h-1.8,{s:5.8,c:mute,a:'center',b:1})};
- const wrap=(t,w,s)=>{doc.setFontSize(s||8.5);return doc.splitTextToSize(String(t||''),w)};
+ const wrap=(t,w,s)=>{doc.setFontSize(s||8.5);return doc.splitTextToSize(I18N.t(String(t||'')),w)};
  let page=1;const foot=()=>{T(`${b.name||'Personagem'} · Hub de RPG`,M,H-5,{s:6.5,c:mute});T(String(page),W-M,H-5,{s:6.5,c:mute,a:'right'})};
  /* cabeçalho */
  doc.setFillColor(...acc);doc.rect(0,0,W,2.2,'F');
@@ -109,7 +109,7 @@ CR.pdf=async function(b,imgData){await loadPdfLib();const need=[...CR.MODS.base,
  y=newPage('Características e talentos');
  const it=[];for(const fo of CR.featsOf(b)){const f=CR.feats()[fo.f.id];if(f)it.push([`${f.mod} (${fo.src}${fo.tl?', nível '+fo.tl:''})`,plain(f.md).slice(0,1400)])}
  for(const[tl,k,v]of choicesTxt(b))it.push([`${k} (nível ${tl})`,v]);
- const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of C[t.c].f.filter(f=>f[0]===t.k)){const ks=String(f[2]).split('|').map(CR.norm);const p=x.p&&x.p.list.find(z=>ks.some(k=>z.k.startsWith(k)));it.push([`${f[1]} (${CR.gname(C[t.c].n,b.g)} ${t.k})`,p?plain(p.t).slice(0,900):'Veja o módulo Classes.'])}
+ const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of C[t.c].f.filter(f=>f[0]===t.k)){const ks=CR.fkeys(f[2],f[1]);const p=x.p&&x.p.list.find(z=>ks.some(k=>z.k.startsWith(k)));it.push([`${f[1]} (${CR.gname(C[t.c].n,b.g)} ${t.k})`,p?plain(p.t).slice(0,900):'Veja o módulo Classes.'])}
   const sub=((b.cc||{})[t.c]||{}).sub;const sxx=sub&&CR.subclasses(t.c).find(z=>z.slug===sub);if(sxx)for(const f of sxx.feats.filter(f=>f.lv===t.k))it.push([`${f.n} (${sxx.mod})`,plain(f.md).slice(0,900)])}
  y=flow(it,y);
  /* magias */
