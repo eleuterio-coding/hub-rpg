@@ -12,7 +12,7 @@ await p.goto(U+'#visao');await w(3000);
 const txt=async(pg=p)=>pg.evaluate(()=>document.querySelector('#main').innerText);let t=await txt();
 ok(/Próxima sessão[\s\S]*Sessão 4: A descida/i.test(t),'Início: próxima sessão');
 ok(/Campanha em andamento[\s\S]*A Teia de Anansi[\s\S]*1 aventura concluída de 3/i.test(t),'Início: campanha com progresso');
-ok(/Aventura atual[\s\S]*O Templo Afundado[\s\S]*3 sessões concluídas de 5[\s\S]*60%/i.test(t),'Início: aventura atual com progresso');
+ok(/Aventura atual[\s\S]*O Templo Afundado[\s\S]*3 sessões concluídas de 5/i.test(t)&&!/\d+%/.test(t),'Início: aventura atual sem barra de porcentagem');
 ok(/Resumo da última sessão[\s\S]*Sessão 3: A chegada[\s\S]*venceu a emboscada/i.test(t),'Início: resumo da última sessão');
 await p.type('#msgIn','Sábado tem sessão!');await p.click('[data-a=msg]');await w(800);t=await txt();ok(await p.$eval('#msgIn',e=>e.value)==='Sábado tem sessão!'&&(await p.$('[data-a=msgclr]')),'Início: recado publicado');
 ok(!/ganchos|agenda|alterações recentes|atalhos/i.test(t),'Início sem os blocos retirados');

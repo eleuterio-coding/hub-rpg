@@ -185,6 +185,8 @@ function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
+const HOUSE='Regras da Casa';
+function sovereign(cat){return cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Estas regras valem acima de qualquer outra regra do hub. Quando houver conflito, vale o que está aqui.</div>`:`<div class="rgsov">As <a href="#biblioteca/${encodeURIComponent(HOUSE)}">Regras da Casa</a> valem acima destas regras. Quando houver conflito, vale a Regra da Casa.</div>`}
 const href=(cat,file,id)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`;
 const PG=60;
 function listHtml(cat,file,m,f){
@@ -219,7 +221,7 @@ function catView(cat,f){
   if(m.entries&&m.entries.length)part+=`<section class="rgsec">${many||m.secs?`<h3 class="rgst">${esc((m.list&&m.list.title)||m.title||cat)}</h3>`:''}${listHtml(cat,file,m,f)}</section>`;
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
  if(DATA[fs[0]].note)html+=`<p class="rgnote">${esc(DATA[fs[0]].note)}</p>`;
- return`<div class="rg">${html}</div>`}
+ return`<div class="rg">${sovereign(cat)}${html}</div>`}
 function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!(CATS[cat]||[]).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]!=='err'};
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
@@ -243,7 +245,7 @@ function entryView(cat,key){const e=getEntry(cat,key);
  if(m.stat)facts=[['Tamanho',x.size],['Tipo',x.type],['Nível de desafio',x.cr]].filter(a=>a[1]);else if(m.facts)facts=m.facts(x);else if(m.list&&m.list.cols)facts=m.list.cols.map(([k,l])=>[l,Array.isArray(x[k])?x[k].join(', '):x[k]]).filter(a=>a[1]&&a[1]!=='—');
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
- return`<div class="rg rgent">${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}
+ return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}
 function count(cat){return(CATS[cat]||[]).reduce((a,x)=>a+x[1],0)}
 function countTxt(cat){const c=CATS[cat];if(!c)return'';return c.map(x=>pl(x[1],x[2],x[3])).join(' · ')}
 
@@ -254,5 +256,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
+window.RG={sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
 })();

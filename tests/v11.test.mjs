@@ -69,6 +69,7 @@ t=await txt();ok(/Rodada\s*2/i.test(t)&&t.includes('Envenenado · 1 rodada'),'no
 for(let i=0;i<n;i++){await p.click('[data-a=cbnext]');await w(400)}
 t=await txt();ok(/Rodada\s*3/i.test(t)&&!t.includes('Envenenado ·'),'condição termina');
 await p.click('[data-a=cbprev]');await w(600);t=await txt();ok(/Rodada\s*2/i.test(t),'voltar turno');
+ok(new RegExp('Turnos\\s*'+(2*n),'i').test(t),'contador de turnos ('+(2*n)+')');
 await w(1000);t=await txt(pl);ok(/Rodada\s*2/i.test(t),'jogador acompanha a rodada em tempo real: '+t.slice(0,120));
 await p.click(`[data-a=cbsel][data-x="${ug}"]`);await w(500);await p.screenshot({path:'v11-combate.png',fullPage:true});
 // resetar
