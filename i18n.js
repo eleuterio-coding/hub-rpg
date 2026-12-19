@@ -1,7 +1,7 @@
-/* Idioma do hub. Inglês é a base (padrão); português é a outra opção, escolhida em Configurações.
-   O código do hub foi escrito em português, então em inglês as telas são traduzidas pelo dicionário de i18n-en.js
-   (texto exato, com números trocados por {n}, e alguns padrões). Em inglês as regras vêm de regras/en,
-   com as medidas convertidas para o sistema métrico, como nos arquivos de regras/pt. */
+/* Idioma da Biblioteca e da criação de personagens e NPCs. O resto do site é sempre em português.
+   Inglês é o padrão; português é a outra opção (Configurações ou o seletor no alto dessas páginas).
+   Em inglês, as regras vêm de regras/en, com as medidas convertidas para o sistema métrico, e as telas da
+   Biblioteca e da criação são traduzidas pelo dicionário de i18n-en.js (texto exato, {n} = números, e alguns padrões). */
 (function(){
 'use strict';
 const LANGS=['en','pt'];
@@ -9,9 +9,9 @@ let lang='en';
 try{const s=localStorage.getItem('rpg.lang');if(LANGS.includes(s))lang=s}catch(e){}
 const I=window.I18N={LANGS,lang};
 I.en=lang==='en';
-I.loc=I.en?'en-GB':'pt-BR';
+I.loc='pt-BR';
+I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Rules language</span>${LANGS.map(l=>`<button type="button" class="sm${l===lang?' on':''}" data-lang="${l}" aria-pressed="${l===lang}">${l==='en'?'English':'Português'}</button>`).join('')}</div>`;
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
-document.documentElement.lang=I.en?'en':'pt-BR';
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
 const FILES={'ajudantes':'sidekicks','antecedentes':'backgrounds','armaduras-e-escudos':'armor-and-Shields','armas':'weapons','bencaos':'blessings','bugigangas':'trinkets','classes':'classes','comercio-e-despesas':'currency','encantos':'charms','equipamentos-e-aventura':'adventuring-gear','ferramentas':'tools','idiomas':'languages','itens-magicos':'magic-items','maestrias-de-armas':'weapon-masteries','magias':'spells','maldicoes':'curses','monstros':'monsters','montarias-de-veiculos':'mounts-and-vehicles','racas':'Races','regras-da-casa':'house-rules','regras':'rules','subclasses':'subclasses','talentos-raciais':'racial-feats','talentos':'feats','venenos':'poisons'};
@@ -68,7 +68,11 @@ if(!I.en)return;
 const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','NOSCRIPT']);
 const ATTR=['placeholder','title','aria-label','alt','data-tip'];
 function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
-function textNode(n){if(!n.parentElement||skip(n.parentElement))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
+/* só a Biblioteca e a criação de personagens e NPCs (dentro de #main) mudam de idioma */
+const ROUTE=/^#(biblioteca|personagens\/criar|npcs\/criar)(\/|$)/;
+function inScope(n){if(!ROUTE.test(location.hash))return false;const e=n.nodeType===1?n:n.parentElement;return!!(e&&e.closest&&e.closest('#main'))}
+I.inScope=inScope;
+function textNode(n){if(!n.parentElement||skip(n.parentElement)||!inScope(n))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
 function attrs(el){if(!el.getAttribute)return;for(const a of ATTR){const v=el.getAttribute(a);if(v){const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
  if(el.tagName==='INPUT'&&/^(button|submit)$/i.test(el.type)&&el.value){const r=tr(el.value);if(r!=null)el.value=r}}
 const rej=n=>SKIP.has(n.tagName)||n.isContentEditable||'noi18n' in n.dataset;
@@ -76,6 +80,7 @@ function walk(root){
  if(root.nodeType===3){textNode(root);return}
  if(root.nodeType!==1)return;
  if(skip(root))return;
+ if(!inScope(root)){const m=root.querySelector&&ROUTE.test(location.hash)&&root.querySelector('#main');if(m)walk(m);return}
  attrs(root);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&rej(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.parentElement.tagName==='TEXTAREA')continue;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}else attrs(n)}}
@@ -83,8 +88,7 @@ I.walk=walk;
 const mo=new MutationObserver(ms=>{for(const m of ms){
  if(m.type==='childList')m.addedNodes.forEach(walk);
  else if(m.type==='characterData')textNode(m.target);
- else if(m.type==='attributes')attrs(m.target)}
- const t=tr(document.title);if(t!=null)document.title=t});
-function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR.concat('value')});const t=tr(document.title);if(t!=null)document.title=t}
+ else if(m.type==='attributes'){if(inScope(m.target))attrs(m.target)}}});
+function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR.concat('value')})}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();

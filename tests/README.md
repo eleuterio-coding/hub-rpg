@@ -12,4 +12,4 @@ npx firebase emulators:exec --only firestore --project demo-hub "node regras.tes
 ```
 - `fluxos.test.mjs`: roda depois do e2e e passa por biblioteca, sessões, combate, dados secretos, visão de jogador, troca e exclusão de campanha, e tela de celular.
 - `criacao.test.mjs`: criação passo a passo (Maga nível 3 com Regras da Casa 03, 05, 06, 07 e 08), ordem dos níveis e das magias, termos no feminino e neutros, ficha, PDF, NPC pelo mesmo assistente e registro do que o jogador mudou (só o mestre lê).
-- `idioma.test.mjs`: inglês como padrão (tela de entrada, menu, Biblioteca com regras/en convertidas para metros, criação em inglês) e troca para português em Configurações. Os outros testes rodam em português (`localStorage rpg.lang = 'pt'`).
+- `idioma.test.mjs`: o site fica sempre em português; só a Biblioteca e a criação de personagens e NPCs mudam de idioma (inglês padrão, regras/en convertidas para metros), com o seletor nessas páginas e em Configurações. Os outros testes rodam com `rpg.lang = 'pt'`.
