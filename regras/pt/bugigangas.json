@@ -1,0 +1,1445 @@
+{
+  "identificacao": {
+    "nome": "Trinkets - Bugangas (Conteúdo do Crawler)",
+    "modulo_hub": "4. Bugangas",
+    "sistema": "D&D 5E",
+    "arquivo_original": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "idioma": "pt",
+    "traduzido": false,
+    "medidas_convertidas": false,
+    "metodo": "Extração Literal de Seções e Páginas do Rastreador; Nenhuma regra inventada",
+    "escopo": "Tabela Principal de Trinkets e Tabelas Explicitamente Intituladas Trinkets em outras páginas do Crawler, inclusive versões de Unearthed Arcanas; Páginas Originais Inteiras Preservadas Como Evidência.",
+    "limite_verificacao": "100% do conteúdo identificado no arquivo do rastreador, sem cotejo com livros físicos e sem busca externa."
+  },
+  "contagens": {
+    "colecoes": 16,
+    "registros_origem": 16,
+    "trinkets_principais": 100,
+    "tabelas_suplementares": 15,
+    "entradas_suplementares_publicadas": 66,
+    "entradas_suplementares_experimentais": 24,
+    "total_entradas_preservadas": 190
+  },
+  "colecoes": [
+    {
+      "id": "trinkets_314",
+      "nome_original": "bugigangas",
+      "tipo": "tabela_principal",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Manual do Jogador",
+      "livro_origem_inferido_por_referencias": true,
+      "fonte_declarada_no_registro": [],
+      "indice_json_original": 314,
+      "hash_md5_registro_original": "c43e784351um0952fá39c86ré5e3de56CB3",
+      "bytes_registro_original": 6226,
+      "dado": "d100",
+      "quantidade_entradas": 100,
+      "texto_introdutorio_original": "Trinkets Quando você faz seu personagem, você pode rolar uma vez na mesa de bugigangas para ganhar uma bugiganga, um item simples tocado pelo mistério. O DM também pode usar esta tabela. Ele pode ajudar a estocar um quarto em uma masmorra ou encher os bolsos de uma criatura.",
+      "trecho_original_integral": "| d100 | Trinket | | --- | --- | | 1   | Uma mão goblin mumificada | | 2   | Um pedaço de cristal que brilha levemente ao luar | | 3   | Uma moeda de ouro cunhada em uma terra desconhecida | | 4   | Um diário escrito em um idioma que você não conhece | | 5   | Um anel de latão que nunca mancha | | 6   | Uma velha peça de xadrez feita de vidro | | 7   | Um par de dados de knucklebone, cada um com um símbolo de caveira na lateral que normalmente mostraria seis pips | | 8   | Um pequeno ídolo representando uma criatura de pesadelo que lhe dá sonhos inquietantes quando você dorme perto dela | | 9   | Um colar de corda do qual balança quatro dedos de elfo mumificados | | 10  | A escritura de um terreno em um reino desconhecido para você | | 11  | Um 28,35 g Bloco feito de um material desconhecido | | 12  | Uma boneca de pano pequena espetada com agulhas | | 13  | Um dente de uma fera desconhecida | | 14  | Uma enorme escala, talvez de um dragão | | 15  | Uma pena verde brilhante | | 16  | Um antigo cartão de adivinhação com sua semelhança | | 17  | Um orbe de vidro cheio de fumaça em movimento | | 18  | Um 0,454 kg Ovo com uma casca vermelha brilhante | | 19  | Um cachimbo que sopra bolhas | | 20  | Uma jarra de vidro contendo um pedaço estranho de carne flutuando em fluido de decapagem | | 21  | Uma pequena caixa de música feita de gnomo que toca uma música que você lembra vagamente da sua infância | | 22  | Uma pequena estatueta de madeira de um halfling presunçoso | | 23  | Um orbe de bronze gravado com runas estranhas | | 24  | Um disco de pedra multicolorido | | 25  | Um pequeno ícone de prata de um corvo | | 26  | Um saco contendo quarenta e sete dentes humanóides, um dos quais é podre | | 27  | Um fragmento de obsidiana que sempre se sente quente ao toque | | 28  | Talon ósseo de um dragão pendurado em um colar de couro liso | | 29  | Um par de meias velhas | | 30  | Um livro em branco cujas páginas se recusam a conter tinta, giz, grafite ou qualquer outra substância ou marcação | | 31  | Um distintivo de prata na forma de uma estrela de cinco pontas | | 32  | Uma faca que pertencia a um parente | | 33  | Um frasco de vidro cheio de recortes de unhas | | 34  | Um dispositivo de metal retangular com dois minúsculos copos de metal em uma extremidade que lança faíscas quando molhado | | 35  | Uma luva branca e de lantejoulas tamanho para um humano | | 36  | Um colete com cem bolsos minúsculos | | 37  | Um pequeno bloco de pedra sem peso | | 38  | Um minúsculo retrato de um goblin | | 39  | Um frasco de vidro vazio que cheira a perfume quando aberto | | 40  | Uma pedra preciosa que se parece com um pedaço de carvão quando examinado por qualquer pessoa, menos por você | | 41  | Um pedaço de pano de um velho banner | | 42  | Uma insígnia de rank de um legionário perdido | | 43  | Um minúsculo sino de prata sem um badalo | | 44  | Um canário mecânico dentro de uma lâmpada gnomish | | 45  | Um pequeno baú esculpido para parecer que tem vários pés na parte inferior | | 46  | Um sprite morto dentro de uma garrafa de vidro transparente | | 47  | Uma lata de metal que não tem abertura, mas parece estar cheia de líquido, areia, aranhas ou vidro quebrado (sua escolha) | | 48  | Uma esfera de vidro cheia de água, na qual nada um peixinho dourado | | 49  | Uma colher de prata com um 'M' gravado na alça | | 50  | Um apito feito de madeira dourada | | 51  | Um escaravelho morto do tamanho de sua mão | | 52  | Dois soldados de brinquedo, um com uma cabeça perdida | | 53  | Uma pequena caixa cheia de botões de tamanhos diferentes | | 54  | Uma vela que não pode ser acesa | | 55  | Uma pequena gaiola sem porta | | 56  | uma chave antiga | | 57  | Um mapa do tesouro indecifrável | | 58  | Um punho de uma espada quebrada | | 59  | pé de coelho | | 60  | Um olho de vidro | | 61  | Uma participação especial esculpida à semelhança de uma pessoa hediondo | | 62  | Um crânio de prata do tamanho de uma moeda | | 63  | uma máscara de alabastro | | 64  | Uma pirâmide de incenso preto pegajoso que cheira muito mal | | 65  | Uma bebida que, quando usada, lhe dá sonhos agradáveis | | 66  | Um único Caltrop feito de osso | | 67  | Uma moldura de monóculo de ouro sem a lente | | 68  | Um 0,025 m Cubo, cada lado pintou uma cor diferente | | 69  | Um botão de cristal de uma porta | | 70  | Um pequeno pacote cheio de pó rosa | | 71  | Um fragmento de uma bela canção, escrita como notas musicais em duas peças de pergaminho | | 72  | Um brinco de lágrima de prata feito de uma lágrima real | | 73  | A casca de um ovo pintado com cenas de miséria humana em detalhes perturbadores | | 74  | Um ventilador que, quando desdobrado, mostra um gato adormecido | | 75  | Um conjunto de tubos de osso | | 76  | Um trevo de quatro folhas pressionado dentro de um livro discutindo boas maneiras e etiqueta | | 77  | Uma folha de pergaminho sobre a qual é desenhada uma complexa engenhoca mecânica | | 78  | Uma bainha ornamentada que não se encaixa em nenhuma lâmina que você encontrou até agora | | 79  | Um convite para uma festa onde aconteceu um assassinato | | 80  | Um pentáculo de bronze com uma gravura da cabeça de um rato em seu centro | | 81  | Um lenço roxo bordado com o nome de um poderoso Archmage | | 82  | Metade de uma planta baixa para um templo, um castelo ou alguma outra estrutura | | 83  | Um pouco de pano dobrado que, quando desdobrado, se transforma em um boné elegante | | 84  | Um recibo de depósito em um banco em uma cidade distante | | 85  | Um diário com sete páginas ausentes | | 86  | Uma caixa de rapé de prata vazia com uma inscrição na superfície que diz \"Sonhos\" | | 87  | Um símbolo sagrado de ferro dedicado a um deus desconhecido | | 88  | Um livro que conta a história da ascensão e queda de um herói lendário, com o último capítulo faltando | | 89  | Um frasco de sangue de dragão | | 90  | Uma antiga flecha de design élfico | | 91  | Uma agulha que nunca se dobra | | 92  | Um broche ornamentado de design dos anões | | 93  | Uma garrafa de vinho vazia com uma bela etiqueta que diz: \"A vinícola do Mágico dos Vinhos, Red Dragon Crush, 331422-w\" | | 94  | Um azulejo de mosaico com uma superfície multicolorida e esmaltada | | 95  | Um rato petrificado | | 96  | Uma bandeira negra de pirata adornada com um crânio de dragão e crossbones | | 97  | Um minúsculo caranguejo ou aranha que se move quando não está sendo observado | | 98  | Uma jarra de vidro contendo banha com uma etiqueta que diz \"Grease Griffon\" | | 99  | Uma caixa de madeira com um fundo de cerâmica que mantém um verme vivo com uma cabeça em cada extremidade do corpo | | 100 | Uma urna de metal contendo as cinzas de um herói |",
+      "tabela_markdown_original": "| d100 | Trinket | | --- | --- | | 1   | Uma mão goblin mumificada | | 2   | Um pedaço de cristal que brilha levemente ao luar | | 3   | Uma moeda de ouro cunhada em uma terra desconhecida | | 4   | Um diário escrito em um idioma que você não conhece | | 5   | Um anel de latão que nunca mancha | | 6   | Uma velha peça de xadrez feita de vidro | | 7   | Um par de dados de knucklebone, cada um com um símbolo de caveira na lateral que normalmente mostraria seis pips | | 8   | Um pequeno ídolo representando uma criatura de pesadelo que lhe dá sonhos inquietantes quando você dorme perto dela | | 9   | Um colar de corda do qual balança quatro dedos de elfo mumificados | | 10  | A escritura de um terreno em um reino desconhecido para você | | 11  | Um 28,35 g Bloco feito de um material desconhecido | | 12  | Uma boneca de pano pequena espetada com agulhas | | 13  | Um dente de uma fera desconhecida | | 14  | Uma enorme escala, talvez de um dragão | | 15  | Uma pena verde brilhante | | 16  | Um antigo cartão de adivinhação com sua semelhança | | 17  | Um orbe de vidro cheio de fumaça em movimento | | 18  | Um 0,454 kg Ovo com uma casca vermelha brilhante | | 19  | Um cachimbo que sopra bolhas | | 20  | Uma jarra de vidro contendo um pedaço estranho de carne flutuando em fluido de decapagem | | 21  | Uma pequena caixa de música feita de gnomo que toca uma música que você lembra vagamente da sua infância | | 22  | Uma pequena estatueta de madeira de um halfling presunçoso | | 23  | Um orbe de bronze gravado com runas estranhas | | 24  | Um disco de pedra multicolorido | | 25  | Um pequeno ícone de prata de um corvo | | 26  | Um saco contendo quarenta e sete dentes humanóides, um dos quais é podre | | 27  | Um fragmento de obsidiana que sempre se sente quente ao toque | | 28  | Talon ósseo de um dragão pendurado em um colar de couro liso | | 29  | Um par de meias velhas | | 30  | Um livro em branco cujas páginas se recusam a conter tinta, giz, grafite ou qualquer outra substância ou marcação | | 31  | Um distintivo de prata na forma de uma estrela de cinco pontas | | 32  | Uma faca que pertencia a um parente | | 33  | Um frasco de vidro cheio de recortes de unhas | | 34  | Um dispositivo de metal retangular com dois minúsculos copos de metal em uma extremidade que lança faíscas quando molhado | | 35  | Uma luva branca e de lantejoulas tamanho para um humano | | 36  | Um colete com cem bolsos minúsculos | | 37  | Um pequeno bloco de pedra sem peso | | 38  | Um minúsculo retrato de um goblin | | 39  | Um frasco de vidro vazio que cheira a perfume quando aberto | | 40  | Uma pedra preciosa que se parece com um pedaço de carvão quando examinado por qualquer pessoa, menos por você | | 41  | Um pedaço de pano de um velho banner | | 42  | Uma insígnia de rank de um legionário perdido | | 43  | Um minúsculo sino de prata sem um badalo | | 44  | Um canário mecânico dentro de uma lâmpada gnomish | | 45  | Um pequeno baú esculpido para parecer que tem vários pés na parte inferior | | 46  | Um sprite morto dentro de uma garrafa de vidro transparente | | 47  | Uma lata de metal que não tem abertura, mas parece estar cheia de líquido, areia, aranhas ou vidro quebrado (sua escolha) | | 48  | Uma esfera de vidro cheia de água, na qual nada um peixinho dourado | | 49  | Uma colher de prata com um 'M' gravado na alça | | 50  | Um apito feito de madeira dourada | | 51  | Um escaravelho morto do tamanho de sua mão | | 52  | Dois soldados de brinquedo, um com uma cabeça perdida | | 53  | Uma pequena caixa cheia de botões de tamanhos diferentes | | 54  | Uma vela que não pode ser acesa | | 55  | Uma pequena gaiola sem porta | | 56  | uma chave antiga | | 57  | Um mapa do tesouro indecifrável | | 58  | Um punho de uma espada quebrada | | 59  | pé de coelho | | 60  | Um olho de vidro | | 61  | Uma participação especial esculpida à semelhança de uma pessoa hediondo | | 62  | Um crânio de prata do tamanho de uma moeda | | 63  | uma máscara de alabastro | | 64  | Uma pirâmide de incenso preto pegajoso que cheira muito mal | | 65  | Uma bebida que, quando usada, lhe dá sonhos agradáveis | | 66  | Um único Caltrop feito de osso | | 67  | Uma moldura de monóculo de ouro sem a lente | | 68  | Um 0,025 m Cubo, cada lado pintou uma cor diferente | | 69  | Um botão de cristal de uma porta | | 70  | Um pequeno pacote cheio de pó rosa | | 71  | Um fragmento de uma bela canção, escrita como notas musicais em duas peças de pergaminho | | 72  | Um brinco de lágrima de prata feito de uma lágrima real | | 73  | A casca de um ovo pintado com cenas de miséria humana em detalhes perturbadores | | 74  | Um ventilador que, quando desdobrado, mostra um gato adormecido | | 75  | Um conjunto de tubos de osso | | 76  | Um trevo de quatro folhas pressionado dentro de um livro discutindo boas maneiras e etiqueta | | 77  | Uma folha de pergaminho sobre a qual é desenhada uma complexa engenhoca mecânica | | 78  | Uma bainha ornamentada que não se encaixa em nenhuma lâmina que você encontrou até agora | | 79  | Um convite para uma festa onde aconteceu um assassinato | | 80  | Um pentáculo de bronze com uma gravura da cabeça de um rato em seu centro | | 81  | Um lenço roxo bordado com o nome de um poderoso Archmage | | 82  | Metade de uma planta baixa para um templo, um castelo ou alguma outra estrutura | | 83  | Um pouco de pano dobrado que, quando desdobrado, se transforma em um boné elegante | | 84  | Um recibo de depósito em um banco em uma cidade distante | | 85  | Um diário com sete páginas ausentes | | 86  | Uma caixa de rapé de prata vazia com uma inscrição na superfície que diz \"Sonhos\" | | 87  | Um símbolo sagrado de ferro dedicado a um deus desconhecido | | 88  | Um livro que conta a história da ascensão e queda de um herói lendário, com o último capítulo faltando | | 89  | Um frasco de sangue de dragão | | 90  | Uma antiga flecha de design élfico | | 91  | Uma agulha que nunca se dobra | | 92  | Um broche ornamentado de design dos anões | | 93  | Uma garrafa de vinho vazia com uma bela etiqueta que diz: \"A vinícola do Mágico dos Vinhos, Red Dragon Crush, 331422-w\" | | 94  | Um azulejo de mosaico com uma superfície multicolorida e esmaltada | | 95  | Um rato petrificado | | 96  | Uma bandeira negra de pirata adornada com um crânio de dragão e crossbones | | 97  | Um minúsculo caranguejo ou aranha que se move quando não está sendo observado | | 98  | Uma jarra de vidro contendo banha com uma etiqueta que diz \"Grease Griffon\" | | 99  | Uma caixa de madeira com um fundo de cerâmica que mantém um verme vivo com uma cabeça em cada extremidade do corpo | | 100 | Uma urna de metal contendo as cinzas de um herói |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "uma mão de goblin mumificada",
+          "linha_markdown_original": "| 1   | Uma mão goblin mumificada |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um pedaço de cristal que brilha levemente ao luar",
+          "linha_markdown_original": "| 2   | Um pedaço de cristal que brilha levemente ao luar |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Uma moeda de ouro cunhada em uma terra desconhecida",
+          "linha_markdown_original": "| 3   | Uma moeda de ouro cunhada em uma terra desconhecida |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um diário escrito em uma linguagem que você não conhece",
+          "linha_markdown_original": "| 4   | Um diário escrito em um idioma que você não conhece |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um anel de latão que nunca mancha",
+          "linha_markdown_original": "| 5   | Um anel de latão que nunca mancha |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma velha peça de xadrez feita de vidro",
+          "linha_markdown_original": "| 6   | Uma velha peça de xadrez feita de vidro |"
+        },
+        {
+          "resultado": 7,
+          "descricao_original": "Um par de dados do Knucklebone, cada um com um símbolo de caveira na lateral que normalmente mostraria seis pips",
+          "linha_markdown_original": "| 7   | Um par de dados de knucklebone, cada um com um símbolo de caveira na lateral que normalmente mostraria seis pips |"
+        },
+        {
+          "resultado": 8,
+          "descricao_original": "Um pequeno ídolo retratando uma criatura de pesadelo que lhe dá sonhos inquietantes quando você dorme perto dela",
+          "linha_markdown_original": "| 8   | Um pequeno ídolo representando uma criatura de pesadelo que lhe dá sonhos inquietantes quando você dorme perto dela |"
+        },
+        {
+          "resultado": 9,
+          "descricao_original": "Um colar de corda que balança quatro dedos de elfo mumificados",
+          "linha_markdown_original": "| 9   | Um colar de corda do qual balança quatro dedos de elfo mumificados |"
+        },
+        {
+          "resultado": 10,
+          "descricao_original": "A escritura de um terreno em um reino desconhecido para você",
+          "linha_markdown_original": "| 10  | A escritura de um terreno em um reino desconhecido para você |"
+        },
+        {
+          "resultado": 11,
+          "descricao_original": "Um bloco 28,35 g feito de um material desconhecido",
+          "linha_markdown_original": "| 11  | Um 28,35 g Bloco feito de um material desconhecido |"
+        },
+        {
+          "resultado": 12,
+          "descricao_original": "Uma boneca de pano pequena espetada com agulhas",
+          "linha_markdown_original": "| 12  | Uma boneca de pano pequena espetada com agulhas |"
+        },
+        {
+          "resultado": 13,
+          "descricao_original": "um dente de uma fera desconhecida",
+          "linha_markdown_original": "| 13  | Um dente de uma fera desconhecida |"
+        },
+        {
+          "resultado": 14,
+          "descricao_original": "Uma enorme escala, talvez de um dragão",
+          "linha_markdown_original": "| 14  | Uma enorme escala, talvez de um dragão |"
+        },
+        {
+          "resultado": 15,
+          "descricao_original": "uma pena verde brilhante",
+          "linha_markdown_original": "| 15  | Uma pena verde brilhante |"
+        },
+        {
+          "resultado": 16,
+          "descricao_original": "Um velho cartão de adivinhação com sua semelhança",
+          "linha_markdown_original": "| 16  | Um antigo cartão de adivinhação com sua semelhança |"
+        },
+        {
+          "resultado": 17,
+          "descricao_original": "Um orbe de vidro cheio de fumaça em movimento",
+          "linha_markdown_original": "| 17  | Um orbe de vidro cheio de fumaça em movimento |"
+        },
+        {
+          "resultado": 18,
+          "descricao_original": "Um ovo 0,454 kg com uma casca vermelha brilhante",
+          "linha_markdown_original": "| 18  | Um 0,454 kg Ovo com uma casca vermelha brilhante |"
+        },
+        {
+          "resultado": 19,
+          "descricao_original": "Um cachimbo que sopra bolhas",
+          "linha_markdown_original": "| 19  | Um cachimbo que sopra bolhas |"
+        },
+        {
+          "resultado": 20,
+          "descricao_original": "Uma jarra de vidro contendo um estranho pedaço de carne flutuando em fluido de decapagem",
+          "linha_markdown_original": "| 20  | Uma jarra de vidro contendo um pedaço estranho de carne flutuando em fluido de decapagem |"
+        },
+        {
+          "resultado": 21,
+          "descricao_original": "Uma pequena caixa de música feita de gnomo que toca uma música que você lembra vagamente da sua infância",
+          "linha_markdown_original": "| 21  | Uma pequena caixa de música feita de gnomo que toca uma música que você lembra vagamente da sua infância |"
+        },
+        {
+          "resultado": 22,
+          "descricao_original": "Uma pequena estatueta de madeira de um halfling presunçoso",
+          "linha_markdown_original": "| 22  | Uma pequena estatueta de madeira de um halfling presunçoso |"
+        },
+        {
+          "resultado": 23,
+          "descricao_original": "Um orbe de bronze gravado com runas estranhas",
+          "linha_markdown_original": "| 23  | Um orbe de bronze gravado com runas estranhas |"
+        },
+        {
+          "resultado": 24,
+          "descricao_original": "Um disco de pedra multicolorido",
+          "linha_markdown_original": "| 24  | Um disco de pedra multicolorido |"
+        },
+        {
+          "resultado": 25,
+          "descricao_original": "Um pequeno ícone de prata de um corvo",
+          "linha_markdown_original": "| 25  | Um pequeno ícone de prata de um corvo |"
+        },
+        {
+          "resultado": 26,
+          "descricao_original": "Um saco contendo quarenta e sete dentes humanóides, um dos quais é podre",
+          "linha_markdown_original": "| 26  | Um saco contendo quarenta e sete dentes humanóides, um dos quais é podre |"
+        },
+        {
+          "resultado": 27,
+          "descricao_original": "Um fragmento de obsidiana que sempre se sente quente ao toque",
+          "linha_markdown_original": "| 27  | Um fragmento de obsidiana que sempre se sente quente ao toque |"
+        },
+        {
+          "resultado": 28,
+          "descricao_original": "Talon ósseo de um dragão pendurado em um colar de couro simples",
+          "linha_markdown_original": "| 28  | Talon ósseo de um dragão pendurado em um colar de couro liso |"
+        },
+        {
+          "resultado": 29,
+          "descricao_original": "um par de meias velhas",
+          "linha_markdown_original": "| 29  | Um par de meias velhas |"
+        },
+        {
+          "resultado": 30,
+          "descricao_original": "Um livro em branco cujas páginas se recusam a conter tinta, giz, grafite ou qualquer outra substância ou marcação",
+          "linha_markdown_original": "| 30  | Um livro em branco cujas páginas se recusam a conter tinta, giz, grafite ou qualquer outra substância ou marcação |"
+        },
+        {
+          "resultado": 31,
+          "descricao_original": "Um distintivo de prata na forma de uma estrela de cinco pontas",
+          "linha_markdown_original": "| 31  | Um distintivo de prata na forma de uma estrela de cinco pontas |"
+        },
+        {
+          "resultado": 32,
+          "descricao_original": "uma faca que pertencia a um parente",
+          "linha_markdown_original": "| 32  | Uma faca que pertencia a um parente |"
+        },
+        {
+          "resultado": 33,
+          "descricao_original": "Um frasco de vidro cheio de recortes de unhas",
+          "linha_markdown_original": "| 33  | Um frasco de vidro cheio de recortes de unhas |"
+        },
+        {
+          "resultado": 34,
+          "descricao_original": "Um dispositivo de metal retangular com dois minúsculos copos de metal em uma extremidade que lança faíscas quando molhada",
+          "linha_markdown_original": "| 34  | Um dispositivo de metal retangular com dois minúsculos copos de metal em uma extremidade que lança faíscas quando molhado |"
+        },
+        {
+          "resultado": 35,
+          "descricao_original": "Uma luva branca e de lantejoulas do tamanho de um humano",
+          "linha_markdown_original": "| 35  | Uma luva branca e de lantejoulas tamanho para um humano |"
+        },
+        {
+          "resultado": 36,
+          "descricao_original": "Um colete com cem bolsos minúsculos",
+          "linha_markdown_original": "| 36  | Um colete com cem bolsos minúsculos |"
+        },
+        {
+          "resultado": 37,
+          "descricao_original": "Um pequeno bloco de pedra sem peso",
+          "linha_markdown_original": "| 37  | Um pequeno bloco de pedra sem peso |"
+        },
+        {
+          "resultado": 38,
+          "descricao_original": "Um pequeno esboço retrato de um goblin",
+          "linha_markdown_original": "| 38  | Um minúsculo retrato de um goblin |"
+        },
+        {
+          "resultado": 39,
+          "descricao_original": "Um frasco de vidro vazio que cheira a perfume quando aberto",
+          "linha_markdown_original": "| 39  | Um frasco de vidro vazio que cheira a perfume quando aberto |"
+        },
+        {
+          "resultado": 40,
+          "descricao_original": "Uma pedra preciosa que se parece com um pedaço de carvão quando examinado por qualquer pessoa, menos por você",
+          "linha_markdown_original": "| 40  | Uma pedra preciosa que se parece com um pedaço de carvão quando examinado por qualquer pessoa, menos por você |"
+        },
+        {
+          "resultado": 41,
+          "descricao_original": "Um pedaço de pano de uma faixa velha",
+          "linha_markdown_original": "| 41  | Um pedaço de pano de um velho banner |"
+        },
+        {
+          "resultado": 42,
+          "descricao_original": "Uma insígnia de rank de um legionário perdido",
+          "linha_markdown_original": "| 42  | Uma insígnia de rank de um legionário perdido |"
+        },
+        {
+          "resultado": 43,
+          "descricao_original": "Um minúsculo sino de prata sem um badalo",
+          "linha_markdown_original": "| 43  | Um minúsculo sino de prata sem um badalo |"
+        },
+        {
+          "resultado": 44,
+          "descricao_original": "Um canário mecânico dentro de uma lâmpada gnomish",
+          "linha_markdown_original": "| 44  | Um canário mecânico dentro de uma lâmpada gnomish |"
+        },
+        {
+          "resultado": 45,
+          "descricao_original": "Um pequeno peito esculpido para parecer que tem vários pés na parte inferior",
+          "linha_markdown_original": "| 45  | Um pequeno baú esculpido para parecer que tem vários pés na parte inferior |"
+        },
+        {
+          "resultado": 46,
+          "descricao_original": "Um sprite morto dentro de uma garrafa de vidro transparente",
+          "linha_markdown_original": "| 46  | Um sprite morto dentro de uma garrafa de vidro transparente |"
+        },
+        {
+          "resultado": 47,
+          "descricao_original": "Uma lata de metal que não tem abertura, mas parece estar cheia de líquido, areia, aranhas ou vidro quebrado (sua escolha)",
+          "linha_markdown_original": "| 47  | Uma lata de metal que não tem abertura, mas parece estar cheia de líquido, areia, aranhas ou vidro quebrado (sua escolha) |"
+        },
+        {
+          "resultado": 48,
+          "descricao_original": "Uma esfera de vidro cheia de água, na qual nada um peixe dourado",
+          "linha_markdown_original": "| 48  | Uma esfera de vidro cheia de água, na qual nada um peixinho dourado |"
+        },
+        {
+          "resultado": 49,
+          "descricao_original": "Uma colher de prata com um 'M' gravado na alça",
+          "linha_markdown_original": "| 49  | Uma colher de prata com um 'M' gravado na alça |"
+        },
+        {
+          "resultado": 50,
+          "descricao_original": "Um apito feito de madeira dourada",
+          "linha_markdown_original": "| 50  | Um apito feito de madeira dourada |"
+        },
+        {
+          "resultado": 51,
+          "descricao_original": "Um escaravelho morto do tamanho de sua mão",
+          "linha_markdown_original": "| 51  | Um escaravelho morto do tamanho de sua mão |"
+        },
+        {
+          "resultado": 52,
+          "descricao_original": "Dois soldados de brinquedo, um com uma cabeça perdida",
+          "linha_markdown_original": "| 52  | Dois soldados de brinquedo, um com uma cabeça perdida |"
+        },
+        {
+          "resultado": 53,
+          "descricao_original": "Uma pequena caixa cheia de botões de tamanhos diferentes",
+          "linha_markdown_original": "| 53  | Uma pequena caixa cheia de botões de tamanhos diferentes |"
+        },
+        {
+          "resultado": 54,
+          "descricao_original": "Uma vela que não pode ser acesa",
+          "linha_markdown_original": "| 54  | Uma vela que não pode ser acesa |"
+        },
+        {
+          "resultado": 55,
+          "descricao_original": "Uma pequena gaiola sem porta",
+          "linha_markdown_original": "| 55  | Uma pequena gaiola sem porta |"
+        },
+        {
+          "resultado": 56,
+          "descricao_original": "uma chave antiga",
+          "linha_markdown_original": "| 56  | uma chave antiga |"
+        },
+        {
+          "resultado": 57,
+          "descricao_original": "Um mapa do tesouro indecifrável",
+          "linha_markdown_original": "| 57  | Um mapa do tesouro indecifrável |"
+        },
+        {
+          "resultado": 58,
+          "descricao_original": "Um punho de uma espada quebrada",
+          "linha_markdown_original": "| 58  | Um punho de uma espada quebrada |"
+        },
+        {
+          "resultado": 59,
+          "descricao_original": "O pé de um coelho",
+          "linha_markdown_original": "| 59  | pé de coelho |"
+        },
+        {
+          "resultado": 60,
+          "descricao_original": "um olho de vidro",
+          "linha_markdown_original": "| 60  | Um olho de vidro |"
+        },
+        {
+          "resultado": 61,
+          "descricao_original": "Uma participação especial esculpida à semelhança de uma pessoa hediondo",
+          "linha_markdown_original": "| 61  | Uma participação especial esculpida à semelhança de uma pessoa hediondo |"
+        },
+        {
+          "resultado": 62,
+          "descricao_original": "Um crânio de prata do tamanho de uma moeda",
+          "linha_markdown_original": "| 62  | Um crânio de prata do tamanho de uma moeda |"
+        },
+        {
+          "resultado": 63,
+          "descricao_original": "Uma máscara de alabastro",
+          "linha_markdown_original": "| 63  | uma máscara de alabastro |"
+        },
+        {
+          "resultado": 64,
+          "descricao_original": "Uma pirâmide de incenso preto pegajoso que cheira muito mal",
+          "linha_markdown_original": "| 64  | Uma pirâmide de incenso preto pegajoso que cheira muito mal |"
+        },
+        {
+          "resultado": 65,
+          "descricao_original": "Uma bebida que, quando usada, lhe dá sonhos agradáveis",
+          "linha_markdown_original": "| 65  | Uma bebida que, quando usada, lhe dá sonhos agradáveis |"
+        },
+        {
+          "resultado": 66,
+          "descricao_original": "um único caltrop feito de osso",
+          "linha_markdown_original": "| 66  | Um único Caltrop feito de osso |"
+        },
+        {
+          "resultado": 67,
+          "descricao_original": "Uma moldura de monóculo de ouro sem a lente",
+          "linha_markdown_original": "| 67  | Uma moldura de monóculo de ouro sem a lente |"
+        },
+        {
+          "resultado": 68,
+          "descricao_original": "Um cubo 0,025 m, cada lado pintou uma cor diferente",
+          "linha_markdown_original": "| 68  | Um 0,025 m Cubo, cada lado pintou uma cor diferente |"
+        },
+        {
+          "resultado": 69,
+          "descricao_original": "Um botão de cristal de uma porta",
+          "linha_markdown_original": "| 69  | Um botão de cristal de uma porta |"
+        },
+        {
+          "resultado": 70,
+          "descricao_original": "um pequeno pacote cheio de poeira rosa",
+          "linha_markdown_original": "| 70  | Um pequeno pacote cheio de pó rosa |"
+        },
+        {
+          "resultado": 71,
+          "descricao_original": "Um fragmento de uma bela canção, escrita como notas musicais em duas peças de pergaminho",
+          "linha_markdown_original": "| 71  | Um fragmento de uma bela canção, escrita como notas musicais em duas peças de pergaminho |"
+        },
+        {
+          "resultado": 72,
+          "descricao_original": "Um brinco de lágrima de prata feito de uma lágrima real",
+          "linha_markdown_original": "| 72  | Um brinco de lágrima de prata feito de uma lágrima real |"
+        },
+        {
+          "resultado": 73,
+          "descricao_original": "A casca de um ovo pintado com cenas de miséria humana em detalhes perturbadores",
+          "linha_markdown_original": "| 73  | A casca de um ovo pintado com cenas de miséria humana em detalhes perturbadores |"
+        },
+        {
+          "resultado": 74,
+          "descricao_original": "Um ventilador que, quando desdobrado, mostra um gato dormindo",
+          "linha_markdown_original": "| 74  | Um ventilador que, quando desdobrado, mostra um gato adormecido |"
+        },
+        {
+          "resultado": 75,
+          "descricao_original": "Um conjunto de tubos de osso",
+          "linha_markdown_original": "| 75  | Um conjunto de tubos de osso |"
+        },
+        {
+          "resultado": 76,
+          "descricao_original": "Um trevo de quatro folhas pressionado dentro de um livro discutindo boas maneiras e etiqueta",
+          "linha_markdown_original": "| 76  | Um trevo de quatro folhas pressionado dentro de um livro discutindo boas maneiras e etiqueta |"
+        },
+        {
+          "resultado": 77,
+          "descricao_original": "Uma folha de pergaminho sobre a qual é desenhada uma engenhoca mecânica complexa",
+          "linha_markdown_original": "| 77  | Uma folha de pergaminho sobre a qual é desenhada uma complexa engenhoca mecânica |"
+        },
+        {
+          "resultado": 78,
+          "descricao_original": "Uma bainha ornamentada que não se encaixa em nenhuma lâmina que você encontrou até agora",
+          "linha_markdown_original": "| 78  | Uma bainha ornamentada que não se encaixa em nenhuma lâmina que você encontrou até agora |"
+        },
+        {
+          "resultado": 79,
+          "descricao_original": "um convite para uma festa onde aconteceu um assassinato",
+          "linha_markdown_original": "| 79  | Um convite para uma festa onde aconteceu um assassinato |"
+        },
+        {
+          "resultado": 80,
+          "descricao_original": "Um pentáculo de bronze com uma gravura da cabeça de um rato no centro",
+          "linha_markdown_original": "| 80  | Um pentáculo de bronze com uma gravura da cabeça de um rato em seu centro |"
+        },
+        {
+          "resultado": 81,
+          "descricao_original": "Um lenço roxo bordado com o nome de um poderoso Archmage",
+          "linha_markdown_original": "| 81  | Um lenço roxo bordado com o nome de um poderoso Archmage |"
+        },
+        {
+          "resultado": 82,
+          "descricao_original": "Metade de uma planta baixa para um templo, castelo ou alguma outra estrutura",
+          "linha_markdown_original": "| 82  | Metade de uma planta baixa para um templo, um castelo ou alguma outra estrutura |"
+        },
+        {
+          "resultado": 83,
+          "descricao_original": "Um pouco de pano dobrado que, quando desdobrado, se transforma em uma tampa elegante",
+          "linha_markdown_original": "| 83  | Um pouco de pano dobrado que, quando desdobrado, se transforma em um boné elegante |"
+        },
+        {
+          "resultado": 84,
+          "descricao_original": "Um recibo de depósito em um banco em uma cidade distante",
+          "linha_markdown_original": "| 84  | Um recibo de depósito em um banco em uma cidade distante |"
+        },
+        {
+          "resultado": 85,
+          "descricao_original": "Um diário com sete páginas em falta",
+          "linha_markdown_original": "| 85  | Um diário com sete páginas ausentes |"
+        },
+        {
+          "resultado": 86,
+          "descricao_original": "Uma caixa de rapé prateada vazia com uma inscrição na superfície que diz \"Sonhos\"",
+          "linha_markdown_original": "| 86  | Uma caixa de rapé de prata vazia com uma inscrição na superfície que diz \"Sonhos\" |"
+        },
+        {
+          "resultado": 87,
+          "descricao_original": "Um símbolo sagrado de ferro dedicado a um deus desconhecido",
+          "linha_markdown_original": "| 87  | Um símbolo sagrado de ferro dedicado a um deus desconhecido |"
+        },
+        {
+          "resultado": 88,
+          "descricao_original": "Um livro que conta a história da ascensão e queda de um herói lendário, com o último capítulo faltando",
+          "linha_markdown_original": "| 88  | Um livro que conta a história da ascensão e queda de um herói lendário, com o último capítulo faltando |"
+        },
+        {
+          "resultado": 89,
+          "descricao_original": "Um frasco de sangue de dragão",
+          "linha_markdown_original": "| 89  | Um frasco de sangue de dragão |"
+        },
+        {
+          "resultado": 90,
+          "descricao_original": "Uma antiga flecha de design élfico",
+          "linha_markdown_original": "| 90  | Uma antiga flecha de design élfico |"
+        },
+        {
+          "resultado": 91,
+          "descricao_original": "Uma agulha que nunca se dobra",
+          "linha_markdown_original": "| 91  | Uma agulha que nunca se dobra |"
+        },
+        {
+          "resultado": 92,
+          "descricao_original": "Um broche ornamentado de design dos anões",
+          "linha_markdown_original": "| 92  | Um broche ornamentado de design dos anões |"
+        },
+        {
+          "resultado": 93,
+          "descricao_original": "Uma garrafa de vinho vazia com uma bela etiqueta que diz \"The Wizard of Wines Winery, Red Dragon Crush, 331422-W\"",
+          "linha_markdown_original": "| 93  | Uma garrafa de vinho vazia com uma bela etiqueta que diz: \"A vinícola do Mágico dos Vinhos, Red Dragon Crush, 331422-w\" |"
+        },
+        {
+          "resultado": 94,
+          "descricao_original": "Um azulejo de mosaico com uma superfície multicolorida e esmaltada",
+          "linha_markdown_original": "| 94  | Um azulejo de mosaico com uma superfície multicolorida e esmaltada |"
+        },
+        {
+          "resultado": 95,
+          "descricao_original": "Um rato petrificado",
+          "linha_markdown_original": "| 95  | Um rato petrificado |"
+        },
+        {
+          "resultado": 96,
+          "descricao_original": "Uma bandeira de pirata negra adornada com o crânio de um dragão e os ossos cruzados",
+          "linha_markdown_original": "| 96  | Uma bandeira negra de pirata adornada com um crânio de dragão e crossbones |"
+        },
+        {
+          "resultado": 97,
+          "descricao_original": "Um minúsculo caranguejo ou aranha que se move quando não está sendo observado",
+          "linha_markdown_original": "| 97  | Um minúsculo caranguejo ou aranha que se move quando não está sendo observado |"
+        },
+        {
+          "resultado": 98,
+          "descricao_original": "Uma jarra de vidro contendo banha com uma etiqueta que diz \"Grease Griffon\"",
+          "linha_markdown_original": "| 98  | Uma jarra de vidro contendo banha com uma etiqueta que diz \"Grease Griffon\" |"
+        },
+        {
+          "resultado": 99,
+          "descricao_original": "Uma caixa de madeira com um fundo de cerâmica que mantém um verme vivo com uma cabeça em cada extremidade do corpo",
+          "linha_markdown_original": "| 99  | Uma caixa de madeira com um fundo de cerâmica que mantém um verme vivo com uma cabeça em cada extremidade do corpo |"
+        },
+        {
+          "resultado": 100,
+          "descricao_original": "Uma urna de metal contendo as cinzas de um herói",
+          "linha_markdown_original": "| 100 | Uma urna de metal contendo as cinzas de um herói |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_51",
+      "nome_original": "Trinkets recompensados",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "o livro de muitas coisas",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "o livro de muitas coisas"
+      ],
+      "indice_json_original": 51,
+      "hash_md5_registro_original": "21fá04c6161388fe16185c313115c04ré7",
+      "bytes_registro_original": 4890,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets recompensados | d6  | Trinket | | --- | --- | | 1   | Um lenço de seda perfumado de um admirador | | 2   | Uma conta de cristal que brilha como uma vela no escuro | | 3   | Uma carta de introdução e um convite de uma pessoa influente em uma cidade distante | | 4   | Um lema ou símbolo cujo significado escapa de você, gravado em uma peça de seu equipamento | | 5   | Uma carta de baralho nítida que parece nunca rasgar ou solo, representando a carta que o afetou | | 6   | Metade de um medalhão projetado para voltar à sua outra metade |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um lenço de seda perfumado de um admirador | | 2   | Uma conta de cristal que brilha como uma vela no escuro | | 3   | Uma carta de introdução e um convite de uma pessoa influente em uma cidade distante | | 4   | Um lema ou símbolo cujo significado escapa de você, gravado em uma peça de seu equipamento | | 5   | Uma carta de baralho nítida que parece nunca rasgar ou solo, representando a carta que o afetou | | 6   | Metade de um medalhão projetado para voltar à sua outra metade |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um lenço de seda perfumado de um admirador",
+          "linha_markdown_original": "| 1   | Um lenço de seda perfumado de um admirador |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma conta de cristal que brilha como uma vela no escuro",
+          "linha_markdown_original": "| 2   | Uma conta de cristal que brilha como uma vela no escuro |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Uma carta de apresentação e convite de uma pessoa influente em uma cidade distante",
+          "linha_markdown_original": "| 3   | Uma carta de introdução e um convite de uma pessoa influente em uma cidade distante |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um lema ou símbolo cujo significado escapa de você, gravado em uma peça de seu equipamento",
+          "linha_markdown_original": "| 4   | Um lema ou símbolo cujo significado escapa de você, gravado em uma peça de seu equipamento |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Uma carta de baralho nítida que parece nunca rasgar ou sujar, representando a carta que o afetou",
+          "linha_markdown_original": "| 5   | Uma carta de baralho nítida que parece nunca rasgar ou solo, representando a carta que o afetou |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Metade de um medalhão projetado para voltar à sua outra metade",
+          "linha_markdown_original": "| 6   | Metade de um medalhão projetado para voltar à sua outra metade |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_55",
+      "nome_original": "Trinkets em ruínas",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "o livro de muitas coisas",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "o livro de muitas coisas"
+      ],
+      "indice_json_original": 55,
+      "hash_md5_registro_original": "32um49e0ai30fá110AA42ré7EB6323B4fá1",
+      "bytes_registro_original": 4564,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets arruinados | d6  | Trinket | | --- | --- | | 1   | Uma sucata enferrujada de uma antiga herança da família | | 2   | Uma escritura de terra, mas todos os nomes e marcas que uma vez amarraram a você desapareceram na obscuridade | | 3   | Uma bugiganga uma vez imbuída de magia poderosa | | 4   | Uma carta de baralho maltratada com um buraco perfurado nela, sua face representando a carta que o afetou | | 5   | Um dente humanóide amarelado que sussurra assustadoramente quando colocado sob um travesseiro | | 6   | Uma lembrança de alguém de quem você já foi próximo, mas que agora é seu inimigo |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Uma sucata enferrujada de uma antiga herança da família | | 2   | Uma escritura de terra, mas todos os nomes e marcas que uma vez amarraram a você desapareceram na obscuridade | | 3   | Uma bugiganga uma vez imbuída de magia poderosa | | 4   | Uma carta de baralho maltratada com um buraco perfurado nela, sua face representando a carta que o afetou | | 5   | Um dente humanóide amarelado que sussurra assustadoramente quando colocado sob um travesseiro | | 6   | Uma lembrança de alguém de quem você já foi próximo, mas que agora é seu inimigo |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um pedaço enferrujado de uma herança de família que já foi amada",
+          "linha_markdown_original": "| 1   | Uma sucata enferrujada de uma antiga herança da família |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma escritura de terra, mas todos os nomes e marcas que uma vez amarraram a você desapareceram na obscuridade",
+          "linha_markdown_original": "| 2   | Uma escritura de terra, mas todos os nomes e marcas que uma vez amarraram a você desapareceram na obscuridade |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Uma bugiganga uma vez imbuída de uma poderosa magia",
+          "linha_markdown_original": "| 3   | Uma bugiganga uma vez imbuída de magia poderosa |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Uma carta de baralho maltratada com um buraco perfurado nela, sua cara representando a carta que o afetou",
+          "linha_markdown_original": "| 4   | Uma carta de baralho maltratada com um buraco perfurado nela, sua face representando a carta que o afetou |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um dente humanóide amarelado que sussurra assustadoramente quando colocado sob um travesseiro",
+          "linha_markdown_original": "| 5   | Um dente humanóide amarelado que sussurra assustadoramente quando colocado sob um travesseiro |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma lembrança de alguém de quem você já foi próximo, mas que agora é seu inimigo",
+          "linha_markdown_original": "| 6   | Uma lembrança de alguém de quem você já foi próximo, mas que agora é seu inimigo |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_126",
+      "nome_original": "Prismari Trinkets",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Strixhaven: um currículo do caos",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Strixhaven: um currículo do caos"
+      ],
+      "indice_json_original": 126,
+      "hash_md5_registro_original": "c763559ré38c86efeito8032ré7e681um8267",
+      "bytes_registro_original": 5214,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Prismari Trinkets | d6  | Trinket | | --- | --- | | 1   | Um par de óculos cor de rosa com molduras brilhantes | | 2   | Uma garrafa de vidro que, quando aberta, toca uma peça orquestral atrevida | | 3   | Um quarteto de motes de água pairando em um frasco | | 4   | Uma bandoleira de tintas em aquarela | | 5   | Uma tiara coberta com um cristal que estala com um relâmpago inofensivo | | 6   | uma pena iridescente |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um par de óculos cor de rosa com molduras brilhantes | | 2   | Uma garrafa de vidro que, quando aberta, toca uma peça orquestral atrevida | | 3   | Um quarteto de motes de água pairando em um frasco | | 4   | Uma bandoleira de tintas em aquarela | | 5   | Uma tiara coberta com um cristal que estala com um relâmpago inofensivo | | 6   | uma pena iridescente |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um par de óculos cor de rosa com molduras brilhantes",
+          "linha_markdown_original": "| 1   | Um par de óculos cor de rosa com molduras brilhantes |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma garrafa de vidro que, quando aberta, toca uma peça orquestral atrevida",
+          "linha_markdown_original": "| 2   | Uma garrafa de vidro que, quando aberta, toca uma peça orquestral atrevida |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um quarteto de motes de água pairando em um frasco",
+          "linha_markdown_original": "| 3   | Um quarteto de motes de água pairando em um frasco |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Uma bandoleira de tintas em aquarela",
+          "linha_markdown_original": "| 4   | Uma bandoleira de tintas em aquarela |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Uma tiara coberta com um cristal que estala com relâmpagos inofensivos",
+          "linha_markdown_original": "| 5   | Uma tiara coberta com um cristal que estala com um relâmpago inofensivo |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma pena iridescente",
+          "linha_markdown_original": "| 6   | uma pena iridescente |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_127",
+      "nome_original": "Trinkets Quandrix",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Strixhaven: um currículo do caos",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Strixhaven: um currículo do caos"
+      ],
+      "indice_json_original": 127,
+      "hash_md5_registro_original": "ré63FC3dd8B163452361113970fá905um08",
+      "bytes_registro_original": 5336,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets Quandrix | d6  | Trinket | | --- | --- | | 1   | Uma pequena suculenta em um pote de argila dodecaédrico | | 2   | Um chapéu de malha azul que se parece um pouco com uma garrafa se dobrando sobre si mesmo | | 3   | Um modelo de hipercubo esculpido em cristal verde, apresentando a quarta dimensão | | 4   | Um teste amassado na teoria da manipulação da gravidade, com uma nota reprovada na frente e o nome de um famoso professor Quandrix | | 5   | Um tetraedro azul que, quando tocado duas vezes, projeta uma gravação de uma antiga palestra de matemática | | 6   | Um corte redondo de pão para que alguém possa espalhar manteiga em ambas as metades sem nunca levantar a faca |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Uma pequena suculenta em um pote de argila dodecaédrico | | 2   | Um chapéu de malha azul que se parece um pouco com uma garrafa se dobrando sobre si mesmo | | 3   | Um modelo de hipercubo esculpido em cristal verde, apresentando a quarta dimensão | | 4   | Um teste amassado na teoria da manipulação da gravidade, com uma nota reprovada na frente e o nome de um famoso professor Quandrix | | 5   | Um tetraedro azul que, quando tocado duas vezes, projeta uma gravação de uma antiga palestra de matemática | | 6   | Um corte redondo de pão para que alguém possa espalhar manteiga em ambas as metades sem nunca levantar a faca |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Uma pequena suculenta em um pote dodecaédrico",
+          "linha_markdown_original": "| 1   | Uma pequena suculenta em um pote de argila dodecaédrico |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um chapéu de malha azul que se parece um pouco com uma garrafa se dobrando sobre si mesma",
+          "linha_markdown_original": "| 2   | Um chapéu de malha azul que se parece um pouco com uma garrafa se dobrando sobre si mesmo |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um modelo de hipercubo esculpido em cristal verde, apresentando a quarta dimensão",
+          "linha_markdown_original": "| 3   | Um modelo de hipercubo esculpido em cristal verde, apresentando a quarta dimensão |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um teste amassado na teoria da manipulação da gravidade, com uma nota reprovada na frente e o nome de um famoso professor Quandrix",
+          "linha_markdown_original": "| 4   | Um teste amassado na teoria da manipulação da gravidade, com uma nota reprovada na frente e o nome de um famoso professor Quandrix |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um tetraedro azul que, quando tocado duas vezes, projeta uma gravação de uma antiga palestra de matemática",
+          "linha_markdown_original": "| 5   | Um tetraedro azul que, quando tocado duas vezes, projeta uma gravação de uma antiga palestra de matemática |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um corte redondo de pão para que alguém possa espalhar manteiga em ambas as metades sem nunca levantar a faca",
+          "linha_markdown_original": "| 6   | Um corte redondo de pão para que alguém possa espalhar manteiga em ambas as metades sem nunca levantar a faca |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_129",
+      "nome_original": "Trinkets Silverquill",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Strixhaven: um currículo do caos",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Strixhaven: um currículo do caos"
+      ],
+      "indice_json_original": 129,
+      "hash_md5_registro_original": "6246c201EA05AA30um20ef0um26FCC121c",
+      "bytes_registro_original": 4904,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets SilverQuill | d6  | Trinket | | --- | --- | | 1   | Um caderno de couro preto cheio de poemas semi-acabados | | 2   | Um conjunto de flashcards detalhando diferentes coloquialismos e seus significados | | 3   | Uma cantina que faz com que qualquer líquido bêbado dela tenha um sabor doce | | 4   | Um boletim de permissão forjado concedendo acesso aos arquivos especiais das bibliotecas de Strixhaven | | 5   | Um elegante alfinete de prata que faz referência a uma famosa série de romances sobre Warlocks | | 6   | Uma pilha de pequenos pedaços de pergaminho, cada um encantado para grudar em qualquer superfície em que está pressionado e descascar facilmente |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um caderno de couro preto cheio de poemas semi-acabados | | 2   | Um conjunto de flashcards detalhando diferentes coloquialismos e seus significados | | 3   | Uma cantina que faz com que qualquer líquido bêbado dela tenha um sabor doce | | 4   | Um boletim de permissão forjado concedendo acesso aos arquivos especiais das bibliotecas de Strixhaven | | 5   | Um elegante alfinete de prata que faz referência a uma famosa série de romances sobre Warlocks | | 6   | Uma pilha de pequenos pedaços de pergaminho, cada um encantado para grudar em qualquer superfície em que está pressionado e descascar facilmente |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um caderno de couro preto cheio de poemas semi-acabados",
+          "linha_markdown_original": "| 1   | Um caderno de couro preto cheio de poemas semi-acabados |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um conjunto de flashcards detalhando diferentes coloquialismos e seus significados",
+          "linha_markdown_original": "| 2   | Um conjunto de flashcards detalhando diferentes coloquialismos e seus significados |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "uma cantina que faz qualquer líquido bêbado dele ter um sabor doce",
+          "linha_markdown_original": "| 3   | Uma cantina que faz com que qualquer líquido bêbado dela tenha um sabor doce |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um boletim de permissão forjado concedendo acesso aos arquivos especiais das bibliotecas de Strixhaven",
+          "linha_markdown_original": "| 4   | Um boletim de permissão forjado concedendo acesso aos arquivos especiais das bibliotecas de Strixhaven |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um elegante alfinete de prata que faz referência a uma famosa série de romances sobre Warlocks",
+          "linha_markdown_original": "| 5   | Um elegante alfinete de prata que faz referência a uma famosa série de romances sobre Warlocks |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma pilha de pequenos pedaços de pergaminho, cada um encantado para grudar em qualquer superfície em que for pressionado e descascar facilmente",
+          "linha_markdown_original": "| 6   | Uma pilha de pequenos pedaços de pergaminho, cada um encantado para grudar em qualquer superfície em que está pressionado e descascar facilmente |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_130",
+      "nome_original": "Trinkets Witherbloom",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Strixhaven: um currículo do caos",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Strixhaven: um currículo do caos"
+      ],
+      "indice_json_original": 130,
+      "hash_md5_registro_original": "ré0e6e0628880AC56010ré5B26ré49ré95CB",
+      "bytes_registro_original": 4757,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## bugigangas Witherbloom | d6  | Trinket | | --- | --- | | 1   | Uma máscara preta em forma de pássaro, aparada com um fio verde brilhante | | 2   | Um conjunto de ossos de coelho | | 3   | Um par de pernaltas grossas na altura do joelho, manchadas de sujeira e musgo | | 4   | Um tentáculo verde viscoso, que ocasionalmente se contorce | | 5   | Um notebook contendo papel impermeável | | 6   | Um colar de cinco pequenos frascos, cada um com um líquido branco luminescente |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Uma máscara preta em forma de pássaro, aparada com um fio verde brilhante | | 2   | Um conjunto de ossos de coelho | | 3   | Um par de pernaltas grossas na altura do joelho, manchadas de sujeira e musgo | | 4   | Um tentáculo verde viscoso, que ocasionalmente se contorce | | 5   | Um notebook contendo papel impermeável | | 6   | Um colar de cinco pequenos frascos, cada um com um líquido branco luminescente |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Uma máscara preta em forma de pássaro, enfeitada com fio verde brilhante",
+          "linha_markdown_original": "| 1   | Uma máscara preta em forma de pássaro, aparada com um fio verde brilhante |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um conjunto de ossos de coelho",
+          "linha_markdown_original": "| 2   | Um conjunto de ossos de coelho |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um par de pernaltas grossas na altura do joelho, manchadas de sujeira e musgo",
+          "linha_markdown_original": "| 3   | Um par de pernaltas grossas na altura do joelho, manchadas de sujeira e musgo |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um tentáculo verde viscoso, que ocasionalmente se contorce",
+          "linha_markdown_original": "| 4   | Um tentáculo verde viscoso, que ocasionalmente se contorce |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um caderno contendo papel impermeável",
+          "linha_markdown_original": "| 5   | Um notebook contendo papel impermeável |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um colar de cinco pequenos frascos, cada um preenchido com líquido branco luminescente",
+          "linha_markdown_original": "| 6   | Um colar de cinco pequenos frascos, cada um com um líquido branco luminescente |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_146",
+      "nome_original": "Cavaleiro de solamnia bugigangas",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Dragonlance: sombra da rainha do dragão",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Dragonlance: sombra da rainha do dragão"
+      ],
+      "indice_json_original": 146,
+      "hash_md5_registro_original": "8um203e3e3B2c5339c6Ed6482um1220ef8",
+      "bytes_registro_original": 2366,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Cavaleiro de bugigangas Solamnia | d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa ou uma espada | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão com um esboço de um dragão de prata dentro |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa ou uma espada | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão com um esboço de um dragão de prata dentro |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "um disco de prata plano em que você registra seu heroísmo",
+          "linha_markdown_original": "| 1   | Um disco de prata plana em que você registra seu heroísmo sobre |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um pedaço da armadura de um cavaleiro caído",
+          "linha_markdown_original": "| 2   | Um pedaço da armadura de um cavaleiro caído |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pingente com uma coroa, uma rosa ou uma espada",
+          "linha_markdown_original": "| 3   | Um pingente com uma coroa, uma rosa ou uma espada |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "O pomo da espada do seu mentor",
+          "linha_markdown_original": "| 4   | O pomo da espada de seu mentor |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um favor significativo de alguém que você defendeu - talvez um lenço ou uma luva",
+          "linha_markdown_original": "| 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um medalhão com um esboço de um dragão de prata dentro",
+          "linha_markdown_original": "| 6   | Um medalhão com um esboço de um dragão de prata dentro |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_147",
+      "nome_original": "Mago de bugigangas de alta feitiçaria",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Dragonlance: sombra da rainha do dragão",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Dragonlance: sombra da rainha do dragão"
+      ],
+      "indice_json_original": 147,
+      "hash_md5_registro_original": "e634BBBB26CD2BF4ré4767e6186032B8ré",
+      "bytes_registro_original": 2833,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Mago de bugigangas de alta feitiçaria | d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Uma carta fechada do seu primeiro professor",
+          "linha_markdown_original": "| 1   | Uma carta fechada de seu primeiro professor |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma varinha quebrada feita de madeira preta, vermelha ou branca",
+          "linha_markdown_original": "| 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pergaminho com uma fórmula incompreensível",
+          "linha_markdown_original": "| 3   | Um pergaminho com uma fórmula incompreensível |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas",
+          "linha_markdown_original": "| 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria",
+          "linha_markdown_original": "| 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari",
+          "linha_markdown_original": "| 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_154",
+      "nome_original": "Portão Guardiões de Guarda",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Planescape - Aventuras no Multiverso",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Planescape - Aventuras no Multiverso"
+      ],
+      "indice_json_original": 154,
+      "hash_md5_registro_original": "66733062fá651124alimentado35ré90393fá4FB3ré",
+      "bytes_registro_original": 3089,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Portal Warden Trinkets | d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima pele, peles, escamas ou roupas | | 5   | uma pena que derrama luz fraca em um 1,5 m raio. | | 6   | Um anel feito de um elo de corrente que, uma vez vestido, não sairá sem puxar dolorosamente com força |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima pele, peles, escamas ou roupas | | 5   | uma pena que derrama luz fraca em um 1,5 m raio. | | 6   | Um anel feito de um elo de corrente que, uma vez vestido, não sairá sem puxar dolorosamente com força |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um pequeno pingente de frasco, cheio de um gotejamento de mel que brilha levemente",
+          "linha_markdown_original": "| 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um lingote pequeno com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente",
+          "linha_markdown_original": "| 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Duas esferas de lodestone que tocam quando se atraem",
+          "linha_markdown_original": "| 3   | Duas esferas de lodestone que tocam quando se atraem |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um seixo fumegante de carvão que, embora sempre quente, não queima pele, peles, balanças ou roupas",
+          "linha_markdown_original": "| 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima pele, peles, escamas ou roupas |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "uma pena que derrama luz fraca em um 1,5 m raio.",
+          "linha_markdown_original": "| 5   | uma pena que derrama luz fraca em um 1,5 m raio. |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um anel feito de um elo de corrente que, uma vez colocado, não sairá sem puxar dolorosamente",
+          "linha_markdown_original": "| 6   | Um anel feito de um elo de corrente que, uma vez vestido, não sairá sem puxar dolorosamente com força |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_157",
+      "nome_original": "Trinkets do filósofo planar",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Planescape - Aventuras no Multiverso",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Planescape - Aventuras no Multiverso"
+      ],
+      "indice_json_original": 157,
+      "hash_md5_registro_original": "CB25fá18BAC410BD26c8fe2ré205119218",
+      "bytes_registro_original": 4955,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets do filósofo planar | d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato de crânio branqueado com contas de vidro colorido em suas órbitas. | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Fragmentos de uma lâmina de bronze cobertos de verdigris | | 6   | Um símbolo sagrado quebrado de um deus esquecido |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato de crânio branqueado com contas de vidro colorido em suas órbitas. | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Fragmentos de uma lâmina de bronze cobertos de verdigris | | 6   | Um símbolo sagrado quebrado de um deus esquecido |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler",
+          "linha_markdown_original": "| 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um crânio de rato de crânio branqueado com contas de vidro colorido em suas órbitas.",
+          "linha_markdown_original": "| 2   | Um crânio de rato de crânio branqueado com contas de vidro colorido em suas órbitas. |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pergaminho rasgado com meio quebra-cabeça Rebus pintado nele",
+          "linha_markdown_original": "| 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Uma pulseira de hastes razorvine torcidas",
+          "linha_markdown_original": "| 4   | Uma pulseira de hastes de Razorvine torcidas |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Fragmentos de uma lâmina de bronze coberta de verdigris",
+          "linha_markdown_original": "| 5   | Fragmentos de uma lâmina de bronze cobertos de verdigris |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um símbolo sagrado quebrado de um deus esquecido",
+          "linha_markdown_original": "| 6   | Um símbolo sagrado quebrado de um deus esquecido |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_188",
+      "nome_original": "Lorehold Trinkets",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "Publicado",
+      "livro_origem": "Strixhaven: um currículo do caos",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Strixhaven: um currículo do caos"
+      ],
+      "indice_json_original": 188,
+      "hash_md5_registro_original": "c3DB98904e955163657e382CD00e3654",
+      "bytes_registro_original": 4899,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## bugigangas lorehold | d6  | Trinket | | --- | --- | | 1   | Um mapa feito de círculos concêntricos que podem ser girados em torno da página | | 2   | Uma caixa de quebra-cabeça enfeitada com âmbar | | 3   | Uma bússola de bronze amassada com uma agulha vermelha | | 4   | A cabeça de uma estátua quebrada que abriga a consciência de um sábio sarcástico | | 5   | Uma folha de pergaminho em relevo com letras táteis, brilhante vermelho | | 6   | Uma adaga quebrada com uma lâmina ondulada e um punho serpentina |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um mapa feito de círculos concêntricos que podem ser girados em torno da página | | 2   | Uma caixa de quebra-cabeça enfeitada com âmbar | | 3   | Uma bússola de bronze amassada com uma agulha vermelha | | 4   | A cabeça de uma estátua quebrada que abriga a consciência de um sábio sarcástico | | 5   | Uma folha de pergaminho em relevo com letras táteis, brilhante vermelho | | 6   | Uma adaga quebrada com uma lâmina ondulada e um punho serpentina |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um mapa feito de círculos concêntricos que podem ser girados em torno da página",
+          "linha_markdown_original": "| 1   | Um mapa feito de círculos concêntricos que podem ser girados em torno da página |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma caixa de quebra-cabeça enfeitada com âmbar",
+          "linha_markdown_original": "| 2   | Uma caixa de quebra-cabeça enfeitada com âmbar |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Uma bússola de bronze amassada com uma agulha vermelha",
+          "linha_markdown_original": "| 3   | Uma bússola de bronze amassada com uma agulha vermelha |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "A cabeça de uma estátua quebrada que abriga a consciência de um sábio sarcástico",
+          "linha_markdown_original": "| 4   | A cabeça de uma estátua quebrada que abriga a consciência de um sábio sarcástico |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Uma folha de pergaminho gravada com letras táteis, vermelho brilhante",
+          "linha_markdown_original": "| 5   | Uma folha de pergaminho em relevo com letras táteis, brilhante vermelho |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma adaga quebrada com uma lâmina ondulada e um punho serpentina",
+          "linha_markdown_original": "| 6   | Uma adaga quebrada com uma lâmina ondulada e um punho serpentina |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_636",
+      "nome_original": "Portão Guardiões de Guarda",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "experimental_unearthed_arcana",
+      "livro_origem": "Unearthed Arcana 85 - Maravilhas do Multiverso",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Unearthed Arcana 85 - Maravilhas do Multiverso"
+      ],
+      "indice_json_original": 636,
+      "hash_md5_registro_original": "AC8601ré2CDE89um970ré2um47526B1ré9AC6",
+      "bytes_registro_original": 2998,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Portal Warden Trinkets | d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima a pele | | 5   | uma pena branca que lança luz fraca em um 1,5 m Raio | | 6   | Um anel feito de um elo de corrente que, uma vez usado, não sairá sem puxar dolorosamente",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima a pele | | 5   | uma pena branca que lança luz fraca em um 1,5 m Raio | | 6   | Um anel feito de um elo de corrente que, uma vez usado, não sairá sem puxar dolorosamente",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um pequeno pingente de frasco, cheio de um gotejamento de mel que brilha levemente",
+          "linha_markdown_original": "| 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um lingote pequeno com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente",
+          "linha_markdown_original": "| 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Duas esferas de lodestone que tocam quando se atraem",
+          "linha_markdown_original": "| 3   | Duas esferas de lodestone que tocam quando se atraem |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um seixo ardente de carvão que, embora sempre quente, não queima a pele",
+          "linha_markdown_original": "| 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima a pele |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "uma pena branca que lança luz fraca em um 1,5 m raio",
+          "linha_markdown_original": "| 5   | uma pena branca que lança luz fraca em um 1,5 m Raio |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um anel feito de um elo da corrente que, uma vez usado, não sairá sem puxar dolorosamente",
+          "linha_markdown_original": "| 6   | Um anel feito de um elo de corrente que, uma vez usado, não sairá sem puxar dolorosamente"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_642",
+      "nome_original": "Cavaleiro de solamnia bugigangas",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "experimental_unearthed_arcana",
+      "livro_origem": "Unearthed Arcana 81 - Heroes of Krynn",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Unearthed Arcana 81 - Heroes of Krynn"
+      ],
+      "indice_json_original": 642,
+      "hash_md5_registro_original": "ré056AED405fá94fá4BAF809084455671ré1",
+      "bytes_registro_original": 3378,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Cavaleiro de bugigangas Solamnia | d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa, uma espada ou uma combinação de todos os três | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão de latão com um esboço de um dragão de prata dentro |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa, uma espada ou uma combinação de todos os três | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão de latão com um esboço de um dragão de prata dentro |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "um disco de prata plano em que você registra seu heroísmo",
+          "linha_markdown_original": "| 1   | Um disco de prata plana em que você registra seu heroísmo sobre |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um pedaço da armadura de um cavaleiro caído",
+          "linha_markdown_original": "| 2   | Um pedaço da armadura de um cavaleiro caído |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pingente com uma coroa, uma rosa, uma espada ou uma combinação dos três",
+          "linha_markdown_original": "| 3   | Um pingente com uma coroa, uma rosa, uma espada ou uma combinação de todos os três |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "O pomo da espada do seu mentor",
+          "linha_markdown_original": "| 4   | O pomo da espada de seu mentor |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um favor significativo de alguém que você defendeu - talvez um lenço ou uma luva",
+          "linha_markdown_original": "| 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Um medalhão de bronze com um esboço de um dragão de prata dentro",
+          "linha_markdown_original": "| 6   | Um medalhão de latão com um esboço de um dragão de prata dentro |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_643",
+      "nome_original": "Mago de bugigangas de alta feitiçaria",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "experimental_unearthed_arcana",
+      "livro_origem": "Unearthed Arcana 81 - Heroes of Krynn",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Unearthed Arcana 81 - Heroes of Krynn"
+      ],
+      "indice_json_original": 643,
+      "hash_md5_registro_original": "740pai6um0CE7estar6fá00EB50c87e2ré376",
+      "bytes_registro_original": 3612,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Mago de bugigangas de alta feitiçaria | d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Uma carta fechada do seu primeiro professor",
+          "linha_markdown_original": "| 1   | Uma carta fechada de seu primeiro professor |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Uma varinha quebrada feita de madeira preta, vermelha ou branca",
+          "linha_markdown_original": "| 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pergaminho com uma fórmula incompreensível",
+          "linha_markdown_original": "| 3   | Um pergaminho com uma fórmula incompreensível |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas",
+          "linha_markdown_original": "| 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria",
+          "linha_markdown_original": "| 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari",
+          "linha_markdown_original": "| 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |"
+        }
+      ]
+    },
+    {
+      "id": "trinkets_644",
+      "nome_original": "Trinkets do filósofo planar",
+      "tipo": "tabela_de_antecedente",
+      "estado_publicacao": "experimental_unearthed_arcana",
+      "livro_origem": "Unearthed Arcana 85 - Maravilhas do Multiverso",
+      "livro_origem_inferido_por_referencias": false,
+      "fonte_declarada_no_registro": [
+        "Unearthed Arcana 85 - Maravilhas do Multiverso"
+      ],
+      "indice_json_original": 644,
+      "hash_md5_registro_original": "ef7BDCF0ré931564707DC2878ré3722329",
+      "bytes_registro_original": 2704,
+      "dado": "d6",
+      "quantidade_entradas": 6,
+      "texto_introdutorio_original": "",
+      "trecho_original_integral": "## Trinkets do filósofo planar | d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato branqueado com contas de vidro colorido em suas órbitas | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Um fragmento de lâmina de bronze revestida com Verdigris | | 6   | Uma pedra lisa do rio coberta de pequenos símbolos sagrados esculpidos |",
+      "tabela_markdown_original": "| d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato branqueado com contas de vidro colorido em suas órbitas | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Um fragmento de lâmina de bronze revestida com Verdigris | | 6   | Uma pedra lisa do rio coberta de pequenos símbolos sagrados esculpidos |",
+      "entradas": [
+        {
+          "resultado": 1,
+          "descricao_original": "Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler",
+          "linha_markdown_original": "| 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler |"
+        },
+        {
+          "resultado": 2,
+          "descricao_original": "Um crânio de rato branqueado com contas de vidro colorido nas órbitas oculares",
+          "linha_markdown_original": "| 2   | Um crânio de rato branqueado com contas de vidro colorido em suas órbitas |"
+        },
+        {
+          "resultado": 3,
+          "descricao_original": "Um pergaminho rasgado com meio quebra-cabeça Rebus pintado nele",
+          "linha_markdown_original": "| 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele |"
+        },
+        {
+          "resultado": 4,
+          "descricao_original": "Uma pulseira de hastes razorvine torcidas",
+          "linha_markdown_original": "| 4   | Uma pulseira de hastes de Razorvine torcidas |"
+        },
+        {
+          "resultado": 5,
+          "descricao_original": "Um fragmento de lâmina de bronze revestida com Verdigris",
+          "linha_markdown_original": "| 5   | Um fragmento de lâmina de bronze revestida com Verdigris |"
+        },
+        {
+          "resultado": 6,
+          "descricao_original": "Uma pedra lisa do rio coberta de pequenos símbolos sagrados esculpidos",
+          "linha_markdown_original": "| 6   | Uma pedra lisa do rio coberta de pequenos símbolos sagrados esculpidos |"
+        }
+      ]
+    }
+  ],
+  "registros_originais_integrais": [
+    {
+      "indice_json_original": 51,
+      "markdown": {
+        "hash": "21f04c6161388fe16185c313115c04d7",
+        "bytes": 4890,
+        "content": "Fonte: O Livro de Muitas Coisas **Você estava vivendo uma vida difícil antes que seu destino mudasse de repente por uma milagrosa virada de boa sorte. Talvez uma divindade benevolente tenha dado a você exatamente o que você mais desejava. Você pode ter tropeçado em um baralho de muitas coisas e comprado uma carta com um efeito positivo e potente. Ou talvez você tenha herdado uma fortuna modesta de um parente distante que não sabia que tinha.** **Independentemente disso, você deixou para trás as misérias diárias de sua antiga vida em favor de uma vida de aventura e emoção. Suas dívidas antigas foram pagas, responsabilidades que você considerava inescapáveis, ou você de repente possui habilidades raras e incomuns desconhecidas para o povo comum.** Fonte: O livro de muitas coisas **Proficiências de ferramentas:** Um conjunto de jogos de sua escolha (como cartas de baralho ou cartas de três dragãos) **Equipamento:** Uma garrafa de valor de tinta preto: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, cinco folhas de papel, um conjunto de jogos (combinando com a proficiência escolhida), um anel de sinete:5Peso do GP:0, um conjunto de roupas finasValue:15Peso do GP:2,722 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 18 GP. # Característica: ## Favor da Fortuna Sua boa sorte inesperada é refletida por um benefício menor. você ganha o [sorte](http://dnd5e.wikidot.com/feat:lucky), [iniciado mágico](http://dnd5e.wikidot.com/feat:magic-initiate), ou [qualificado](http://dnd5e.wikidot.com/feat:skilled) façanha (sua escolha). Sua escolha de façanha reflete a transformação que mudou sua vida. Um encontro com um gênio que lhe deu três desejos pode ter resultado em poderes mágicos representados pelo Magic Iniciado. Se você pagou todas as dívidas de sua família com uma rodada fortuita de três dragãos, você pode ter sorte. Alternativamente, você pode usar o talento habilidoso para refletir qualquer tentativa que você enfrentou para proteger seu novo destino e modelar o conhecimento e as habilidades que você transmite por qualquer força que tenha transformado sua vida. # Construir um personagem recompensado Personagens recompensados têm histórias variadas, mas eles têm uma coisa em comum: eles estavam sem sorte antes de suas vidas mudarem abruptamente. Eles podem ter desistido de toda a esperança de uma vida mais feliz, apenas para obter uma segunda chance. Um personagem recompensado muitas vezes passou muitos anos lutando para escapar de circunstâncias dolorosas. Agora, libertados da prisão (às vezes literal) que era sua vida anterior, eles jogam suas preocupações ao vento e se tornam aventureiros. Se a vida do seu personagem foi alterada por um deck de muitas coisas, considere qual carta foi responsável. Talvez a carta do Destino desfez um erro trágico seu personagem feito em sua juventude. O cartão Gem poderia ter eliminado as dívidas incorridas ao longo da vida. Talvez a carta de sálvia fornecesse o conselho necessário para escapar de uma situação desesperadora, o Star Card aumentou uma pontuação de habilidade para seu valor atual ou um feitiço de desejo depois de desenhar a carta da Lua transformou seu personagem de um mascate em um incipiente feiticeiro infundido com magia e novos conhecimentos e habilidades. Se você está fazendo um personagem em mais de 1ST Level, itens mágicos que eles têm poderiam ter sido concedidos pela chave ou cartão Sun. **Características sugeridas.** A perspectiva do seu personagem sobre a vida mudou graças ao novo destino. A tabela de traços de personalidade recompensados sugere características que você pode adotar para seu personagem e cartas do baralho de muitas coisas que podem ter provocado esse traço. ## Traços de personalidade recompensados | d6  | Traço de Personalidade | | --- | --- | | 1   | Um lar seguro é uma base sobre a qual qualquer outra coisa pode ser construída. (Chave, trono) | | 2   | Fui elevado a alturas que de outra forma eu nunca conseguiria, e não vou desperdiçar minha fortuna. (estrela, sol) | | 3   | Eu tento ser uma fonte de inspiração e alegria para os outros. A vida nunca é tão ruim quanto você pensa! (Euryale, Jester) | | 4   | Coragem e ousadia podem levar o dia em que tudo o mais falhar. (cometa, cavaleiro) | | 5   | Minha boa sorte significa que também posso levantar os outros. (gema, lua) | | 6   | Ter as respostas certas é o primeiro passo para resolver qualquer problema, não importa o quão terrível. (destino, sábio) | **_Trinkets recompensados._** Quando você faz seu personagem, você pode rolar uma vez na mesa de bugigangas recompensada, em vez de [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets recompensados | d6  | Trinket | | --- | --- | | 1   | Um lenço de seda perfumado de um admirador | | 2   | Uma conta de cristal que brilha como uma vela no escuro | | 3   | Uma carta de introdução e um convite de uma pessoa influente em uma cidade distante | | 4   | Um lema ou símbolo cujo significado escapa de você, gravado em uma peça de seu equipamento | | 5   | Uma carta de baralho nítida que parece nunca rasgar ou solo, representando a carta que o afetou | | 6   | Metade de um medalhão projetado para voltar à sua outra metade |"
+      }
+    },
+    {
+      "indice_json_original": 55,
+      "markdown": {
+        "hash": "32a49e0ae30f110aa42d7eba6323b4f1",
+        "bytes": 4564,
+        "content": "Fonte: o livro de muitas coisas _tudo estava indo tão bem! Você teve uma vida de luxo, amor e conforto quando de repente perdeu tudo. Talvez você tenha sido acusado de crimes que não cometeu e perdeu sua reputação, fortuna e carreira. Talvez um dragão furioso ou outro monstro tenha eliminado tudo o que você tinha em uma única tarde calamitosa. Ou você pode ter procurado um baralho de muitas coisas, na esperança de tornar sua vida de sucesso ainda mais gloriosa — apenas para comprar uma carta destrutiva que mudou seu destino para sempre._ **Seu desespero o levou à carreira de aventureiro. Você não procura masmorras escuras e seus monstruosos habitantes para excitação e glória; Você faz isso porque todos os outros caminhos estão fechados para você. Mas você já subiu na roda da Fortune uma vez antes e, com sorte e fortaleza, poderá fazê-lo novamente.** **Proficiências de habilidade:** Stealth, Survival **Languagens:** Um de sua escolha **Proficiências na ferramenta:** Um conjunto de jogos à sua escolha (como cartas de baralho ou cartas de três dragões) **Equipamento:** Uma ampulheta rachada, um conjunto de algemas enferrujadas, uma garrafa meio vazia, uma armadilha de caça, um jogo de jogo (combinando com a proficiência escolhida), um conjunto de roupas de viajante, e uma bolsa contendo 13 GP # Recurso: ## Ainda em pé, você resistiu ao infortúnio ruinoso e possui reservas ocultas que outros não esperam. você ganha o [alerta](http://dnd5e.wikidot.com/feat:alert), [especializado](http://dnd5e.wikidot.com/feat:skilled), ou [difícil](http://dnd5e.wikidot.com/feat:tough) façanha (sua escolha). Sua escolha reflete como você lidou com a terrível perda que mudou sua vida para sempre. Se você manteve seus sentidos afiados para todas as oportunidades e saiu da miséria, agarrando o menor pedaço de esperança, escolha Alerta. Se você redobrou seus esforços para recuperar o que antes era seu, escolha Skilled. Se você estoicamente perseverou em seu infortúnio, selecione difícil. # Construir um personagem em ruínas Personagens arruinados estavam no topo do mundo antes que o infortúnio ocorresse. Muitos eram ricos. Outros vêm de origens modestas, mas foram cercados por amigos, familiares e entes queridos. Eles podem ter sido famosos, ou simplesmente nunca encontraram sérias dificuldades antes. Alguns nasceram para privilegiar ou ganharam destaque por meio de truques ou falsas reputação. Agora, um baralho de muitas coisas – ou outra calamidade – os derrubou como um castelo de cartas. Se a vida do seu personagem foi arruinada por um baralho de muitas coisas, considere qual carta foi responsável. Talvez seu personagem tenha sido preso por anos pelo cartão Donjon ou Void, e agora todos que conheciam morreram. Talvez seu personagem tenha tirado o cartão desonesto e a pessoa mais próxima a eles - um cônjuge, filho ou Pai — voltou-se contra eles. Um diabo desencadeado pelo cartão Flames pode ter destruído sua vida. O cartão Ruin ou Talons pode ter roubado os bens materiais do personagem ou se sobrecarregado com uma vasta dívida. **Características sugeridas.** Elevar-se acima do infortúnio molda a perspectiva de alguém. A tabela de traços de personalidade arruinados sugere características que você pode adotar para o seu personagem (e cartas ruinosas que podem ter motivado esse traço). ## Traços de personalidade arruinada | d6  | Traço de Personalidade | | --- | --- | | 1   | Eu mudei do meu passado e trabalho para viver de acordo com o meu novo caminho. (Equilíbrio, trono) | | 2   | Cada momento é um presente que me recuso a desperdiçar. (Euryale, crânio) | | 3   | Agora que superei nada de ter nada, posso sobreviver a qualquer coisa. (tolo, ruína, garras) | | 4   | Eu sei que os inimigos estão contra mim, e eu sempre me preparo para o pior. (Chamas, Rogue) | | 5   | Eu interpreto todos os eventos como parte de um padrão maior que eu ainda não elaborei. (quebra-cabeça, estrela) | | 6   | Preciso compensar tanto tempo que já perdi. (Donjon, vazio) | **_Ruined Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa de bugigangas arruinadas, em vez de [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets arruinados | d6  | Trinket | | --- | --- | | 1   | Uma sucata enferrujada de uma antiga herança da família | | 2   | Uma escritura de terra, mas todos os nomes e marcas que uma vez amarraram a você desapareceram na obscuridade | | 3   | Uma bugiganga uma vez imbuída de magia poderosa | | 4   | Uma carta de baralho maltratada com um buraco perfurado nela, sua face representando a carta que o afetou | | 5   | Um dente humanóide amarelado que sussurra assustadoramente quando colocado sob um travesseiro | | 6   | Uma lembrança de alguém de quem você já foi próximo, mas que agora é seu inimigo |"
+      }
+    },
+    {
+      "indice_json_original": 126,
+      "markdown": {
+        "hash": "c763559d38c86efec8032d7e681a8267",
+        "bytes": 5214,
+        "content": "_Você é um artista e está se preparando para aprimorar seu ofício de acordo com as tradições do Prismari College. Seja qual for sua escultura média, dança, pintura, música, drama, arquitetura ou qualquer outro campo, você tem grandes visões de dar vida à sua arte em uma fusão de magia e criatividade. Acrobacias, desempenho **proficiências nas ferramentas:** Um tipo de instrumento musical ou ferramentas do artesão **Idiomas:** Um de sua escolha **Equipamento:** Uma garrafa de preto InkValue: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um conjunto de ferramentas do artesão ou um instrumento musical (um de sua escolha), um uniforme escolar e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Recurso ## Prismari Iniciado Você ganha o [StrixHaven Iniciado](http://dnd5e.wikidot.com/feat:strixhaven-initiate) façanha e deve escolher Prismari dentro dele. Além disso, se você tiver o recurso de magia ou pacto, os feitiços na tabela de feitiços de Prismari serão adicionados à lista de feitiços de sua classe de conjuração. (Se você é um personagem multiclasse com várias listas de feitiços, esses feitiços são adicionados a todos eles.) feitiços prismari | | | --- | --- | | Nível de feitiço | feitiços | | 1ST | [orbe cromático](http://dnd5e.wikidot.com/spell:chromatic-orb), [Onda do trovão](http://dnd5e.wikidot.com/spell:thunderwave) |\n| 2nd | [esfera flamejante](http://dnd5e.wikidot.com/spell:flaming-sphere), [passeio cinético](http://dnd5e.wikidot.com/spell:kinetic-jaunt) |\n| 3RD | [presta](http://dnd5e.wikidot.com/spell:haste), [caminhada na água](http://dnd5e.wikidot.com/spell:water-walk) |\n| 4th | [Liberdade de movimento](http://dnd5e.wikidot.com/spell:freedom-of-movement), [parede de fogo](http://dnd5e.wikidot.com/spell:wall-of-fire) |\n| 5th | [cone de frio](http://dnd5e.wikidot.com/spell:cone-of-cold), [conjurar elementar](http://dnd5e.wikidot.com/spell:conjure-elemental) | Considere personalizar a aparência de seus feitiços quando você pode lançá-los. Você pode exercer seus feitiços Prismari com um movimento dinâmico e gestual – tanta dança quanto um componente somático. Até mesmo uma rajada de fogo em suas mãos é uma obra de arte esculpida; As forças elementais fazem grandes designs enquanto você lança feitiços. Essas forças podem permanecer em seu corpo ou em suas roupas como elementos decorativos depois que seus feitiços são dissipados, enquanto faíscas dançam em seu cabelo e seu toque deixa traços de geada em tudo o que você toca. # Construindo um personagem Prismari, qualquer classe ou subclasse que empunha forças elementares de frio, fogo, relâmpago e vento pode ser um bom ajuste em Prismari. [druidas](http://dnd5e.wikidot.com/druid) e [feiticeiros](http://dnd5e.wikidot.com/sorcerer) são comuns em prismari e [assistentes] (http://dnd5e.wikidot.com/wizard) Quem estuda as escolas de [evocação](http://dnd5e.wikidot.com/wizard:evocation) ou [transmutação](http://dnd5e.wikidot.com/wizard:transmutation) também estão bem representados. [Clerices](http://dnd5e.wikidot.com/cleric) Não são muito comuns nesta escola, mas alguns com o [domínio da tempestade](http://dnd5e.wikidot.com/cleric:tempest) Acabe aqui. Além das fileiras dos conjuradores tradicionais, os alunos da Prismari também incluem [Monks](http://dnd5e.wikidot.com/monk) Quem segue o [caminho dos quatro elementos](http://dnd5e.wikidot.com/monk:four-elements). Alguns [rogues] acrobáticos(http://dnd5e.wikidot.com/rogue) e [lutadores](http://dnd5e.wikidot.com/fighter) (incluindo aqueles que imitam o arquétipo do [Eldritch Knight](http://dnd5e.wikidot.com/fighter:eldritch-knight)) Também se deliciem com o atletismo do desempenho do Prismari. **_características sugeridas._** Embora o currículo do Prismari College atraia muitos artistas extrovertidos e orientados, a escola não tem escassez de estudiosos tímidos e fanfarrões desinteressantes entre suas fileiras. A Tabela de Traços de Personalidade Prismari sugere uma variedade de características que você pode adotar para o seu personagem. ## Prismari Traços de Personalidade | d6  | Traço de Personalidade | | --- | --- | | 1   | Sou a vida da festa e espero a atenção de todos quando entro em uma sala. | | 2   | Duas semanas atrás, fiquei encantado com meu último projeto. Agora, acho que é um lixo e merece ser destruído. | | 3   | Acredito que todos têm a capacidade de expressar seus eus mais verdadeiros por meio da arte, e estou feliz em empurrá-los silenciosamente na direção certa. | | 4   | Todo mundo é um crítico, e eu trabalho para conquistá-los. | | 5   | Estou cercado por uma sensação tão avassaladora de tédio em relação à minha arte. Nada mais chama minha atenção. | | 6   | Em vez de confrontar minhas emoções negativas, eu as canalizo para exibições artísticas explosivas. | **_Prismari Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa Prismari Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Prismari Trinkets | d6  | Trinket | | --- | --- | | 1   | Um par de óculos cor de rosa com molduras brilhantes | | 2   | Uma garrafa de vidro que, quando aberta, toca uma peça orquestral atrevida | | 3   | Um quarteto de motes de água pairando em um frasco | | 4   | Uma bandoleira de tintas em aquarela | | 5   | Uma tiara coberta com um cristal que estala com um relâmpago inofensivo | | 6   | uma pena iridescente |"
+      }
+    },
+    {
+      "indice_json_original": 127,
+      "markdown": {
+        "hash": "d63fc3dd8b163452361113970f905a08",
+        "bytes": 5336,
+        "content": "_Em preparação para se tornar um estudante do Quandrix College, você passou anos trabalhando com os problemas de matemática da faculdade para futuros alunos. Seus interesses se concentram nos princípios e padrões matemáticos encontrados no mundo natural. Você pode se apoiar mais na matemática ou na física, ou se aprofundar em estudos mais abstratos de metafísica, arcanos ou lógicas. Ferramentas do Artisan **Languagens:** Um de sua escolha **Equipamento:** Uma garrafa de BlackValue preto: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um ÁbacoValue: 2Peso do GP: 0,907 kg, um livro de teoria arcana, uniforme escolar e um valor de bolsa: 5Peso SP: 0,454 kg contendo 15 GP. # Recurso ## Quandrix Iniciado Você ganha o [StrixHaven Iniciado](http://dnd5e.wikidot.com/feat:strixhaven-initiate) façanha e deve escolher Quandrix dentro dele. Além disso, se você tiver o recurso de magia ou pacto, os feitiços na tabela Quandrix Spells serão adicionados à lista de feitiços de sua classe de conjuração. (Se você é um personagem multiclasse com várias listas de feitiços, esses feitiços são adicionados a todos eles.) Feitiços de Quandrix | | | --- | --- | | Nível de feitiço | feitiços | | 1ST | [Entrar](http://dnd5e.wikidot.com/spell:entangle), [parafuso guia](http://dnd5e.wikidot.com/spell:guiding-bolt) |\n| 2nd | [Ampliar/Reduzir](http://dnd5e.wikidot.com/spell:enlarge-reduce), [torção de vórtice](http://dnd5e.wikidot.com/spell:vortex-warp) |\n| 3RD | [aura de vitalidade](http://dnd5e.wikidot.com/spell:aura-of-vitality), [presta](http://dnd5e.wikidot.com/spell:haste) |\n| 4th | [controle da água](http://dnd5e.wikidot.com/spell:control-water), [Liberdade de movimento](http://dnd5e.wikidot.com/spell:freedom-of-movement) |\n| 5th | [círculo do poder](http://dnd5e.wikidot.com/spell:circle-of-power), [passwall](http://dnd5e.wikidot.com/spell:passwall) | Considere personalizar a aparência de seus feitiços quando você pode lançá-los. Seus feitiços Quandrix podem se manifestar em meio a redemoinhos caleidoscópicos de padrões fractais, amplificando os menores movimentos de seus componentes somáticos. Quando sua magia cria ou altera as criaturas, ela pode cercar brevemente os alvos com desenhos fractais cintilantes ou padrões molhados. # Construindo um personagem Quandrix Qualquer classe ou subclasse de conjuração pode funcionar bem para um personagem Quandrix. Tanto o foco acadêmico de [assistentes] (http://dnd5e.wikidot.com/wizard) (especialmente aqueles que estudam as escolas de [abjuração] (http://dnd5e.wikidot.com/wizard:abjuration), [ilusão](http://dnd5e.wikidot.com/wizard:illusion), ou [transmutação](http://dnd5e.wikidot.com/wizard:transmutation)) e as manipulações metamágicas de [feiticeiros](http://dnd5e.wikidot.com/sorcerer) são bem-vindos em Quandrix, e muitos [druidas](http://dnd5e.wikidot.com/druid) Explore também os padrões da natureza em Quandrix. Alguns [Clerices](http://dnd5e.wikidot.com/cleric), particularmente aqueles com [conhecimento](http://dnd5e.wikidot.com/cleric:knowledge) ou [natureza](http://dnd5e.wikidot.com/cleric:nature) domínios, estude também em Quandrix. Além dos conjuradores tradicionais, alguns personagens de outras classes encontram casas em Quandrix. Alguns [lutadores](http://dnd5e.wikidot.com/fighter), [monges](http://dnd5e.wikidot.com/monk), [Rangers](http://dnd5e.wikidot.com/ranger), e [ladinos](http://dnd5e.wikidot.com/rogue) Estude aqui, usando os princípios de Quandrix para treinar suas mentes. **_características sugeridas._** Com assuntos que vão do físico e tangível ao paradoxal e estranho, o corpo discente do Quandrix College inclui uma mistura eclética de indivíduos. A tabela de traços de personalidade Quandrix sugere uma variedade de características que você pode adotar para o seu personagem. ## Traços de personalidade Quandrix | d6  | Traço de Personalidade | | --- | --- | | 1   | Quando encontro um assunto pelo qual me interesse, não vou parar de estudar até saber tudo sobre isso. Isso me mantém acordado à noite. | | 2   | Espero que tudo isso faça sentido para mim um dia. Até então, vou continuar fingindo. | | 3   | Equações e padrões vêm naturalmente à minha mente. Eu gostaria que a amizade viesse com a mesma facilidade. | | 4   | Acredito que sou sempre a pessoa mais inteligente da sala. E eu vou provar isso, mesmo que ninguém me peça. | | 5   | Se essas aulas me ensinaram alguma coisa, é que a realidade é uma mentira, e nada importa. Então, por que se preocupar? | | 6   | Antes de me formar, quero alcançar algo matematicamente impossível. Devo deixar um legado! | **_Quandrix Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa Quandrix Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets Quandrix | d6  | Trinket | | --- | --- | | 1   | Uma pequena suculenta em um pote de argila dodecaédrico | | 2   | Um chapéu de malha azul que se parece um pouco com uma garrafa se dobrando sobre si mesmo | | 3   | Um modelo de hipercubo esculpido em cristal verde, apresentando a quarta dimensão | | 4   | Um teste amassado na teoria da manipulação da gravidade, com uma nota reprovada na frente e o nome de um famoso professor Quandrix | | 5   | Um tetraedro azul que, quando tocado duas vezes, projeta uma gravação de uma antiga palestra de matemática | | 6   | Um corte redondo de pão para que alguém possa espalhar manteiga em ambas as metades sem nunca levantar a faca |"
+      }
+    },
+    {
+      "indice_json_original": 129,
+      "markdown": {
+        "hash": "6246c201ea05aa30a20ef0a26fcc121c",
+        "bytes": 4904,
+        "content": "_Você passou anos praticando sua escrita e oração na esperança de se tornar um estudante do Silverquill College. Seus estudos se concentram na linguagem, na literatura e no poder das palavras, tanto mágicos quanto outros. O poder metafórico das palavras para iluminar ou ocultar se une à capacidade literal da magia de fazer o mesmo em suas atividades acadêmicas._ Fonte: Strixhaven: Um currículo do caos **Idiomas:** Dois de sua escolha **Equipamento:** Uma garrafa de BlackValue: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um livro de poesia, um uniforme escolar e um valor de bolsa: 5Peso SP: 0,454 kg contendo 15 GP. # Recurso ## SilverQuill Iniciado Você ganha o [StrixHaven Iniciado](http://dnd5e.wikidot.com/feat:strixhaven-initiate) façanha e deve escolher Silverquill dentro dele. Além disso, se você tiver o recurso de magia ou pacto, os feitiços na tabela de feitiços de Silverquill serão adicionados à lista de feitiços de sua classe de conjuração. (Se você é um personagem multiclasse com várias listas de feitiços, esses feitiços são adicionados a todos eles.) Magias Silverquill | | | --- | --- | | Nível de feitiço | feitiços | | 1ST | [sussurros dissonantes](http://dnd5e.wikidot.com/spell:dissonant-whispers), [barras prateadas](http://dnd5e.wikidot.com/spell:silvery-barbs) |\n| 2nd | [emoções calmas](http://dnd5e.wikidot.com/spell:calm-emotions), [escuridão](http://dnd5e.wikidot.com/spell:darkness) |\n| 3RD | [farol da esperança](http://dnd5e.wikidot.com/spell:beacon-of-hope), [luz do dia](http://dnd5e.wikidot.com/spell:daylight) |\n| 4th | [compulsão](http://dnd5e.wikidot.com/spell:compulsion), [confusão](http://dnd5e.wikidot.com/spell:confusion) |\n| 5th | [Pessoa Dominada](http://dnd5e.wikidot.com/spell:dominate-person), [Lição telepática de Rary](http://dnd5e.wikidot.com/spell:rarys-telepathic-bond) | Considere personalizar a aparência de seus feitiços quando você pode lançá-los. Seus feitiços Silverquill podem ser acompanhados por efeitos visuais que lembram manchas de tinta ou radiantes de ondulações de luz dourada. Quaisquer efeitos auditivos de seus feitiços geralmente soam como ecos amplificados de sua própria voz falando os componentes verbais dos feitiços - mesmo em meio ao relâmpago ou a uma erupção ardente. # Construindo um personagem SilverQuill muitos [Bards](http://dnd5e.wikidot.com/bard) Encontre uma casa em Silverquill, colocando o poder de suas vozes para usar com Silverquill Magic. [assistentes](http://dnd5e.wikidot.com/wizard) (especialmente aqueles que estudam as escolas de [ilusão] (http://dnd5e.wikidot.com/wizard:illusion) e [encantamento](http://dnd5e.wikidot.com/wizard:enchantment)) são comuns em Silverquill, assim como [bruxos](http://dnd5e.wikidot.com/warlock). [Clerices](http://dnd5e.wikidot.com/cleric) Com os Domínios Divinos de [Luz](http://dnd5e.wikidot.com/cleric:light) e [engano](http://dnd5e.wikidot.com/cleric:trickery) Também se encaixa bem entre os magos de Silverquill. Um número de ambos [paladinos](http://dnd5e.wikidot.com/paladin) e [ladinos](http://dnd5e.wikidot.com/rogue) Frequentar também o Silverquill College, destacando a diversidade do corpo discente. **_características sugeridas._** Com os padrões intensos da faculdade pairando sobre eles, os alunos de Silverquill variam de perfeccionistas arrogantes e cruéis a perfeccionistas sobrecarregados. A Tabela de Traços de Personalidade Silverquill sugere uma variedade de características que você pode adotar para o seu personagem. ## traços de personalidade silverquill | d6  | Traço de Personalidade | | --- | --- | | 1   | Direi o que for preciso para manter meu status social elevado. | | 2   | Eu prefiro dizer a verdade contundente a uma bela mentira, e não me importo particularmente com os sentimentos que me magoei. | | 3   | Acredito que elevar meus pares é a melhor maneira de ter sucesso. | | 4   | Eu dominei a arte de usar o humor como defesa, e sempre tenho uma piada charmosa pronta. | | 5   | Sempre espero antes de falar, analisando a situação por qualquer ângulo que seja mais vantajoso para meus objetivos. | | 6   | Ninguém sabe sobre as noites que eu puxei para manter minha magia sem esforço, e vou mantê-la assim. | **_Silverquill Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa Silverquill Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets SilverQuill | d6  | Trinket | | --- | --- | | 1   | Um caderno de couro preto cheio de poemas semi-acabados | | 2   | Um conjunto de flashcards detalhando diferentes coloquialismos e seus significados | | 3   | Uma cantina que faz com que qualquer líquido bêbado dela tenha um sabor doce | | 4   | Um boletim de permissão forjado concedendo acesso aos arquivos especiais das bibliotecas de Strixhaven | | 5   | Um elegante alfinete de prata que faz referência a uma famosa série de romances sobre Warlocks | | 6   | Uma pilha de pequenos pedaços de pergaminho, cada um encantado para grudar em qualquer superfície em que está pressionado e descascar facilmente |"
+      }
+    },
+    {
+      "indice_json_original": 130,
+      "markdown": {
+        "hash": "d0e6e0628880ac56010d5b26d49d95cb",
+        "bytes": 4757,
+        "content": "_Você encheu sua infância de experimentos alquímicos rudimentares, tudo na esperança de se tornar um estudante do Witherbloom College. As ciências da vida são o foco de sua leitura, que inclui biologia e necromancia. Fazer misturas estranhas com propriedades medicinais, explorar as anatomias dos monstros e catalogar a flora do pântano são os tipos de estudos que você pode fazer no Witherbloom College._ Fonte: Strixhaven: Um currículo do caos **Proficiências de ferramentas:** Kit de Herbalismo **Idiomas:** Um de sua escolha **Equipamento:** Uma garrafa de preto valor de tinta: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um livro sobre identificação de plantas, um valor de pote de ferro: 2Peso do GP: 4,536 kg, um valor de kit de herbalismo: 5Peso do GP: 1,361 kg, uniforme escolar e um valor de bolsa: 5Peso SP: 0,454 kg contendo 15 GP. # Recurso ## Witherbloom Iniciado Você ganha o [StrixHaven Iniciado](http://dnd5e.wikidot.com/feat:strixhaven-initiate) façanha e deve escolher Witherbloom dentro dele. Além disso, se você tiver o recurso de magia ou pacto, os feitiços na tabela de feitiços de Witherbloom serão adicionados à lista de feitiços de sua classe de conjuração. (Se você é um personagem multiclasse com várias listas de feitiços, esses feitiços são adicionados a todos eles.) Feitiços de Witherbloom | | | --- | --- | | Nível de feitiço | feitiços | | 1ST | [curar feridas](http://dnd5e.wikidot.com/spell:cure-wounds), [infligir feridas](http://dnd5e.wikidot.com/spell:inflict-wounds) |\n| 2nd | [restauração menor](http://dnd5e.wikidot.com/spell:lesser-restoration), [florescendo e florescendo](http://dnd5e.wikidot.com/spell:wither-and-bloom) |\n| 3RD | [revivalizar](http://dnd5e.wikidot.com/spell:revivify), [toque vampírico](http://dnd5e.wikidot.com/spell:vampiric-touch) |\n| 4th | [ferrugem](http://dnd5e.wikidot.com/spell:blight), [ala da morte](http://dnd5e.wikidot.com/spell:death-ward) |\n| 5th | [Concha Antilife](http://dnd5e.wikidot.com/spell:antilife-shell), [restauração maior](http://dnd5e.wikidot.com/spell:greater-restoration) | Considere personalizar a aparência de seus feitiços quando você pode lançá-los. Seus feitiços de Witherbloom podem depender de componentes materiais ou de um foco de conjuração extraído do ambiente do pântano de Witherbloom, e seus feitiços podem ter uma aparência sugerindo esses elementos naturais. Formas espectrais de animais ou plantas do pântano podem se formar em meio aos efeitos do seu feitiço. # Construindo um personagem Witherbloom [druidas](http://dnd5e.wikidot.com/druid) e [bruxos](http://dnd5e.wikidot.com/warlock) Compõem a maior parte do corpo discente de Witherbloom. Alguns [assistentes](http://dnd5e.wikidot.com/wizard) (principalmente aqueles que estudam a [escola de necromancia] (http://dnd5e.wikidot.com/wizard:necromancy)) e [clérigo](http://dnd5e.wikidot.com/cleric) (incluindo aqueles com os domínios divinos de [vida](http://dnd5e.wikidot.com/cleric:life) ou [natureza](http://dnd5e.wikidot.com/cleric:nature)) Encontre também sua casa em Witherbloom. Um número de [Rangers] (http://dnd5e.wikidot.com/ranger) e [bárbaros](http://dnd5e.wikidot.com/barbarian) Estude também na Witherbloom, e alguns [Rogues] (http://dnd5e.wikidot.com/rogue) Aprenda a criar e usar venenos durante seus estudos nesta faculdade. **_características sugeridas._** Estudantes do Witherbloom College têm a mesma probabilidade de serem encontrados colhendo ervas para uma tintura de cura ou montando bestas do pântano zumbificadas através do bayou. A Tabela de Traços de Personalidade Witherbloom sugere uma variedade de características que você pode adotar para o seu personagem. ## Traços de personalidade de Witherbloom | d6  | Traço de Personalidade | | --- | --- | | 1   | Adoro preparar uma nova receita, mesmo que alguns possam ter repulsa pela minha escolha de ingredientes. ou o produto final. ou ambos. | | 2   | Meu senso de moda é como meu jardim: murcho, preto e estranho. | | 3   | Vou fazer amizade com todos os monstros neste pântano se for a última coisa que faço. | | 4   | Tudo neste mundo morre eventualmente. A questão é: o que você fará com o tempo que resta? | | 5   | Eu sei que acabamos de nos conhecer, mas quando você morrer, posso ter seus ossos? para pesquisa. | | 6   | Não me interrompa; Estou pensando. | **_Witherbloom Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa Witherbloom Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## bugigangas Witherbloom | d6  | Trinket | | --- | --- | | 1   | Uma máscara preta em forma de pássaro, aparada com um fio verde brilhante | | 2   | Um conjunto de ossos de coelho | | 3   | Um par de pernaltas grossas na altura do joelho, manchadas de sujeira e musgo | | 4   | Um tentáculo verde viscoso, que ocasionalmente se contorce | | 5   | Um notebook contendo papel impermeável | | 6   | Um colar de cinco pequenos frascos, cada um com um líquido branco luminescente |"
+      }
+    },
+    {
+      "indice_json_original": 146,
+      "markdown": {
+        "hash": "8a203e3e3b2c5339c6ed6482a1220ef8",
+        "bytes": 2366,
+        "content": "_Pré-requisito: Campanha Dragonlance_ _Você treinou para ser um guerreiro valoroso conhecido como Cavaleiro de Solamnia. Regras estritas orientam todas as suas ações e você trabalha para defendê-las enquanto se esforça para defender os fracos e se opor ao mal. Sua honra é tão importante para você quanto sua vida._ Fonte: Dragonlance: Shadow of the Dragon Queen **Proficiências de Habilidade:** Atletismo, Sobrevivência **Idiomas:** Dois de sua escolha **Equipamento:** Uma insígnia de classificação, um baralho de cartasValue: 5Peso SP: 0, um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Recurso ## Escudeiro de Solamnia Você ganha o [escudeiro de Solamnia](https://dnd5e.wikidot.com/feat:squire-of-solamnia) façanha. Além disso, os Cavaleiros de Solamnia oferecem-lhe alojamento e comida de graça e modesto em qualquer uma das suas fortalezas ou acampamentos. # Construindo um Cavaleiro de Personagem de Solamnia Qualquer classe que tenha proezas marciais pode ser uma boa opção para os Cavaleiros de Solamnia. [lutas](https://dnd5e.wikidot.com/fighter) e [paladinos](https://dnd5e.wikidot.com/paladin) Compõem a maior parte das forças do Cavaleiro. [Clerices](https://dnd5e.wikidot.com/cleric) (frequentemente com o [domínio WAR](https://dnd5e.wikidot.com/cleric:war)) Também pode ser encontrado entre as fileiras dos Cavaleiros. Para uma visão mais incomum de um personagem do Cavaleiro de Solamnia, considere jogar um [Bard](https://dnd5e.wikidot.com/bard) da [College of Valor](https://dnd5e.wikidot.com/bard:valor) (ou a [Colégio das Espadas](https://dnd5e.wikidot.com/bard:swords)) ou um [bárbaro](https://dnd5e.wikidot.com/barbarian) Devotado aos ideais do deus da natureza Habbakuk (talvez adotando o [caminho do fanático](https://dnd5e.wikidot.com/barbarian:zealot)).\n\n**_Knight of Solamnia Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa do Cavaleiro de Solamnia, em vez de nas [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Cavaleiro de bugigangas Solamnia | d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa ou uma espada | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão com um esboço de um dragão de prata dentro |"
+      }
+    },
+    {
+      "indice_json_original": 147,
+      "markdown": {
+        "hash": "e634bbbe26cd2bf4d4767e6186032b8d",
+        "bytes": 2833,
+        "content": "_Pré-requisito: Campanha do Dragonlance_ _Seu talento para a magia chamou a atenção dos Magos da Alta Feitiçaria, uma organização de conjuradores que estuda magia e impedem seu uso indevido. Você treinou entre os magos, mas se você enfrentará os perigosos testes necessários para se tornar um membro pleno do grupo, ainda não foi determinado. Sua paixão por estudar magia provavelmente já o predispou a uma das três ordens da organização: a ordem benevolente das vestes brancas, a ordem do equilíbrio das vestes vermelhas ou a ordem implacável das vestes negras. Krynn, muitos se referem aos magos da alta feitiçaria como os magos da alta feitiçaria. A organização aceita mais do que bruxos, porém, com feiticeiros, feiticeiros e outros conjuradores incluídos entre suas fileiras. **Equipamento:** Uma garrafa de valor de tinta colorido: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Recurso ## Iniciado de alta feitiçaria Você ganha o [Iniciar de alta feitiçaria](https://dnd5e.wikidot.com/feat:initiate-of-high-sorcery) façanha. Além disso, os magos da alta feitiçaria fornecem hospedagem e comida gratuitas e modestas indefinidamente em qualquer torre ocupada de alta feitiçaria e por uma noite na casa de um membro da organização. # Construindo um mago de magos de personagens de alta feitiçaria de alta feitiçaria são normalmente [feiticeiros](https://dnd5e.wikidot.com/sorcerer), [bruxos](https://dnd5e.wikidot.com/warlock), ou [assistentes](https://dnd5e.wikidot.com/wizard) e pode ter qualquer subclasse. Os conjuradores que ganham sua magia por meio da devoção são menos propensos a serem recebidos entre os magos tradicionalistas. No entanto, os magos da alta feitiçaria são astutos e raramente permitem que oportunidades ou indivíduos passem por eles. Até mesmo membros de classes marciais que treinam em magia podem encontrar um lugar raro entre as três ordens do grupo. **_mage de bugigangas de alta feitiçaria._** Quando você faz seu personagem, você pode rolar uma vez na tabela de bugigangas de mago de alta feitiçaria, em vez de [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Mago de bugigangas de alta feitiçaria | d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |"
+      }
+    },
+    {
+      "indice_json_original": 154,
+      "markdown": {
+        "hash": "66733062f651124fed35d90393f4fb3d",
+        "bytes": 3089,
+        "content": "_Você passou uma quantidade significativa de tempo em algum lugar influenciado por forças planares intensas ou por um portal para outro plano de existência, como uma das cidades-porto nas Terras Exteriores. Você está acostumado a experiências que deixariam os outros cambaleando de terror ou encantados com a beleza de outro mundo, e você se sentirá tão confortável em lidar com celestiais e demônios quanto com vendedores na cidade (que podem ser um e o mesmo)._ Fonte: Planescape - Aventuras no Multiverso Pré-requisito: _Planescape Campaign_ **Proficiências de habilidade:** Persuasão, Sobrevivência **Idiomas:** Dois de sua escolha (abissal, celestial ou infernal recomendado) **Equipamento:** Um anel de teclas para fechaduras desconhecidas, um valor de livro em branco: 25Peso do GP: 2,268 kg, uma caneta de tinta ou um valor de quill: 2Peso do PC: 0, uma garrafa de preto valor de tinta: 10Peso do GP: 0, um conjunto de roupas de viajanteValue: 2Peso do GP: 1,814 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Característica ## Infusão planar que vive em uma cidade de portão ou local semelhante, mergulhado em energia planar. Você ganha o [SCION dos planos externos](http://dnd5e.wikidot.com/feat:scion-of-the-outer-planes) façanha. Além disso, você sabe onde encontrar hospedagem e comida gratuitas e modestas na comunidade em que cresceu. Aqueles influenciados pelo mesmo avião compartilham semelhanças no comportamento e até na aparência física. **_características sugeridas._** A influência de um avião externo molda sua perspectiva. A Tabela de Traços de Personalidade do Portal do Diretor sugere características que você pode adotar para o seu personagem. ## Traços de personalidade do portão | d6  | Traço de Personalidade | | --- | --- | | 1   | Eventos estranhos e criaturas sobrenaturais não me perturbam. | | 2   | Acho que em termos de troca; Algo por algo, nada por nada. | | 3   | Falo com uma cadência incomum. | | 4   | Eu apimento meu discurso com palavras emprestadas ou maldições de linguagens planares. | | 5   | Eu vi o suficiente para saber que você não pode aceitar ninguém pelo valor nominal, então escrutino todo mundo. | | 6   | Tenho um hábito supersticioso que adquiri, como tocar ferro quando estou nervoso ou arrumando objetos em uma ordem específica. | **_Gate Warden Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa do portão do Warden Trinkets, em vez de nas [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Portal Warden Trinkets | d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima pele, peles, escamas ou roupas | | 5   | uma pena que derrama luz fraca em um 1,5 m raio. | | 6   | Um anel feito de um elo de corrente que, uma vez vestido, não sairá sem puxar dolorosamente com força |"
+      }
+    },
+    {
+      "indice_json_original": 157,
+      "markdown": {
+        "hash": "cb25f18bac410bd26c8fe2d205119218",
+        "bytes": 4955,
+        "content": "_Você assina uma filosofia que busca entender a natureza dos aviões ou alguma verdade oculta do multiverso. você desenha Força De sua convicção e, talvez, de uma rede de pensadores que pensam da mesma forma, como as facções de Sigil (resumidas abaixo). Em suas viagens, você explora as profundezas de sua compreensão e divulga sua filosofia onde quer que vá._ Fonte: Planescape - Aventuras no Multiverso Tabela de afinidades de facção Sigil) ou uma habilidade de sua escolha. **Idiomas:** Dois de sua escolha **Equipamento:** Uma chave de portal (como um saco de folhas de chá de ouro ou o dente de uma besta plana), um manifesto de sua filosofia orientadora, um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg No estilo de sua facção e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP no valor de moedas de diferentes mundos e aviões. **Afinidades de facção do Sigilo** | facção | Habilidade | | --- | --- | | atar | Religião | | Cabala sombria | Insight | | Doomguard | Natureza | | predestinado | intimidação | | Fraternidade de Ordem | História | | Mãos de estragos | Furtivo | | Harmonium | Percepção | | Arautos de poeira | Medicina | | Assassinos da misericórdia | Sobrevivência | | olho da mente | Persuasão | | sociedade de sensações | Desempenho | | ordem transcendente | Atletismo | # Facções de Sigilo Doze facções ganharam destaque na cidade das portas, embora existam muitas outras. Seu personagem pode pertencer a um desses grupos ou a outra facção ideológica, talvez uma de sua própria criação. As facções primárias do Sigilo aderem às seguintes filosofias: **Athar.** As divindades são fraudes e apenas canalizam o poder de um verdadeiro poder superior. **Cabal Bleak.** Não há maior verdade no multiverso. Cada ser deve descobrir seu próprio significado. **Doomguard.** Nada dura para sempre. O objetivo de tudo é desmoronar e decair. **Destinado.** Todo mundo faz seu próprio destino e tem direito a tudo o que pode tomar e manter. **Fraternidade de Ordem.** Toda a existência é governada por Leis, e o poder vem de compreendê-las e explorá-las. **Mãos de Havoc.** Aqueles que tentam impor uma única ordem ao Multiverso estão fadados ao fracasso. **Harmónio.** O multiverso será perfeito apenas quando tudo estiver em harmonia, quer queira ou não. **Arautos de poeira.** Todo mundo já está morto; A totalidade do Multiverso é uma vida após a morte. Undeath é a chave para o próximo estágio da existência. **Mercykillers.** A justiça fria e implacável é absoluta e ninguém está acima dela. **Olho da Mente.** O Multiverso existe para ser explorado. Isso nos molda e nós o moldamos por sua vez. **Sociedade de sensação.** A sensação é a prova de existência. Ao experimentar tudo, podemos entender o multiverso em toda a sua complexidade. **Ordem Transcendente.** Ação das Nuvens de Pensamento. Para se encaixar no multiverso, é preciso agir apenas por instinto. # Característica: ## Convicção Você ganha o [Scion dos planos externos](http://dnd5e.wikidot.com/feat:scion-of-the-outer-planes) façanha. Além disso, os membros de sua organização oferecem hospedagem e alimentação gratuitas e modestas em qualquer uma de suas propriedades ou nas casas de outros membros da facção. # Construindo um personagem filósofo planar Alguns grupos de filósofos planares podem preferir certos tipos de personagens, mas, em geral, qualquer personagem que defenda e promova as crenças de tal grupo é bem-vindo em suas fileiras. _Características sugeridas._ Os aventureiros que se dedicam a uma filosofia particular em relação ao multiverso são bem-vindos entre as facções que abraçam essas crenças. A tabela de traços de personalidade do filósofo planar sugere várias características que você pode adotar para o seu personagem. ## Traços de personalidade do filósofo planar | d6  | Traço de Personalidade | | --- | --- | | 1   | Eu não venero nenhum deus. Com o tempo, podemos ser tão poderosos quanto eles ou mais. | | 2   | A experiência é tudo, viva o momento. | | 3   | Quando as coisas desmoronam, encontro significado na poeira. | | 4   | A vida prospera por ordem; E procuro manter essa ordem. | | 5   | Quando outros fazem planos, o multiverso ri e eu também. | 6   | Eu sei o que é certo e ninguém vai ficar no meu caminho. | _Trinkets Planar Philosopher._ Quando você faz seu personagem, você pode rolar uma vez na tabela Planar Philosopher Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets do filósofo planar | d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato de crânio branqueado com contas de vidro colorido em suas órbitas. | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Fragmentos de uma lâmina de bronze cobertos de verdigris | | 6   | Um símbolo sagrado quebrado de um deus esquecido |"
+      }
+    },
+    {
+      "indice_json_original": 188,
+      "markdown": {
+        "hash": "c3db98904e955163657e382cd00e3654",
+        "bytes": 4899,
+        "content": "_Você passou sua juventude se preparando para ser estudante do Lorehold College, lendo todos os livros da lista de leitura recomendada da faculdade para futuros alunos. Suas paixões acadêmicas estão no amplo campo da história. Você pode sonhar em usar a magia para entrar em contato com grandes figuras históricas ou seus próprios ancestrais ou em recriar a poderosa magia de uma idade distante. **Equipamento:** Uma garrafa de BlackValue preto: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um valor de martelo: 1Peso do GP: 1,361 kg, um valor de lanterna com capuz: 5Peso do GP: 0,907 kg, um TinderBoxValue: 5Peso do PC: 0,454 kg, um livro de história, uniforme escolar e um valor de bolsa: 5Peso SP: 0,454 kg contendo 15 GP. # Recurso ## iniciado lorehold você ganha o [StrixHaven iniciado](http://dnd5e.wikidot.com/feat:strixhaven-initiate) façanha e deve escolher Lorehold dentro dele. Além disso, se você tiver o recurso de magia ou pacto, os feitiços na tabela Lorehold Spells serão adicionados à lista de feitiços de sua classe de conjuração. (Se você é um personagem multiclasse com várias listas de feitiços, esses feitiços são adicionados a todos eles.) Lorehold Spells | | | --- | --- | | Nível de feitiço | feitiços | | 1ST | [compreender idiomas](http://dnd5e.wikidot.com/spell:comprehend-languages), [Identificar](http://dnd5e.wikidot.com/spell:identify) |\n| 2nd | [conhecimento emprestado](http://dnd5e.wikidot.com/spell:borrowed-knowledge), [localizar objeto](http://dnd5e.wikidot.com/spell:locate-object) |\n| 3RD | [fale com morto](http://dnd5e.wikidot.com/spell:speak-with-dead), [Guardiões do Espírito](http://dnd5e.wikidot.com/spell:spirit-guardians) |\n| 4th | [olho misterioso](http://dnd5e.wikidot.com/spell:arcane-eye), [forma de pedra](http://dnd5e.wikidot.com/spell:stone-shape) |\n| 5th | [chama Golpear](http://dnd5e.wikidot.com/spell:flame-strike), [lenda lenda](http://dnd5e.wikidot.com/spell:legend-lore) | Considere personalizar a aparência de seus feitiços quando você pode lançá-los. Seus feitiços Lorehold podem criar exibições de luz dourada. Você pode usar um tomo ou um pergaminho como foco de conjuração, e seus efeitos de feitiço podem refletir a aparência dos livros de referência que você estuda. # Construindo um personagem Lorehold Qualquer classe ou subclasse que lide com o conhecimento do passado pode ser uma boa opção para Lorehold. [bardos](http://dnd5e.wikidot.com/bard) prosperar em Lorehold e [assistentes] (http://dnd5e.wikidot.com/wizard) (particularmente os da [Escola de Adivinhação] (http://dnd5e.wikidot.com/wizard:divination)) são numerosos entre seus alunos. [Clerices](http://dnd5e.wikidot.com/cleric) (frequentemente com o [conhecimento](http://dnd5e.wikidot.com/cleric:knowledge) ou [luz](http://dnd5e.wikidot.com/cleric:light) domínios) também são bastante comuns. Para uma visão mais incomum de um estudante Lorehold, você pode considerar interpretar um [bárbaro](http://dnd5e.wikidot.com/barbarian) Com uma conexão primitiva com o passado (talvez adotando o [caminho do guardião ancestral](http://dnd5e.wikidot.com/barbarian:ancestral-guardian)) ou um [paladino](http://dnd5e.wikidot.com/paladin) cujo [juramento dos antigos](http://dnd5e.wikidot.com/paladin:ancients) Dá uma ligação concreta à história. **_características sugeridas._** Historiadores metódicos e aventureiros ousados podem ser encontrados entre as fileiras do Lorehold College. A Tabela de Traços de Personalidade Lorehold sugere uma variedade de características que você pode adotar para o seu personagem. ## Traços de Personalidade Lorehold | d6  | Traço de Personalidade | | --- | --- | | 1   | Eu prospero na tradição esotérica. Quanto mais obscuras as referências históricas eu puder incluir na conversa cotidiana, melhor. | | 2   | Ao procurar esses artefatos perdidos, espero encontrar quem realmente sou ao longo do caminho. | | 3   | Mal consigo passar um minuto sem falar sobre minha pesquisa. Eu tenho muito conhecimento na minha cabeça, e isso precisa ser solto em algum lugar! | | 4   | Os espíritos dos mortos são muito mais interessantes para conversar do que para os colegas vivos. | | 5   | Posso falar eloquentemente sobre as ramificações históricas de uma guerra antiga. Mas peça para eu somar números de dois dígitos, e estou uma bagunça. | | 6   | No final, tudo é apenas entropia. Tudo desmorona um dia. | **_lorehold trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa Lorehold Trinkets, em vez de [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## bugigangas lorehold | d6  | Trinket | | --- | --- | | 1   | Um mapa feito de círculos concêntricos que podem ser girados em torno da página | | 2   | Uma caixa de quebra-cabeça enfeitada com âmbar | | 3   | Uma bússola de bronze amassada com uma agulha vermelha | | 4   | A cabeça de uma estátua quebrada que abriga a consciência de um sábio sarcástico | | 5   | Uma folha de pergaminho em relevo com letras táteis, brilhante vermelho | | 6   | Uma adaga quebrada com uma lâmina ondulada e um punho serpentina |"
+      }
+    },
+    {
+      "indice_json_original": 314,
+      "markdown": {
+        "hash": "c43e784351a0952f39c86d5e3de56cb3",
+        "bytes": 6226,
+        "content": "Trinkets Quando você faz seu personagem, você pode rolar uma vez na mesa de bugigangas para ganhar uma bugiganga, um item simples tocado pelo mistério. O DM também pode usar esta tabela. Ele pode ajudar a estocar um quarto em uma masmorra ou encher os bolsos de uma criatura. | d100 | Trinket | | --- | --- | | 1   | Uma mão goblin mumificada | | 2   | Um pedaço de cristal que brilha levemente ao luar | | 3   | Uma moeda de ouro cunhada em uma terra desconhecida | | 4   | Um diário escrito em um idioma que você não conhece | | 5   | Um anel de latão que nunca mancha | | 6   | Uma velha peça de xadrez feita de vidro | | 7   | Um par de dados de knucklebone, cada um com um símbolo de caveira na lateral que normalmente mostraria seis pips | | 8   | Um pequeno ídolo representando uma criatura de pesadelo que lhe dá sonhos inquietantes quando você dorme perto dela | | 9   | Um colar de corda do qual balança quatro dedos de elfo mumificados | | 10  | A escritura de um terreno em um reino desconhecido para você | | 11  | Um 28,35 g Bloco feito de um material desconhecido | | 12  | Uma boneca de pano pequena espetada com agulhas | | 13  | Um dente de uma fera desconhecida | | 14  | Uma enorme escala, talvez de um dragão | | 15  | Uma pena verde brilhante | | 16  | Um antigo cartão de adivinhação com sua semelhança | | 17  | Um orbe de vidro cheio de fumaça em movimento | | 18  | Um 0,454 kg Ovo com uma casca vermelha brilhante | | 19  | Um cachimbo que sopra bolhas | | 20  | Uma jarra de vidro contendo um pedaço estranho de carne flutuando em fluido de decapagem | | 21  | Uma pequena caixa de música feita de gnomo que toca uma música que você lembra vagamente da sua infância | | 22  | Uma pequena estatueta de madeira de um halfling presunçoso | | 23  | Um orbe de bronze gravado com runas estranhas | | 24  | Um disco de pedra multicolorido | | 25  | Um pequeno ícone de prata de um corvo | | 26  | Um saco contendo quarenta e sete dentes humanóides, um dos quais é podre | | 27  | Um fragmento de obsidiana que sempre se sente quente ao toque | | 28  | Talon ósseo de um dragão pendurado em um colar de couro liso | | 29  | Um par de meias velhas | | 30  | Um livro em branco cujas páginas se recusam a conter tinta, giz, grafite ou qualquer outra substância ou marcação | | 31  | Um distintivo de prata na forma de uma estrela de cinco pontas | | 32  | Uma faca que pertencia a um parente | | 33  | Um frasco de vidro cheio de recortes de unhas | | 34  | Um dispositivo de metal retangular com dois minúsculos copos de metal em uma extremidade que lança faíscas quando molhado | | 35  | Uma luva branca e de lantejoulas tamanho para um humano | | 36  | Um colete com cem bolsos minúsculos | | 37  | Um pequeno bloco de pedra sem peso | | 38  | Um minúsculo retrato de um goblin | | 39  | Um frasco de vidro vazio que cheira a perfume quando aberto | | 40  | Uma pedra preciosa que se parece com um pedaço de carvão quando examinado por qualquer pessoa, menos por você | | 41  | Um pedaço de pano de um velho banner | | 42  | Uma insígnia de rank de um legionário perdido | | 43  | Um minúsculo sino de prata sem um badalo | | 44  | Um canário mecânico dentro de uma lâmpada gnomish | | 45  | Um pequeno baú esculpido para parecer que tem vários pés na parte inferior | | 46  | Um sprite morto dentro de uma garrafa de vidro transparente | | 47  | Uma lata de metal que não tem abertura, mas parece estar cheia de líquido, areia, aranhas ou vidro quebrado (sua escolha) | | 48  | Uma esfera de vidro cheia de água, na qual nada um peixinho dourado | | 49  | Uma colher de prata com um 'M' gravado na alça | | 50  | Um apito feito de madeira dourada | | 51  | Um escaravelho morto do tamanho de sua mão | | 52  | Dois soldados de brinquedo, um com uma cabeça perdida | | 53  | Uma pequena caixa cheia de botões de tamanhos diferentes | | 54  | Uma vela que não pode ser acesa | | 55  | Uma pequena gaiola sem porta | | 56  | uma chave antiga | | 57  | Um mapa do tesouro indecifrável | | 58  | Um punho de uma espada quebrada | | 59  | pé de coelho | | 60  | Um olho de vidro | | 61  | Uma participação especial esculpida à semelhança de uma pessoa hediondo | | 62  | Um crânio de prata do tamanho de uma moeda | | 63  | uma máscara de alabastro | | 64  | Uma pirâmide de incenso preto pegajoso que cheira muito mal | | 65  | Uma bebida que, quando usada, lhe dá sonhos agradáveis | | 66  | Um único Caltrop feito de osso | | 67  | Uma moldura de monóculo de ouro sem a lente | | 68  | Um 0,025 m Cubo, cada lado pintou uma cor diferente | | 69  | Um botão de cristal de uma porta | | 70  | Um pequeno pacote cheio de pó rosa | | 71  | Um fragmento de uma bela canção, escrita como notas musicais em duas peças de pergaminho | | 72  | Um brinco de lágrima de prata feito de uma lágrima real | | 73  | A casca de um ovo pintado com cenas de miséria humana em detalhes perturbadores | | 74  | Um ventilador que, quando desdobrado, mostra um gato adormecido | | 75  | Um conjunto de tubos de osso | | 76  | Um trevo de quatro folhas pressionado dentro de um livro discutindo boas maneiras e etiqueta | | 77  | Uma folha de pergaminho sobre a qual é desenhada uma complexa engenhoca mecânica | | 78  | Uma bainha ornamentada que não se encaixa em nenhuma lâmina que você encontrou até agora | | 79  | Um convite para uma festa onde aconteceu um assassinato | | 80  | Um pentáculo de bronze com uma gravura da cabeça de um rato em seu centro | | 81  | Um lenço roxo bordado com o nome de um poderoso Archmage | | 82  | Metade de uma planta baixa para um templo, um castelo ou alguma outra estrutura | | 83  | Um pouco de pano dobrado que, quando desdobrado, se transforma em um boné elegante | | 84  | Um recibo de depósito em um banco em uma cidade distante | | 85  | Um diário com sete páginas ausentes | | 86  | Uma caixa de rapé de prata vazia com uma inscrição na superfície que diz \"Sonhos\" | | 87  | Um símbolo sagrado de ferro dedicado a um deus desconhecido | | 88  | Um livro que conta a história da ascensão e queda de um herói lendário, com o último capítulo faltando | | 89  | Um frasco de sangue de dragão | | 90  | Uma antiga flecha de design élfico | | 91  | Uma agulha que nunca se dobra | | 92  | Um broche ornamentado de design dos anões | | 93  | Uma garrafa de vinho vazia com uma bela etiqueta que diz: \"A vinícola do Mágico dos Vinhos, Red Dragon Crush, 331422-w\" | | 94  | Um azulejo de mosaico com uma superfície multicolorida e esmaltada | | 95  | Um rato petrificado | | 96  | Uma bandeira negra de pirata adornada com um crânio de dragão e crossbones | | 97  | Um minúsculo caranguejo ou aranha que se move quando não está sendo observado | | 98  | Uma jarra de vidro contendo banha com uma etiqueta que diz \"Grease Griffon\" | | 99  | Uma caixa de madeira com um fundo de cerâmica que mantém um verme vivo com uma cabeça em cada extremidade do corpo | | 100 | Uma urna de metal contendo as cinzas de um herói |"
+      }
+    },
+    {
+      "indice_json_original": 636,
+      "markdown": {
+        "hash": "ac8601d2cde89a970d2a47526b1d9ac6",
+        "bytes": 2998,
+        "content": "_Você passou uma quantidade significativa de tempo em algum lugar influenciado por um portal para outro plano de existência ou por forças planares intensas. Você está acostumado a experiências que deixariam os outros se recuperando do terror ou encantados com a beleza de outro mundo, e você se sente tão à vontade para lidar com demônios e celestiais quanto com vendedores na cidade._ Fonte: Unearthed Arcana 85 - Maravilhas do Multiverso **Proficiências de Habilidades:** Persuasão, Sobrevivência **Idiomas:** Dois de sua escolha (abissal, celestial ou infernal recomendado) **Equipamento:** Um anel de chaves para fechaduras desconhecidas Valor do livro: 25Peso do GP: 2,268 kg, uma caneta de tinta ou um valor de quill: 2Peso do PC: 0, uma garrafa de preto valor de tinta: 10Peso do GP: 0, um conjunto de roupas de viajanteValue: 2Peso do GP: 1,814 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Característica ## Infusão planar vivendo em algum lugar impregnado na energia dos aviões, você ganha o [Scion dos planos externos](http://dnd5e.wikidot.com/feat:scion-of-the-outer-planes-ua) façanha. Além disso, você sabe onde encontrar hospedagem e comida gratuitas e modestas na comunidade em que cresceu. Isso cria semelhanças em comportamentos e até aparências físicas que marcam alguém como influenciado por um determinado plano. **_características sugeridas._** A influência de um avião externo molda sua perspectiva. A Tabela de Traços de Personalidade do Portal do Diretor sugere várias características que você pode adotar para o seu personagem. ## Traços de personalidade do portão | d6  | Traço de Personalidade | | --- | --- | | 1   | Eventos estranhos e criaturas sobrenaturais não me atrapalham. | | 2   | Acho que em termos de troca; Algo por algo, nada por nada. | | 3   | Falo com uma cadência incomum. | | 4   | Eu apimento meu discurso com palavras emprestadas ou maldições de linguagens planares. | | 5   | Já vi o suficiente para saber que você não pode aceitar o valor nominal, então escrutino todos com quem lido. | | 6   | Tenho um hábito supersticioso que adquiri, como tocar ferro quando estou nervoso ou arrumando objetos em uma ordem específica. | **_Gate Warden Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa do portão do Warden Trinkets, em vez de nas [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Portal Warden Trinkets | d6  | Trinket | | --- | --- | | 1   | Um pequeno pingente de frasco, cheio de um pingo de mel que brilha levemente | | 2   | Um pequeno lingote de chumbo com uma impressão digital estranha pressionada nele que sussurra quando segurada firmemente | | 3   | Duas esferas de lodestone que tocam quando se atraem | | 4   | Um seixo fumegante de carvão que, embora sempre quente, não queima a pele | | 5   | uma pena branca que lança luz fraca em um 1,5 m Raio | | 6   | Um anel feito de um elo de corrente que, uma vez usado, não sairá sem puxar dolorosamente"
+      }
+    },
+    {
+      "indice_json_original": 642,
+      "markdown": {
+        "hash": "d056aed405f94f4baf809084455671d1",
+        "bytes": 3378,
+        "content": "_Você treinou para ser um guerreiro valoroso, conhecido como Cavaleiro de Solamnia. Regras rígidas orientam todas as suas ações e você trabalha para defendê-las enquanto se esforça para defender os fracos e se opor a todas as formas do mal. Sua honra é tão importante para você quanto sua vida._ Fonte: Unearthed Arcana 81 - Heroes of Krynn **Proficiências de Habilidades:** Atletismo, Sobrevivência **Proficiências da Ferramenta:** Um tipo de instrumento musical **Idiomas:** Um de sua escolha 5Peso SP: 0, um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Recurso ## Escudeiro de Solamnia Você ganha o [escudeiro de Solamnia](http://dnd5e.wikidot.com/feat:squire-of-solamnia-ua) façanha. Além disso, os Cavaleiros de Solamnia oferecem-lhe alojamento e comida de graça e modesto em qualquer uma das suas fortalezas ou acampamentos. # Construindo um cavaleiro de personagem Solamnia Qualquer classe ou subclasse que tenha proezas marciais pode se encaixar bem nos Cavaleiros de Solamnia. [lutas](http://dnd5e.wikidot.com/fighter) e [paladinos](http://dnd5e.wikidot.com/paladin) Compõem a maior parte das forças do Cavaleiro. [Clerices](http://dnd5e.wikidot.com/cleric) (frequentemente com o [domínio WAR](http://dnd5e.wikidot.com/cleric:war)) Também pode ser encontrado entre as fileiras dos Cavaleiros. Para uma visão mais incomum de um personagem do Cavaleiro de Solamnia, considere jogar um [Bard](http://dnd5e.wikidot.com/bard) da [College of Valor](http://dnd5e.wikidot.com/bard:valor) (ou a [Colégio das Espadas](http://dnd5e.wikidot.com/bard:swords)) ou um [bárbaro](http://dnd5e.wikidot.com/barbarian) Devotado aos ideais do deus da natureza Habbakuk (talvez adotando o [caminho do fanático](http://dnd5e.wikidot.com/barbarian:zealot)).\n\n**_características sugeridas._** Aventureiros que se dedicam a proteger os inocentes e defendem virtudes honrosas são bem-vindos entre os Cavaleiros de Solamnia. A tabela de traços de personalidade do Cavaleiro de Solamnia sugere várias características que você pode adotar para o seu personagem. ## Cavaleiro de Solamnia Traços de Personalidade | d6  | Traço de Personalidade | | --- | --- | | 1   | Prometo minha espada ao bem maior. Se devo perecer em busca desse bem, que assim seja. | | 2   | Meus companheiros de armas são minha família. Farei o que for preciso para mantê-los seguros. | | 3   | A proteção de pessoas inocentes vem em primeiro lugar. Todas as outras preocupações vêm em segundo lugar. | | 4   | Juntei-me aos Cavaleiros para as refeições grátis, mas suas lições cresceram comigo ao longo do tempo. | | 5   | Desejo que minhas ações se tornem lendas - assim como as dos fundadores heróicos do Cavaleiro. | | 6   | Um ato desonroso me levou a me tornar um cavaleiro. Desde então, agi com honra. | **_Knight of Solamnia Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na mesa do Cavaleiro de Solamnia, em vez de nas [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Cavaleiro de bugigangas Solamnia | d6  | Trinket | | --- | --- | | 1   | Um disco de prata plana em que você registra seu heroísmo sobre | | 2   | Um pedaço da armadura de um cavaleiro caído | | 3   | Um pingente com uma coroa, uma rosa, uma espada ou uma combinação de todos os três | | 4   | O pomo da espada de seu mentor | | 5   | Um favor significativo de alguém que você defendeu — talvez um lenço ou uma luva | | 6   | Um medalhão de latão com um esboço de um dragão de prata dentro |"
+      }
+    },
+    {
+      "indice_json_original": 643,
+      "markdown": {
+        "hash": "740dadf6a0ec7be6f00eb50c87e2d376",
+        "bytes": 3612,
+        "content": "_Seu talento para a magia chamou a atenção dos Magos da Alta Feitiçaria, uma organização de conjuradores que estudam magia e impedem seu uso indevido. Você treinou entre os magos, mas se você enfrentará ou não os perigosos testes necessários para se tornar um verdadeiro membro do grupo, ainda não foi determinado. Sua paixão por estudar magia provavelmente já o predispou a uma das três ordens da organização: a ordem benevolente das vestes brancas, a ordem do equilíbrio das vestes vermelhas ou a ordem implacável das vestes negras. Krynn, muitos se referem aos magos da alta feitiçaria como os magos da alta feitiçaria. A organização aceita mais do que bruxos, porém, com bardos, feiticeiros, feiticeiros e outros conjuradores incluídos entre suas fileiras._ Fonte: Unearthed Arcana 81 - Heroes of Krynn **Proficiências de Habilidade:** Arcana, História **Idiomas:** Dois de sua escolha **Equipamento:** Uma garrafa de InkValue colorido: 10Peso do GP: 0, um caneta de tinta: 2Peso do PC: 0, um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP. # Recurso ## Iniciado de alta feitiçaria Você ganha o [Iniciar de alta feitiçaria](http://dnd5e.wikidot.com/feat:initiate-of-high-sorcery-ua) façanha. Além disso, os magos da alta feitiçaria fornecem hospedagem e comida gratuitas e modestas indefinidamente em qualquer torre ocupada de alta feitiçaria e por uma noite na casa de um membro da organização. # Construindo um mago de magos de personagens de alta feitiçaria de alta feitiçaria são tipicamente [Bards](http://dnd5e.wikidot.com/bard), [assistentes](http://dnd5e.wikidot.com/wizard), ou [bruxos](http://dnd5e.wikidot.com/warlock) e pode ter qualquer subclasse. Os conjuradores que ganham sua magia por meio da devoção ou que possuem magia inata são menos propensos a serem recebidos entre os magos tradicionalistas. No entanto, os magos da alta feitiçaria são astutos e raramente permitem que oportunidades ou indivíduos passem por eles. Até mesmo membros de classes marciais que treinam em magia podem encontrar um lugar raro entre as três ordens do grupo. **_características sugeridas._** O estudo da magia impulsiona os magos da alta feitiçaria. Considere quais das três ordens do grupo você deseja participar. A tabela de traços de personalidade de Mago de Alta Feitiçaria sugere características que você pode adotar para o seu personagem. ## Mago de traços de personalidade de alta feitiçaria | d6  | Traço de Personalidade | | --- | --- | | 1   | Desejo usar meu conhecimento de magia para melhorar a vida das pessoas. | | 2   | Meu estudo da magia pode revelar todos os tipos de segredos. | | 3   | A magia é um meio de poder, e eu a usarei para perseguir minhas ambições. | | 4   | Aprendi magia para poder proteger aqueles com quem me importo. | | 5   | Eu uso minha magia para manter o equilíbrio entre todas as coisas. | | 6   | Seja no passado, presente ou futuro, serei o maior mago já conhecido. | **_mage de bugigangas de alta feitiçaria._** Quando você faz seu personagem, você pode rolar uma vez na tabela de bugigangas de mago de alta feitiçaria, em vez de [trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Mago de bugigangas de alta feitiçaria | d6  | Trinket | | --- | --- | | 1   | Uma carta fechada de seu primeiro professor | | 2   | Uma varinha quebrada feita de madeira preta, vermelha ou branca | | 3   | Um pergaminho com uma fórmula incompreensível | | 4   | Um dispositivo sem propósito coberto de pedras coloridas que podem se dobrar em várias formas enigmáticas | | 5   | Uma bolsa ou um livro de feitiços estampado com o símbolo da lua tripla dos magos da alta feitiçaria | | 6   | Uma lente através da qual você pode ver a lua negra invisível de Krynn, Nuitari |"
+      }
+    },
+    {
+      "indice_json_original": 644,
+      "markdown": {
+        "hash": "ef7bdcf0d931564707dc2878d3722329",
+        "bytes": 2704,
+        "content": "_Você assina uma filosofia distinta que busca entender a natureza dos aviões ou alguma verdade oculta do multiverso. você desenha Força De sua convicção e, talvez, de uma rede de crentes que pensam da mesma forma. Em suas viagens, você procura aprofundar as profundezas de sua compreensão e espalhar sua filosofia._ Fonte: Unearthed Arcana 85 - Maravilhas do Multiverso **Proficiências de Habilidades:** Arcana, Persuasão **Idiomas:** Dois de sua escolha **Equipamento:** Um conjunto de roupas comunsValue: 5Peso SP: 1,361 kg, e um valor de bolsa: 5Peso SP: 0,454 kg contendo 10 GP composto por moedas de diferentes mundos e aviões. # Recurso ## Convicção Você ganha o [Scion dos planos externos](http://dnd5e.wikidot.com/feat:scion-of-the-outer-planes-ua) façanha. Além disso, os membros da organização oferecem hospedagem e alimentação gratuitas e modestas em qualquer uma de suas holdings ou nas casas de outros membros da facção. # Construindo um personagem filósofo planar Alguns grupos de filósofos planares podem ter preferências a favor ou contra certos tipos de personagens, mas, em geral, qualquer personagem que defenda e promova as crenças do grupo é bem-vindo em suas fileiras. **_características sugeridas._** Aventureiros que se dedicam a uma filosofia particular em relação ao multiverso são bem-vindos entre a facção que abraça essas crenças. A tabela planar de traços de personalidade do filósofo sugere várias características que você pode adotar para seu personagem e quais facções acolheriam os aventureiros com essas características. ## Traços de personalidade do filósofo planar | d6  | Traço de Personalidade | | --- | --- | | 1   | Eu não venero nenhum deus; Podemos ser tão poderosos ou maiores que eles. | | 2   | A experiência é tudo, viva o momento. | | 3   | Quando as coisas desmoronam, encontro significado nas cinzas. | | 4   | A vida prospera por ordem; Não vou tolerar interrupções. | | 5   | Quando outros fazem planos, o multiverso ri e eu também. | 6   | Eu sei o que é certo e ninguém vai ficar no meu caminho. | **_Planar Philosopher Trinkets._** Quando você faz seu personagem, você pode rolar uma vez na tabela Planar Philosopher Trinkets, em vez de [Trinkets](http://dnd5e.wikidot.com/trinkets) Tabela do _Player's Handbook_, para sua bugiganga inicial. ## Trinkets do filósofo planar | d6  | Trinket | | --- | --- | | 1   | Um medalhão com uma foto do meu mentor e uma inscrição que não consigo ler | | 2   | Um crânio de rato branqueado com contas de vidro colorido em suas órbitas | | 3   | Um pergaminho rasgado com metade de um quebra-cabeça Rebus pintado nele | | 4   | Uma pulseira de hastes de Razorvine torcidas | | 5   | Um fragmento de lâmina de bronze revestida com Verdigris | | 6   | Uma pedra lisa do rio coberta de pequenos símbolos sagrados esculpidos |"
+      }
+    }
+  ],
+  "notas": [
+    "A Tabela Diretor não contém Linha Fonte Explícita no Registro 314; Sua Atribuição ao Jogador é Sustentada Pelas Referências Cruzadas nas Outras Páginas do Mesmo Crawler.",
+    "Tabelas de Trinkets em Páginas de Antecedentes São Identificação de Como Conteúdo Complementar e Mantidas Separadas da Tabela Principal.",
+    "Versões publicadas e experimentais da mesma Coleção São Preservadas Separadamente, inclusive Quando Seus Textos Coincidirem.",
+    "Como 16 Páginas de Origem Foram Incluídas Integralmente, Sem Tradução nem Supressão de Texto, Permitindo Consultar Regras Contextuais e Auditoria."
+  ]
+}

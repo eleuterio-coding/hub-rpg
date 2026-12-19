@@ -1,0 +1,1492 @@
+{
+  "tipo_lote": "equipamentos_de_aventura_adventuring_gear",
+  "modulo_hub": "7. Equipamentos de Aventura",
+  "sistema": "Dungeons & Dragons 5e (conteúdo do arquivo de origem)",
+  "idioma_original": "en",
+  "politica": "Preservação literal integral da seção Adventuring Gear do crawler, sem tradução, conversão de unidades ou correções.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 312,
+    "titulo_pagina": "Adventuring Gear",
+    "livro_geral": "Não explicitado no texto desta página; a subseção Dragonlance identifica sua fonte.",
+    "hash_md5_texto_original": "3b51c8aa4be6cc9163d02901089fd834",
+    "bytes_utf8_texto_original": 17103,
+    "caracteres_texto_original": 17091,
+    "markdown_original": {
+      "hash": "3b51c8aa4be6cc9163d02901089fd834",
+      "bytes": 17103,
+      "content": "Adventuring Gear\n\nTable of Contents\n\n# Equipment Packs\n\n_The starting equipment you get from your class includes a collection of useful adventuring gear, put together in a pack. The contents of these packs are listed here. If you are buying your starting equipment, you can purchase a pack for the price shown, which might be cheaper than buying the items individually._\n\n| Equipment Pack | Cost | Contents |\n| --- | --- | --- |\n| Burglar's Pack | 16 gp | Backpack, a bag of 1,000 ball bearings, 10 feet of string, a bell, 5 candles, a crowbar, a hammer, 10 pitons, a hooded lantern, 2 flasks of oil, 5 days rations, a tinderbox and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Diplomat's Pack | 39 gp | Chest, 2 cases for maps and scrolls, a set of fine clothes, a bottle of ink, an ink pen, a lamp, 2 flasks of oil, 5 sheets of paper, a vial of perfume, sealing wax, and soap. |\n| Dungeoneer's Pack | 12 gp | Backpack, a crowbar, a hammer, 10 pitons, 10 torches, a tinderbox, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Entertainer's Pack | 40 gp | Backpack, a bedroll, 2 costumes, 5 candles, 5 days of rations, a waterskin, and a disguise kit. |\n| Explorer's Pack | 10 gp | Backpack, a bedroll, a mess kit, a tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Priest's Pack | 19 gp | Backpack, a blanket, 10 candles, a tinderbox, an alms box, 2 blocks of incense, a censer, vestments, 2 days of rations, and a waterskin. |\n| Scholar's Pack | 40 gp | Backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand, and a small knife. |\n\n# Common Items\n\n| Common Item | Cost | Weight |\n| --- | --- | --- |\n| Abacus | 2 gp | 2 lb. |\n| Bedroll | 1 gp | 7 lb. |\n| Bell | 1 gp | \\-  |\n| Blanket | 5 sp | 3 lb. |\n| Block and Tackle<br><br>\\*<br><br>_A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift._ | 1 gp | 5 lb. |\n| Book<br><br>\\*<br><br>_A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook._ | 25 gp | 5 lb. |\n| Candle<br><br>\\*<br><br>_For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for another 5 feet._ | 1 cp | \\-  |\n| Chain (10 ft)<br><br>\\*<br><br>_A chain has 10 hit points. It can be burst with a successful DC 20 Strength check._ | 5 gp | 10 lb. |\n| Chalk (1 pc) | 1 cp | \\-  |\n| Component Pouch<br><br>\\*<br><br>_A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)._ | 25 gp | 2 lb. |\n| Fishing Tackle<br><br>\\*<br><br>_This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting._ | 1 gp | 4 lb. |\n| Grappling Hook | 2 gp | 4 lb. |\n| Hammer | 1 gp | 3 lb. |\n| Hourglass | 25 gp | 1 lb. |\n| Ink (1 oz) | 10 gp | \\-  |\n| Ink Pen | 2 cp | \\-  |\n| Ladder (10 ft) | 1 sp | 25 lb. |\n| Lock<br><br>\\*<br><br>_A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your DM may decide that better locks are available for higher prices._ | 10 gp | 1 lb. |\n| Magnifying Glass<br><br>\\*<br><br>_This lens allows a closer look at small objects. It is also useful as a substitute or flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite. A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed._ | 100 gp | \\-  |\n| Manacles<br><br>\\*<br><br>_These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check. Each set of manacles comes with one key. Without the key, a creature proficient with thieves’ tools can pick the manacles’ lock with a successful DC 15 Dexterity check. Manacles have 15 hit points._ | 2 gp | 6 lb. |\n| Mess Kit<br><br>\\*<br><br>_This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl._ | 2 sp | 1 lb. |\n| Miner's Pick | 2 gp | 10 lb. |\n| Paper (1 sheet) | 2 sp | \\-  |\n| Parchment (1 sheet) | 1 sp | \\-  |\n| Perfume (vial) | 5 gp | \\-  |\n| Piton | 5 cp | 0.25 lb. |\n| Pole (10 ft) | 5 cp | 7 lb. |\n| Ram, Portable<br><br>\\*<br><br>_You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check._ | 4 gp | 35 lb. |\n| Rations (1 day)<br><br>\\*<br><br>_Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts._ | 5 sp | 2 lb. |\n| Rope<br><br>\\*<br><br>_Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check._<br><br>\\- Hemp (50 ft)<br><br>\\- Silk (50 feet) | 1 gp<br><br>10 gp | 10 lb.<br><br>5 lb. |\n| Sealing Wax | 5 sp | \\-  |\n| Shovel | 2 gp | 5 lb. |\n| Signal Whistle | 5 cp | \\-  |\n| Signet Ring | 5 gp | \\-  |\n| Sledgehammer | 2 gp | 10 lb. |\n| Spellbook<br><br>\\*<br><br>_Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells._ | 50 gp | 3 lb. |\n| Spikes, Iron (10) | 1 gp | 5 lb. |\n| Spyglass<br><br>\\*<br><br>_Objects viewed through a spyglass are magnified to twice their size._ | 1000 gp | 1 lb. |\n| Tent, Two-person | 2 gp | 20 lbs. |\n| Whetstone | 1 cp | 1 lb. |\n\n# Usable Items\n\n| Usable Items | Cost | Weight |\n| --- | --- | --- |\n| Acid (vial)<br><br>\\*<br><br>_As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon. On a hit, the target takes 2d6 acid damage._ | 25 gp | 1 lb. |\n| Alchemist's Fire (flask)<br><br>\\*<br><br>_This sticky, adhesive fluid ignites when exposed to air. As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon. On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames._ | 50 gp | 1 lb. |\n| Antitoxin (vial)<br><br>\\*<br><br>_A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefits to undead or constructs._ | 50 gp | \\-  |\n| Ball Bearings (bag of 1,000)<br><br>\\*<br><br>_As an action, you can spill these tiny balls from their pouch to cover a level area 10 feet square. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |\n| Caltrops (bag of 20)<br><br>\\*<br><br>_As an action, you can spread a single bag of caltrops to cover a 5-foot-square area. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving and take 1 piercing damage. Until the creature regains at least 1 hit point, its walking speed is reduced by 10 feet. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |\n| Climber's Kit<br><br>\\*<br><br>_A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor._ | 25 gp | 12 lb. |\n| Crowbar<br><br>\\*<br><br>_Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied._ | 2 gp | 5 lb. |\n| Healer's Kit<br><br>\\*<br><br>_This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check._ | 5 gp | 3 lb. |\n| Holy Water (flask)<br><br>\\*<br><br>_As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon. If the target is a fiend or undead, it takes 2d6 radiant damage._<br><br>\\*<br><br>_A cleric or paladin may create holy water by performing a special ritual. The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot._ | 25 gp | 1 lb. |\n| Hunting Trap<br><br>\\*<br><br>_When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of chain (typically 3 feet long). A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature._ | 5 gp | 25 lb. |\n| Lamp<br><br>\\*<br><br>_A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 5 sp | 1 lb. |\n| Lantern - Bullseye<br><br>\\*<br><br>_A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 10 gp | 2 lb. |\n| Lantern - Hooded<br><br>\\*<br><br>_A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius._ | 5 gp | 2 lb. |\n| Oil (flask)<br><br>\\*<br><br>_Oil usually comes in a clay flask that holds 1 pint. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn._ | 1 sp | 1 lb. |\n| Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._ | 100 gp | \\-  |\n| [Potion of Healing (common)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 gp | 0.5 lb. |\n| Tinderbox<br><br>\\*<br><br>_This small container holds flint, fire steel, an tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch — or anything else with abundant, exposed fuel — takes an action. Lighting any other fire takes 1 minutes._ | 5 sp | 1 lb. |\n| Torch<br><br>\\*<br><br>_A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage._ | 1 cp | 1 lb. |\n\n# Clothes\n\n| Clothes | Cost | Weight |\n| --- | --- | --- |\n| Common Clothes | 5 sp | 3 lb. |\n| Costume | 5 gp | 4 lb. |\n| Fine Clothes | 15 gp | 6 lb. |\n| Robes | 1 gp | 4 lb. |\n| Traveler's Clothes | 2 gp | 4 lb. |\n\n# Arcane Focus\n\n_An arcane focus is a special item — an orb, a crystal, a rod, a specifically constructed staff, a wand-like length of wood, or some similar item — designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus._\n\n| Arcane Focus | Cost | Weight |\n| --- | --- | --- |\n| Crystal | 10 gp | 1 lb. |\n| Orb | 20 gp | 3 lb. |\n| Rod | 10 gp | 2 lb. |\n| Staff | 5 gp | 4 lb. |\n| Wand | 10 gp | 1 lb. |\n\n# Druidic Focus\n\n_A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus._\n\n| Druidic Focus | Cost | Weight |\n| --- | --- | --- |\n| Sprig of Mistletoe | 1 gp | \\-  |\n| Totem | 1 gp | \\-  |\n| Wooden Staff | 5 gp | 4 lb. |\n| Yew Wand | 10 gp | 1 lb. |\n\n# Holy Symbols\n\n_A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield._\n\n| Holy Symbols | Cost | Weight |\n| --- | --- | --- |\n| Amulet | 5 gp | 1 lb. |\n| Emblem | 5 gp | \\-  |\n| Reliquary | 5 gp | 2 lb. |\n\n# Containers\n\n| Containers | Cost | Capacity | Weight |\n| --- | --- | --- | --- |\n| Backpack\\*<br><br>\\*<br><br>_You can also strap items, such as a bedroll or a coil of rope, to the outside of a backpack._ | 2 gp | 1 cubic foot/30 pounds of gear | 5 lb. |\n| Barrel | 2 gp | 40 gallons liquid, 4 cubic feet solid | 70 lb. |\n| Basket | 4 sp | 2 cubic feet/40 pounds of gear | 2 lb. |\n| Bucket | 5 cp | 3 gallons liquid, 1/2 cubic foot solid | 2 lb. |\n| Case, Crossbow Bolt | 1 gp | 20 crossbow bolts | 1 lb. |\n| Case, Map/Scroll | 1 gp | ten rolled-up sheets of paper or five rolled-up sheets of parchment | 1 lb. |\n| Chest | 5 gp | 12 cubic feet/300 pounds of gear | 25 lb. |\n| Flask or Tankard | 2 cp | 1 pint liquid | 1 lb. |\n| Glass Bottle | 2 gp | 1.5 pints liquid | 2 lb. |\n| Jug or Pitcher | 2 cp | 1 gallon liquid | 4 lb. |\n| Pot, iron | 2 gp | 1 gallon liquid | 10 lb |\n| Pouch<br><br>\\*<br><br>_A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch._ | 5 sp | 1/5 cubic foot/6 pounds of gear | 1 lb. |\n| Quiver | 1 gp | 20 arrows | 1 lb. |\n| Sack | 1 cp | 1 cubic foot/30 pounds of gear | 0.5 lb. |\n| Vial | 1 gp | 4 ounces liquid | \\-  |\n| Waterskin | 2 sp | 4 pints liquid | 5 lb.(full) |\n\n# Setting Specific Adventuring Gear\n\n## Dragonlance\n\nSource: Dragonlance: Shadow of the Dragon Queen\n\n| Items | Cost | Weight |\n| --- | --- | --- |\n| Fargab<br><br>\\*<br><br>_These backpack-sized devices are created in pairs, with matching numbers engraved on them, and allow communication over a long distance using radio frequencies. While wearing a fargab, you can use an action to speak into the device's mouthpiece and send a short message of twenty-five words or less to another creature wearing the matched fargab while it is within 18 miles of you. The message emits from the speakers of the device and can be heard up to 10 feet awayfrom the device. If no creature is wearing the fargab, the speakers make static noises instead._ | \\-  | \\-  |\n| Narycrash<br><br>\\*<br><br>_This backpack-sized device holds a balloon-based parachute. If you fall while wearing this device, you can use your reaction to deploy the parachute. Once deployed, the parachute rapidly inflates, and you descend 60 feet per round and take no damage from falling. When you are 10 feet away from the ground, roll a d20. If you roll a 5 or less, the parachute gives out, and you begin to fall normally._ | \\-  | \\-  |"
+    }
+  },
+  "texto_antes_do_primeiro_cabecalho": "Adventuring Gear\n\nTable of Contents\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "indice_secao": 1,
+      "titulo_original": "Equipment Packs",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 37,
+      "fim_no_texto": 1765,
+      "texto_integral": "# Equipment Packs\n\n_The starting equipment you get from your class includes a collection of useful adventuring gear, put together in a pack. The contents of these packs are listed here. If you are buying your starting equipment, you can purchase a pack for the price shown, which might be cheaper than buying the items individually._\n\n| Equipment Pack | Cost | Contents |\n| --- | --- | --- |\n| Burglar's Pack | 16 gp | Backpack, a bag of 1,000 ball bearings, 10 feet of string, a bell, 5 candles, a crowbar, a hammer, 10 pitons, a hooded lantern, 2 flasks of oil, 5 days rations, a tinderbox and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Diplomat's Pack | 39 gp | Chest, 2 cases for maps and scrolls, a set of fine clothes, a bottle of ink, an ink pen, a lamp, 2 flasks of oil, 5 sheets of paper, a vial of perfume, sealing wax, and soap. |\n| Dungeoneer's Pack | 12 gp | Backpack, a crowbar, a hammer, 10 pitons, 10 torches, a tinderbox, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Entertainer's Pack | 40 gp | Backpack, a bedroll, 2 costumes, 5 candles, 5 days of rations, a waterskin, and a disguise kit. |\n| Explorer's Pack | 10 gp | Backpack, a bedroll, a mess kit, a tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |\n| Priest's Pack | 19 gp | Backpack, a blanket, 10 candles, a tinderbox, an alms box, 2 blocks of incense, a censer, vestments, 2 days of rations, and a waterskin. |\n| Scholar's Pack | 40 gp | Backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand, and a small knife. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Equipment Pack",
+        "Cost",
+        "Contents"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 7,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_01_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Burglar's Pack",
+          "celula_nome_original_integral": "Burglar's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Burglar's Pack",
+            "Cost": "16 gp",
+            "Contents": "Backpack, a bag of 1,000 ball bearings, 10 feet of string, a bell, 5 candles, a crowbar, a hammer, 10 pitons, a hooded lantern, 2 flasks of oil, 5 days rations, a tinderbox and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it."
+          },
+          "linha_markdown_integral": "| Burglar's Pack | 16 gp | Backpack, a bag of 1,000 ball bearings, 10 feet of string, a bell, 5 candles, a crowbar, a hammer, 10 pitons, a hooded lantern, 2 flasks of oil, 5 days rations, a tinderbox and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Diplomat's Pack",
+          "celula_nome_original_integral": "Diplomat's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Diplomat's Pack",
+            "Cost": "39 gp",
+            "Contents": "Chest, 2 cases for maps and scrolls, a set of fine clothes, a bottle of ink, an ink pen, a lamp, 2 flasks of oil, 5 sheets of paper, a vial of perfume, sealing wax, and soap."
+          },
+          "linha_markdown_integral": "| Diplomat's Pack | 39 gp | Chest, 2 cases for maps and scrolls, a set of fine clothes, a bottle of ink, an ink pen, a lamp, 2 flasks of oil, 5 sheets of paper, a vial of perfume, sealing wax, and soap. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Dungeoneer's Pack",
+          "celula_nome_original_integral": "Dungeoneer's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Dungeoneer's Pack",
+            "Cost": "12 gp",
+            "Contents": "Backpack, a crowbar, a hammer, 10 pitons, 10 torches, a tinderbox, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it."
+          },
+          "linha_markdown_integral": "| Dungeoneer's Pack | 12 gp | Backpack, a crowbar, a hammer, 10 pitons, 10 torches, a tinderbox, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Entertainer's Pack",
+          "celula_nome_original_integral": "Entertainer's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Entertainer's Pack",
+            "Cost": "40 gp",
+            "Contents": "Backpack, a bedroll, 2 costumes, 5 candles, 5 days of rations, a waterskin, and a disguise kit."
+          },
+          "linha_markdown_integral": "| Entertainer's Pack | 40 gp | Backpack, a bedroll, 2 costumes, 5 candles, 5 days of rations, a waterskin, and a disguise kit. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Explorer's Pack",
+          "celula_nome_original_integral": "Explorer's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Explorer's Pack",
+            "Cost": "10 gp",
+            "Contents": "Backpack, a bedroll, a mess kit, a tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it."
+          },
+          "linha_markdown_integral": "| Explorer's Pack | 10 gp | Backpack, a bedroll, a mess kit, a tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Priest's Pack",
+          "celula_nome_original_integral": "Priest's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Priest's Pack",
+            "Cost": "19 gp",
+            "Contents": "Backpack, a blanket, 10 candles, a tinderbox, an alms box, 2 blocks of incense, a censer, vestments, 2 days of rations, and a waterskin."
+          },
+          "linha_markdown_integral": "| Priest's Pack | 19 gp | Backpack, a blanket, 10 candles, a tinderbox, an alms box, 2 blocks of incense, a censer, vestments, 2 days of rations, and a waterskin. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_01_linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Scholar's Pack",
+          "celula_nome_original_integral": "Scholar's Pack",
+          "campos_originais": {
+            "Equipment Pack": "Scholar's Pack",
+            "Cost": "40 gp",
+            "Contents": "Backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand, and a small knife."
+          },
+          "linha_markdown_integral": "| Scholar's Pack | 40 gp | Backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand, and a small knife. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 2,
+      "titulo_original": "Common Items",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 1765,
+      "fim_no_texto": 6156,
+      "texto_integral": "# Common Items\n\n| Common Item | Cost | Weight |\n| --- | --- | --- |\n| Abacus | 2 gp | 2 lb. |\n| Bedroll | 1 gp | 7 lb. |\n| Bell | 1 gp | \\-  |\n| Blanket | 5 sp | 3 lb. |\n| Block and Tackle<br><br>\\*<br><br>_A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift._ | 1 gp | 5 lb. |\n| Book<br><br>\\*<br><br>_A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook._ | 25 gp | 5 lb. |\n| Candle<br><br>\\*<br><br>_For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for another 5 feet._ | 1 cp | \\-  |\n| Chain (10 ft)<br><br>\\*<br><br>_A chain has 10 hit points. It can be burst with a successful DC 20 Strength check._ | 5 gp | 10 lb. |\n| Chalk (1 pc) | 1 cp | \\-  |\n| Component Pouch<br><br>\\*<br><br>_A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)._ | 25 gp | 2 lb. |\n| Fishing Tackle<br><br>\\*<br><br>_This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting._ | 1 gp | 4 lb. |\n| Grappling Hook | 2 gp | 4 lb. |\n| Hammer | 1 gp | 3 lb. |\n| Hourglass | 25 gp | 1 lb. |\n| Ink (1 oz) | 10 gp | \\-  |\n| Ink Pen | 2 cp | \\-  |\n| Ladder (10 ft) | 1 sp | 25 lb. |\n| Lock<br><br>\\*<br><br>_A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your DM may decide that better locks are available for higher prices._ | 10 gp | 1 lb. |\n| Magnifying Glass<br><br>\\*<br><br>_This lens allows a closer look at small objects. It is also useful as a substitute or flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite. A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed._ | 100 gp | \\-  |\n| Manacles<br><br>\\*<br><br>_These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check. Each set of manacles comes with one key. Without the key, a creature proficient with thieves’ tools can pick the manacles’ lock with a successful DC 15 Dexterity check. Manacles have 15 hit points._ | 2 gp | 6 lb. |\n| Mess Kit<br><br>\\*<br><br>_This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl._ | 2 sp | 1 lb. |\n| Miner's Pick | 2 gp | 10 lb. |\n| Paper (1 sheet) | 2 sp | \\-  |\n| Parchment (1 sheet) | 1 sp | \\-  |\n| Perfume (vial) | 5 gp | \\-  |\n| Piton | 5 cp | 0.25 lb. |\n| Pole (10 ft) | 5 cp | 7 lb. |\n| Ram, Portable<br><br>\\*<br><br>_You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check._ | 4 gp | 35 lb. |\n| Rations (1 day)<br><br>\\*<br><br>_Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts._ | 5 sp | 2 lb. |\n| Rope<br><br>\\*<br><br>_Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check._<br><br>\\- Hemp (50 ft)<br><br>\\- Silk (50 feet) | 1 gp<br><br>10 gp | 10 lb.<br><br>5 lb. |\n| Sealing Wax | 5 sp | \\-  |\n| Shovel | 2 gp | 5 lb. |\n| Signal Whistle | 5 cp | \\-  |\n| Signet Ring | 5 gp | \\-  |\n| Sledgehammer | 2 gp | 10 lb. |\n| Spellbook<br><br>\\*<br><br>_Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells._ | 50 gp | 3 lb. |\n| Spikes, Iron (10) | 1 gp | 5 lb. |\n| Spyglass<br><br>\\*<br><br>_Objects viewed through a spyglass are magnified to twice their size._ | 1000 gp | 1 lb. |\n| Tent, Two-person | 2 gp | 20 lbs. |\n| Whetstone | 1 cp | 1 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Common Item",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 40,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_02_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Abacus",
+          "celula_nome_original_integral": "Abacus",
+          "campos_originais": {
+            "Common Item": "Abacus",
+            "Cost": "2 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Abacus | 2 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Bedroll",
+          "celula_nome_original_integral": "Bedroll",
+          "campos_originais": {
+            "Common Item": "Bedroll",
+            "Cost": "1 gp",
+            "Weight": "7 lb."
+          },
+          "linha_markdown_integral": "| Bedroll | 1 gp | 7 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Bell",
+          "celula_nome_original_integral": "Bell",
+          "campos_originais": {
+            "Common Item": "Bell",
+            "Cost": "1 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Bell | 1 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Blanket",
+          "celula_nome_original_integral": "Blanket",
+          "campos_originais": {
+            "Common Item": "Blanket",
+            "Cost": "5 sp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Blanket | 5 sp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Block and Tackle",
+          "celula_nome_original_integral": "Block and Tackle<br><br>\\*<br><br>_A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift._",
+          "campos_originais": {
+            "Common Item": "Block and Tackle<br><br>\\*<br><br>_A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift._",
+            "Cost": "1 gp",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Block and Tackle<br><br>\\*<br><br>_A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift._ | 1 gp | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Book",
+          "celula_nome_original_integral": "Book<br><br>\\*<br><br>_A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook._",
+          "campos_originais": {
+            "Common Item": "Book<br><br>\\*<br><br>_A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook._",
+            "Cost": "25 gp",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Book<br><br>\\*<br><br>_A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook._ | 25 gp | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Candle",
+          "celula_nome_original_integral": "Candle<br><br>\\*<br><br>_For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for another 5 feet._",
+          "campos_originais": {
+            "Common Item": "Candle<br><br>\\*<br><br>_For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for another 5 feet._",
+            "Cost": "1 cp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Candle<br><br>\\*<br><br>_For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for another 5 feet._ | 1 cp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "Chain (10 ft)",
+          "celula_nome_original_integral": "Chain (10 ft)<br><br>\\*<br><br>_A chain has 10 hit points. It can be burst with a successful DC 20 Strength check._",
+          "campos_originais": {
+            "Common Item": "Chain (10 ft)<br><br>\\*<br><br>_A chain has 10 hit points. It can be burst with a successful DC 20 Strength check._",
+            "Cost": "5 gp",
+            "Weight": "10 lb."
+          },
+          "linha_markdown_integral": "| Chain (10 ft)<br><br>\\*<br><br>_A chain has 10 hit points. It can be burst with a successful DC 20 Strength check._ | 5 gp | 10 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "Chalk (1 pc)",
+          "celula_nome_original_integral": "Chalk (1 pc)",
+          "campos_originais": {
+            "Common Item": "Chalk (1 pc)",
+            "Cost": "1 cp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Chalk (1 pc) | 1 cp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "Component Pouch",
+          "celula_nome_original_integral": "Component Pouch<br><br>\\*<br><br>_A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)._",
+          "campos_originais": {
+            "Common Item": "Component Pouch<br><br>\\*<br><br>_A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)._",
+            "Cost": "25 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Component Pouch<br><br>\\*<br><br>_A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)._ | 25 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "Fishing Tackle",
+          "celula_nome_original_integral": "Fishing Tackle<br><br>\\*<br><br>_This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting._",
+          "campos_originais": {
+            "Common Item": "Fishing Tackle<br><br>\\*<br><br>_This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting._",
+            "Cost": "1 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Fishing Tackle<br><br>\\*<br><br>_This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting._ | 1 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Grappling Hook",
+          "celula_nome_original_integral": "Grappling Hook",
+          "campos_originais": {
+            "Common Item": "Grappling Hook",
+            "Cost": "2 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Grappling Hook | 2 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Hammer",
+          "celula_nome_original_integral": "Hammer",
+          "campos_originais": {
+            "Common Item": "Hammer",
+            "Cost": "1 gp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Hammer | 1 gp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "Hourglass",
+          "celula_nome_original_integral": "Hourglass",
+          "campos_originais": {
+            "Common Item": "Hourglass",
+            "Cost": "25 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Hourglass | 25 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "Ink (1 oz)",
+          "celula_nome_original_integral": "Ink (1 oz)",
+          "campos_originais": {
+            "Common Item": "Ink (1 oz)",
+            "Cost": "10 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Ink (1 oz) | 10 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "Ink Pen",
+          "celula_nome_original_integral": "Ink Pen",
+          "campos_originais": {
+            "Common Item": "Ink Pen",
+            "Cost": "2 cp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Ink Pen | 2 cp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_017",
+          "ordem_na_tabela": 17,
+          "nome_original": "Ladder (10 ft)",
+          "celula_nome_original_integral": "Ladder (10 ft)",
+          "campos_originais": {
+            "Common Item": "Ladder (10 ft)",
+            "Cost": "1 sp",
+            "Weight": "25 lb."
+          },
+          "linha_markdown_integral": "| Ladder (10 ft) | 1 sp | 25 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_018",
+          "ordem_na_tabela": 18,
+          "nome_original": "Lock",
+          "celula_nome_original_integral": "Lock<br><br>\\*<br><br>_A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your DM may decide that better locks are available for higher prices._",
+          "campos_originais": {
+            "Common Item": "Lock<br><br>\\*<br><br>_A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your DM may decide that better locks are available for higher prices._",
+            "Cost": "10 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Lock<br><br>\\*<br><br>_A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your DM may decide that better locks are available for higher prices._ | 10 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_019",
+          "ordem_na_tabela": 19,
+          "nome_original": "Magnifying Glass",
+          "celula_nome_original_integral": "Magnifying Glass<br><br>\\*<br><br>_This lens allows a closer look at small objects. It is also useful as a substitute or flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite. A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed._",
+          "campos_originais": {
+            "Common Item": "Magnifying Glass<br><br>\\*<br><br>_This lens allows a closer look at small objects. It is also useful as a substitute or flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite. A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed._",
+            "Cost": "100 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Magnifying Glass<br><br>\\*<br><br>_This lens allows a closer look at small objects. It is also useful as a substitute or flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite. A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed._ | 100 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_020",
+          "ordem_na_tabela": 20,
+          "nome_original": "Manacles",
+          "celula_nome_original_integral": "Manacles<br><br>\\*<br><br>_These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check. Each set of manacles comes with one key. Without the key, a creature proficient with thieves’ tools can pick the manacles’ lock with a successful DC 15 Dexterity check. Manacles have 15 hit points._",
+          "campos_originais": {
+            "Common Item": "Manacles<br><br>\\*<br><br>_These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check. Each set of manacles comes with one key. Without the key, a creature proficient with thieves’ tools can pick the manacles’ lock with a successful DC 15 Dexterity check. Manacles have 15 hit points._",
+            "Cost": "2 gp",
+            "Weight": "6 lb."
+          },
+          "linha_markdown_integral": "| Manacles<br><br>\\*<br><br>_These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check. Each set of manacles comes with one key. Without the key, a creature proficient with thieves’ tools can pick the manacles’ lock with a successful DC 15 Dexterity check. Manacles have 15 hit points._ | 2 gp | 6 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_021",
+          "ordem_na_tabela": 21,
+          "nome_original": "Mess Kit",
+          "celula_nome_original_integral": "Mess Kit<br><br>\\*<br><br>_This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl._",
+          "campos_originais": {
+            "Common Item": "Mess Kit<br><br>\\*<br><br>_This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl._",
+            "Cost": "2 sp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Mess Kit<br><br>\\*<br><br>_This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl._ | 2 sp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_022",
+          "ordem_na_tabela": 22,
+          "nome_original": "Miner's Pick",
+          "celula_nome_original_integral": "Miner's Pick",
+          "campos_originais": {
+            "Common Item": "Miner's Pick",
+            "Cost": "2 gp",
+            "Weight": "10 lb."
+          },
+          "linha_markdown_integral": "| Miner's Pick | 2 gp | 10 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_023",
+          "ordem_na_tabela": 23,
+          "nome_original": "Paper (1 sheet)",
+          "celula_nome_original_integral": "Paper (1 sheet)",
+          "campos_originais": {
+            "Common Item": "Paper (1 sheet)",
+            "Cost": "2 sp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Paper (1 sheet) | 2 sp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_024",
+          "ordem_na_tabela": 24,
+          "nome_original": "Parchment (1 sheet)",
+          "celula_nome_original_integral": "Parchment (1 sheet)",
+          "campos_originais": {
+            "Common Item": "Parchment (1 sheet)",
+            "Cost": "1 sp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Parchment (1 sheet) | 1 sp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_025",
+          "ordem_na_tabela": 25,
+          "nome_original": "Perfume (vial)",
+          "celula_nome_original_integral": "Perfume (vial)",
+          "campos_originais": {
+            "Common Item": "Perfume (vial)",
+            "Cost": "5 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Perfume (vial) | 5 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_026",
+          "ordem_na_tabela": 26,
+          "nome_original": "Piton",
+          "celula_nome_original_integral": "Piton",
+          "campos_originais": {
+            "Common Item": "Piton",
+            "Cost": "5 cp",
+            "Weight": "0.25 lb."
+          },
+          "linha_markdown_integral": "| Piton | 5 cp | 0.25 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_027",
+          "ordem_na_tabela": 27,
+          "nome_original": "Pole (10 ft)",
+          "celula_nome_original_integral": "Pole (10 ft)",
+          "campos_originais": {
+            "Common Item": "Pole (10 ft)",
+            "Cost": "5 cp",
+            "Weight": "7 lb."
+          },
+          "linha_markdown_integral": "| Pole (10 ft) | 5 cp | 7 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_028",
+          "ordem_na_tabela": 28,
+          "nome_original": "Ram, Portable",
+          "celula_nome_original_integral": "Ram, Portable<br><br>\\*<br><br>_You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check._",
+          "campos_originais": {
+            "Common Item": "Ram, Portable<br><br>\\*<br><br>_You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check._",
+            "Cost": "4 gp",
+            "Weight": "35 lb."
+          },
+          "linha_markdown_integral": "| Ram, Portable<br><br>\\*<br><br>_You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check._ | 4 gp | 35 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_029",
+          "ordem_na_tabela": 29,
+          "nome_original": "Rations (1 day)",
+          "celula_nome_original_integral": "Rations (1 day)<br><br>\\*<br><br>_Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts._",
+          "campos_originais": {
+            "Common Item": "Rations (1 day)<br><br>\\*<br><br>_Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts._",
+            "Cost": "5 sp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Rations (1 day)<br><br>\\*<br><br>_Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts._ | 5 sp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_030",
+          "ordem_na_tabela": 30,
+          "nome_original": "Rope",
+          "celula_nome_original_integral": "Rope<br><br>\\*<br><br>_Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check._<br><br>\\- Hemp (50 ft)<br><br>\\- Silk (50 feet)",
+          "campos_originais": {
+            "Common Item": "Rope<br><br>\\*<br><br>_Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check._<br><br>\\- Hemp (50 ft)<br><br>\\- Silk (50 feet)",
+            "Cost": "1 gp<br><br>10 gp",
+            "Weight": "10 lb.<br><br>5 lb."
+          },
+          "linha_markdown_integral": "| Rope<br><br>\\*<br><br>_Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check._<br><br>\\- Hemp (50 ft)<br><br>\\- Silk (50 feet) | 1 gp<br><br>10 gp | 10 lb.<br><br>5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_031",
+          "ordem_na_tabela": 31,
+          "nome_original": "Sealing Wax",
+          "celula_nome_original_integral": "Sealing Wax",
+          "campos_originais": {
+            "Common Item": "Sealing Wax",
+            "Cost": "5 sp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Sealing Wax | 5 sp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_032",
+          "ordem_na_tabela": 32,
+          "nome_original": "Shovel",
+          "celula_nome_original_integral": "Shovel",
+          "campos_originais": {
+            "Common Item": "Shovel",
+            "Cost": "2 gp",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Shovel | 2 gp | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_033",
+          "ordem_na_tabela": 33,
+          "nome_original": "Signal Whistle",
+          "celula_nome_original_integral": "Signal Whistle",
+          "campos_originais": {
+            "Common Item": "Signal Whistle",
+            "Cost": "5 cp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Signal Whistle | 5 cp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_034",
+          "ordem_na_tabela": 34,
+          "nome_original": "Signet Ring",
+          "celula_nome_original_integral": "Signet Ring",
+          "campos_originais": {
+            "Common Item": "Signet Ring",
+            "Cost": "5 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Signet Ring | 5 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_035",
+          "ordem_na_tabela": 35,
+          "nome_original": "Sledgehammer",
+          "celula_nome_original_integral": "Sledgehammer",
+          "campos_originais": {
+            "Common Item": "Sledgehammer",
+            "Cost": "2 gp",
+            "Weight": "10 lb."
+          },
+          "linha_markdown_integral": "| Sledgehammer | 2 gp | 10 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_036",
+          "ordem_na_tabela": 36,
+          "nome_original": "Spellbook",
+          "celula_nome_original_integral": "Spellbook<br><br>\\*<br><br>_Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells._",
+          "campos_originais": {
+            "Common Item": "Spellbook<br><br>\\*<br><br>_Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells._",
+            "Cost": "50 gp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Spellbook<br><br>\\*<br><br>_Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells._ | 50 gp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_037",
+          "ordem_na_tabela": 37,
+          "nome_original": "Spikes, Iron (10)",
+          "celula_nome_original_integral": "Spikes, Iron (10)",
+          "campos_originais": {
+            "Common Item": "Spikes, Iron (10)",
+            "Cost": "1 gp",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Spikes, Iron (10) | 1 gp | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_038",
+          "ordem_na_tabela": 38,
+          "nome_original": "Spyglass",
+          "celula_nome_original_integral": "Spyglass<br><br>\\*<br><br>_Objects viewed through a spyglass are magnified to twice their size._",
+          "campos_originais": {
+            "Common Item": "Spyglass<br><br>\\*<br><br>_Objects viewed through a spyglass are magnified to twice their size._",
+            "Cost": "1000 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Spyglass<br><br>\\*<br><br>_Objects viewed through a spyglass are magnified to twice their size._ | 1000 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_039",
+          "ordem_na_tabela": 39,
+          "nome_original": "Tent, Two-person",
+          "celula_nome_original_integral": "Tent, Two-person",
+          "campos_originais": {
+            "Common Item": "Tent, Two-person",
+            "Cost": "2 gp",
+            "Weight": "20 lbs."
+          },
+          "linha_markdown_integral": "| Tent, Two-person | 2 gp | 20 lbs. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_02_linha_040",
+          "ordem_na_tabela": 40,
+          "nome_original": "Whetstone",
+          "celula_nome_original_integral": "Whetstone",
+          "campos_originais": {
+            "Common Item": "Whetstone",
+            "Cost": "1 cp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Whetstone | 1 cp | 1 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 3,
+      "titulo_original": "Usable Items",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 6156,
+      "fim_no_texto": 12820,
+      "texto_integral": "# Usable Items\n\n| Usable Items | Cost | Weight |\n| --- | --- | --- |\n| Acid (vial)<br><br>\\*<br><br>_As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon. On a hit, the target takes 2d6 acid damage._ | 25 gp | 1 lb. |\n| Alchemist's Fire (flask)<br><br>\\*<br><br>_This sticky, adhesive fluid ignites when exposed to air. As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon. On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames._ | 50 gp | 1 lb. |\n| Antitoxin (vial)<br><br>\\*<br><br>_A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefits to undead or constructs._ | 50 gp | \\-  |\n| Ball Bearings (bag of 1,000)<br><br>\\*<br><br>_As an action, you can spill these tiny balls from their pouch to cover a level area 10 feet square. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |\n| Caltrops (bag of 20)<br><br>\\*<br><br>_As an action, you can spread a single bag of caltrops to cover a 5-foot-square area. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving and take 1 piercing damage. Until the creature regains at least 1 hit point, its walking speed is reduced by 10 feet. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |\n| Climber's Kit<br><br>\\*<br><br>_A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor._ | 25 gp | 12 lb. |\n| Crowbar<br><br>\\*<br><br>_Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied._ | 2 gp | 5 lb. |\n| Healer's Kit<br><br>\\*<br><br>_This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check._ | 5 gp | 3 lb. |\n| Holy Water (flask)<br><br>\\*<br><br>_As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon. If the target is a fiend or undead, it takes 2d6 radiant damage._<br><br>\\*<br><br>_A cleric or paladin may create holy water by performing a special ritual. The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot._ | 25 gp | 1 lb. |\n| Hunting Trap<br><br>\\*<br><br>_When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of chain (typically 3 feet long). A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature._ | 5 gp | 25 lb. |\n| Lamp<br><br>\\*<br><br>_A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 5 sp | 1 lb. |\n| Lantern - Bullseye<br><br>\\*<br><br>_A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 10 gp | 2 lb. |\n| Lantern - Hooded<br><br>\\*<br><br>_A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius._ | 5 gp | 2 lb. |\n| Oil (flask)<br><br>\\*<br><br>_Oil usually comes in a clay flask that holds 1 pint. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn._ | 1 sp | 1 lb. |\n| Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._ | 100 gp | \\-  |\n| [Potion of Healing (common)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 gp | 0.5 lb. |\n| Tinderbox<br><br>\\*<br><br>_This small container holds flint, fire steel, an tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch — or anything else with abundant, exposed fuel — takes an action. Lighting any other fire takes 1 minutes._ | 5 sp | 1 lb. |\n| Torch<br><br>\\*<br><br>_A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage._ | 1 cp | 1 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Usable Items",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 18,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_03_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Acid (vial)",
+          "celula_nome_original_integral": "Acid (vial)<br><br>\\*<br><br>_As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon. On a hit, the target takes 2d6 acid damage._",
+          "campos_originais": {
+            "Usable Items": "Acid (vial)<br><br>\\*<br><br>_As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon. On a hit, the target takes 2d6 acid damage._",
+            "Cost": "25 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Acid (vial)<br><br>\\*<br><br>_As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon. On a hit, the target takes 2d6 acid damage._ | 25 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Alchemist's Fire (flask)",
+          "celula_nome_original_integral": "Alchemist's Fire (flask)<br><br>\\*<br><br>_This sticky, adhesive fluid ignites when exposed to air. As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon. On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames._",
+          "campos_originais": {
+            "Usable Items": "Alchemist's Fire (flask)<br><br>\\*<br><br>_This sticky, adhesive fluid ignites when exposed to air. As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon. On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames._",
+            "Cost": "50 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Alchemist's Fire (flask)<br><br>\\*<br><br>_This sticky, adhesive fluid ignites when exposed to air. As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon. On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames._ | 50 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Antitoxin (vial)",
+          "celula_nome_original_integral": "Antitoxin (vial)<br><br>\\*<br><br>_A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefits to undead or constructs._",
+          "campos_originais": {
+            "Usable Items": "Antitoxin (vial)<br><br>\\*<br><br>_A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefits to undead or constructs._",
+            "Cost": "50 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Antitoxin (vial)<br><br>\\*<br><br>_A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefits to undead or constructs._ | 50 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Ball Bearings (bag of 1,000)",
+          "celula_nome_original_integral": "Ball Bearings (bag of 1,000)<br><br>\\*<br><br>_As an action, you can spill these tiny balls from their pouch to cover a level area 10 feet square. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the saving throw._",
+          "campos_originais": {
+            "Usable Items": "Ball Bearings (bag of 1,000)<br><br>\\*<br><br>_As an action, you can spill these tiny balls from their pouch to cover a level area 10 feet square. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the saving throw._",
+            "Cost": "1 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Ball Bearings (bag of 1,000)<br><br>\\*<br><br>_As an action, you can spill these tiny balls from their pouch to cover a level area 10 feet square. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Caltrops (bag of 20)",
+          "celula_nome_original_integral": "Caltrops (bag of 20)<br><br>\\*<br><br>_As an action, you can spread a single bag of caltrops to cover a 5-foot-square area. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving and take 1 piercing damage. Until the creature regains at least 1 hit point, its walking speed is reduced by 10 feet. A creature moving through the area at half speed doesn't need to make the saving throw._",
+          "campos_originais": {
+            "Usable Items": "Caltrops (bag of 20)<br><br>\\*<br><br>_As an action, you can spread a single bag of caltrops to cover a 5-foot-square area. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving and take 1 piercing damage. Until the creature regains at least 1 hit point, its walking speed is reduced by 10 feet. A creature moving through the area at half speed doesn't need to make the saving throw._",
+            "Cost": "1 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Caltrops (bag of 20)<br><br>\\*<br><br>_As an action, you can spread a single bag of caltrops to cover a 5-foot-square area. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving and take 1 piercing damage. Until the creature regains at least 1 hit point, its walking speed is reduced by 10 feet. A creature moving through the area at half speed doesn't need to make the saving throw._ | 1 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Climber's Kit",
+          "celula_nome_original_integral": "Climber's Kit<br><br>\\*<br><br>_A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor._",
+          "campos_originais": {
+            "Usable Items": "Climber's Kit<br><br>\\*<br><br>_A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor._",
+            "Cost": "25 gp",
+            "Weight": "12 lb."
+          },
+          "linha_markdown_integral": "| Climber's Kit<br><br>\\*<br><br>_A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor._ | 25 gp | 12 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Crowbar",
+          "celula_nome_original_integral": "Crowbar<br><br>\\*<br><br>_Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied._",
+          "campos_originais": {
+            "Usable Items": "Crowbar<br><br>\\*<br><br>_Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied._",
+            "Cost": "2 gp",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Crowbar<br><br>\\*<br><br>_Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied._ | 2 gp | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "Healer's Kit",
+          "celula_nome_original_integral": "Healer's Kit<br><br>\\*<br><br>_This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check._",
+          "campos_originais": {
+            "Usable Items": "Healer's Kit<br><br>\\*<br><br>_This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check._",
+            "Cost": "5 gp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Healer's Kit<br><br>\\*<br><br>_This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check._ | 5 gp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "Holy Water (flask)",
+          "celula_nome_original_integral": "Holy Water (flask)<br><br>\\*<br><br>_As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon. If the target is a fiend or undead, it takes 2d6 radiant damage._<br><br>\\*<br><br>_A cleric or paladin may create holy water by performing a special ritual. The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot._",
+          "campos_originais": {
+            "Usable Items": "Holy Water (flask)<br><br>\\*<br><br>_As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon. If the target is a fiend or undead, it takes 2d6 radiant damage._<br><br>\\*<br><br>_A cleric or paladin may create holy water by performing a special ritual. The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot._",
+            "Cost": "25 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Holy Water (flask)<br><br>\\*<br><br>_As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon. If the target is a fiend or undead, it takes 2d6 radiant damage._<br><br>\\*<br><br>_A cleric or paladin may create holy water by performing a special ritual. The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot._ | 25 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "Hunting Trap",
+          "celula_nome_original_integral": "Hunting Trap<br><br>\\*<br><br>_When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of chain (typically 3 feet long). A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature._",
+          "campos_originais": {
+            "Usable Items": "Hunting Trap<br><br>\\*<br><br>_When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of chain (typically 3 feet long). A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature._",
+            "Cost": "5 gp",
+            "Weight": "25 lb."
+          },
+          "linha_markdown_integral": "| Hunting Trap<br><br>\\*<br><br>_When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of chain (typically 3 feet long). A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature._ | 5 gp | 25 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "Lamp",
+          "celula_nome_original_integral": "Lamp<br><br>\\*<br><br>_A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._",
+          "campos_originais": {
+            "Usable Items": "Lamp<br><br>\\*<br><br>_A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._",
+            "Cost": "5 sp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Lamp<br><br>\\*<br><br>_A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 5 sp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Lantern - Bullseye",
+          "celula_nome_original_integral": "Lantern - Bullseye<br><br>\\*<br><br>_A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._",
+          "campos_originais": {
+            "Usable Items": "Lantern - Bullseye<br><br>\\*<br><br>_A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._",
+            "Cost": "10 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Lantern - Bullseye<br><br>\\*<br><br>_A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil._ | 10 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Lantern - Hooded",
+          "celula_nome_original_integral": "Lantern - Hooded<br><br>\\*<br><br>_A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius._",
+          "campos_originais": {
+            "Usable Items": "Lantern - Hooded<br><br>\\*<br><br>_A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius._",
+            "Cost": "5 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Lantern - Hooded<br><br>\\*<br><br>_A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius._ | 5 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "Oil (flask)",
+          "celula_nome_original_integral": "Oil (flask)<br><br>\\*<br><br>_Oil usually comes in a clay flask that holds 1 pint. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn._",
+          "campos_originais": {
+            "Usable Items": "Oil (flask)<br><br>\\*<br><br>_Oil usually comes in a clay flask that holds 1 pint. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn._",
+            "Cost": "1 sp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Oil (flask)<br><br>\\*<br><br>_Oil usually comes in a clay flask that holds 1 pint. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn._ | 1 sp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "Poison, basic (vial)",
+          "celula_nome_original_integral": "Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._",
+          "campos_originais": {
+            "Usable Items": "Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._",
+            "Cost": "100 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._ | 100 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "Potion of Healing (common)",
+          "celula_nome_original_integral": "[Potion of Healing (common)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing)",
+          "campos_originais": {
+            "Usable Items": "[Potion of Healing (common)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing)",
+            "Cost": "50 gp",
+            "Weight": "0.5 lb."
+          },
+          "linha_markdown_integral": "| [Potion of Healing (common)](https://dnd5e.wikidot.com/wondrous-items:potion-of-healing) | 50 gp | 0.5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_017",
+          "ordem_na_tabela": 17,
+          "nome_original": "Tinderbox",
+          "celula_nome_original_integral": "Tinderbox<br><br>\\*<br><br>_This small container holds flint, fire steel, an tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch — or anything else with abundant, exposed fuel — takes an action. Lighting any other fire takes 1 minutes._",
+          "campos_originais": {
+            "Usable Items": "Tinderbox<br><br>\\*<br><br>_This small container holds flint, fire steel, an tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch — or anything else with abundant, exposed fuel — takes an action. Lighting any other fire takes 1 minutes._",
+            "Cost": "5 sp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Tinderbox<br><br>\\*<br><br>_This small container holds flint, fire steel, an tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch — or anything else with abundant, exposed fuel — takes an action. Lighting any other fire takes 1 minutes._ | 5 sp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_03_linha_018",
+          "ordem_na_tabela": 18,
+          "nome_original": "Torch",
+          "celula_nome_original_integral": "Torch<br><br>\\*<br><br>_A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage._",
+          "campos_originais": {
+            "Usable Items": "Torch<br><br>\\*<br><br>_A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage._",
+            "Cost": "1 cp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Torch<br><br>\\*<br><br>_A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage._ | 1 cp | 1 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 4,
+      "titulo_original": "Clothes",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 12820,
+      "fim_no_texto": 13037,
+      "texto_integral": "# Clothes\n\n| Clothes | Cost | Weight |\n| --- | --- | --- |\n| Common Clothes | 5 sp | 3 lb. |\n| Costume | 5 gp | 4 lb. |\n| Fine Clothes | 15 gp | 6 lb. |\n| Robes | 1 gp | 4 lb. |\n| Traveler's Clothes | 2 gp | 4 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Clothes",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 5,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_04_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Common Clothes",
+          "celula_nome_original_integral": "Common Clothes",
+          "campos_originais": {
+            "Clothes": "Common Clothes",
+            "Cost": "5 sp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Common Clothes | 5 sp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_04_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Costume",
+          "celula_nome_original_integral": "Costume",
+          "campos_originais": {
+            "Clothes": "Costume",
+            "Cost": "5 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Costume | 5 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_04_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Fine Clothes",
+          "celula_nome_original_integral": "Fine Clothes",
+          "campos_originais": {
+            "Clothes": "Fine Clothes",
+            "Cost": "15 gp",
+            "Weight": "6 lb."
+          },
+          "linha_markdown_integral": "| Fine Clothes | 15 gp | 6 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_04_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Robes",
+          "celula_nome_original_integral": "Robes",
+          "campos_originais": {
+            "Clothes": "Robes",
+            "Cost": "1 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Robes | 1 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_04_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Traveler's Clothes",
+          "celula_nome_original_integral": "Traveler's Clothes",
+          "campos_originais": {
+            "Clothes": "Traveler's Clothes",
+            "Cost": "2 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Traveler's Clothes | 2 gp | 4 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 5,
+      "titulo_original": "Arcane Focus",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13037,
+      "fim_no_texto": 13508,
+      "texto_integral": "# Arcane Focus\n\n_An arcane focus is a special item — an orb, a crystal, a rod, a specifically constructed staff, a wand-like length of wood, or some similar item — designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus._\n\n| Arcane Focus | Cost | Weight |\n| --- | --- | --- |\n| Crystal | 10 gp | 1 lb. |\n| Orb | 20 gp | 3 lb. |\n| Rod | 10 gp | 2 lb. |\n| Staff | 5 gp | 4 lb. |\n| Wand | 10 gp | 1 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Arcane Focus",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 5,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_05_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Crystal",
+          "celula_nome_original_integral": "Crystal",
+          "campos_originais": {
+            "Arcane Focus": "Crystal",
+            "Cost": "10 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Crystal | 10 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_05_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Orb",
+          "celula_nome_original_integral": "Orb",
+          "campos_originais": {
+            "Arcane Focus": "Orb",
+            "Cost": "20 gp",
+            "Weight": "3 lb."
+          },
+          "linha_markdown_integral": "| Orb | 20 gp | 3 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_05_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Rod",
+          "celula_nome_original_integral": "Rod",
+          "campos_originais": {
+            "Arcane Focus": "Rod",
+            "Cost": "10 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Rod | 10 gp | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_05_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Staff",
+          "celula_nome_original_integral": "Staff",
+          "campos_originais": {
+            "Arcane Focus": "Staff",
+            "Cost": "5 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Staff | 5 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_05_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Wand",
+          "celula_nome_original_integral": "Wand",
+          "campos_originais": {
+            "Arcane Focus": "Wand",
+            "Cost": "10 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Wand | 10 gp | 1 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 6,
+      "titulo_original": "Druidic Focus",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13508,
+      "fim_no_texto": 13997,
+      "texto_integral": "# Druidic Focus\n\n_A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus._\n\n| Druidic Focus | Cost | Weight |\n| --- | --- | --- |\n| Sprig of Mistletoe | 1 gp | \\-  |\n| Totem | 1 gp | \\-  |\n| Wooden Staff | 5 gp | 4 lb. |\n| Yew Wand | 10 gp | 1 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Druidic Focus",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 4,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_06_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Sprig of Mistletoe",
+          "celula_nome_original_integral": "Sprig of Mistletoe",
+          "campos_originais": {
+            "Druidic Focus": "Sprig of Mistletoe",
+            "Cost": "1 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Sprig of Mistletoe | 1 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_06_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Totem",
+          "celula_nome_original_integral": "Totem",
+          "campos_originais": {
+            "Druidic Focus": "Totem",
+            "Cost": "1 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Totem | 1 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_06_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Wooden Staff",
+          "celula_nome_original_integral": "Wooden Staff",
+          "campos_originais": {
+            "Druidic Focus": "Wooden Staff",
+            "Cost": "5 gp",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Wooden Staff | 5 gp | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_06_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Yew Wand",
+          "celula_nome_original_integral": "Yew Wand",
+          "campos_originais": {
+            "Druidic Focus": "Yew Wand",
+            "Cost": "10 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Yew Wand | 10 gp | 1 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 7,
+      "titulo_original": "Holy Symbols",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 13997,
+      "fim_no_texto": 14563,
+      "texto_integral": "# Holy Symbols\n\n_A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield._\n\n| Holy Symbols | Cost | Weight |\n| --- | --- | --- |\n| Amulet | 5 gp | 1 lb. |\n| Emblem | 5 gp | \\-  |\n| Reliquary | 5 gp | 2 lb. |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Holy Symbols",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 3,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_07_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Amulet",
+          "celula_nome_original_integral": "Amulet",
+          "campos_originais": {
+            "Holy Symbols": "Amulet",
+            "Cost": "5 gp",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Amulet | 5 gp | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_07_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Emblem",
+          "celula_nome_original_integral": "Emblem",
+          "campos_originais": {
+            "Holy Symbols": "Emblem",
+            "Cost": "5 gp",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Emblem | 5 gp | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_07_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Reliquary",
+          "celula_nome_original_integral": "Reliquary",
+          "campos_originais": {
+            "Holy Symbols": "Reliquary",
+            "Cost": "5 gp",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Reliquary | 5 gp | 2 lb. |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 8,
+      "titulo_original": "Containers",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 14563,
+      "fim_no_texto": 15893,
+      "texto_integral": "# Containers\n\n| Containers | Cost | Capacity | Weight |\n| --- | --- | --- | --- |\n| Backpack\\*<br><br>\\*<br><br>_You can also strap items, such as a bedroll or a coil of rope, to the outside of a backpack._ | 2 gp | 1 cubic foot/30 pounds of gear | 5 lb. |\n| Barrel | 2 gp | 40 gallons liquid, 4 cubic feet solid | 70 lb. |\n| Basket | 4 sp | 2 cubic feet/40 pounds of gear | 2 lb. |\n| Bucket | 5 cp | 3 gallons liquid, 1/2 cubic foot solid | 2 lb. |\n| Case, Crossbow Bolt | 1 gp | 20 crossbow bolts | 1 lb. |\n| Case, Map/Scroll | 1 gp | ten rolled-up sheets of paper or five rolled-up sheets of parchment | 1 lb. |\n| Chest | 5 gp | 12 cubic feet/300 pounds of gear | 25 lb. |\n| Flask or Tankard | 2 cp | 1 pint liquid | 1 lb. |\n| Glass Bottle | 2 gp | 1.5 pints liquid | 2 lb. |\n| Jug or Pitcher | 2 cp | 1 gallon liquid | 4 lb. |\n| Pot, iron | 2 gp | 1 gallon liquid | 10 lb |\n| Pouch<br><br>\\*<br><br>_A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch._ | 5 sp | 1/5 cubic foot/6 pounds of gear | 1 lb. |\n| Quiver | 1 gp | 20 arrows | 1 lb. |\n| Sack | 1 cp | 1 cubic foot/30 pounds of gear | 0.5 lb. |\n| Vial | 1 gp | 4 ounces liquid | \\-  |\n| Waterskin | 2 sp | 4 pints liquid | 5 lb.(full) |\n\n",
+      "cabecalhos_tabela_originais": [
+        "Containers",
+        "Cost",
+        "Capacity",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 16,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_08_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Backpack",
+          "celula_nome_original_integral": "Backpack\\*<br><br>\\*<br><br>_You can also strap items, such as a bedroll or a coil of rope, to the outside of a backpack._",
+          "campos_originais": {
+            "Containers": "Backpack\\*<br><br>\\*<br><br>_You can also strap items, such as a bedroll or a coil of rope, to the outside of a backpack._",
+            "Cost": "2 gp",
+            "Capacity": "1 cubic foot/30 pounds of gear",
+            "Weight": "5 lb."
+          },
+          "linha_markdown_integral": "| Backpack\\*<br><br>\\*<br><br>_You can also strap items, such as a bedroll or a coil of rope, to the outside of a backpack._ | 2 gp | 1 cubic foot/30 pounds of gear | 5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Barrel",
+          "celula_nome_original_integral": "Barrel",
+          "campos_originais": {
+            "Containers": "Barrel",
+            "Cost": "2 gp",
+            "Capacity": "40 gallons liquid, 4 cubic feet solid",
+            "Weight": "70 lb."
+          },
+          "linha_markdown_integral": "| Barrel | 2 gp | 40 gallons liquid, 4 cubic feet solid | 70 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_003",
+          "ordem_na_tabela": 3,
+          "nome_original": "Basket",
+          "celula_nome_original_integral": "Basket",
+          "campos_originais": {
+            "Containers": "Basket",
+            "Cost": "4 sp",
+            "Capacity": "2 cubic feet/40 pounds of gear",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Basket | 4 sp | 2 cubic feet/40 pounds of gear | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_004",
+          "ordem_na_tabela": 4,
+          "nome_original": "Bucket",
+          "celula_nome_original_integral": "Bucket",
+          "campos_originais": {
+            "Containers": "Bucket",
+            "Cost": "5 cp",
+            "Capacity": "3 gallons liquid, 1/2 cubic foot solid",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Bucket | 5 cp | 3 gallons liquid, 1/2 cubic foot solid | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_005",
+          "ordem_na_tabela": 5,
+          "nome_original": "Case, Crossbow Bolt",
+          "celula_nome_original_integral": "Case, Crossbow Bolt",
+          "campos_originais": {
+            "Containers": "Case, Crossbow Bolt",
+            "Cost": "1 gp",
+            "Capacity": "20 crossbow bolts",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Case, Crossbow Bolt | 1 gp | 20 crossbow bolts | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_006",
+          "ordem_na_tabela": 6,
+          "nome_original": "Case, Map/Scroll",
+          "celula_nome_original_integral": "Case, Map/Scroll",
+          "campos_originais": {
+            "Containers": "Case, Map/Scroll",
+            "Cost": "1 gp",
+            "Capacity": "ten rolled-up sheets of paper or five rolled-up sheets of parchment",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Case, Map/Scroll | 1 gp | ten rolled-up sheets of paper or five rolled-up sheets of parchment | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_007",
+          "ordem_na_tabela": 7,
+          "nome_original": "Chest",
+          "celula_nome_original_integral": "Chest",
+          "campos_originais": {
+            "Containers": "Chest",
+            "Cost": "5 gp",
+            "Capacity": "12 cubic feet/300 pounds of gear",
+            "Weight": "25 lb."
+          },
+          "linha_markdown_integral": "| Chest | 5 gp | 12 cubic feet/300 pounds of gear | 25 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_008",
+          "ordem_na_tabela": 8,
+          "nome_original": "Flask or Tankard",
+          "celula_nome_original_integral": "Flask or Tankard",
+          "campos_originais": {
+            "Containers": "Flask or Tankard",
+            "Cost": "2 cp",
+            "Capacity": "1 pint liquid",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Flask or Tankard | 2 cp | 1 pint liquid | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_009",
+          "ordem_na_tabela": 9,
+          "nome_original": "Glass Bottle",
+          "celula_nome_original_integral": "Glass Bottle",
+          "campos_originais": {
+            "Containers": "Glass Bottle",
+            "Cost": "2 gp",
+            "Capacity": "1.5 pints liquid",
+            "Weight": "2 lb."
+          },
+          "linha_markdown_integral": "| Glass Bottle | 2 gp | 1.5 pints liquid | 2 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_010",
+          "ordem_na_tabela": 10,
+          "nome_original": "Jug or Pitcher",
+          "celula_nome_original_integral": "Jug or Pitcher",
+          "campos_originais": {
+            "Containers": "Jug or Pitcher",
+            "Cost": "2 cp",
+            "Capacity": "1 gallon liquid",
+            "Weight": "4 lb."
+          },
+          "linha_markdown_integral": "| Jug or Pitcher | 2 cp | 1 gallon liquid | 4 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_011",
+          "ordem_na_tabela": 11,
+          "nome_original": "Pot, iron",
+          "celula_nome_original_integral": "Pot, iron",
+          "campos_originais": {
+            "Containers": "Pot, iron",
+            "Cost": "2 gp",
+            "Capacity": "1 gallon liquid",
+            "Weight": "10 lb"
+          },
+          "linha_markdown_integral": "| Pot, iron | 2 gp | 1 gallon liquid | 10 lb |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_012",
+          "ordem_na_tabela": 12,
+          "nome_original": "Pouch",
+          "celula_nome_original_integral": "Pouch<br><br>\\*<br><br>_A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch._",
+          "campos_originais": {
+            "Containers": "Pouch<br><br>\\*<br><br>_A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch._",
+            "Cost": "5 sp",
+            "Capacity": "1/5 cubic foot/6 pounds of gear",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Pouch<br><br>\\*<br><br>_A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch._ | 5 sp | 1/5 cubic foot/6 pounds of gear | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_013",
+          "ordem_na_tabela": 13,
+          "nome_original": "Quiver",
+          "celula_nome_original_integral": "Quiver",
+          "campos_originais": {
+            "Containers": "Quiver",
+            "Cost": "1 gp",
+            "Capacity": "20 arrows",
+            "Weight": "1 lb."
+          },
+          "linha_markdown_integral": "| Quiver | 1 gp | 20 arrows | 1 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_014",
+          "ordem_na_tabela": 14,
+          "nome_original": "Sack",
+          "celula_nome_original_integral": "Sack",
+          "campos_originais": {
+            "Containers": "Sack",
+            "Cost": "1 cp",
+            "Capacity": "1 cubic foot/30 pounds of gear",
+            "Weight": "0.5 lb."
+          },
+          "linha_markdown_integral": "| Sack | 1 cp | 1 cubic foot/30 pounds of gear | 0.5 lb. |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_015",
+          "ordem_na_tabela": 15,
+          "nome_original": "Vial",
+          "celula_nome_original_integral": "Vial",
+          "campos_originais": {
+            "Containers": "Vial",
+            "Cost": "1 gp",
+            "Capacity": "4 ounces liquid",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Vial | 1 gp | 4 ounces liquid | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_08_linha_016",
+          "ordem_na_tabela": 16,
+          "nome_original": "Waterskin",
+          "celula_nome_original_integral": "Waterskin",
+          "campos_originais": {
+            "Containers": "Waterskin",
+            "Cost": "2 sp",
+            "Capacity": "4 pints liquid",
+            "Weight": "5 lb.(full)"
+          },
+          "linha_markdown_integral": "| Waterskin | 2 sp | 4 pints liquid | 5 lb.(full) |"
+        }
+      ]
+    },
+    {
+      "indice_secao": 9,
+      "titulo_original": "Setting Specific Adventuring Gear",
+      "nivel_cabecalho_markdown": 1,
+      "separacao_por_fonte": "geral",
+      "livro_declarado_no_bloco": null,
+      "inicio_no_texto": 15893,
+      "fim_no_texto": 15930,
+      "texto_integral": "# Setting Specific Adventuring Gear\n\n",
+      "cabecalhos_tabela_originais": [],
+      "separador_tabela_original": [],
+      "quantidade_linhas_de_itens": 0,
+      "itens": []
+    },
+    {
+      "indice_secao": 10,
+      "titulo_original": "Dragonlance",
+      "nivel_cabecalho_markdown": 2,
+      "separacao_por_fonte": "Dragonlance",
+      "livro_declarado_no_bloco": "Dragonlance: Shadow of the Dragon Queen",
+      "inicio_no_texto": 15930,
+      "fim_no_texto": 17091,
+      "texto_integral": "## Dragonlance\n\nSource: Dragonlance: Shadow of the Dragon Queen\n\n| Items | Cost | Weight |\n| --- | --- | --- |\n| Fargab<br><br>\\*<br><br>_These backpack-sized devices are created in pairs, with matching numbers engraved on them, and allow communication over a long distance using radio frequencies. While wearing a fargab, you can use an action to speak into the device's mouthpiece and send a short message of twenty-five words or less to another creature wearing the matched fargab while it is within 18 miles of you. The message emits from the speakers of the device and can be heard up to 10 feet awayfrom the device. If no creature is wearing the fargab, the speakers make static noises instead._ | \\-  | \\-  |\n| Narycrash<br><br>\\*<br><br>_This backpack-sized device holds a balloon-based parachute. If you fall while wearing this device, you can use your reaction to deploy the parachute. Once deployed, the parachute rapidly inflates, and you descend 60 feet per round and take no damage from falling. When you are 10 feet away from the ground, roll a d20. If you roll a 5 or less, the parachute gives out, and you begin to fall normally._ | \\-  | \\-  |",
+      "cabecalhos_tabela_originais": [
+        "Items",
+        "Cost",
+        "Weight"
+      ],
+      "separador_tabela_original": [
+        "---",
+        "---",
+        "---"
+      ],
+      "quantidade_linhas_de_itens": 2,
+      "itens": [
+        {
+          "id_linha": "fonte_312_secao_10_linha_001",
+          "ordem_na_tabela": 1,
+          "nome_original": "Fargab",
+          "celula_nome_original_integral": "Fargab<br><br>\\*<br><br>_These backpack-sized devices are created in pairs, with matching numbers engraved on them, and allow communication over a long distance using radio frequencies. While wearing a fargab, you can use an action to speak into the device's mouthpiece and send a short message of twenty-five words or less to another creature wearing the matched fargab while it is within 18 miles of you. The message emits from the speakers of the device and can be heard up to 10 feet awayfrom the device. If no creature is wearing the fargab, the speakers make static noises instead._",
+          "campos_originais": {
+            "Items": "Fargab<br><br>\\*<br><br>_These backpack-sized devices are created in pairs, with matching numbers engraved on them, and allow communication over a long distance using radio frequencies. While wearing a fargab, you can use an action to speak into the device's mouthpiece and send a short message of twenty-five words or less to another creature wearing the matched fargab while it is within 18 miles of you. The message emits from the speakers of the device and can be heard up to 10 feet awayfrom the device. If no creature is wearing the fargab, the speakers make static noises instead._",
+            "Cost": "\\-",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Fargab<br><br>\\*<br><br>_These backpack-sized devices are created in pairs, with matching numbers engraved on them, and allow communication over a long distance using radio frequencies. While wearing a fargab, you can use an action to speak into the device's mouthpiece and send a short message of twenty-five words or less to another creature wearing the matched fargab while it is within 18 miles of you. The message emits from the speakers of the device and can be heard up to 10 feet awayfrom the device. If no creature is wearing the fargab, the speakers make static noises instead._ | \\-  | \\-  |"
+        },
+        {
+          "id_linha": "fonte_312_secao_10_linha_002",
+          "ordem_na_tabela": 2,
+          "nome_original": "Narycrash",
+          "celula_nome_original_integral": "Narycrash<br><br>\\*<br><br>_This backpack-sized device holds a balloon-based parachute. If you fall while wearing this device, you can use your reaction to deploy the parachute. Once deployed, the parachute rapidly inflates, and you descend 60 feet per round and take no damage from falling. When you are 10 feet away from the ground, roll a d20. If you roll a 5 or less, the parachute gives out, and you begin to fall normally._",
+          "campos_originais": {
+            "Items": "Narycrash<br><br>\\*<br><br>_This backpack-sized device holds a balloon-based parachute. If you fall while wearing this device, you can use your reaction to deploy the parachute. Once deployed, the parachute rapidly inflates, and you descend 60 feet per round and take no damage from falling. When you are 10 feet away from the ground, roll a d20. If you roll a 5 or less, the parachute gives out, and you begin to fall normally._",
+            "Cost": "\\-",
+            "Weight": "\\-"
+          },
+          "linha_markdown_integral": "| Narycrash<br><br>\\*<br><br>_This backpack-sized device holds a balloon-based parachute. If you fall while wearing this device, you can use your reaction to deploy the parachute. Once deployed, the parachute rapidly inflates, and you descend 60 feet per round and take no damage from falling. When you are 10 feet away from the ground, roll a d20. If you roll a 5 or less, the parachute gives out, and you begin to fall normally._ | \\-  | \\-  |"
+        }
+      ]
+    }
+  ],
+  "referencias_externas_no_conteudo": [
+    "https://dnd5e.wikidot.com/wondrous-items:potion-of-healing"
+  ],
+  "totais": {
+    "paginas_origem": 1,
+    "secoes_com_cabecalho": 10,
+    "secoes_com_tabela": 9,
+    "linhas_de_itens_ou_pacotes": 100,
+    "linhas_de_itens_por_secao": {
+      "Equipment Packs": 7,
+      "Common Items": 40,
+      "Usable Items": 18,
+      "Clothes": 5,
+      "Arcane Focus": 5,
+      "Druidic Focus": 4,
+      "Holy Symbols": 3,
+      "Containers": 16,
+      "Setting Specific Adventuring Gear": 0,
+      "Dragonlance": 2
+    },
+    "links_referenciados": 1
+  },
+  "observacoes_de_integridade": [
+    "A página integral permanece em fonte.markdown_original.content, além dos blocos e itens estruturados.",
+    "As descrições embutidas nas células da tabela são mantidas na íntegra, sem descarte de regras.",
+    "Cada linha da tabela original foi preservada sem alterar valores, nomenclatura, unidades, links ou formatação.",
+    "A expansão de páginas referenciadas por links não foi realizada, para não misturar outras categorias de conteúdo.",
+    "O arquivo do crawler não comprova, por si só, completude em relação aos livros impressos."
+  ]
+}

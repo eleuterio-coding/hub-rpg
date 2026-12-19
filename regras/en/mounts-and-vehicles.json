@@ -1,0 +1,469 @@
+{
+  "tipo_lote": "mounts_and_vehicles_sem_spelljammer",
+  "modulo_hub": "14. Montarias e Veículos",
+  "sistema": "Dungeons & Dragons 5e (conforme JSON do crawler)",
+  "idioma_original": "en",
+  "estado": "extraido_texto_original_ingles_medidas_originais",
+  "criterio": "Conteúdo integral capturado das seções de montarias, arreios e veículos terrestres/aquáticos. Removida integralmente a seção de veículos Spelljammer do registro de origem. Texto original preservado, sem tradução ou alteração de regras.",
+  "fonte": {
+    "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_array_json_zero_based": 456,
+    "referencia_no_indice": "Mounts & Vehicles",
+    "url_na_pagina_de_indice": "https://dnd5e.wikidot.com/mounts-vehicles",
+    "livro_no_cabecalho_da_pagina": "Player's Handbook",
+    "observacao_de_proveniencia": "O registro original inclui outras seções, excluídas deste lote por solicitação expressa. O hash e o tamanho em fonte referem-se à página original, antes do recorte.",
+    "hash_md5_original": "62aece35b36de2473f2733bd9f05e690",
+    "bytes_utf8_original": 6278,
+    "caracteres_do_conteudo": 6276
+  },
+  "texto_original_integral": "Source: Player's Handbook\n\nA good mount can help you move more quickly through the wilderness, but its primary purpose is to carry the gear that would otherwise slow you down. The Mounts and Other Animals table shows each animal's speed and base carrying capacity.\n\nAn animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, they can add their carrying capacity together.\n\nMounts other than those listed here are available in the worlds of D&D, but they are rare and not normally available for purchase. These include flying mounts (pegasi, griffons, hippogriffs, and similar animals) and even aquatic mounts (giant sea horses, for example). Acquiring such a mount often means securing an egg and raising the creature yourself, making a bargain with a powerful entity, or negotiating with the mount itself.\n\n**_Barding._** Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of [armor](https://dnd5e.wikidot.com/armor) shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.\n\n**_Saddles._** A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted. An exotic saddle is required for riding any aquatic or flying mount.\n\n**_Vehicle Proficiency._** If you have proficiency with a certain kind of vehicle (land or water), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.\n\n**_Rowed Vessels._** Keelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land.\n\n## Mounts and Other Animals\n\n| Item | Cost | Speed | Carrying Capacity |\n| --- | --- | --- | --- |\n| Camel | 50 gp | 50 ft. | 480 lb. |\n| Donkey or mule | 8 gp | 40 ft. | 420 lb. |\n| Elephant | 200 gp | 40 ft. | 1,320 lb. |\n| Horse, draft | 50 gp | 40 ft. | 540 lb. |\n| Horse, riding | 75 gp | 60 ft. | 480 lb. |\n| Mastiff | 25 gp | 40 ft. | 195 lb. |\n| Pony | 30 gp | 40 ft. | 225 lb. |\n| Warhorse | 400 gp | 60 ft. | 540 lb. |\n\n## Tack, Harness, and Drawn Vehicles\n\n| Item | Cost | Weight |\n| --- | --- | --- |\n| Barding | x4  | x2  |\n| Bit and bridle | 2 gp | 1 lb. |\n| Carriage | 100 gp | 600 lb. |\n| Cart | 15 gp | 200 lb. |\n| Chariot | 250 gp | 100 lb. |\n| Feed (per day) | 5 cp | 10 lb. |\n| **Saddle** |     |     |\n| _Exotic_ | 60 gp | 40 lb. |\n| _Military_ | 20 gp | 30 lb. |\n| _Pack_ | 5 gp | 15 lb. |\n| _Riding_ | 10 gp | 25 lb. |\n| Saddlebags | 4 gp | 8 lb. |\n| Sled | 20 gp | 300 lb. |\n| Stabling (per day) | 5 sp | —   |\n| Wagon | 35 gp | 400 lb. |\n\n## Waterborne Vehicles\n\n| Item | Cost | Speed |\n| --- | --- | --- |\n| Galley | 30,000 gp | 4 mph |\n| Keelboat | 3,000 gp | 1 mph |\n| Longship | 10,000 gp | 3 mph |\n| Rowboat | 50 gp | 1.5 mph |\n| Sailing ship | 10,000 gp | 2 mph |\n| Warship | 25,000 gp | 2.5 mph |\n\n",
+  "introducao_e_regras_gerais_integral": "Source: Player's Handbook\n\nA good mount can help you move more quickly through the wilderness, but its primary purpose is to carry the gear that would otherwise slow you down. The Mounts and Other Animals table shows each animal's speed and base carrying capacity.\n\nAn animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, they can add their carrying capacity together.\n\nMounts other than those listed here are available in the worlds of D&D, but they are rare and not normally available for purchase. These include flying mounts (pegasi, griffons, hippogriffs, and similar animals) and even aquatic mounts (giant sea horses, for example). Acquiring such a mount often means securing an egg and raising the creature yourself, making a bargain with a powerful entity, or negotiating with the mount itself.\n\n**_Barding._** Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of [armor](https://dnd5e.wikidot.com/armor) shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.\n\n**_Saddles._** A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted. An exotic saddle is required for riding any aquatic or flying mount.\n\n**_Vehicle Proficiency._** If you have proficiency with a certain kind of vehicle (land or water), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.\n\n**_Rowed Vessels._** Keelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land.\n\n",
+  "secoes_integralmente_preservadas": [
+    {
+      "ordem": 1,
+      "titulo_original": "Mounts and Other Animals",
+      "conteudo_markdown_integral": "## Mounts and Other Animals\n\n| Item | Cost | Speed | Carrying Capacity |\n| --- | --- | --- | --- |\n| Camel | 50 gp | 50 ft. | 480 lb. |\n| Donkey or mule | 8 gp | 40 ft. | 420 lb. |\n| Elephant | 200 gp | 40 ft. | 1,320 lb. |\n| Horse, draft | 50 gp | 40 ft. | 540 lb. |\n| Horse, riding | 75 gp | 60 ft. | 480 lb. |\n| Mastiff | 25 gp | 40 ft. | 195 lb. |\n| Pony | 30 gp | 40 ft. | 225 lb. |\n| Warhorse | 400 gp | 60 ft. | 540 lb. |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Cost | Speed | Carrying Capacity |",
+        "separador_original": "| --- | --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Cost",
+          "Speed",
+          "Carrying Capacity"
+        ],
+        "linhas_originais": [
+          "| Item | Cost | Speed | Carrying Capacity |",
+          "| --- | --- | --- | --- |",
+          "| Camel | 50 gp | 50 ft. | 480 lb. |",
+          "| Donkey or mule | 8 gp | 40 ft. | 420 lb. |",
+          "| Elephant | 200 gp | 40 ft. | 1,320 lb. |",
+          "| Horse, draft | 50 gp | 40 ft. | 540 lb. |",
+          "| Horse, riding | 75 gp | 60 ft. | 480 lb. |",
+          "| Mastiff | 25 gp | 40 ft. | 195 lb. |",
+          "| Pony | 30 gp | 40 ft. | 225 lb. |",
+          "| Warhorse | 400 gp | 60 ft. | 540 lb. |"
+        ],
+        "quantidade_linhas_de_dados": 8,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "Camel",
+            "campos_originais": {
+              "Item": "Camel",
+              "Cost": "50 gp",
+              "Speed": "50 ft.",
+              "Carrying Capacity": "480 lb."
+            },
+            "linha_markdown_original": "| Camel | 50 gp | 50 ft. | 480 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "Donkey or mule",
+            "campos_originais": {
+              "Item": "Donkey or mule",
+              "Cost": "8 gp",
+              "Speed": "40 ft.",
+              "Carrying Capacity": "420 lb."
+            },
+            "linha_markdown_original": "| Donkey or mule | 8 gp | 40 ft. | 420 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Elephant",
+            "campos_originais": {
+              "Item": "Elephant",
+              "Cost": "200 gp",
+              "Speed": "40 ft.",
+              "Carrying Capacity": "1,320 lb."
+            },
+            "linha_markdown_original": "| Elephant | 200 gp | 40 ft. | 1,320 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "Horse, draft",
+            "campos_originais": {
+              "Item": "Horse, draft",
+              "Cost": "50 gp",
+              "Speed": "40 ft.",
+              "Carrying Capacity": "540 lb."
+            },
+            "linha_markdown_original": "| Horse, draft | 50 gp | 40 ft. | 540 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "Horse, riding",
+            "campos_originais": {
+              "Item": "Horse, riding",
+              "Cost": "75 gp",
+              "Speed": "60 ft.",
+              "Carrying Capacity": "480 lb."
+            },
+            "linha_markdown_original": "| Horse, riding | 75 gp | 60 ft. | 480 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Mastiff",
+            "campos_originais": {
+              "Item": "Mastiff",
+              "Cost": "25 gp",
+              "Speed": "40 ft.",
+              "Carrying Capacity": "195 lb."
+            },
+            "linha_markdown_original": "| Mastiff | 25 gp | 40 ft. | 195 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 7,
+            "nome_original": "Pony",
+            "campos_originais": {
+              "Item": "Pony",
+              "Cost": "30 gp",
+              "Speed": "40 ft.",
+              "Carrying Capacity": "225 lb."
+            },
+            "linha_markdown_original": "| Pony | 30 gp | 40 ft. | 225 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 8,
+            "nome_original": "Warhorse",
+            "campos_originais": {
+              "Item": "Warhorse",
+              "Cost": "400 gp",
+              "Speed": "60 ft.",
+              "Carrying Capacity": "540 lb."
+            },
+            "linha_markdown_original": "| Warhorse | 400 gp | 60 ft. | 540 lb. |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "montarias_e_outros_animais"
+    },
+    {
+      "ordem": 2,
+      "titulo_original": "Tack, Harness, and Drawn Vehicles",
+      "conteudo_markdown_integral": "## Tack, Harness, and Drawn Vehicles\n\n| Item | Cost | Weight |\n| --- | --- | --- |\n| Barding | x4  | x2  |\n| Bit and bridle | 2 gp | 1 lb. |\n| Carriage | 100 gp | 600 lb. |\n| Cart | 15 gp | 200 lb. |\n| Chariot | 250 gp | 100 lb. |\n| Feed (per day) | 5 cp | 10 lb. |\n| **Saddle** |     |     |\n| _Exotic_ | 60 gp | 40 lb. |\n| _Military_ | 20 gp | 30 lb. |\n| _Pack_ | 5 gp | 15 lb. |\n| _Riding_ | 10 gp | 25 lb. |\n| Saddlebags | 4 gp | 8 lb. |\n| Sled | 20 gp | 300 lb. |\n| Stabling (per day) | 5 sp | —   |\n| Wagon | 35 gp | 400 lb. |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Cost | Weight |",
+        "separador_original": "| --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Cost",
+          "Weight"
+        ],
+        "linhas_originais": [
+          "| Item | Cost | Weight |",
+          "| --- | --- | --- |",
+          "| Barding | x4  | x2  |",
+          "| Bit and bridle | 2 gp | 1 lb. |",
+          "| Carriage | 100 gp | 600 lb. |",
+          "| Cart | 15 gp | 200 lb. |",
+          "| Chariot | 250 gp | 100 lb. |",
+          "| Feed (per day) | 5 cp | 10 lb. |",
+          "| **Saddle** |     |     |",
+          "| _Exotic_ | 60 gp | 40 lb. |",
+          "| _Military_ | 20 gp | 30 lb. |",
+          "| _Pack_ | 5 gp | 15 lb. |",
+          "| _Riding_ | 10 gp | 25 lb. |",
+          "| Saddlebags | 4 gp | 8 lb. |",
+          "| Sled | 20 gp | 300 lb. |",
+          "| Stabling (per day) | 5 sp | —   |",
+          "| Wagon | 35 gp | 400 lb. |"
+        ],
+        "quantidade_linhas_de_dados": 15,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "Barding",
+            "campos_originais": {
+              "Item": "Barding",
+              "Cost": "x4",
+              "Weight": "x2"
+            },
+            "linha_markdown_original": "| Barding | x4  | x2  |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "Bit and bridle",
+            "campos_originais": {
+              "Item": "Bit and bridle",
+              "Cost": "2 gp",
+              "Weight": "1 lb."
+            },
+            "linha_markdown_original": "| Bit and bridle | 2 gp | 1 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Carriage",
+            "campos_originais": {
+              "Item": "Carriage",
+              "Cost": "100 gp",
+              "Weight": "600 lb."
+            },
+            "linha_markdown_original": "| Carriage | 100 gp | 600 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "Cart",
+            "campos_originais": {
+              "Item": "Cart",
+              "Cost": "15 gp",
+              "Weight": "200 lb."
+            },
+            "linha_markdown_original": "| Cart | 15 gp | 200 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "Chariot",
+            "campos_originais": {
+              "Item": "Chariot",
+              "Cost": "250 gp",
+              "Weight": "100 lb."
+            },
+            "linha_markdown_original": "| Chariot | 250 gp | 100 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Feed (per day)",
+            "campos_originais": {
+              "Item": "Feed (per day)",
+              "Cost": "5 cp",
+              "Weight": "10 lb."
+            },
+            "linha_markdown_original": "| Feed (per day) | 5 cp | 10 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 7,
+            "nome_original": "**Saddle**",
+            "campos_originais": {
+              "Item": "**Saddle**",
+              "Cost": "",
+              "Weight": ""
+            },
+            "linha_markdown_original": "| **Saddle** |     |     |",
+            "tipo_linha": "agrupador"
+          },
+          {
+            "ordem_na_tabela": 8,
+            "nome_original": "_Exotic_",
+            "campos_originais": {
+              "Item": "_Exotic_",
+              "Cost": "60 gp",
+              "Weight": "40 lb."
+            },
+            "linha_markdown_original": "| _Exotic_ | 60 gp | 40 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 9,
+            "nome_original": "_Military_",
+            "campos_originais": {
+              "Item": "_Military_",
+              "Cost": "20 gp",
+              "Weight": "30 lb."
+            },
+            "linha_markdown_original": "| _Military_ | 20 gp | 30 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 10,
+            "nome_original": "_Pack_",
+            "campos_originais": {
+              "Item": "_Pack_",
+              "Cost": "5 gp",
+              "Weight": "15 lb."
+            },
+            "linha_markdown_original": "| _Pack_ | 5 gp | 15 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 11,
+            "nome_original": "_Riding_",
+            "campos_originais": {
+              "Item": "_Riding_",
+              "Cost": "10 gp",
+              "Weight": "25 lb."
+            },
+            "linha_markdown_original": "| _Riding_ | 10 gp | 25 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 12,
+            "nome_original": "Saddlebags",
+            "campos_originais": {
+              "Item": "Saddlebags",
+              "Cost": "4 gp",
+              "Weight": "8 lb."
+            },
+            "linha_markdown_original": "| Saddlebags | 4 gp | 8 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 13,
+            "nome_original": "Sled",
+            "campos_originais": {
+              "Item": "Sled",
+              "Cost": "20 gp",
+              "Weight": "300 lb."
+            },
+            "linha_markdown_original": "| Sled | 20 gp | 300 lb. |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 14,
+            "nome_original": "Stabling (per day)",
+            "campos_originais": {
+              "Item": "Stabling (per day)",
+              "Cost": "5 sp",
+              "Weight": "—"
+            },
+            "linha_markdown_original": "| Stabling (per day) | 5 sp | —   |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 15,
+            "nome_original": "Wagon",
+            "campos_originais": {
+              "Item": "Wagon",
+              "Cost": "35 gp",
+              "Weight": "400 lb."
+            },
+            "linha_markdown_original": "| Wagon | 35 gp | 400 lb. |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "arreios_acessorios_e_veiculos_de_tracao"
+    },
+    {
+      "ordem": 3,
+      "titulo_original": "Waterborne Vehicles",
+      "conteudo_markdown_integral": "## Waterborne Vehicles\n\n| Item | Cost | Speed |\n| --- | --- | --- |\n| Galley | 30,000 gp | 4 mph |\n| Keelboat | 3,000 gp | 1 mph |\n| Longship | 10,000 gp | 3 mph |\n| Rowboat | 50 gp | 1.5 mph |\n| Sailing ship | 10,000 gp | 2 mph |\n| Warship | 25,000 gp | 2.5 mph |\n\n",
+      "tabela": {
+        "cabecalho_original": "| Item | Cost | Speed |",
+        "separador_original": "| --- | --- | --- |",
+        "colunas_originais": [
+          "Item",
+          "Cost",
+          "Speed"
+        ],
+        "linhas_originais": [
+          "| Item | Cost | Speed |",
+          "| --- | --- | --- |",
+          "| Galley | 30,000 gp | 4 mph |",
+          "| Keelboat | 3,000 gp | 1 mph |",
+          "| Longship | 10,000 gp | 3 mph |",
+          "| Rowboat | 50 gp | 1.5 mph |",
+          "| Sailing ship | 10,000 gp | 2 mph |",
+          "| Warship | 25,000 gp | 2.5 mph |"
+        ],
+        "quantidade_linhas_de_dados": 6,
+        "entradas": [
+          {
+            "ordem_na_tabela": 1,
+            "nome_original": "Galley",
+            "campos_originais": {
+              "Item": "Galley",
+              "Cost": "30,000 gp",
+              "Speed": "4 mph"
+            },
+            "linha_markdown_original": "| Galley | 30,000 gp | 4 mph |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 2,
+            "nome_original": "Keelboat",
+            "campos_originais": {
+              "Item": "Keelboat",
+              "Cost": "3,000 gp",
+              "Speed": "1 mph"
+            },
+            "linha_markdown_original": "| Keelboat | 3,000 gp | 1 mph |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 3,
+            "nome_original": "Longship",
+            "campos_originais": {
+              "Item": "Longship",
+              "Cost": "10,000 gp",
+              "Speed": "3 mph"
+            },
+            "linha_markdown_original": "| Longship | 10,000 gp | 3 mph |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 4,
+            "nome_original": "Rowboat",
+            "campos_originais": {
+              "Item": "Rowboat",
+              "Cost": "50 gp",
+              "Speed": "1.5 mph"
+            },
+            "linha_markdown_original": "| Rowboat | 50 gp | 1.5 mph |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 5,
+            "nome_original": "Sailing ship",
+            "campos_originais": {
+              "Item": "Sailing ship",
+              "Cost": "10,000 gp",
+              "Speed": "2 mph"
+            },
+            "linha_markdown_original": "| Sailing ship | 10,000 gp | 2 mph |",
+            "tipo_linha": "item"
+          },
+          {
+            "ordem_na_tabela": 6,
+            "nome_original": "Warship",
+            "campos_originais": {
+              "Item": "Warship",
+              "Cost": "25,000 gp",
+              "Speed": "2.5 mph"
+            },
+            "linha_markdown_original": "| Warship | 25,000 gp | 2.5 mph |",
+            "tipo_linha": "item"
+          }
+        ]
+      },
+      "categoria_estruturada": "veiculos_aquaticos"
+    }
+  ],
+  "totais": {
+    "montarias_e_outros_animais": 8,
+    "arreios_acessorios_e_veiculos_de_tracao": 15,
+    "veiculos_aquaticos": 6,
+    "linhas_de_dados_total": 29,
+    "itens_excluindo_linha_agrupadora_saddle": 28,
+    "tabelas": 3
+  },
+  "pendencias_da_fonte": [
+    {
+      "tipo": "referencia_externa_nao_incorporada",
+      "local": "Barding",
+      "descricao": "A página remete à tabela de armaduras por URL; o conteúdo completo de Armor não é repetido neste lote porque pertence ao módulo Armaduras.",
+      "url": "https://dnd5e.wikidot.com/armor"
+    }
+  ],
+  "limite_da_validacao": "Integridade verificada contra as três seções mantidas do registro 456 do JSON do crawler. O texto eliminado foi excluído por escolha de escopo, e os livros originais não foram auditados.",
+  "trecho_exportado": {
+    "caracteres": 3312,
+    "bytes_utf8": 3314,
+    "md5": "e186180bce629e531bf94a28f139705a",
+    "relacao_com_a_fonte": "Prefixo integral do registro original antes da seção excluída; texto remanescente idêntico, caractere por caractere."
+  }
+}

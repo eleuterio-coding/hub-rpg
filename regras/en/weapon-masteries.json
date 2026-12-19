@@ -1,0 +1,1042 @@
+{
+  "tipo_lote": "maestrias_de_arma_weapon_masteries",
+  "modulo_hub": "11. Maestrias de Arma",
+  "sistema": "Dungeons & Dragons 5e — revisão 2024; SRD 5.2.1",
+  "idioma_original": "en",
+  "estado": "extraido_em_ingles_sem_conversao_de_medidas",
+  "politica_extracao": "Transcrição estruturada de texto e tabela oficiais do SRD 5.2.1 licenciado sob CC BY 4.0; texto original preservado, organização adicional identificada como derivada. Não mistura regras de 2014, UA ou material não incluído no SRD.",
+  "fonte": {
+    "titulo": "System Reference Document 5.2.1",
+    "url_pdf_oficial": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "url_pagina_oficial_srd": "https://www.dndbeyond.com/srd",
+    "url_conferencia_regras_gratuitas_2024": "https://www.dndbeyond.com/sources/dnd/br-2024/equipment",
+    "tipo": "SRD oficial gratuito, conteúdo licenciado",
+    "edicao_regras": "2024 (SRD 5.2.1)",
+    "paginas_editoriais_nucleo": [
+      90,
+      91
+    ],
+    "secao_principal": "Equipment > Weapons > Mastery Properties",
+    "data_consulta": "2026-12-19",
+    "licenca": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url_licenca": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "atribuicao_obrigatoria": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "nota_transcricao": "O Markdown foi transcrito/reconstruído a partir da página PDF oficial; seu hash é do texto transcrito, não dos bytes da página PDF ou da versão HTML.",
+    "hash_md5_transcricao": "8ea3aa99dd0b4e9e4269678a1b94ffd9",
+    "bytes_utf8_transcricao": 5341,
+    "caracteres_transcricao": 5327,
+    "markdown_original": {
+      "hash": "8ea3aa99dd0b4e9e4269678a1b94ffd9",
+      "bytes": 5341,
+      "content": "## Mastery Properties\n\nEach weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character. The properties are defined below.\n\n### Cleave\n\nIf you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.\n\n### Graze\n\nIf your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.\n\n### Nick\n\nWhen you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.\n\n### Push\n\nIf you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.\n\n### Sap\n\nIf you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn.\n\n### Slow\n\nIf you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet.\n\n### Topple\n\nIf you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition.\n\n### Vex\n\nIf you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn.\n\n## Weapons\n\n| Name | Damage | Properties | Mastery | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n\n### Simple Melee Weapons\n| Club | 1d4 Bludgeoning | Light | Slow | 2 lb. | 1 SP |\n| Dagger | 1d4 Piercing | Finesse, Light, Thrown (Range 20/60) | Nick | 1 lb. | 2 GP |\n| Greatclub | 1d8 Bludgeoning | Two-Handed | Push | 10 lb. | 2 SP |\n| Handaxe | 1d6 Slashing | Light, Thrown (Range 20/60) | Vex | 2 lb. | 5 GP |\n| Javelin | 1d6 Piercing | Thrown (Range 30/120) | Slow | 2 lb. | 5 SP |\n| Light Hammer | 1d4 Bludgeoning | Light, Thrown (Range 20/60) | Nick | 2 lb. | 2 GP |\n| Mace | 1d6 Bludgeoning | — | Sap | 4 lb. | 5 GP |\n| Quarterstaff | 1d6 Bludgeoning | Versatile (1d8) | Topple | 4 lb. | 2 SP |\n| Sickle | 1d4 Slashing | Light | Nick | 2 lb. | 1 GP |\n| Spear | 1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | Sap | 3 lb. | 1 GP |\n\n### Simple Ranged Weapons\n| Dart | 1d4 Piercing | Finesse, Thrown (Range 20/60) | Vex | 1/4 lb. | 5 CP |\n| Light Crossbow | 1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow | 5 lb. | 25 GP |\n| Shortbow | 1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | Vex | 2 lb. | 25 GP |\n| Sling | 1d4 Bludgeoning | Ammunition (Range 30/120; Bullet) | Slow | — | 1 SP |\n\n### Martial Melee Weapons\n| Battleaxe | 1d8 Slashing | Versatile (1d10) | Topple | 4 lb. | 10 GP |\n| Flail | 1d8 Bludgeoning | — | Sap | 2 lb. | 10 GP |\n| Glaive | 1d10 Slashing | Heavy, Reach, Two-Handed | Graze | 6 lb. | 20 GP |\n| Greataxe | 1d12 Slashing | Heavy, Two-Handed | Cleave | 7 lb. | 30 GP |\n| Greatsword | 2d6 Slashing | Heavy, Two-Handed | Graze | 6 lb. | 50 GP |\n| Halberd | 1d10 Slashing | Heavy, Reach, Two-Handed | Cleave | 6 lb. | 20 GP |\n| Lance | 1d10 Piercing | Heavy, Reach, Two-Handed (unless mounted) | Topple | 6 lb. | 10 GP |\n| Longsword | 1d8 Slashing | Versatile (1d10) | Sap | 3 lb. | 15 GP |\n| Maul | 2d6 Bludgeoning | Heavy, Two-Handed | Topple | 10 lb. | 10 GP |\n| Morningstar | 1d8 Piercing | — | Sap | 4 lb. | 15 GP |\n| Pike | 1d10 Piercing | Heavy, Reach, Two-Handed | Push | 18 lb. | 5 GP |\n| Rapier | 1d8 Piercing | Finesse | Vex | 2 lb. | 25 GP |\n| Scimitar | 1d6 Slashing | Finesse, Light | Nick | 3 lb. | 25 GP |\n| Shortsword | 1d6 Piercing | Finesse, Light | Vex | 2 lb. | 10 GP |\n| Trident | 1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | Topple | 4 lb. | 5 GP |\n| Warhammer | 1d8 Bludgeoning | Versatile (1d10) | Push | 5 lb. | 15 GP |\n| War Pick | 1d8 Piercing | Versatile (1d10) | Sap | 2 lb. | 5 GP |\n| Whip | 1d4 Slashing | Finesse, Reach | Slow | 3 lb. | 2 GP |\n\n### Martial Ranged Weapons\n| Blowgun | 1 Piercing | Ammunition (Range 25/100; Needle), Loading | Vex | 1 lb. | 10 GP |\n| Hand Crossbow | 1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | Vex | 3 lb. | 75 GP |\n| Heavy Crossbow | 1d10 Piercing | Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed | Push | 18 lb. | 50 GP |\n| Longbow | 1d8 Piercing | Ammunition (Range 150/600; Arrow), Heavy, Two-Handed | Slow | 2 lb. | 50 GP |\n| Musket | 1d12 Piercing | Ammunition (Range 40/120; Bullet), Loading, Two-Handed | Slow | 10 lb. | 500 GP |\n| Pistol | 1d10 Piercing | Ammunition (Range 30/90; Bullet), Loading | Vex | 3 lb. | 250 GP |"
+    }
+  },
+  "introducao_integral": "Each weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character. The properties are defined below.",
+  "secoes_integralmente_preservadas": [
+    {
+      "nome": "Mastery Properties",
+      "pagina_editorial": 90,
+      "conteudo_markdown": "## Mastery Properties\n\nEach weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character. The properties are defined below.\n\n### Cleave\n\nIf you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.\n\n### Graze\n\nIf your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.\n\n### Nick\n\nWhen you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.\n\n### Push\n\nIf you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.\n\n### Sap\n\nIf you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn.\n\n### Slow\n\nIf you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet.\n\n### Topple\n\nIf you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition.\n\n### Vex\n\nIf you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+    },
+    {
+      "nome": "Weapons",
+      "pagina_editorial": 91,
+      "conteudo_markdown": "## Weapons\n\n| Name | Damage | Properties | Mastery | Weight | Cost |\n| --- | --- | --- | --- | --- | --- |\n\n### Simple Melee Weapons\n| Club | 1d4 Bludgeoning | Light | Slow | 2 lb. | 1 SP |\n| Dagger | 1d4 Piercing | Finesse, Light, Thrown (Range 20/60) | Nick | 1 lb. | 2 GP |\n| Greatclub | 1d8 Bludgeoning | Two-Handed | Push | 10 lb. | 2 SP |\n| Handaxe | 1d6 Slashing | Light, Thrown (Range 20/60) | Vex | 2 lb. | 5 GP |\n| Javelin | 1d6 Piercing | Thrown (Range 30/120) | Slow | 2 lb. | 5 SP |\n| Light Hammer | 1d4 Bludgeoning | Light, Thrown (Range 20/60) | Nick | 2 lb. | 2 GP |\n| Mace | 1d6 Bludgeoning | — | Sap | 4 lb. | 5 GP |\n| Quarterstaff | 1d6 Bludgeoning | Versatile (1d8) | Topple | 4 lb. | 2 SP |\n| Sickle | 1d4 Slashing | Light | Nick | 2 lb. | 1 GP |\n| Spear | 1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | Sap | 3 lb. | 1 GP |\n\n### Simple Ranged Weapons\n| Dart | 1d4 Piercing | Finesse, Thrown (Range 20/60) | Vex | 1/4 lb. | 5 CP |\n| Light Crossbow | 1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow | 5 lb. | 25 GP |\n| Shortbow | 1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | Vex | 2 lb. | 25 GP |\n| Sling | 1d4 Bludgeoning | Ammunition (Range 30/120; Bullet) | Slow | — | 1 SP |\n\n### Martial Melee Weapons\n| Battleaxe | 1d8 Slashing | Versatile (1d10) | Topple | 4 lb. | 10 GP |\n| Flail | 1d8 Bludgeoning | — | Sap | 2 lb. | 10 GP |\n| Glaive | 1d10 Slashing | Heavy, Reach, Two-Handed | Graze | 6 lb. | 20 GP |\n| Greataxe | 1d12 Slashing | Heavy, Two-Handed | Cleave | 7 lb. | 30 GP |\n| Greatsword | 2d6 Slashing | Heavy, Two-Handed | Graze | 6 lb. | 50 GP |\n| Halberd | 1d10 Slashing | Heavy, Reach, Two-Handed | Cleave | 6 lb. | 20 GP |\n| Lance | 1d10 Piercing | Heavy, Reach, Two-Handed (unless mounted) | Topple | 6 lb. | 10 GP |\n| Longsword | 1d8 Slashing | Versatile (1d10) | Sap | 3 lb. | 15 GP |\n| Maul | 2d6 Bludgeoning | Heavy, Two-Handed | Topple | 10 lb. | 10 GP |\n| Morningstar | 1d8 Piercing | — | Sap | 4 lb. | 15 GP |\n| Pike | 1d10 Piercing | Heavy, Reach, Two-Handed | Push | 18 lb. | 5 GP |\n| Rapier | 1d8 Piercing | Finesse | Vex | 2 lb. | 25 GP |\n| Scimitar | 1d6 Slashing | Finesse, Light | Nick | 3 lb. | 25 GP |\n| Shortsword | 1d6 Piercing | Finesse, Light | Vex | 2 lb. | 10 GP |\n| Trident | 1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | Topple | 4 lb. | 5 GP |\n| Warhammer | 1d8 Bludgeoning | Versatile (1d10) | Push | 5 lb. | 15 GP |\n| War Pick | 1d8 Piercing | Versatile (1d10) | Sap | 2 lb. | 5 GP |\n| Whip | 1d4 Slashing | Finesse, Reach | Slow | 3 lb. | 2 GP |\n\n### Martial Ranged Weapons\n| Blowgun | 1 Piercing | Ammunition (Range 25/100; Needle), Loading | Vex | 1 lb. | 10 GP |\n| Hand Crossbow | 1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | Vex | 3 lb. | 75 GP |\n| Heavy Crossbow | 1d10 Piercing | Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed | Push | 18 lb. | 50 GP |\n| Longbow | 1d8 Piercing | Ammunition (Range 150/600; Arrow), Heavy, Two-Handed | Slow | 2 lb. | 50 GP |\n| Musket | 1d12 Piercing | Ammunition (Range 40/120; Bullet), Loading, Two-Handed | Slow | 10 lb. | 500 GP |\n| Pistol | 1d10 Piercing | Ammunition (Range 30/90; Bullet), Loading | Vex | 3 lb. | 250 GP |"
+    }
+  ],
+  "maestrias": [
+    {
+      "id": "mastery-cleave",
+      "nome_original": "Cleave",
+      "descricao_integral_original": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.",
+      "conteudo_original_markdown": "### Cleave\n\nIf you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar uma criatura com uma jogada de ataque corpo a corpo com esta arma.",
+        "condicoes": [
+          "Segunda criatura a até 5 pés da primeira",
+          "Segunda criatura ao alcance do atacante"
+        ],
+        "efeitos": [
+          "Pode realizar ataque adicional corpo a corpo contra segunda criatura.",
+          "Se acertar, aplica dano da arma sem bônus do modificador de atributo, exceto se negativo."
+        ],
+        "limite": "Um ataque adicional por turno."
+      },
+      "armas_associadas_nomes_originais": [
+        "Greataxe",
+        "Halberd"
+      ],
+      "armas_associadas_ids": [
+        "weapon-greataxe",
+        "weapon-halberd"
+      ],
+      "quantidade_armas_associadas": 2
+    },
+    {
+      "id": "mastery-graze",
+      "nome_original": "Graze",
+      "descricao_integral_original": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.",
+      "conteudo_original_markdown": "### Graze\n\nIf your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Errar uma jogada de ataque com esta arma.",
+        "efeitos": [
+          "Pode causar dano igual ao modificador de atributo usado na jogada de ataque.",
+          "Mesmo tipo de dano da arma."
+        ],
+        "restricao": "Dano só pode aumentar se o modificador de atributo aumentar."
+      },
+      "armas_associadas_nomes_originais": [
+        "Glaive",
+        "Greatsword"
+      ],
+      "armas_associadas_ids": [
+        "weapon-glaive",
+        "weapon-greatsword"
+      ],
+      "quantidade_armas_associadas": 2
+    },
+    {
+      "id": "mastery-nick",
+      "nome_original": "Nick",
+      "descricao_integral_original": "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.",
+      "conteudo_original_markdown": "### Nick\n\nWhen you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Realizar ataque extra da propriedade Light.",
+        "efeitos": [
+          "Pode realizar esse ataque na ação Attack em vez de Bonus Action."
+        ],
+        "limite": "Um ataque adicional por turno.",
+        "referencia_cruzada": "Light"
+      },
+      "armas_associadas_nomes_originais": [
+        "Dagger",
+        "Light Hammer",
+        "Sickle",
+        "Scimitar"
+      ],
+      "armas_associadas_ids": [
+        "weapon-dagger",
+        "weapon-light-hammer",
+        "weapon-sickle",
+        "weapon-scimitar"
+      ],
+      "quantidade_armas_associadas": 4
+    },
+    {
+      "id": "mastery-push",
+      "nome_original": "Push",
+      "descricao_integral_original": "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.",
+      "conteudo_original_markdown": "### Push\n\nIf you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar criatura com esta arma.",
+        "condicoes": [
+          "Alvo Grande ou menor"
+        ],
+        "efeitos": [
+          "Pode empurrar o alvo diretamente para longe até 10 pés."
+        ]
+      },
+      "armas_associadas_nomes_originais": [
+        "Greatclub",
+        "Pike",
+        "Warhammer",
+        "Heavy Crossbow"
+      ],
+      "armas_associadas_ids": [
+        "weapon-greatclub",
+        "weapon-pike",
+        "weapon-warhammer",
+        "weapon-heavy-crossbow"
+      ],
+      "quantidade_armas_associadas": 4
+    },
+    {
+      "id": "mastery-sap",
+      "nome_original": "Sap",
+      "descricao_integral_original": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn.",
+      "conteudo_original_markdown": "### Sap\n\nIf you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar criatura com esta arma.",
+        "efeitos": [
+          "Desvantagem na próxima jogada de ataque do alvo antes do início do próximo turno do atacante."
+        ]
+      },
+      "armas_associadas_nomes_originais": [
+        "Mace",
+        "Spear",
+        "Flail",
+        "Longsword",
+        "Morningstar",
+        "War Pick"
+      ],
+      "armas_associadas_ids": [
+        "weapon-mace",
+        "weapon-spear",
+        "weapon-flail",
+        "weapon-longsword",
+        "weapon-morningstar",
+        "weapon-war-pick"
+      ],
+      "quantidade_armas_associadas": 6
+    },
+    {
+      "id": "mastery-slow",
+      "nome_original": "Slow",
+      "descricao_integral_original": "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet.",
+      "conteudo_original_markdown": "### Slow\n\nIf you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar criatura com esta arma e causar dano.",
+        "efeitos": [
+          "Pode reduzir Speed em 10 pés até o início do próximo turno do atacante."
+        ],
+        "limite": "Reduções por múltiplos acertos de armas com Slow não excedem 10 pés."
+      },
+      "armas_associadas_nomes_originais": [
+        "Club",
+        "Javelin",
+        "Light Crossbow",
+        "Sling",
+        "Whip",
+        "Longbow",
+        "Musket"
+      ],
+      "armas_associadas_ids": [
+        "weapon-club",
+        "weapon-javelin",
+        "weapon-light-crossbow",
+        "weapon-sling",
+        "weapon-whip",
+        "weapon-longbow",
+        "weapon-musket"
+      ],
+      "quantidade_armas_associadas": 7
+    },
+    {
+      "id": "mastery-topple",
+      "nome_original": "Topple",
+      "descricao_integral_original": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition.",
+      "conteudo_original_markdown": "### Topple\n\nIf you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar criatura com esta arma.",
+        "teste_resistencia": "Constitution",
+        "cd_formula_original": "8 + ability modifier used for the attack roll + Proficiency Bonus",
+        "efeitos": [
+          "Alvo fica Prone se falhar no teste de resistência."
+        ]
+      },
+      "armas_associadas_nomes_originais": [
+        "Quarterstaff",
+        "Battleaxe",
+        "Lance",
+        "Maul",
+        "Trident"
+      ],
+      "armas_associadas_ids": [
+        "weapon-quarterstaff",
+        "weapon-battleaxe",
+        "weapon-lance",
+        "weapon-maul",
+        "weapon-trident"
+      ],
+      "quantidade_armas_associadas": 5
+    },
+    {
+      "id": "mastery-vex",
+      "nome_original": "Vex",
+      "descricao_integral_original": "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn.",
+      "conteudo_original_markdown": "### Vex\n\nIf you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn.",
+      "fonte_pagina_editorial": 90,
+      "mecanica_estruturada_em_portugues": {
+        "gatilho": "Acertar criatura com esta arma e causar dano.",
+        "efeitos": [
+          "Vantagem na próxima jogada de ataque contra essa criatura antes do fim do próximo turno do atacante."
+        ]
+      },
+      "armas_associadas_nomes_originais": [
+        "Handaxe",
+        "Dart",
+        "Shortbow",
+        "Rapier",
+        "Shortsword",
+        "Blowgun",
+        "Hand Crossbow",
+        "Pistol"
+      ],
+      "armas_associadas_ids": [
+        "weapon-handaxe",
+        "weapon-dart",
+        "weapon-shortbow",
+        "weapon-rapier",
+        "weapon-shortsword",
+        "weapon-blowgun",
+        "weapon-hand-crossbow",
+        "weapon-pistol"
+      ],
+      "quantidade_armas_associadas": 8
+    }
+  ],
+  "tabelas_de_armas": [
+    {
+      "nome_original": "Simple Melee Weapons",
+      "colunas_originais": [
+        "Name",
+        "Damage",
+        "Properties",
+        "Mastery",
+        "Weight",
+        "Cost"
+      ],
+      "linhas_originais": [
+        "| Club | 1d4 Bludgeoning | Light | Slow | 2 lb. | 1 SP |",
+        "| Dagger | 1d4 Piercing | Finesse, Light, Thrown (Range 20/60) | Nick | 1 lb. | 2 GP |",
+        "| Greatclub | 1d8 Bludgeoning | Two-Handed | Push | 10 lb. | 2 SP |",
+        "| Handaxe | 1d6 Slashing | Light, Thrown (Range 20/60) | Vex | 2 lb. | 5 GP |",
+        "| Javelin | 1d6 Piercing | Thrown (Range 30/120) | Slow | 2 lb. | 5 SP |",
+        "| Light Hammer | 1d4 Bludgeoning | Light, Thrown (Range 20/60) | Nick | 2 lb. | 2 GP |",
+        "| Mace | 1d6 Bludgeoning | — | Sap | 4 lb. | 5 GP |",
+        "| Quarterstaff | 1d6 Bludgeoning | Versatile (1d8) | Topple | 4 lb. | 2 SP |",
+        "| Sickle | 1d4 Slashing | Light | Nick | 2 lb. | 1 GP |",
+        "| Spear | 1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | Sap | 3 lb. | 1 GP |"
+      ],
+      "quantidade_armas": 10,
+      "pagina_editorial": 91
+    },
+    {
+      "nome_original": "Simple Ranged Weapons",
+      "colunas_originais": [
+        "Name",
+        "Damage",
+        "Properties",
+        "Mastery",
+        "Weight",
+        "Cost"
+      ],
+      "linhas_originais": [
+        "| Dart | 1d4 Piercing | Finesse, Thrown (Range 20/60) | Vex | 1/4 lb. | 5 CP |",
+        "| Light Crossbow | 1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow | 5 lb. | 25 GP |",
+        "| Shortbow | 1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | Vex | 2 lb. | 25 GP |",
+        "| Sling | 1d4 Bludgeoning | Ammunition (Range 30/120; Bullet) | Slow | — | 1 SP |"
+      ],
+      "quantidade_armas": 4,
+      "pagina_editorial": 91
+    },
+    {
+      "nome_original": "Martial Melee Weapons",
+      "colunas_originais": [
+        "Name",
+        "Damage",
+        "Properties",
+        "Mastery",
+        "Weight",
+        "Cost"
+      ],
+      "linhas_originais": [
+        "| Battleaxe | 1d8 Slashing | Versatile (1d10) | Topple | 4 lb. | 10 GP |",
+        "| Flail | 1d8 Bludgeoning | — | Sap | 2 lb. | 10 GP |",
+        "| Glaive | 1d10 Slashing | Heavy, Reach, Two-Handed | Graze | 6 lb. | 20 GP |",
+        "| Greataxe | 1d12 Slashing | Heavy, Two-Handed | Cleave | 7 lb. | 30 GP |",
+        "| Greatsword | 2d6 Slashing | Heavy, Two-Handed | Graze | 6 lb. | 50 GP |",
+        "| Halberd | 1d10 Slashing | Heavy, Reach, Two-Handed | Cleave | 6 lb. | 20 GP |",
+        "| Lance | 1d10 Piercing | Heavy, Reach, Two-Handed (unless mounted) | Topple | 6 lb. | 10 GP |",
+        "| Longsword | 1d8 Slashing | Versatile (1d10) | Sap | 3 lb. | 15 GP |",
+        "| Maul | 2d6 Bludgeoning | Heavy, Two-Handed | Topple | 10 lb. | 10 GP |",
+        "| Morningstar | 1d8 Piercing | — | Sap | 4 lb. | 15 GP |",
+        "| Pike | 1d10 Piercing | Heavy, Reach, Two-Handed | Push | 18 lb. | 5 GP |",
+        "| Rapier | 1d8 Piercing | Finesse | Vex | 2 lb. | 25 GP |",
+        "| Scimitar | 1d6 Slashing | Finesse, Light | Nick | 3 lb. | 25 GP |",
+        "| Shortsword | 1d6 Piercing | Finesse, Light | Vex | 2 lb. | 10 GP |",
+        "| Trident | 1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | Topple | 4 lb. | 5 GP |",
+        "| Warhammer | 1d8 Bludgeoning | Versatile (1d10) | Push | 5 lb. | 15 GP |",
+        "| War Pick | 1d8 Piercing | Versatile (1d10) | Sap | 2 lb. | 5 GP |",
+        "| Whip | 1d4 Slashing | Finesse, Reach | Slow | 3 lb. | 2 GP |"
+      ],
+      "quantidade_armas": 18,
+      "pagina_editorial": 91
+    },
+    {
+      "nome_original": "Martial Ranged Weapons",
+      "colunas_originais": [
+        "Name",
+        "Damage",
+        "Properties",
+        "Mastery",
+        "Weight",
+        "Cost"
+      ],
+      "linhas_originais": [
+        "| Blowgun | 1 Piercing | Ammunition (Range 25/100; Needle), Loading | Vex | 1 lb. | 10 GP |",
+        "| Hand Crossbow | 1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | Vex | 3 lb. | 75 GP |",
+        "| Heavy Crossbow | 1d10 Piercing | Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed | Push | 18 lb. | 50 GP |",
+        "| Longbow | 1d8 Piercing | Ammunition (Range 150/600; Arrow), Heavy, Two-Handed | Slow | 2 lb. | 50 GP |",
+        "| Musket | 1d12 Piercing | Ammunition (Range 40/120; Bullet), Loading, Two-Handed | Slow | 10 lb. | 500 GP |",
+        "| Pistol | 1d10 Piercing | Ammunition (Range 30/90; Bullet), Loading | Vex | 3 lb. | 250 GP |"
+      ],
+      "quantidade_armas": 6,
+      "pagina_editorial": 91
+    }
+  ],
+  "armas": [
+    {
+      "id": "weapon-club",
+      "nome_original": "Club",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d4 Bludgeoning",
+      "propriedades_originais": "Light",
+      "maestria_original": "Slow",
+      "peso_original": "2 lb.",
+      "custo_original": "1 SP",
+      "linha_original": "| Club | 1d4 Bludgeoning | Light | Slow | 2 lb. | 1 SP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-dagger",
+      "nome_original": "Dagger",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d4 Piercing",
+      "propriedades_originais": "Finesse, Light, Thrown (Range 20/60)",
+      "maestria_original": "Nick",
+      "peso_original": "1 lb.",
+      "custo_original": "2 GP",
+      "linha_original": "| Dagger | 1d4 Piercing | Finesse, Light, Thrown (Range 20/60) | Nick | 1 lb. | 2 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-greatclub",
+      "nome_original": "Greatclub",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d8 Bludgeoning",
+      "propriedades_originais": "Two-Handed",
+      "maestria_original": "Push",
+      "peso_original": "10 lb.",
+      "custo_original": "2 SP",
+      "linha_original": "| Greatclub | 1d8 Bludgeoning | Two-Handed | Push | 10 lb. | 2 SP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-handaxe",
+      "nome_original": "Handaxe",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d6 Slashing",
+      "propriedades_originais": "Light, Thrown (Range 20/60)",
+      "maestria_original": "Vex",
+      "peso_original": "2 lb.",
+      "custo_original": "5 GP",
+      "linha_original": "| Handaxe | 1d6 Slashing | Light, Thrown (Range 20/60) | Vex | 2 lb. | 5 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-javelin",
+      "nome_original": "Javelin",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d6 Piercing",
+      "propriedades_originais": "Thrown (Range 30/120)",
+      "maestria_original": "Slow",
+      "peso_original": "2 lb.",
+      "custo_original": "5 SP",
+      "linha_original": "| Javelin | 1d6 Piercing | Thrown (Range 30/120) | Slow | 2 lb. | 5 SP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-light-hammer",
+      "nome_original": "Light Hammer",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d4 Bludgeoning",
+      "propriedades_originais": "Light, Thrown (Range 20/60)",
+      "maestria_original": "Nick",
+      "peso_original": "2 lb.",
+      "custo_original": "2 GP",
+      "linha_original": "| Light Hammer | 1d4 Bludgeoning | Light, Thrown (Range 20/60) | Nick | 2 lb. | 2 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-mace",
+      "nome_original": "Mace",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d6 Bludgeoning",
+      "propriedades_originais": "—",
+      "maestria_original": "Sap",
+      "peso_original": "4 lb.",
+      "custo_original": "5 GP",
+      "linha_original": "| Mace | 1d6 Bludgeoning | — | Sap | 4 lb. | 5 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-quarterstaff",
+      "nome_original": "Quarterstaff",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d6 Bludgeoning",
+      "propriedades_originais": "Versatile (1d8)",
+      "maestria_original": "Topple",
+      "peso_original": "4 lb.",
+      "custo_original": "2 SP",
+      "linha_original": "| Quarterstaff | 1d6 Bludgeoning | Versatile (1d8) | Topple | 4 lb. | 2 SP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-sickle",
+      "nome_original": "Sickle",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d4 Slashing",
+      "propriedades_originais": "Light",
+      "maestria_original": "Nick",
+      "peso_original": "2 lb.",
+      "custo_original": "1 GP",
+      "linha_original": "| Sickle | 1d4 Slashing | Light | Nick | 2 lb. | 1 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-spear",
+      "nome_original": "Spear",
+      "categoria_original": "Simple Melee Weapons",
+      "dano_original": "1d6 Piercing",
+      "propriedades_originais": "Thrown (Range 20/60), Versatile (1d8)",
+      "maestria_original": "Sap",
+      "peso_original": "3 lb.",
+      "custo_original": "1 GP",
+      "linha_original": "| Spear | 1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | Sap | 3 lb. | 1 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-dart",
+      "nome_original": "Dart",
+      "categoria_original": "Simple Ranged Weapons",
+      "dano_original": "1d4 Piercing",
+      "propriedades_originais": "Finesse, Thrown (Range 20/60)",
+      "maestria_original": "Vex",
+      "peso_original": "1/4 lb.",
+      "custo_original": "5 CP",
+      "linha_original": "| Dart | 1d4 Piercing | Finesse, Thrown (Range 20/60) | Vex | 1/4 lb. | 5 CP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-light-crossbow",
+      "nome_original": "Light Crossbow",
+      "categoria_original": "Simple Ranged Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "Ammunition (Range 80/320; Bolt), Loading, Two-Handed",
+      "maestria_original": "Slow",
+      "peso_original": "5 lb.",
+      "custo_original": "25 GP",
+      "linha_original": "| Light Crossbow | 1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow | 5 lb. | 25 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-shortbow",
+      "nome_original": "Shortbow",
+      "categoria_original": "Simple Ranged Weapons",
+      "dano_original": "1d6 Piercing",
+      "propriedades_originais": "Ammunition (Range 80/320; Arrow), Two-Handed",
+      "maestria_original": "Vex",
+      "peso_original": "2 lb.",
+      "custo_original": "25 GP",
+      "linha_original": "| Shortbow | 1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | Vex | 2 lb. | 25 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-sling",
+      "nome_original": "Sling",
+      "categoria_original": "Simple Ranged Weapons",
+      "dano_original": "1d4 Bludgeoning",
+      "propriedades_originais": "Ammunition (Range 30/120; Bullet)",
+      "maestria_original": "Slow",
+      "peso_original": "—",
+      "custo_original": "1 SP",
+      "linha_original": "| Sling | 1d4 Bludgeoning | Ammunition (Range 30/120; Bullet) | Slow | — | 1 SP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-battleaxe",
+      "nome_original": "Battleaxe",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Slashing",
+      "propriedades_originais": "Versatile (1d10)",
+      "maestria_original": "Topple",
+      "peso_original": "4 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Battleaxe | 1d8 Slashing | Versatile (1d10) | Topple | 4 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-flail",
+      "nome_original": "Flail",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Bludgeoning",
+      "propriedades_originais": "—",
+      "maestria_original": "Sap",
+      "peso_original": "2 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Flail | 1d8 Bludgeoning | — | Sap | 2 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-glaive",
+      "nome_original": "Glaive",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d10 Slashing",
+      "propriedades_originais": "Heavy, Reach, Two-Handed",
+      "maestria_original": "Graze",
+      "peso_original": "6 lb.",
+      "custo_original": "20 GP",
+      "linha_original": "| Glaive | 1d10 Slashing | Heavy, Reach, Two-Handed | Graze | 6 lb. | 20 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-greataxe",
+      "nome_original": "Greataxe",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d12 Slashing",
+      "propriedades_originais": "Heavy, Two-Handed",
+      "maestria_original": "Cleave",
+      "peso_original": "7 lb.",
+      "custo_original": "30 GP",
+      "linha_original": "| Greataxe | 1d12 Slashing | Heavy, Two-Handed | Cleave | 7 lb. | 30 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-greatsword",
+      "nome_original": "Greatsword",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "2d6 Slashing",
+      "propriedades_originais": "Heavy, Two-Handed",
+      "maestria_original": "Graze",
+      "peso_original": "6 lb.",
+      "custo_original": "50 GP",
+      "linha_original": "| Greatsword | 2d6 Slashing | Heavy, Two-Handed | Graze | 6 lb. | 50 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-halberd",
+      "nome_original": "Halberd",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d10 Slashing",
+      "propriedades_originais": "Heavy, Reach, Two-Handed",
+      "maestria_original": "Cleave",
+      "peso_original": "6 lb.",
+      "custo_original": "20 GP",
+      "linha_original": "| Halberd | 1d10 Slashing | Heavy, Reach, Two-Handed | Cleave | 6 lb. | 20 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-lance",
+      "nome_original": "Lance",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d10 Piercing",
+      "propriedades_originais": "Heavy, Reach, Two-Handed (unless mounted)",
+      "maestria_original": "Topple",
+      "peso_original": "6 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Lance | 1d10 Piercing | Heavy, Reach, Two-Handed (unless mounted) | Topple | 6 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-longsword",
+      "nome_original": "Longsword",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Slashing",
+      "propriedades_originais": "Versatile (1d10)",
+      "maestria_original": "Sap",
+      "peso_original": "3 lb.",
+      "custo_original": "15 GP",
+      "linha_original": "| Longsword | 1d8 Slashing | Versatile (1d10) | Sap | 3 lb. | 15 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-maul",
+      "nome_original": "Maul",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "2d6 Bludgeoning",
+      "propriedades_originais": "Heavy, Two-Handed",
+      "maestria_original": "Topple",
+      "peso_original": "10 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Maul | 2d6 Bludgeoning | Heavy, Two-Handed | Topple | 10 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-morningstar",
+      "nome_original": "Morningstar",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "—",
+      "maestria_original": "Sap",
+      "peso_original": "4 lb.",
+      "custo_original": "15 GP",
+      "linha_original": "| Morningstar | 1d8 Piercing | — | Sap | 4 lb. | 15 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-pike",
+      "nome_original": "Pike",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d10 Piercing",
+      "propriedades_originais": "Heavy, Reach, Two-Handed",
+      "maestria_original": "Push",
+      "peso_original": "18 lb.",
+      "custo_original": "5 GP",
+      "linha_original": "| Pike | 1d10 Piercing | Heavy, Reach, Two-Handed | Push | 18 lb. | 5 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-rapier",
+      "nome_original": "Rapier",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "Finesse",
+      "maestria_original": "Vex",
+      "peso_original": "2 lb.",
+      "custo_original": "25 GP",
+      "linha_original": "| Rapier | 1d8 Piercing | Finesse | Vex | 2 lb. | 25 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-scimitar",
+      "nome_original": "Scimitar",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d6 Slashing",
+      "propriedades_originais": "Finesse, Light",
+      "maestria_original": "Nick",
+      "peso_original": "3 lb.",
+      "custo_original": "25 GP",
+      "linha_original": "| Scimitar | 1d6 Slashing | Finesse, Light | Nick | 3 lb. | 25 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-shortsword",
+      "nome_original": "Shortsword",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d6 Piercing",
+      "propriedades_originais": "Finesse, Light",
+      "maestria_original": "Vex",
+      "peso_original": "2 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Shortsword | 1d6 Piercing | Finesse, Light | Vex | 2 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-trident",
+      "nome_original": "Trident",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "Thrown (Range 20/60), Versatile (1d10)",
+      "maestria_original": "Topple",
+      "peso_original": "4 lb.",
+      "custo_original": "5 GP",
+      "linha_original": "| Trident | 1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | Topple | 4 lb. | 5 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-warhammer",
+      "nome_original": "Warhammer",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Bludgeoning",
+      "propriedades_originais": "Versatile (1d10)",
+      "maestria_original": "Push",
+      "peso_original": "5 lb.",
+      "custo_original": "15 GP",
+      "linha_original": "| Warhammer | 1d8 Bludgeoning | Versatile (1d10) | Push | 5 lb. | 15 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-war-pick",
+      "nome_original": "War Pick",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "Versatile (1d10)",
+      "maestria_original": "Sap",
+      "peso_original": "2 lb.",
+      "custo_original": "5 GP",
+      "linha_original": "| War Pick | 1d8 Piercing | Versatile (1d10) | Sap | 2 lb. | 5 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-whip",
+      "nome_original": "Whip",
+      "categoria_original": "Martial Melee Weapons",
+      "dano_original": "1d4 Slashing",
+      "propriedades_originais": "Finesse, Reach",
+      "maestria_original": "Slow",
+      "peso_original": "3 lb.",
+      "custo_original": "2 GP",
+      "linha_original": "| Whip | 1d4 Slashing | Finesse, Reach | Slow | 3 lb. | 2 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-blowgun",
+      "nome_original": "Blowgun",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1 Piercing",
+      "propriedades_originais": "Ammunition (Range 25/100; Needle), Loading",
+      "maestria_original": "Vex",
+      "peso_original": "1 lb.",
+      "custo_original": "10 GP",
+      "linha_original": "| Blowgun | 1 Piercing | Ammunition (Range 25/100; Needle), Loading | Vex | 1 lb. | 10 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-hand-crossbow",
+      "nome_original": "Hand Crossbow",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1d6 Piercing",
+      "propriedades_originais": "Ammunition (Range 30/120; Bolt), Light, Loading",
+      "maestria_original": "Vex",
+      "peso_original": "3 lb.",
+      "custo_original": "75 GP",
+      "linha_original": "| Hand Crossbow | 1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | Vex | 3 lb. | 75 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-heavy-crossbow",
+      "nome_original": "Heavy Crossbow",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1d10 Piercing",
+      "propriedades_originais": "Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed",
+      "maestria_original": "Push",
+      "peso_original": "18 lb.",
+      "custo_original": "50 GP",
+      "linha_original": "| Heavy Crossbow | 1d10 Piercing | Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed | Push | 18 lb. | 50 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-longbow",
+      "nome_original": "Longbow",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1d8 Piercing",
+      "propriedades_originais": "Ammunition (Range 150/600; Arrow), Heavy, Two-Handed",
+      "maestria_original": "Slow",
+      "peso_original": "2 lb.",
+      "custo_original": "50 GP",
+      "linha_original": "| Longbow | 1d8 Piercing | Ammunition (Range 150/600; Arrow), Heavy, Two-Handed | Slow | 2 lb. | 50 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-musket",
+      "nome_original": "Musket",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1d12 Piercing",
+      "propriedades_originais": "Ammunition (Range 40/120; Bullet), Loading, Two-Handed",
+      "maestria_original": "Slow",
+      "peso_original": "10 lb.",
+      "custo_original": "500 GP",
+      "linha_original": "| Musket | 1d12 Piercing | Ammunition (Range 40/120; Bullet), Loading, Two-Handed | Slow | 10 lb. | 500 GP |",
+      "fonte_pagina_editorial": 91
+    },
+    {
+      "id": "weapon-pistol",
+      "nome_original": "Pistol",
+      "categoria_original": "Martial Ranged Weapons",
+      "dano_original": "1d10 Piercing",
+      "propriedades_originais": "Ammunition (Range 30/90; Bullet), Loading",
+      "maestria_original": "Vex",
+      "peso_original": "3 lb.",
+      "custo_original": "250 GP",
+      "linha_original": "| Pistol | 1d10 Piercing | Ammunition (Range 30/90; Bullet), Loading | Vex | 3 lb. | 250 GP |",
+      "fonte_pagina_editorial": 91
+    }
+  ],
+  "regras_complementares": {
+    "Weapon Proficiency": {
+      "texto_integral_original": "Anyone can wield a weapon, but you must have proficiency with it to add your Proficiency Bonus to an attack roll you make with it. A player character’s features can provide weapon proficiencies. A monster is proficient with any weapon in its stat block.",
+      "pagina_editorial": 89,
+      "relacao": "Distingue proficiência com arma de acesso às propriedades de maestria."
+    },
+    "Light": {
+      "texto_integral_original": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don’t add your ability modifier to the extra attack’s damage unless that modifier is negative.",
+      "pagina_editorial": 89,
+      "relacao": "É o gatilho necessário para aplicar Nick."
+    }
+  },
+  "habilidades_de_classe_que_concedem_weapon_mastery": {
+    "Barbarian": {
+      "nivel_obtencao": 1,
+      "texto_integral": "Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\nWhen you reach certain Barbarian levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Barbarian Features table.",
+      "escolhas_por_nivel": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 4,
+        "20": 4
+      },
+      "escopo_armas_original": "Simple or Martial Melee weapons",
+      "pagina_editorial": 29
+    },
+    "Fighter": {
+      "nivel_obtencao": 1,
+      "texto_integral": "Your training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\nWhen you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table.",
+      "escolhas_por_nivel": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 5,
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 6,
+        "20": 6
+      },
+      "escopo_armas_original": "Simple or Martial weapons",
+      "pagina_editorial": 47,
+      "caracteristica_adicional": {
+        "nome_original": "Tactical Master",
+        "nivel_obtencao": 9,
+        "texto_integral": "When you attack with a weapon whose mastery property you can use, you can replace that property with the Push, Sap, or Slow property for that attack.",
+        "maestrias_alternativas": [
+          "Push",
+          "Sap",
+          "Slow"
+        ],
+        "pagina_editorial": 48
+      }
+    },
+    "Paladin": {
+      "nivel_obtencao": 1,
+      "texto_integral": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longswords and Javelins.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Halberds and Flails.",
+      "escolhas_por_nivel": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2,
+        "20": 2
+      },
+      "escopo_armas_original": "weapons with which you have proficiency",
+      "pagina_editorial": 54
+    },
+    "Ranger": {
+      "nivel_obtencao": 1,
+      "texto_integral": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Shortswords.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Longswords.",
+      "escolhas_por_nivel": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2,
+        "20": 2
+      },
+      "escopo_armas_original": "weapons with which you have proficiency",
+      "pagina_editorial": 58
+    },
+    "Rogue": {
+      "nivel_obtencao": 1,
+      "texto_integral": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Daggers and Shortbows.\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Shortswords.",
+      "escolhas_por_nivel": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2,
+        "20": 2
+      },
+      "escopo_armas_original": "weapons with which you have proficiency",
+      "pagina_editorial": 62
+    }
+  },
+  "referencias_cruzadas": [
+    {
+      "modulo": "3. Armas",
+      "relacao": "Associação da propriedade de maestria às 38 armas da tabela SRD 5.2.1."
+    },
+    {
+      "modulo": "5. Classes",
+      "relacao": "Características Weapon Mastery de Barbarian, Fighter, Paladin, Ranger, Rogue."
+    }
+  ],
+  "totais": {
+    "maestrias": 8,
+    "armas_associadas": 38,
+    "categorias_de_armas": 4,
+    "regras_de_classe_concedendo_maestria": 5,
+    "habilidades_adicionais_relevantes": 1,
+    "distribuicao_de_armas_por_maestria": {
+      "Cleave": 2,
+      "Graze": 2,
+      "Nick": 4,
+      "Push": 4,
+      "Sap": 6,
+      "Slow": 7,
+      "Topple": 5,
+      "Vex": 8
+    },
+    "distribuicao_de_armas_por_categoria": {
+      "Simple Melee Weapons": 10,
+      "Simple Ranged Weapons": 4,
+      "Martial Melee Weapons": 18,
+      "Martial Ranged Weapons": 6
+    }
+  },
+  "limite_da_cobertura": "Cobertura integral das oito Mastery Properties e das 38 associações de armas presentes na tabela Weapons do SRD 5.2.1, com contexto de classe e propriedade Light. Não constitui reprodução integral do livro ou todos os suplementos. Fonte pública externa diferente do crawler de 2014; os textos mantêm unidades originais. Conferência visual contra páginas editoriais 90–91; hash cobre somente a transcrição gerada, não prova equivalência byte-a-byte com o PDF."
+}

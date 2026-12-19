@@ -1,0 +1,1278 @@
+{
+  "metadata": {
+    "nome_lote": "Talentos publicados selecionados — texto integral do crawler",
+    "modulo_oficial": "Talentos",
+    "sistema": "Dungeons & Dragons 5e (2014 e suplementos capturados)",
+    "arquivo_origem": "dataset_crawler_2026-12-18_19-35-09-882.json",
+    "indice_catalogo_origem": 0,
+    "quantidade_solicitada": 70,
+    "quantidade_extraida": 70,
+    "politica": "Copiar sem modificacoes o campo markdown completo de cada talento; preservar todos os paragrafos, tabelas, pre-requisitos, excecoes e links presentes no registro original.",
+    "idioma": "ingles (original da fonte)",
+    "unidades": "originais, sem conversao",
+    "nota_integridade": "100% do conteúdo markdown dos 70 registros do JSON de origem; nao equivale a conferencia contra livros impressos.",
+    "nota_identificacao": "Cinco páginas do crawler vieram sem título inicial; nome confirmado pela entrada do catálogo e pelo conteúdo; texto fonte preservado."
+  },
+  "talentos": [
+    {
+      "nome_original": "Aberrant Dragonmark",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 323,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:aberrant-dragonmark",
+        "livro_declarado_no_registro": "Eberron - Rising from the Last War",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a09ee629a925ee0d934ff603342850f7",
+        "bytes": 2540,
+        "content": "Aberrant Dragonmark\n\nSource: Eberron - Rising from the Last War\n\n_Prerequisite: No other dragonmark_\n\nYou have manifested an aberrant dragonmark. Determine its appearance and the flaw associated with it. You gain the following benefits:\n\n-   Increase your Constitution score by 1, to a maximum of 20.\n-   You learn a cantrip of your choice from the [sorcerer spell list](http://dnd5e.wikidot.com/spells:sorcerer). In addition, choose a 1st-level spell from the [sorcerer spell list](http://dnd5e.wikidot.com/spells:sorcerer). You learn that spell and can cast it through your mark. Once you cast it, you must finish a short or long rest before you can cast it again through the mark. Constitution is your spellcasting ability for these spells.\n-   When you cast the 1st-level spell through your mark, you can expend one of your Hit Dice and roll it. If you roll an even number, you gain a number of temporary hit points equal to the number rolled. If you roll an odd number, one random creature within 30 feet of you (not including you) takes force damage equal to the number rolled. If no other creatures are in range, you take the damage.\n\nYou also develop a random flaw from the Aberrant Dragonmark Flaws table.\n\n| Aberrant Dragonmark Flaws |     |\n| --- | --- |\n| d8  | Flaw |\n| 1   | Your mark is a source of constant physical pain. |\n| 2   | Your mark whispers to you. Its meaning can be unclear. |\n| 3   | When you're stressed, the mark hisses audibly. |\n| 4   | The skin around the mark is burned, scaly, or withered. |\n| 5   | Animals are uneasy around you. |\n| 6   | You have a mood swing any time you use your mark. |\n| 7   | Your looks change slightly whenever you use the mark. |\n| 8   | You have horrific nightmares after you use your mark. |\n\n**Option: Greater Aberrant Powers**\n\n-   At the DM's option, a character who has the _Aberrant Dragonmark_ feat has a chance of manifesting greater power. Upon reaching 10th level, such a character has a 10 percent chance of gaining an [Epic Boon](https://dnd5e.wikidot.com/epic-boons) from among the options in chapter 7 of the _Dungeon Master's Guide_. If the character fails to gain a boon, they have a 10 percent chance the next time they gain a level.\n-   If the character gains a boon, the DM chooses it or determines it randomly. The character also permanently loses one of their Hit Dice, and their hit point maximum is reduced by an amount equal to a roll of that die plus their Constitution modifier (minimum reduction of 1). This reduction can't be reversed by any means."
+      }
+    },
+    {
+      "nome_original": "Actor",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 324,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:actor",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "4dbf8fad11717e898544d2a034998027",
+        "bytes": 628,
+        "content": "Actor\n\nSource: Player's Handbook\n\nSkilled at mimicry and dramatics, you gain the following benefits:\n\n-   Increase your Charisma score by 1, to a maximum of 20.\n\n-   You have an advantage on Charisma (Deception) and Charisma (Performance) checks when trying to pass yourself off as a different person.\n\n-   You can mimic the speech of another person or the sounds made by other creatures. You must have heard the person speaking, or heard the creature make the sound, for at least 1 minute. A successful Wisdom (Insight) check contested by your Charisma (Deception) check allows a listener to determine that the effect is faked."
+      }
+    },
+    {
+      "nome_original": "Alert",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 325,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:alert",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "d37ca5fc13c5cc658f1f8a952d7a286c",
+        "bytes": 299,
+        "content": "Alert\n\nSource: Player's Handbook\n\nAlways on the lookout for danger, you gain the following benefits:\n\n-   You can't be surprised while you are conscious.\n\n-   You gain a +5 bonus to initiative.\n\n-   Other creatures don't gain advantage on attack rolls against you as a result of being unseen by you."
+      }
+    },
+    {
+      "nome_original": "Artificer Initiate",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 326,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:artificer-initiate",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "bfe82bb3121393ba9c4d9bd13b206b83",
+        "bytes": 769,
+        "content": "Artificer Initiate\n\nSource: Tasha's Cauldron of Everything\n\nYou’ve learned some of an artificer’s inventiveness:\n\n-   You learn one cantrip of your choice from the [Artificer](http://dnd5e.wikidot.com/spells:artificer) spell list, and you learn one 1st-level spell of your choice from that list. Intelligence is your spellcasting ability for these spells.\n\n-   You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have.\n\n-   You gain proficiency with one type of artisan's tools of your choice, and you can use that type of tool as a spellcasting focus for any spell you cast that uses Intelligence as its spellcasting ability."
+      }
+    },
+    {
+      "nome_original": "Athlete",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 327,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:athlete",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "b45bbb2fad7b6b4dbd3d9cdd6b6d5a2a",
+        "bytes": 422,
+        "content": "Athlete\n\nSource: Player's Handbook\n\nYou have undergone extensive physical training to gain the following benefits:\n\n-   Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n-   When you are prone, standing up uses only 5 feet of your movement.\n\n-   Climbing doesn't cost you extra movement.\n\n-   You can make a running long jump or a running high jump after moving only 5 feet on foot, rather than 10 feet."
+      }
+    },
+    {
+      "nome_original": "Cartomancer",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 328,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:cartomancer",
+        "livro_declarado_no_registro": "The Book of Many Things",
+        "nome_explicito_no_corpo": false,
+        "metodo_identificacao": "sem_titulo_no_corpo; identificado_pelo_indice_catalogo_e_conteudo"
+      },
+      "markdown": {
+        "hash": "d433c788d831b87db8256a9d5d34f952",
+        "bytes": 1079,
+        "content": "Source: The Book of Many Things\n\n_Prerequisite: 4th Level, Spellcasting Feature_\n\nYou have learned to channel your magic through a deck of cards. You can use a card deck as your spellcasting focus, and you gain the following benefits:\n\n**Card Tricks.** You learn the [Prestidigitation](http://dnd5e.wikidot.com/spell:prestidigitation) cantrip and can use it to create illusions that duplicate the effects of stage magic. When you use [Prestidigitation](http://dnd5e.wikidot.com/spell:prestidigitation) in this way, you can conceal the verbal and somatic components of the spell as ordinary conversation and card handling.\n\n**Hidden Ace.** When you finish a long rest, you can choose one spell from your class’s spell list and imbue that spell into a card. The chosen spell must have a casting time of 1 action, and it must be a level for which you have spell slots. The card remains imbued with this spell for 8 hours. While the card is imbued with the spell, you can use a bonus action to flourish the card and cast the spell within. The card then immediately loses its magic."
+      }
+    },
+    {
+      "nome_original": "Charger",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 329,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:charger",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "aff87845dc3b95e77b357e4aeba12f6a",
+        "bytes": 436,
+        "content": "Charger\n\nSource: Player's Handbook\n\nWhen you use your action to Dash, you can use a bonus action to make one melee weapon attack or to shove a creature. If you move at least 10 feet in a straight line immediately before taking this bonus action, you either gain a +5 bonus to the attack’s damage roll (if you chose to make a melee attack and hit) or push the target up to 10 feet away from you (if you chose to shove and you succeed)."
+      }
+    },
+    {
+      "nome_original": "Chef",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 330,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:chef",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "2e74136a7ac23eaeccf09606438ac7dd",
+        "bytes": 958,
+        "content": "Chef\n\nSource: Tasha's Cauldron of Everything\n\nTime and effort spent mastering the culinary arts has paid off. You gain the following benefits:\n\n-   Increase your Constitution or Wisdom score by 1, to a maximum of 20.\n\n-   You gain proficiency with cook’s utensils if you don’t already have it.\n\n-   As part of a short rest, you can cook special food, provided you have ingredients and cook's utensils on hand. You can prepare enough of this food for a number of creatures equal to 4 + your proficiency bonus. At the end of the short rest, any creature who eats the food and spends one or more Hit Dice to regain hit points regains an extra 1d8 hit points.\n\n-   With one hour of work or when you finish a long rest, you can cook a number of treats equal to your proficiency bonus. These special treats last 8 hours after being made. A creature can use a bonus action to eat one of those treats to gain temporary hit points equal to your proficiency bonus."
+      }
+    },
+    {
+      "nome_original": "Crossbow Expert",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 331,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:crossbow-expert",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "3d48a8086d8b818f9c2389859a4d425c",
+        "bytes": 458,
+        "content": "Crossbow Expert\n\nSource: Player's Handbook\n\nThanks to extensive practice with the crossbow, you gain the following benefits:\n\n-   You ignore the loading quality of crossbows with which you are proficient.\n\n-   Being within 5 feet of a hostile creature doesn’t impose disadvantage on your ranged attack rolls.\n\n-   When you use the Attack action and attack with a one handed weapon, you can use a bonus action to attack with a hand crossbow you are holding."
+      }
+    },
+    {
+      "nome_original": "Crusher",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 332,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:crusher",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "255f7ec154044ca36b525588fa349057",
+        "bytes": 583,
+        "content": "Crusher\n\nSource: Tasha's Cauldron of Everything\n\nYou are practiced in the art of crushing your enemies, granting you the following benefits:\n\n-   Increase your Strength or Constitution by 1, to a maximum of 20.\n\n-   Once per turn, when you hit a creature with an attack that deals bludgeoning damage, you can move it 5 feet to an unoccupied space, provided the target is no more than one size larger than you.\n\n-   When you score a critical hit that deals bludgeoning damage to a creature, attack rolls against that creature are made with advantage until the start of your next turn."
+      }
+    },
+    {
+      "nome_original": "Defensive Duelist",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 333,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:defensive-duelist",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "0d4a5ed4d50e2ede3d4aed88845af642",
+        "bytes": 333,
+        "content": "Defensive Duelist\n\nSource: Player's Handbook\n\n_Prerequisite: Dexterity 13 or higher_\n\nWhen you are wielding a finesse weapon with which you are proficient and another creature hits you with a melee attack, you can use your reaction to add your proficiency bonus to your AC for that attack, potentially causing the attack to miss you."
+      }
+    },
+    {
+      "nome_original": "Dual Wielder",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 335,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:dual-wielder",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "2433a4eb38c290a53def4c322c8b1a0a",
+        "bytes": 416,
+        "content": "Dual Wielder\n\nSource: Player's Handbook\n\nYou master fighting with two weapons, gaining the following benefits:\n\n-   You gain a +1 bonus to AC while you are wielding a separate melee weapon in each hand.\n\n-   You can use two-weapon fighting even when the one-handed melee weapons you are wielding aren't light.\n\n-   You can draw or stow two one-handed weapons when you would normally be able to draw or stow only one."
+      }
+    },
+    {
+      "nome_original": "Dungeon Delver",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 336,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:dungeon-delver",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f4bd44627195d792dd4cd9f846344377",
+        "bytes": 512,
+        "content": "Dungeon Delver\n\nSource: Player's Handbook\n\nAlert to the hidden traps and secret doors found in many dungeons, you gain the following benefits:\n\n-   You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks made to detect the presence of secret doors.\n\n-   You have advantage on saving throws made to avoid or resist traps.\n\n-   You have resistance to the damage dealt by traps.\n\n-   Travelling at a fast pace doesn't impose the normal -5 penalty on your passive Wisdom (Perception) score."
+      }
+    },
+    {
+      "nome_original": "Durable",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 339,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:durable",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f42e892609282916aa1dda182022f0c0",
+        "bytes": 318,
+        "content": "Durable\n\nSource: Player's Handbook\n\nHardy and resilient, you gain the following benefits:\n\n-   Increase your Constitution score by 1, to a maximum of 20.\n\n-   When you roll a Hit Die to regain hit points, the minimum number of hit points you regain from the roll equals twice your Constitution modifier (minimum of 2)."
+      }
+    },
+    {
+      "nome_original": "Eldritch Adept",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 342,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:eldritch-adept",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "57a2a42a97d57703787b38b1a5f37cd1",
+        "bytes": 621,
+        "content": "Eldritch Adept\n\nSource: Tasha's Cauldron of Everything\n\n_Prerequisite: Spellcasting or Pact Magic feature_\n\nStudying occult lore, you learn one [Eldritch Invocation](https://dnd5e.wikidot.com/warlock:eldritch-invocations) option of your choice from the warlock class. Your spellcasting ability for the invocation is Intelligence, Wisdom, or Charisma (choose when you select this feat). If the invocation has a prerequisite of any kind, you can choose that invocation only if you’re a warlock who meets the prerequisite.\n\nWhenever you gain a level, you can replace the invocation with another one from the warlock class."
+      }
+    },
+    {
+      "nome_original": "Elemental Adept",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 345,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:elemental-adept",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "6e2743dc7ab24cc61b983d830c41eaab",
+        "bytes": 519,
+        "content": "Elemental Adept\n\nSource: Player's Handbook\n\n_Prerequisite: The ability to cast at least one spell_\n\n-   When you gain this feat, choose one of the following damage types: acid, cold, fire, lightning, or thunder.\n\n-   Spells you cast ignore resistance to damage of the chosen type. In addition, when you roll damage for a spell you cast that deals damage of that type, you can treat any 1 on a damage die as a 2.\n\n-   You can select this feat multiple times. Each time you do so, you must choose a different damage type."
+      }
+    },
+    {
+      "nome_original": "Ember of the Fire Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 346,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:ember-of-the-fire-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "620522c1af5f493a9064dceb151df34c",
+        "bytes": 1203,
+        "content": "Ember of the Fire Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Fire Strike) Feat_\n\nYou’ve manifested the fiery combat emblematic of fire giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Constitution, or Wisdom score by 1, to a maximum of 20.\n\n-   **Born of Flame.** You have resistance to fire damage.\n\n-   **Searing Ignition.** When you take the Attack action on your turn, you can replace a single attack with a magical burst of flame. Each creature of your choice in a 15-foot-radius sphere centered on you must make a Dexterity saving throw (DC equals 8 + your proficiency bonus + the modifier of the ability increased by this feat). On a failed save, a creature takes fire damage equal to 1d8 + your proficiency bonus, and it has the blinded condition until the start of your next turn. On a successful save, the creature takes half as much damage only. You can use your Searing Ignition a number of times equal to your proficiency bonus (but no more than once per turn), and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Fey Touched",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 351,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:fey-touched",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f62c2fabb87e6c72ed44fec1ef39e8e6",
+        "bytes": 868,
+        "content": "Fey Touched\n\nSource: Tasha's Cauldron of Everything\n\nYour exposure to the Feywild's magic has changed you, granting you the following benefits:\n\n-   Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.\n\n-   You learn the [Misty Step](http://dnd5e.wikidot.com/spell:misty-step) spell and one 1st-level spell of your choice. The 1st-level spell must be from the [Divination](http://dnd5e.wikidot.com/spells:divination) or [Enchantment](http://dnd5e.wikidot.com/spells:enchantment) school of magic. You can cast each of these spells without expending a spell slot. Once you cast either of these spells in this way, you can't cast that spell in this way again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is the ability increased by this feat."
+      }
+    },
+    {
+      "nome_original": "Fighting Initiate",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 354,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:fighting-initiate",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f4d248a0b779450f19165cf7e508834b",
+        "bytes": 561,
+        "content": "Fighting Initiate\n\nSource: Tasha's Cauldron of Everything\n\n_Prerequisite: Proficiency with a martial weapon_\n\nYour martial training has helped you develop a particular style of fighting. As a result, you learn one Fighting Style option of your choice from the [fighter](https://dnd5e.wikidot.com/fighter) class. If you already have a style, the one you choose must be different.\n\nWhenever you reach a level that grants the Ability Score Improvement feature, you can replace this feat's fighting style with another one from the fighter class that you don't have."
+      }
+    },
+    {
+      "nome_original": "Fury of the Frost Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 356,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:fury-of-the-frost-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a16e82ad92bbf5076d1f15ffe9a6ff1c",
+        "bytes": 1102,
+        "content": "Fury of the Frost Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Frost Strike) Feat_\n\nYou’ve manifested the icy might emblematic of frost giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Constitution, or Wisdom score by 1, to a maximum of 20.\n-   **Born of Ice.** You have resistance to cold damage.\n-   **Frigid Retaliation.** Immediately after a creature you can see within 30 feet of you hits you with an attack roll and deals damage, you can use your reaction to retaliate with a conjured blast of ice. The creature must make a Constitution saving throw (DC equals 8 + your proficiency bonus + the modifier of the ability increased by this feat). On a failed save, the creature takes cold damage equal to 1d8 + your proficiency bonus, and its speed is reduced to 0 until the end of its next turn. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Gift of the Chromatic Dragon",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 358,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:gift-of-the-chromatic-dragon",
+        "livro_declarado_no_registro": "Fizban's Treasury of Dragons",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "dc6b5e1fed1dbe545a36b608ba68e778",
+        "bytes": 837,
+        "content": "Gift of the Chromatic Dragon\n\nSource: Fizban's Treasury of Dragons\n\nYou’ve manifested some of the power of chromatic dragons, granting you the following benefits:\n\n-   **Chromatic Infusion.** As a bonus action, you can touch a simple or martial weapon and infuse it with one of the following damage types: acid, cold, fire, lightning, or poison. For the next minute, the weapon deals an extra 1d4 damage of the chosen type when it hits. After you use this bonus action, you can’t do so again until you finish a long rest.\n\n-   **Reactive Resistance.** When you take acid, cold, fire, lightning, or poison damage, you can use your reaction to give yourself resistance to that instance of damage. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Gift of the Gem Dragon",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 362,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:gift-of-the-gem-dragon",
+        "livro_declarado_no_registro": "Fizban's Treasury of Dragons",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "ab011785754e5a48fffa15405a84a98a",
+        "bytes": 909,
+        "content": "Gift of the Gem Dragon\n\nSource: Fizban's Treasury of Dragons\n\nYou’ve manifested some of the power of gem dragons, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.\n\n-   **Telekinetic Reprisal.** When you take damage from a creature that is within 10 feet of you, you can use your reaction to emanate telekinetic energy. The creature that dealt damage to you must make a Strength saving throw (DC equals 8 + your proficiency bonus + the ability modifier of the score increased by this feat). On a failed save, the creature takes 2d8 force damage and is pushed up to 10 feet away from you. On a successful save, the creature takes half as much damage and isn’t pushed. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Gift of the Metallic Dragon",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 368,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:gift-of-the-metallic-dragon",
+        "livro_declarado_no_registro": "Fizban's Treasury of Dragons",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "b3b8d545bd83d081cc84fd116204d5b1",
+        "bytes": 1140,
+        "content": "Gift of the Metallic Dragon\n\nSource: Fizban's Treasury of Dragons\n\nYou’ve manifested some of the power of metallic dragons, granting you the following benefits:\n\n-   **Draconic Healing.** You learn the [Cure Wounds](http://dnd5e.wikidot.com/spell:cure-wounds) spell. You can cast this spell without expending a spell slot. Once you cast this spell in this way, you can’t do so again until you finish a long rest. You can also cast this spell using spell slots you have. The spell’s spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).\n\n-   **Protective Wings.** You can manifest protective wings that can shield you or others. When you or another creature you can see within 5 feet of you is hit by an attack roll, you can use your reaction to manifest spectral wings from your back for a moment. You grant a bonus to the target’s AC equal to your proficiency bonus against that attack roll, potentially causing it to miss. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Grappler",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 370,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:grappler",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "31f2916f96055cb1541336952f4f198a",
+        "bytes": 460,
+        "content": "Grappler\n\nSource: Player's Handbook\n\n_Prerequisite: Strength 13 or higher_\n\nYou've developed the skills necessary to hold your own in close-quarters grappling. You gain the following benefits:\n\n-   You have advantage on attack rolls against a creature you are grappling.\n\n-   You can use your action to try to pin a creature grappled by you. To do so, make another grapple check. If you succeed, you and the creature are both restrained until the grapple ends."
+      }
+    },
+    {
+      "nome_original": "Great Weapon Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 375,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:great-weapon-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "e16e56b2a91a374b86edcdd4700c5d3f",
+        "bytes": 557,
+        "content": "Great Weapon Master\n\nSource: Player's Handbook\n\nYou've learned to put the weight of a weapon to your advantage, letting its momentum empower your strikes. You gain the following benefits:\n\n-   On your turn, when you score a critical hit with a melee weapon or reduce a creature to 0 hit points with one, you can make one melee weapon attack as a bonus action.\n\n-   Before you make a melee attack with a heavy weapon that you are proficient with, you can choose to take a -5 penalty to the attack roll. If the attack hits, you add +10 to the attack's damage."
+      }
+    },
+    {
+      "nome_original": "Guile of the Cloud Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 382,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:guile-of-the-cloud-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "908831319be7dc7860f45f4db2908db2",
+        "bytes": 803,
+        "content": "Guile of the Cloud Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Cloud Strike) Feat_\n\nYou’ve manifested the confounding magic emblematic of cloud giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Constitution, or Charisma score by 1, to a maximum of 20.\n-   **Cloudy Escape.** When a creature you can see hits you with an attack roll, you can use your reaction to give yourself resistance to that attack’s damage. You then teleport to an unoccupied space that you can see within 30 feet of yourself. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Gunner",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 387,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:gunner",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "078837d37074a25221bb448c71012afd",
+        "bytes": 455,
+        "content": "Gunner\n\nSource: Tasha's Cauldron of Everything\n\nYou have a quick hand and keen eye when employing firearms, granting you the following benefits:\n\n-   Increase your Dexterity score by 1, to a maximum of 20.\n\n-   You gain proficiency with firearms (see “Firearms” in the _Dungeon Master’s Guide_).\n\n-   You ignore the loading property of firearms.\n\n-   Being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls."
+      }
+    },
+    {
+      "nome_original": "Healer",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 391,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:healer",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f08201a6550fdfc5044aab9d542b6fd5",
+        "bytes": 568,
+        "content": "Healer\n\nSource: Player's Handbook\n\nYou are an able physician, allowing you to mend wounds quickly and get your allies back in the fight. You gain the following benefits:\n\n-   When you use a healer's kit to stabilize a dying creature, that creature also regains 1 hit point.\n\n-   As an action you can spend one use of a healer's kit to tend to a creature and restore 1d6 + 4 hit points to it, plus additional hit points equal to the creature's maximum number of Hit Dice. The creature can't regain hit points from this feat again until it finishes a short or long rest."
+      }
+    },
+    {
+      "nome_original": "Heavily Armored",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 340,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:heavily-armored",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "4c46e82582635625caade771f4b19e63",
+        "bytes": 277,
+        "content": "Heavily Armored\n\nSource: Player's Handbook\n\n_Prerequisite: Proficiency with medium armor_\n\nYou have trained to master the use of heavy armor, gaining the following benefits:\n\n-   Increase your Strength score by 1, to a maximum of 20.\n\n-   You gain proficiency with heavy armor."
+      }
+    },
+    {
+      "nome_original": "Heavy Armor Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 344,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:heavy-armor-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "b95d733ecc79762e0f552caf7b846251",
+        "bytes": 389,
+        "content": "Heavy Armor Master\n\nSource: Player's Handbook\n\n_Prerequisite: Proficiency with heavy armor_\n\nYou can use your armor to deflect strikes that would kill others. You gain the following benefits:\n\n-   Increase your Strength score by 1, to a maximum of 20.\n\n-   While you are wearing heavy armor, bludgeoning, piercing, and slashing damage that you take from nonmagical attacks is reduced by 3."
+      }
+    },
+    {
+      "nome_original": "Inspiring Leader",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 348,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:inspiring-leader",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "6241876caad0ea7bae440f12adca4115",
+        "bytes": 523,
+        "content": "Inspiring Leader\n\nSource: Player's Handbook\n\n_Prerequisite: Charisma 13 or higher_\n\nYou can spend 10 minutes inspiring your companions, shoring up their resolve to fight. When you do so, choose up to six friendly creatures (which can include yourself) within 30 feet of you who can see or hear you and who can understand you. Each creature can gain temporary hit points equal to your level + your Charisma modifier. A creature can't gain temporary hit points from this feat again until it has finished a short or long rest."
+      }
+    },
+    {
+      "nome_original": "Keen Mind",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 349,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:keen-mind",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "db70d8e68537d70bdd78373cd491b694",
+        "bytes": 425,
+        "content": "Keen Mind\n\nSource: Player's Handbook\n\nYou have a mind that can track time, direction, and detail with uncanny precision. You gain the following benefits.\n\n-   Increase your Intelligence score by 1, to a maximum of 20.\n\n-   You always know which way is north.\n\n-   You always know the number of hours left before the next sunrise or sunset.\n\n-   You can accurately recall anything you have seen or heard within the past month."
+      }
+    },
+    {
+      "nome_original": "Keenness of the Stone Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 352,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:keenness-of-the-stone-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "2fb3481009db3bba164992d4960bc61a",
+        "bytes": 1157,
+        "content": "Keenness of the Stone Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Stone Strike) Feat_\n\nYou’ve manifested the physical talents emblematic of stone giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Constitution, or Wisdom score by 1, to a maximum of 20.\n-   **Cavernous Sight.** You gain darkvision with a range of 60 feet. If you already have darkvision from another source, its range increases by 60 feet.\n-   **Stone Throw.** As a bonus action, you can take a rock and make a magical attack with it. The attack is a ranged spell attack with a range of 60 feet that uses the ability score you increased with this feat as the spellcasting ability. On a hit, the rock deals 1d10 force damage, and the target must succeed on a Strength saving throw (DC equals 8 + your proficiency bonus + the spellcasting ability modifier) or have the prone condition. You can use this bonus action a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Lightly Armored",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 355,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:lightly-armored",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "292992d4ed24d8c04c6ae10f6b3144ec",
+        "bytes": 243,
+        "content": "Lightly Armored\n\nSource: Player's Handbook\n\nYou have trained to master the use of light armor, gaining the following benefits.\n\n-   Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n-   You gain proficiency with light armor."
+      }
+    },
+    {
+      "nome_original": "Linguist",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 360,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:linguist",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "1d6ca76b0632bb4bbb7728b7b1f1a4b9",
+        "bytes": 458,
+        "content": "Linguist\n\nSource: Player's Handbook\n\nYou have studied languages and codes, gaining the following benefits:\n\n-   Increase your Intelligence score by 1, to a maximum of 20.\n\n-   You learn three languages of your choice.\n\n-   You can ably create written ciphers. Others can't decipher a code you create unless you teach them, they succeed on an Intelligence check (DC equal to your Intelligence score + your proficiency bonus), or they use magic to decipher it."
+      }
+    },
+    {
+      "nome_original": "Lucky",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 361,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:lucky",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": false,
+        "metodo_identificacao": "sem_titulo_no_corpo; identificado_pelo_indice_catalogo_e_conteudo"
+      },
+      "markdown": {
+        "hash": "41cb7893d408317db9acf6637bcc263c",
+        "bytes": 825,
+        "content": "Source: Player's Handbook\n\nYou have inexplicable luck that seems to kick in at just the right moment.\n\nYou have 3 luck points. Whenever you make an attack roll, an ability check, or a saving throw, you can spend one luck point to roll an additional d20. You can choose to spend one of your luck points after you roll the die, but before the outcome is determined. You choose which of the d20s is used for the attack roll, ability check, or saving throw.\n\nYou can also spend one luck point when an attack roll is made against you. Roll a d20 and then choose whether the attack uses the attacker's roll or yours.\n\nIf more than one creature spends a luck point to influence the outcome of a roll, the points cancel each other out; no additional dice are rolled.\n\nYou regain your expended luck points when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Mage Slayer",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 367,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:mage-slayer",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "3df72a71d36db3e475b3dfea362ad4bc",
+        "bytes": 528,
+        "content": "Mage Slayer\n\nSource: Player's Handbook\n\nYou have practiced techniques in melee combat against spellcasters, gaining the following benefits.\n\n-   When a creature within 5 feet of you casts a spell, you can use your reaction to make a melee weapon attack against that creature.\n\n-   When you damage a creature that is concentrating on a spell, that creature has disadvantage on the saving throw it makes to maintain its concentration.\n\n-   You have advantage on saving throws against spells cast by creatures within 5 feet of you."
+      }
+    },
+    {
+      "nome_original": "Magic Initiate",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 372,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:magic-initiate",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "b6014d623064e3d292518607566ab87c",
+        "bytes": 561,
+        "content": "Magic Initiate\n\nSource: Player's Handbook\n\nChoose a class: bard, cleric, druid, sorcerer, warlock, or wizard. You learn two cantrips of your choice from that class's spell list.\n\nIn addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.\n\nYour spellcasting ability for these spells depends on the class you chose: Charisma for bard, sorcerer, or warlock; Wisdom for cleric or druid; or Intelligence for wizard."
+      }
+    },
+    {
+      "nome_original": "Martial Adept",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 373,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:martial-adept",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "758663913b154bc67d960f10d6118c23",
+        "bytes": 836,
+        "content": "Martial Adept\n\nSource: Player's Handbook\n\nYou have martial training that allows you to perform special combat maneuvers. You gain the following benefits.\n\n-   You learn two [maneuvers](https://dnd5e.wikidot.com/fighter:battle-master:maneuvers) of your choice from among those available to the Battle Master archetype in the fighter class. If a maneuver you use requires your target to make a saving throw to resist the maneuver's effects, the saving throw DC equals 8 + your proficiency bonus + your Strength or Dexterity modifier (your choice).\n\n-   You gain one superiority die, which is a d6 (this die is added to any superiority dice you have from another source). This die is used to fuel your maneuvers. A superiority die is expended when you use it. You regain your expended superiority dice when you finish a short or long rest."
+      }
+    },
+    {
+      "nome_original": "Medium Armor Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 381,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:medium-armor-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "5b8058347a057b383b4506d1a3da3209",
+        "bytes": 373,
+        "content": "Medium Armor Master\n\nSource: Player's Handbook\n\n_Prerequisite: Proficiency with medium armor_\n\nYou have practiced moving in medium armor to gain the following benefits:\n\n-   Wearing medium armor doesn't impose disadvantage on your Dexterity (Stealth) checks.\n\n-   When you wear medium armor, you can add 3, rather than 2, to your AC if you have a Dexterity of 16 or higher."
+      }
+    },
+    {
+      "nome_original": "Metamagic Adept",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 383,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:metamagic-adept",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "608c16512080e3563c8c388322319258",
+        "bytes": 806,
+        "content": "Metamagic Adept\n\nSource: Tasha's Cauldron of Everything\n\n_Prerequisite: Spellcasting or Pact Magic feature_\n\nYou've learned how to exert your will on your spells to alter how they function:\n\n-   You learn two [Metamagic options](http://dnd5e.wikidot.com/sorcerer#toc12) of your choice from the sorcerer class. You can use only one Metamagic option on a spell when you cast it, unless the option says otherwise. Whenever you reach a level that grants the Ability Score Improvement feature, you can replace one of these Metamagic options with another one from the sorcerer class.\n\n-   You gain 2 sorcery points to spend on Metamagic (these points are added to any sorcery points you have from another source but can be used only on Metamagic). You regain all spent sorcery points when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Mobile",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 388,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:mobile",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "6c8d1425863f3cf09f02f051b02c0baf",
+        "bytes": 405,
+        "content": "Mobile\n\nSource: Player's Handbook\n\nYou are exceptionally speedy and agile. You gain the following benefits:\n\n-   Your speed increases by 10 feet.\n\n-   When you use the Dash action, difficult terrain doesn't cost you extra movement on that turn.\n\n-   When you make a melee attack against a creature, you don't provoke opportunity attacks from that creature for the rest of the turn, whether you hit or not."
+      }
+    },
+    {
+      "nome_original": "Moderately Armored",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 393,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:moderately-armored",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "1c22df33be38f6cd3f2296d5d1268396",
+        "bytes": 318,
+        "content": "Moderately Armored\n\nSource: Player's Handbook\n\n_Prerequisite: Proficiency with light armor_\n\nYou have trained to master the use of medium armor and shields, gaining the following benefits:\n\n-   Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n-   You gain proficiency with medium armor and shields."
+      }
+    },
+    {
+      "nome_original": "Mounted Combatant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 400,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:mounted-combatant",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a880623c156a8a167c678ef31abc5f98",
+        "bytes": 572,
+        "content": "Mounted Combatant\n\nSource: Player's Handbook\n\nYou are a dangerous foe to face while mounted. While you are mounted and aren't incapacitated, you gain the following benefits:\n\n-   You have advantage on melee attack rolls against any unmounted creature that is smaller than your mount.\n\n-   You can force an attack targeted at your mount to target you instead.\n\n-   If your mount is subjected to an effect that allows it to make Dexterity saving throw to take only half damage, it instead takes no damage if it succeeds on the saving throw, and only half damage if it fails."
+      }
+    },
+    {
+      "nome_original": "Observant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 402,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:observant",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "5409a24e243842a891a85c1b24d953b6",
+        "bytes": 442,
+        "content": "Observant\n\nSource: Player's Handbook\n\nQuick to notice details of your environment, you gain the following benefits:\n\n-   Increase your Intelligence or Wisdom score by 1, to a maximum of 20.\n\n-   If you can see a creature's mouth while it is speaking a language you understand, you can interpret what it's saying by reading its lips.\n\n-   You have a +5 bonus to your passive Wisdom (Perception) and passive Intelligence (Investigation) scores."
+      }
+    },
+    {
+      "nome_original": "Piercer",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 408,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:piercer",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a228fb2c1ee9c9ebd16431a203f69489",
+        "bytes": 551,
+        "content": "Piercer\n\nSource: Tasha's Cauldron of Everything\n\nYou have achieved a penetrating precision in combat, granting you the following benefits:\n\n-   Increase your Strength or Dexterity by 1, to a maximum of 20.\n\n-   Once per turn, when you hit a creature with an attack that deals piercing damage, you can re-roll one of the attack’s damage dice, and you must use the new roll.\n\n-   When you score a critical hit that deals piercing damage to a creature, you can roll one additional damage die when determining the extra piercing damage the target takes."
+      }
+    },
+    {
+      "nome_original": "Poisoner",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 410,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:poisoner",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f0c84a55ca80c9184fb148a2587812db",
+        "bytes": 876,
+        "content": "Poisoner\n\nSource: Tasha's Cauldron of Everything\n\nYou can prepare and deliver deadly poisons, gaining the following benefits:\n\n-   When you make a damage roll, you ignore resistance to poison damage.\n\n-   You can coat a weapon in poison as a bonus action, instead of an action.\n\n-   You gain proficiency with the poisoner's kit if you don't already have it. With one hour of work using a poisoner's kit and expending 50 gp worth of materials, you can create a number of doses of potent poison equal to your proficiency bonus. Once applied to a weapon or piece of ammunition, the poison retains its potency for 1 minute or until you hit with the weapon or ammunition. When a creature takes damage from the coated weapon or ammunition, that creature must succeed on a DC 14 Constitution saving throw or take 2d8 poison damage and become poisoned until the end of your next turn."
+      }
+    },
+    {
+      "nome_original": "Polearm Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 414,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:polearm-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "4253ad820c17e9ec60ec57c4a0d4618a",
+        "bytes": 596,
+        "content": "Polearm Master\n\nSource: Player's Handbook\n\nYou gain the following benefits:\n\n-   When you take the Attack action and attack with only a glaive, halberd, quarterstaff, or spear, you can use a bonus action to make a melee attack with the opposite end of the weapon. This attack uses the same ability modifier as the primary attack. The weapon's damage die for this attack is a d4, and it deals bludgeoning damage.\n\n-   While you are wielding a glaive, halberd, pike, quarterstaff, or spear, other creatures provoke an opportunity attack from you when they enter the reach you have with that weapon."
+      }
+    },
+    {
+      "nome_original": "Resilient",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 421,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:resilient",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "f3e6fbfd6caa0698d3e4bd61a0fc7835",
+        "bytes": 230,
+        "content": "Resilient\n\nSource: Player's Handbook\n\nChoose one ability score. You gain the following benefits:\n\n-   Increase the chosen ability score by 1, to a maximum of 20.\n\n-   You gain proficiency in saving throws using the chosen ability."
+      }
+    },
+    {
+      "nome_original": "Ritual Caster",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 423,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:ritual-caster",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": false,
+        "metodo_identificacao": "sem_titulo_no_corpo; identificado_pelo_indice_catalogo_e_conteudo"
+      },
+      "markdown": {
+        "hash": "67dae00578f56eef1ef782d0c951cc2c",
+        "bytes": 1357,
+        "content": "Source: Player's Handbook\n\n_Prerequisite: Intelligence or Wisdom of 13 or higher_\n\nYou have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.\n\nWhen you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. Choose one of the following classes: bard, cleric, druid, sorcerer, warlock, or wizard. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. The class you choose also determines your spellcasting ability for these spells: Charisma for bard, sorcerer, or warlock; Wisdom for cleric or druid; or Intelligence for wizard.\n\nIf you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it."
+      }
+    },
+    {
+      "nome_original": "Rune Shaper",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 425,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:rune-shaper",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "708f58a9d1a402a9dd4b341bf0ecd5be",
+        "bytes": 2647,
+        "content": "Rune Shaper\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: Spellcasting Feature or Rune Carver Background_\n\nYou’ve studied the magic of Giant runes, granting you the following benefits:\n\n-   **Comprehend Languages.** You learn the [Comprehend Languages](https://dnd5e.wikidot.com/spell:comprehend-languages) spell. You can cast this spell without expending a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast this spell using any spell slots you have.\n\n-   **Rune Magic.** You know a number of runes equal to half your proficiency bonus (rounded down), chosen from the Rune Spells table. Whenever you finish a long rest, you can inscribe each rune you know onto one nonmagical weapon, armor, piece of clothing, or other object you touch. You temporarily learn the 1st-level spells that correspond to the runes you inscribed, as specified on the Rune Spells table, and you know those spells until you finish a long rest, when the runes fade. While you are wearing or carrying any rune-marked object, you can cast the spells associated with those runes using any spell slots you have.  \n    You can also invoke a rune inscribed on an object you are wearing or carrying and cast its associated spell without expending a spell slot or using material components. Once you cast the spell in this way, you can’t do so again until you finish a long rest. Your spellcasting ability for this feat is Intelligence, Wisdom, or Charisma (choose when you select this feat).  \n    Each time you gain a level, you can replace one of the runes you know with another one from the Rune Spells table.\n\n##### Rune Spells\n\n| Rune | Spell |\n| --- | --- |\n| Cloud | [Fog Cloud](https://dnd5e.wikidot.com/spell:fog-cloud) |\n| Death | [Inflict Wounds](https://dnd5e.wikidot.com/spell:inflict-wounds) |\n| Dragon | [Chromatic Orb](https://dnd5e.wikidot.com/spell:chromatic-orb) |\n| Enemy | [Disguise self](https://dnd5e.wikidot.com/spell:disguise-self) |\n| Fire | [Burning hands](https://dnd5e.wikidot.com/spell:burning-hands) |\n| Friend | [Speak with animals](https://dnd5e.wikidot.com/spell:speak-with-animals) |\n| Frost | [Armor of Agathys](https://dnd5e.wikidot.com/spell:armor-of-agathys) |\n| Hill | [Goodberry](https://dnd5e.wikidot.com/spell:goodberry) |\n| Journey | [Longstrider](https://dnd5e.wikidot.com/spell:longstrider) |\n| King | [Command](https://dnd5e.wikidot.com/spell:command) |\n| Mountain | [Entangle](https://dnd5e.wikidot.com/spell:entangle) |\n| Stone | [Sanctuary](https://dnd5e.wikidot.com/spell:sanctuary) |\n| Storm | [Thunderwave](https://dnd5e.wikidot.com/spell:thunderwave) |"
+      }
+    },
+    {
+      "nome_original": "Savage Attacker",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 428,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:savage-attacker",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": false,
+        "metodo_identificacao": "sem_titulo_no_corpo; identificado_pelo_indice_catalogo_e_conteudo"
+      },
+      "markdown": {
+        "hash": "18cf9ad1d4edc0f0fc930fe8d4e81400",
+        "bytes": 150,
+        "content": "Source: Player's Handbook\n\nOnce per turn when you roll damage for a melee weapon attack, you can reroll the weapon's damage dice and use either total."
+      }
+    },
+    {
+      "nome_original": "Sentinel",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 431,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:sentinel",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "3bb0f1d5855d38d9b09f46e34fe6d4cd",
+        "bytes": 603,
+        "content": "Sentinel\n\nSource: Player's Handbook\n\nYou have mastered techniques to take advantage of every drop in any enemy's guard, gaining the following benefits.\n\n-   When you hit a creature with an opportunity attack, the creature's speed becomes 0 for the rest of the turn.\n\n-   Creatures provoke opportunity attacks from you even if they take the Disengage action before leaving your reach.\n\n-   When a creature within 5 feet of you makes an attack against a target other than you (and that target doesn't have this feat), you can use your reaction to make a melee weapon attack against the attacking creature."
+      }
+    },
+    {
+      "nome_original": "Shadow Touched",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 334,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:shadow-touched",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "ad1f5d6edd93f035b6bf009d9846d5a6",
+        "bytes": 872,
+        "content": "Shadow Touched\n\nSource: Tasha's Cauldron of Everything\n\nYour exposure to the Shadowfell's magic has changed you, granting you the following benefits:\n\n-   Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.\n\n-   You learn the [Invisibility](http://dnd5e.wikidot.com/spell:invisibility) spell and one 1st-level spell of your choice. The 1st-level spell must be from the [Illusion](http://dnd5e.wikidot.com/spells:illusion) or [Necromancy](http://dnd5e.wikidot.com/spells:necromancy) school of magic. You can cast each of these spells without expending a spell slot. Once you cast either of these spells in this way, you can't cast that spell in this way again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is the ability increased by this feat."
+      }
+    },
+    {
+      "nome_original": "Sharpshooter",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 337,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:sharpshooter",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "9f078798d8c010bf7b9486821dd8632c",
+        "bytes": 512,
+        "content": "Sharpshooter\n\nSource: Player's Handbook\n\nYou have mastered ranged weapons and can make shots that others find impossible. You gain the following benefits:\n\n-   Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls.\n\n-   Your ranged weapon attacks ignore half and three-quarters cover.\n\n-   Before you make an attack with a ranged weapon that you are proficient with, you can choose to take a -5 penalty to the attack roll. If that attack hits, you add +10 to the attack's damage."
+      }
+    },
+    {
+      "nome_original": "Shield Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 338,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:shield-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "dc421ced12d6dcab636afcb67fb0d4ae",
+        "bytes": 746,
+        "content": "Shield Master\n\nSource: Player's Handbook\n\nYou use shields not just for protection but also for offense. You gain the following benefits while you are wielding a shield:\n\n-   If you take the Attack action on your turn, you can use a bonus action to try to shove a creature within 5 feet of you with your shield.\n\n-   If you aren't incapacitated, you can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect that targets only you.\n\n-   If you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you can use your reaction to take no damage if you succeed on the saving throw, interposing your shield between yourself and the source of the effect."
+      }
+    },
+    {
+      "nome_original": "Skill Expert",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 341,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:skill-expert",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a42030f5e3a6c8da20cf74dad4a76e10",
+        "bytes": 584,
+        "content": "Skill Expert\n\nSource: Tasha's Cauldron of Everything\n\nYou have honed your proficiency with particular skills, granting you the following benefits:\n\n-   Increase one ability score of your choice by 1, to a maximum of 20.\n\n-   You gain proficiency in one skill of your choice.\n\n-   Choose one skill in which you have proficiency. You gain expertise with that skill, which means your proficiency bonus is doubled for any ability check you make with it. The skill you choose must be one that isn't already benefiting from a feature, such as Expertise, that doubles your proficiency bonus."
+      }
+    },
+    {
+      "nome_original": "Skilled",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 343,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:skilled",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": false,
+        "metodo_identificacao": "sem_titulo_no_corpo; identificado_pelo_indice_catalogo_e_conteudo"
+      },
+      "markdown": {
+        "hash": "f693b669e9d18833e48cfa629f5db4f4",
+        "bytes": 107,
+        "content": "Source: Player's Handbook\n\nYou gain proficiency in any combination of three skills or tools of your choice."
+      }
+    },
+    {
+      "nome_original": "Skulker",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 347,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:skulker",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "a9df599a734d8d3abf0f613ce166b0ec",
+        "bytes": 481,
+        "content": "Skulker\n\nSource: Player's Handbook\n\n_Prerequisite: Dexterity 13 or higher_\n\nYou are an expert at slinking through shadows. You gain the following benefits:\n\n-   You can try to hide when you are lightly obscured from the creature from which you are hiding.\n\n-   When you are hidden from a creature and miss it with a ranged weapon attack, making the attack doesn't reveal your position.\n\n-   Dim light doesn't impose disadvantage on your Wisdom (Perception) checks relying on sight."
+      }
+    },
+    {
+      "nome_original": "Slasher",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 350,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:slasher",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "670cb1ce7b3a5e480b6eb888574da497",
+        "bytes": 567,
+        "content": "Slasher\n\nSource: Tasha's Cauldron of Everything\n\nYou've learned where to cut to have the greatest results, granting you the following benefits:\n\n-   Increase your Strength or Dexterity by 1, to a maximum of 20.\n\n-   Once per turn when you hit a creature with an attack that deals slashing damage, you can reduce the speed of the target by 10 feet until the start of your next turn.\n\n-   When you score a critical hit that deals slashing damage to a creature, you grievously wound it. Until the start of your next turn, the target has disadvantage on all attack rolls."
+      }
+    },
+    {
+      "nome_original": "Soul of the Storm Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 353,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:soul-of-the-storm-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "23802b3a9d1c5c315940707679da259b",
+        "bytes": 1257,
+        "content": "Soul of the Storm Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Storm Strike) Feat_\n\nYou’ve manifested the tempest magic emblematic of storm giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Wisdom, or Charisma score by 1, to a maximum of 20.\n-   **Maelstrom Aura.** As a bonus action, you surround yourself with an aura of magical wind and lightning that extends 10 feet from you in every direction but not through total cover. The aura lasts until the start of your next turn or until you are incapacitated. While the aura is active, you have resistance to lightning and thunder damage. In addition, attack rolls against you have disadvantage, and whenever another creature starts its turn within the aura, you can force the creature to make a Strength saving throw (DC equals 8 + your proficiency bonus + the ability modifier of the score increased by this feat). On a failed save, the creature’s speed is halved until the start of its next turn. You can use this bonus action a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Spell Sniper",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 357,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:spell-sniper",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "838cba28468d57a60d8aa44072b9700a",
+        "bytes": 714,
+        "content": "Spell Sniper\n\nSource: Player's Handbook\n\n_Prerequisite: The ability to cast at least one spell_\n\nYou have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:\n\n-   When you cast a spell that requires you to make an attack roll, the spell's range is doubled.\n\n-   Your ranged spell attacks ignore half cover and three-quarters cover.\n\n-   You learn one cantrip that requires an attack roll. Choose the cantrip from the bard, cleric, druid, sorcerer, warlock, or wizard spell list. Your spellcasting ability for this cantrip depends on the spell list you chose from: Charisma for bard, sorcerer, and warlock; Wisdom for cleric or druid; or Intelligence for wizard."
+      }
+    },
+    {
+      "nome_original": "Strike of the Giants",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 359,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:strike-of-the-giants",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "24fc65c1b7c8ea818d3ae70bc04deb3b",
+        "bytes": 1873,
+        "content": "Strike of the Giants\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: Martial Weapon Proficiency or Giant Foundling Background_\n\nYou have absorbed primeval magic that gives you an echo of the might of giants. When you take this feat, choose one of the benefits listed below. Once per turn, when you hit a target with a melee weapon attack or a ranged weapon attack using a thrown weapon, you can imbue the attack with an additional effect depending on the benefit you chose:\n\n-   **Cloud Strike.** The target takes an extra 1d4 thunder damage. If the target is a creature, it must succeed on a Wisdom saving throw, or you become invisible to it until the start of your next turn or until immediately after you make an attack roll or cast a spell.\n-   **Fire Strike.** The target takes an extra 1d10 fire damage.\n-   **Frost Strike.** The target takes an extra 1d6 cold damage. If the target is a creature, it must succeed on a Constitution saving throw, or its speed is reduced to 0 until the start of your next turn.\n-   **Hill Strike.** The target takes an extra 1d6 damage of the weapon’s type. If the target is a creature, it must succeed on a Strength saving throw or have the prone condition.\n-   **Stone Strike.** The target takes an extra 1d6 force damage. If the target is a creature, it must succeed on a Strength saving throw or be pushed 10 feet from you in a straight line.\n-   **Storm Strike.** The target takes an extra 1d6 lightning damage. If the target is a creature, it must succeed on a Constitution saving throw, or it has disadvantage on attack rolls until the start of your next turn.\n\nThe saving throw DC for these effects equals 8 + your proficiency bonus + your Strength or Constitution modifier.\n\nYou can use this feat a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+      }
+    },
+    {
+      "nome_original": "Tavern Brawler",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 364,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:tavern-brawler",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "57a6f7041b43c996951eb61cc61f21ed",
+        "bytes": 487,
+        "content": "Tavern Brawler\n\nSource: Player's Handbook\n\nAccustomed to the rough-and-tumble fighting using whatever weapons happen to be at hand, you gain the following benefits:\n\n-   Increase your Strength or Constitution score by 1, to a maximum of 20.\n\n-   You are proficient with improvised weapons.\n\n-   Your unarmed strike uses a d4 for damage.\n\n-   When you hit a creature with an unarmed strike or an improvised weapon on your turn, you can use a bonus action to attempt to grapple the target."
+      }
+    },
+    {
+      "nome_original": "Telekinetic",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 366,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:telekinetic",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "42a9643ba759138c625d1ac841c820d9",
+        "bytes": 897,
+        "content": "Telekinetic\n\nSource: Tasha's Cauldron of Everything\n\nYou learn to move things with your mind, granting you the following benefits:\n\n-   Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.\n\n-   You learn the _[mage hand](https://dnd5e.wikidot.com/spell:mage-hand)_ cantrip. You can cast it without verbal or somatic components, and you can make the spectral hand invisible. If you already know this spell, its range increases by 30 feet when you cast it. Its spellcasting ability is the ability increased by this feat.\n\n-   As a bonus action, you can try to telekinetically shove one creature you can see within 30 feet of you. When you do so, the target must succeed on a Strength saving throw (DC 8 + your proficiency bonus + the ability modifier of the score increased by this feat) or be moved 5 feet toward or away from you. A creature can willingly fail this save."
+      }
+    },
+    {
+      "nome_original": "Telepathic",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 369,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:telepathic",
+        "livro_declarado_no_registro": "Tasha's Cauldron of Everything",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "2db537bec1626e93a870a7eebf48519e",
+        "bytes": 892,
+        "content": "Telepathic\n\nSource: Tasha's Cauldron of Everything\n\nYou awaken the ability to mentally connect with others, granting you the following benefits:\n\n-   Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.\n\n-   You can speak telepathically to any creature you can see within 60 feet of you. Your telepathic utterances are in a language you know, and the creature understands you only if it knows that language. Your communication doesn't give the creature the ability to respond to you telepathically.\n\n-   You can cast the [Detect Thoughts](http://dnd5e.wikidot.com/spell:detect-thoughts) spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. Your spellcasting ability for the spell is the ability increased by this feat. If you have spell slots of 2nd level or higher, you can cast this spell with them."
+      }
+    },
+    {
+      "nome_original": "Tough",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 376,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:tough",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "1d2cc453f0c3694223b50fda975b9076",
+        "bytes": 232,
+        "content": "Tough\n\nSource: Player's Handbook\n\nYour hit point maximum increases by an amount equal to twice your level when you gain this feat. Whenever you gain a level thereafter, your hit point maximum increases by an additional 2 hit points."
+      }
+    },
+    {
+      "nome_original": "Vigor of the Hill Giant",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 379,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:vigor-of-the-hill-giant",
+        "livro_declarado_no_registro": "Bigby Presents - Glory of the Giants",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "1e4c51c1b7d77013912234762403f82d",
+        "bytes": 845,
+        "content": "Vigor of the Hill Giant\n\nSource: Bigby Presents - Glory of the Giants\n\n_Prerequisite: 4th Level, [Strike of the Giants](http://dnd5e.wikidot.com/feat:strike-of-the-giants) (Hill Strike) Feat_\n\nYou’ve manifested the resilience emblematic of hill giants, granting you the following benefits:\n\n-   **Ability Score Increase.** Increase your Strength, Constitution, or Wisdom score by 1, to a maximum of 20.\n-   **Bulwark.** When you are subjected to an effect that would move you at least 5 feet or give you the prone condition, you can use your reaction to steady yourself. You aren’t moved and don’t have the prone condition.\n-   **Iron Stomach.** Whenever you eat food as part of a short rest and spend one or more Hit Dice to regain hit points, you regain additional hit points equal to your Constitution modifier + your proficiency bonus."
+      }
+    },
+    {
+      "nome_original": "War Caster",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 384,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:war-caster",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "cae8ed70bf221589e32d6ded72bbab4f",
+        "bytes": 723,
+        "content": "War Caster\n\nSource: Player's Handbook\n\n_Prerequisite: The ability to cast at least one spell_\n\nYou have practiced casting spells in the midst of combat, learning techniques that grant you the following benefits:\n\n-   You have advantage on Constitution saving throws that you make to maintain your concentration on a spell when you take damage.\n\n-   You can perform the somatic components of spells even when you have weapons or a shield in one or both hands.\n\n-   When a hostile creature's movement provokes an opportunity attack from you, you can use your reaction to cast a spell at the creature, rather than making an opportunity attack. The spell must have a casting time of 1 action and must target only that creature."
+      }
+    },
+    {
+      "nome_original": "Weapon Master",
+      "modulo": "Talentos",
+      "sistema": "Dungeons & Dragons 5e",
+      "origem": {
+        "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+        "indice_json_zero_based": 390,
+        "url_catalogo": "https://dnd5e.wikidot.com/feat:weapon-master",
+        "livro_declarado_no_registro": "Player's Handbook",
+        "nome_explicito_no_corpo": true,
+        "metodo_identificacao": "titulo_explicito_no_primeiro_paragrafo"
+      },
+      "markdown": {
+        "hash": "d4313baa35ca7d0b469665ea38fc4a14",
+        "bytes": 311,
+        "content": "Weapon Master\n\nSource: Player's Handbook\n\nYou have practiced extensively with a variety of weapons, gaining the following benefits:\n\n-   Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n-   You gain proficiency with four weapons of your choice. Each one must be a simple or a martial weapon."
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "lote": "Poisons",
+  "idioma_original": "inglês",
+  "estado": "extração literal de registros do crawler; não traduzido; unidades originais",
+  "origem_arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
+  "modulo_hub": "Equipamentos de Aventura",
+  "criterio": "Página Poisons e seus 14 registros individuais vinculados; inclui Poison, basic (vial) de Adventuring Gear como referência complementar.",
+  "pagina_geral_integral": {
+    "indice_no_json_original": 320,
+    "markdown": {
+      "hash": "99e72e2d450455a62a7d157ffa738305",
+      "bytes": 4201,
+      "content": "Source: Dungeon Master's Guide\n\nGiven their insidious and deadly nature, poisons are illegal in most societies but are a favorite tool among assassins, drow, and other evil creatures.\n\nPoisons come in the following four types:\n\n### Contact\n\nContact poison can be smeared on an object and remains potent until it is touched or washed off. A creature that touches contact poison with exposed skin suffers its effects.\n\n### Ingested\n\nA creature must swallow an entire dose of ingested poison to suffer its effects. You might decide that a partial dose has a reduced effect, such as allowing advantage on the saving throw or dealing only half damage on a failed save. The dose can be delivered in food or a liquid.\n\n### Inhaled\n\nThese poisons are powders or gases that take effect when inhaled. Blowing the powder or releasing the gas subjects creatures in a 5-foot cube to its effect. The resulting cloud dissipates immediately afterward. Holding one's breath is ineffective against inhaled poisons, as they affect nasal membranes, tear ducts, and other parts of the body.\n\n### Injury\n\nInjury poison can be applied to weapons, ammunition, trap components, and other objects that deal piercing or slashing damage and remains potent until delivered through a wound or washed off. A creature that takes piercing or slashing damage from an object coated with the poison is exposed to its effects.\n\n### Poisons\n\n| Poisons | Type | Price per Dose |\n| --- | --- | --- |\n| [Assassin's blood](https://dnd5e.wikidot.com/poisons:assassins-blood) | Ingested | 150 gp |\n| [Burnt Othur Fumes](https://dnd5e.wikidot.com/poisons:burnt-othur-fumes) | Inhaled | 500 gp |\n| [Carrion Crawler Mucus](https://dnd5e.wikidot.com/poisons:carrion-crawler-mucus) | Contact | 200 gp |\n| [Drow Poison](https://dnd5e.wikidot.com/poisons:drow-poison) | Injury | 200 gp |\n| [Essence of Ether](https://dnd5e.wikidot.com/poisons:essence-of-ether) | Inhaled | 300 gp |\n| [Malice](https://dnd5e.wikidot.com/poisons:malice) | Inhaled | 250 gp |\n| [Midnight Tears](https://dnd5e.wikidot.com/poisons:midnight-tears) | Ingested | 1,500 gp |\n| [Oil of Taggit](https://dnd5e.wikidot.com/poisons:oil-of-taggit) | Contact | 400 gp |\n| [Pale Tincture](https://dnd5e.wikidot.com/poisons:pale-tincture) | Ingested | 250 gp |\n| [Purple Worm Poison](https://dnd5e.wikidot.com/poisons:purple-worm-poison) | Injury | 2,000 gp |\n| [Serpent Venom](https://dnd5e.wikidot.com/poisons:serpent-venom) | Injury | 200 gp |\n| [Torpor](https://dnd5e.wikidot.com/poisons:torpor) | Ingested | 600 gp |\n| [Truth Serum](https://dnd5e.wikidot.com/poisons:truth-serum) | Ingested | 150 gp |\n| [Wyvern Poison](https://dnd5e.wikidot.com/poisons:wyvern-poison) | Injury | 1,200 gp |\n\n### Purchasing Poison\n\nIn some settings, strict laws prohibit the possession and use of poison, but a black-market dealer or unscrupulous apothecary might keep a hidden stash. Characters with criminal contacts might be able to acquire poison relatively easily. Other characters might have to make extensive inquiries and pay bribes before they track down the poison they seek.\n\nThe Poisons table gives suggested prices for single doses of various poisons.\n\n### Crafting and Harvesting Poison\n\nDuring downtime between adventures, a character can use the crafting rules in the Player's Handbook to create basic poison if the character has proficiency with a poisoner's kit. At your discretion, the character can craft other kinds of poison. Not all poison ingredients are available for purchase, and tracking down certain ingredients might form the basis of an entire adventure.\n\nA character can instead attempt to harvest poison from a poisonous creature, such as a snake, wyvern, or carrion crawler. The creature must be incapacitated or dead, and the harvesting requires 1d6 minutes followed by a DC 20 Intelligence (Nature) check. (Proficiency with the poisoner's kit applies to this check if the character doesn't have proficiency in Nature.) On a successful check, the character harvests enough poison for a single dose. On a failed check, the character is unable to extract any poison. If the character fails the check by 5 or more, the character is subjected to the creature's poison."
+    }
+  },
+  "secoes_gerais_literais": {
+    "Contact": "### Contact\n\nContact poison can be smeared on an object and remains potent until it is touched or washed off. A creature that touches contact poison with exposed skin suffers its effects.",
+    "Ingested": "### Ingested\n\nA creature must swallow an entire dose of ingested poison to suffer its effects. You might decide that a partial dose has a reduced effect, such as allowing advantage on the saving throw or dealing only half damage on a failed save. The dose can be delivered in food or a liquid.",
+    "Inhaled": "### Inhaled\n\nThese poisons are powders or gases that take effect when inhaled. Blowing the powder or releasing the gas subjects creatures in a 5-foot cube to its effect. The resulting cloud dissipates immediately afterward. Holding one's breath is ineffective against inhaled poisons, as they affect nasal membranes, tear ducts, and other parts of the body.",
+    "Injury": "### Injury\n\nInjury poison can be applied to weapons, ammunition, trap components, and other objects that deal piercing or slashing damage and remains potent until delivered through a wound or washed off. A creature that takes piercing or slashing damage from an object coated with the poison is exposed to its effects.",
+    "Poisons": "### Poisons\n\n| Poisons | Type | Price per Dose |\n| --- | --- | --- |\n| [Assassin's blood](https://dnd5e.wikidot.com/poisons:assassins-blood) | Ingested | 150 gp |\n| [Burnt Othur Fumes](https://dnd5e.wikidot.com/poisons:burnt-othur-fumes) | Inhaled | 500 gp |\n| [Carrion Crawler Mucus](https://dnd5e.wikidot.com/poisons:carrion-crawler-mucus) | Contact | 200 gp |\n| [Drow Poison](https://dnd5e.wikidot.com/poisons:drow-poison) | Injury | 200 gp |\n| [Essence of Ether](https://dnd5e.wikidot.com/poisons:essence-of-ether) | Inhaled | 300 gp |\n| [Malice](https://dnd5e.wikidot.com/poisons:malice) | Inhaled | 250 gp |\n| [Midnight Tears](https://dnd5e.wikidot.com/poisons:midnight-tears) | Ingested | 1,500 gp |\n| [Oil of Taggit](https://dnd5e.wikidot.com/poisons:oil-of-taggit) | Contact | 400 gp |\n| [Pale Tincture](https://dnd5e.wikidot.com/poisons:pale-tincture) | Ingested | 250 gp |\n| [Purple Worm Poison](https://dnd5e.wikidot.com/poisons:purple-worm-poison) | Injury | 2,000 gp |\n| [Serpent Venom](https://dnd5e.wikidot.com/poisons:serpent-venom) | Injury | 200 gp |\n| [Torpor](https://dnd5e.wikidot.com/poisons:torpor) | Ingested | 600 gp |\n| [Truth Serum](https://dnd5e.wikidot.com/poisons:truth-serum) | Ingested | 150 gp |\n| [Wyvern Poison](https://dnd5e.wikidot.com/poisons:wyvern-poison) | Injury | 1,200 gp |",
+    "Purchasing Poison": "### Purchasing Poison\n\nIn some settings, strict laws prohibit the possession and use of poison, but a black-market dealer or unscrupulous apothecary might keep a hidden stash. Characters with criminal contacts might be able to acquire poison relatively easily. Other characters might have to make extensive inquiries and pay bribes before they track down the poison they seek.\n\nThe Poisons table gives suggested prices for single doses of various poisons.",
+    "Crafting and Harvesting Poison": "### Crafting and Harvesting Poison\n\nDuring downtime between adventures, a character can use the crafting rules in the Player's Handbook to create basic poison if the character has proficiency with a poisoner's kit. At your discretion, the character can craft other kinds of poison. Not all poison ingredients are available for purchase, and tracking down certain ingredients might form the basis of an entire adventure.\n\nA character can instead attempt to harvest poison from a poisonous creature, such as a snake, wyvern, or carrion crawler. The creature must be incapacitated or dead, and the harvesting requires 1d6 minutes followed by a DC 20 Intelligence (Nature) check. (Proficiency with the poisoner's kit applies to this check if the character doesn't have proficiency in Nature.) On a successful check, the character harvests enough poison for a single dose. On a failed check, the character is unable to extract any poison. If the character fails the check by 5 or more, the character is subjected to the creature's poison."
+  },
+  "venenos_individuais": [
+    {
+      "nome_na_tabela": "Assassin's blood",
+      "tipo": "Ingested",
+      "preco_por_dose": "150 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:assassins-blood",
+      "linha_tabela_original": "| [Assassin's blood](https://dnd5e.wikidot.com/poisons:assassins-blood) | Ingested | 150 gp |",
+      "nome_na_pagina_individual": "Assassins Blood",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2184,
+        "markdown": {
+          "hash": "5dca0e80f488e0454bc1849673a891f3",
+          "bytes": 310,
+          "content": "Assassins Blood\n\nSource: Dungeon Master's Guide\n\n_Poison (Ingested, 150gp)_\n\nA creature subjected to this poison must make a DC 10 Constitution saving throw. On a failed save, it takes 6 (1d12) poison damage and is poisoned for 24 hours. On a successful save, the creature takes half damage and isn't poisoned."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Burnt Othur Fumes",
+      "tipo": "Inhaled",
+      "preco_por_dose": "500 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:burnt-othur-fumes",
+      "linha_tabela_original": "| [Burnt Othur Fumes](https://dnd5e.wikidot.com/poisons:burnt-othur-fumes) | Inhaled | 500 gp |",
+      "nome_na_pagina_individual": "Burnt Othur Fumes",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2185,
+        "markdown": {
+          "hash": "8f377dee9f02b33c553539bb06fbeacc",
+          "bytes": 386,
+          "content": "Burnt Othur Fumes\n\nSource: Dungeon Master's Guide\n\n_Poison (inhaled), 500 gp_\n\nA creature subjected to this poison must succeed on a DC 13 Constitution saving throw or take 10 (3d6) poison damage, and must repeat the saving throw at the start of each of its turns. On each successive failed save, the character takes 3 (1d6) poison damage. After three successful saves, the poison ends."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Carrion Crawler Mucus",
+      "tipo": "Contact",
+      "preco_por_dose": "200 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:carrion-crawler-mucus",
+      "linha_tabela_original": "| [Carrion Crawler Mucus](https://dnd5e.wikidot.com/poisons:carrion-crawler-mucus) | Contact | 200 gp |",
+      "nome_na_pagina_individual": "Carrion Crawler Mucus",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2186,
+        "markdown": {
+          "hash": "dcd51be4534e4e215f1103e6c751de84",
+          "bytes": 424,
+          "content": "Carrion Crawler Mucus\n\nSource: Dungeon Master's Guide\n\n_Poison (contact), 200gp_\n\nThis poison must be harvested from a dead or incapacitated carrion crawler. A creature subjected to this poison must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. The poisoned creature is paralyzed. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Drow Poison",
+      "tipo": "Injury",
+      "preco_por_dose": "200 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:drow-poison",
+      "linha_tabela_original": "| [Drow Poison](https://dnd5e.wikidot.com/poisons:drow-poison) | Injury | 200 gp |",
+      "nome_na_pagina_individual": "Drow Poison",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2187,
+        "markdown": {
+          "hash": "26c6c6d3e8ee1617febe2fa0b855e766",
+          "bytes": 479,
+          "content": "Drow Poison\n\nSource: Dungeon Master's Guide\n\n_Poison (injury), 200 gp_\n\nThis poison is typically made only by the drow, and only in a place far removed from sunlight. A creature subjected to this poison must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour. If the saving throw fails by 5 or more, the creature is also unconscious while poisoned in this way. The creature wakes up if it takes damage or if another creature takes an action to shake it awake."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Essence of Ether",
+      "tipo": "Inhaled",
+      "preco_por_dose": "300 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:essence-of-ether",
+      "linha_tabela_original": "| [Essence of Ether](https://dnd5e.wikidot.com/poisons:essence-of-ether) | Inhaled | 300 gp |",
+      "nome_na_pagina_individual": "Essence of Ether",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2188,
+        "markdown": {
+          "hash": "f521c204c8e36d025b70b946e60218d3",
+          "bytes": 332,
+          "content": "Essence of Ether\n\nSource: Dungeon Master's Guide\n\n_Poison (inhaled), 300 gp_\n\nA creature subjected to this poison must succeed on a DC 15 Constitution saving throw or become poisoned for 8 hours. The poisoned creature is unconscious. The creature wakes up if it takes damage or if another creature takes an action to shake it awake."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Malice",
+      "tipo": "Inhaled",
+      "preco_por_dose": "250 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:malice",
+      "linha_tabela_original": "| [Malice](https://dnd5e.wikidot.com/poisons:malice) | Inhaled | 250 gp |",
+      "nome_na_pagina_individual": "Malice",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2189,
+        "markdown": {
+          "hash": "f1348064f62b21d0e16a09949440b4b1",
+          "bytes": 218,
+          "content": "Malice\n\nSource: Dungeon Master's Guide\n\n_Poison (inhaled), 250 gp_\n\nA creature subjected to this poison must succeed on a DC 15 Constitution saving throw or become poisoned for 1 hour. The poisoned creature is blinded."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Midnight Tears",
+      "tipo": "Ingested",
+      "preco_por_dose": "1,500 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:midnight-tears",
+      "linha_tabela_original": "| [Midnight Tears](https://dnd5e.wikidot.com/poisons:midnight-tears) | Ingested | 1,500 gp |",
+      "nome_na_pagina_individual": "Midnight Tears",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2190,
+        "markdown": {
+          "hash": "3e5af2454381b0a20abe8ed76917a841",
+          "bytes": 370,
+          "content": "Midnight Tears\n\nSource: Dungeon Master's Guide\n\n_Poison (ingested), 1,500 gp_\n\nA creature that ingests this poison suffers no effect until the stroke of midnight. If the poison has not been neutralized before then, the creature must succeed on a DC 17 Constitution saving throw, taking 31 (9d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Oil of Taggit",
+      "tipo": "Contact",
+      "preco_por_dose": "400 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:oil-of-taggit",
+      "linha_tabela_original": "| [Oil of Taggit](https://dnd5e.wikidot.com/poisons:oil-of-taggit) | Contact | 400 gp |",
+      "nome_na_pagina_individual": "Oil of Taggit",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2191,
+        "markdown": {
+          "hash": "311bde467ce17d20b1cec572e50fbcf6",
+          "bytes": 273,
+          "content": "Oil of Taggit\n\nSource: Dungeon Master's Guide\n\n_Poison (contact), 400 gp_\n\nA creature subjected to this poison must succeed on a DC 13 Constitution saving throw or become poisoned for 24 hours. The poisoned creature is unconscious. The creature wakes up if it takes damage."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Pale Tincture",
+      "tipo": "Ingested",
+      "preco_por_dose": "250 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:pale-tincture",
+      "linha_tabela_original": "| [Pale Tincture](https://dnd5e.wikidot.com/poisons:pale-tincture) | Ingested | 250 gp |",
+      "nome_na_pagina_individual": "Pale Tincture",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2192,
+        "markdown": {
+          "hash": "25aa25c49aaef23bc323a177dc17e8bd",
+          "bytes": 498,
+          "content": "Pale Tincture\n\nSource: Dungeon Master's Guide\n\n_Poison (ingested), 250 gp_\n\nA creature subjected to this poison must succeed on a DC 16 Constitution saving throw or take 3 (1d6) poison damage and become poisoned. The poisoned creature must repeat the saving throw every 24 hours, taking 3 (1d6) poison damage on a failed save. Until this poison ends, the damage the poison deals can't be healed by any means. After seven successful saving throws, the effect ends and the creature can heal normally."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Purple Worm Poison",
+      "tipo": "Injury",
+      "preco_por_dose": "2,000 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:purple-worm-poison",
+      "linha_tabela_original": "| [Purple Worm Poison](https://dnd5e.wikidot.com/poisons:purple-worm-poison) | Injury | 2,000 gp |",
+      "nome_na_pagina_individual": "Purple Worm Poison",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2193,
+        "markdown": {
+          "hash": "504f47120f2a0ce409fe3e5356302b55",
+          "bytes": 326,
+          "content": "Purple Worm Poison\n\nSource: Dungeon Master's Guide\n\n_Poison (injury), 2,000 gp_\n\nThis poison must be harvested from a dead or incapacitated purple worm. A creature subjected to this poison must make a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Serpent Venom",
+      "tipo": "Injury",
+      "preco_por_dose": "200 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:serpent-venom",
+      "linha_tabela_original": "| [Serpent Venom](https://dnd5e.wikidot.com/poisons:serpent-venom) | Injury | 200 gp |",
+      "nome_na_pagina_individual": "Serpent Venom",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2194,
+        "markdown": {
+          "hash": "88cbaf75c924f4e415bb9ec28bdff30a",
+          "bytes": 334,
+          "content": "Serpent Venom\n\nSource: Dungeon Master's Guide\n\n_Poison (injury), 200 gp_\n\nThis poison must be harvested from a dead or incapacitated giant poisonous snake. A creature subjected to this poison must succeed on a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Torpor",
+      "tipo": "Ingested",
+      "preco_por_dose": "600 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:torpor",
+      "linha_tabela_original": "| [Torpor](https://dnd5e.wikidot.com/poisons:torpor) | Ingested | 600 gp |",
+      "nome_na_pagina_individual": "Torpor",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2195,
+        "markdown": {
+          "hash": "4e34813c3ef1d75aaff9c5544f477d28",
+          "bytes": 228,
+          "content": "Torpor\n\nSource: Dungeon Master's Guide\n\n_Poison (ingested), 600 gp_\n\nA creature subjected to this poison must succeed on a DC 15 Constitution saving throw or become poisoned for 4d6 hours. The poisoned creature is incapacitated."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Truth Serum",
+      "tipo": "Ingested",
+      "preco_por_dose": "150 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:truth-serum",
+      "linha_tabela_original": "| [Truth Serum](https://dnd5e.wikidot.com/poisons:truth-serum) | Ingested | 150 gp |",
+      "nome_na_pagina_individual": "Truth Serum",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2196,
+        "markdown": {
+          "hash": "786ea57e1a4785d287e2c5d07dfc5350",
+          "bytes": 290,
+          "content": "Truth Serum\n\nSource: Dungeon Master's Guide\n\n_Poison (ingested), 150 gp_\n\nA creature subjected to this poison must succeed on a DC 11 Constitution saving throw or become poisoned for 1 hour. The poisoned creature can't knowingly speak a lie, as if under the effect of a zone of truth spell."
+        }
+      }
+    },
+    {
+      "nome_na_tabela": "Wyvern Poison",
+      "tipo": "Injury",
+      "preco_por_dose": "1,200 gp",
+      "url_original": "https://dnd5e.wikidot.com/poisons:wyvern-poison",
+      "linha_tabela_original": "| [Wyvern Poison](https://dnd5e.wikidot.com/poisons:wyvern-poison) | Injury | 1,200 gp |",
+      "nome_na_pagina_individual": "Wyvern Poison",
+      "fonte_declarada": "Dungeon Master's Guide",
+      "registro_individual_integral": {
+        "indice_no_json_original": 2197,
+        "markdown": {
+          "hash": "5107bbee5638ed7f855465a1cdf51560",
+          "bytes": 315,
+          "content": "Wyvern Poison\n\nSource: Dungeon Master's Guide\n\n_Poison (injury), 1,200 gp_\n\nThis poison must be harvested from a dead or incapacitated wyvern. A creature subjected to this poison must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one."
+        }
+      }
+    }
+  ],
+  "poison_basic_de_adventuring_gear": {
+    "nome": "Poison, basic (vial)",
+    "origem": "Adventuring Gear",
+    "indice_no_json_original": 312,
+    "hash_md5_da_pagina_origem": "3b51c8aa4be6cc9163d02901089fd834",
+    "linha_tabela_integral": "| Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._ | 100 gp | \\-  |",
+    "descricao_custo_peso_tabela": [
+      {
+        "campo": "Name / Description",
+        "texto": "Poison, basic (vial)<br><br>\\*<br><br>_You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying._"
+      },
+      {
+        "campo": "Cost",
+        "texto": "100 gp"
+      },
+      {
+        "campo": "Weight",
+        "texto": "\\-"
+      }
+    ],
+    "observacao": "Linha integral da tabela de Adventuring Gear; a página completa pertence ao lote de equipamentos, não foi duplicada neste lote."
+  },
+  "limites_da_fonte": [
+    "Preservação literal do conteúdo capturado; não demonstra completude frente ao livro impresso.",
+    "A tabela principal lista 14 venenos e Poison, basic (vial) aparece em outra página do arquivo."
+  ]
+}
