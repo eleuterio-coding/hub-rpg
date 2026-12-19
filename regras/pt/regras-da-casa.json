@@ -531,7 +531,7 @@
           "paginas": [
             5
           ],
-          "conteudo_original_integral": "Estrutura dos antecedentes o antecedente define atributos, proficiências, equipamento e talento de origin; Durante a Criação, Também Possui Faixa Econômica para a Riqueza Por Level."
+          "conteudo_original_integral": "Estrutura dos antecedentes o antecedente define atributos, proficiências, equipamento e talento de origin; Durante a Criação, Também Possui Faixa Econômica para a Riqueza Por Nível."
         },
         {
           "titulo": "Bônus de Atributos",
@@ -894,7 +894,7 @@
           "paginas": [
             8
           ],
-          "conteudo_original_integral": "Aplicação A Riqueza Adicional é Concedida Somente na Criação Direta de Personagens de Nível 2 ou superior. Subir de Level Durante uma Campanha Não Concede Automamente Esses Po."
+          "conteudo_original_integral": "Aplicação A Riqueza Adicional é Concedida Somente na Criação Direta de Personagens de Nível 2 ou superior. Subir de Nível Durante uma Campanha Não Concede Automamente Esses Po."
         },
         {
           "titulo": "Nível 1 E PACOTES INICIAIS",
@@ -902,7 +902,7 @@
           "paginas": [
             8
           ],
-          "conteudo_original_integral": "Nível 1 e pacotes inicais sem nível 1, um riqueza adicional é zero. Em Qualquer Level de Criação São Preservados os Pacotes Iniciais de Classe E Antecedente, Itens Inclusivos e Po Residuais Previstas. Itens recebidos não são convertidos em po para esta conta."
+          "conteudo_original_integral": "Nível 1 e pacotes inicais sem nível 1, um riqueza adicional é zero. Em Qualquer Nível de Criação São Preservados os Pacotes Iniciais de Classe E Antecedente, Itens Inclusivos e Po Residuais Previstas. Itens recebidos não são convertidos em po para esta conta."
         },
         {
           "titulo": "Opções em Moedas",
@@ -958,7 +958,7 @@
           "paginas": [
             9
           ],
-          "conteudo_original_integral": "Idiomas Nativos Raciais (Regra Incluída no Registro de Riqueza) o Comum Só é Automático se Constar Como Idioma Nativo Daquela Raça; Sem Essa Condição, Não é Concedido por Esta Regra. Aplica-se Independentemente de Level, Faixa Econômica ou Riqueza Por Level."
+          "conteudo_original_integral": "Idiomas Nativos Raciais (Regra Incluída no Registro de Riqueza) o Comum Só é Automático se Constar Como Idioma Nativo Daquela Raça; Sem Essa Condição, Não é Concedido por Esta Regra. Aplica-se Independentemente de Nível, Faixa Econômica ou Riqueza Por Nível."
         },
         {
           "titulo": "Nível de porção à base de Riqueza",
