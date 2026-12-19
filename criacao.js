@@ -256,7 +256,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const sl=slots(b);const sps=CR.spells().o?spellState(b):[];
  /* riqueza (Regras da Casa 07) */
  const cc0=(b.cc||{})[ord[0]]||{};const C0=C[ord[0]];
- const goldC=C0&&cc0.pack==='gold'?(cc0.goldRoll!=null?+cc0.goldRoll:C0.gold[0]*(C0.gold[1]+1)/2*C0.gold[2]):0;
+ const goldC=C0&&D.version==='2024'?cc0.pack==='gold'?(C0.gold2024||0):cc0.pack==='pack'?(C0.packGold2024?.[+(cc0.eq||[])[0]||0]||0):0:C0&&cc0.pack==='gold'?(cc0.goldRoll!=null?+cc0.goldRoll:C0.gold[0]*(C0.gold[1]+1)/2*C0.gold[2]):0;
  const band=(bg&&bg.band)||'Regular';const goldB=bg?((b.bc||{}).pack==='gold'?HOUSE.bgGold:bg.gold||0):0;
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
  const spent=(eq.buy||[]).reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
