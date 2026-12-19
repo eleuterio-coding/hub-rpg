@@ -47,6 +47,35 @@ for(const x of T.species){
  if(id===100){r.feat=1;delete r.dv}
  R[id]=r;
 }
+/* Linhagens e traços que exigem escolha, transcritos dos perfis 2024. */
+for(const info of T.species){const r=R[info.id];delete r.wpn;delete r.sk;delete r.hpPer;delete r.spAbPick;delete r.toolPick;delete r.skillPick;delete r.langFix;
+ if(info.id===83){r.hpPer=1;r.dv=36}
+ if(info.id===78)r.dragon=1;
+ if(info.id===84){r.skPick=[1,['intu','perc','sobr']];r.spAbPick=1;r.sub=[
+   {k:'drow',n:['Drow','Drow','Drow'],dv:36,spells:[[1,'dancing-lights'],[3,'faerie-fire'],[5,'darkness']]},
+   {k:'high',n:['Alto Elfo','Alta Elfa','Alte Elfe'],spells:[[1,'prestidigitation'],[3,'detect-magic'],[5,'misty-step']]},
+   {k:'wood',n:['Elfo da Floresta','Elfa da Floresta','Elfe da Floresta'],sp:10.5,spells:[[1,'druidcraft'],[3,'longstrider'],[5,'pass-without-trace']]}
+ ]}
+ if(info.id===87){r.spAbPick=1;r.sub=[
+   {k:'forest',n:['Gnomo da Floresta','Gnoma da Floresta','Gnome da Floresta'],spells:[[1,'minor-illusion'],[1,'speak-with-animals','sempre preparada; usos gratuitos iguais ao bônus de proficiência']]},
+   {k:'rock',n:['Gnomo das Rochas','Gnoma das Rochas','Gnome das Rochas'],spells:[[1,'mending'],[1,'prestidigitation']]}
+ ]}
+ if(info.id===101){r.spAbPick=1;r.spells=[[1,'thaumaturgy']];r.sub=[
+   {k:'abyssal',n:['Legado Abissal','Legado Abissal','Legado Abissal'],spells:[[1,'poison-spray'],[3,'ray-of-sickness'],[5,'hold-person']]},
+   {k:'chthonic',n:['Legado Ctônico','Legado Ctônico','Legado Ctônico'],spells:[[1,'chill-touch'],[3,'false-life'],[5,'ray-of-enfeeblement']]},
+   {k:'infernal',n:['Legado Infernal','Legado Infernal','Legado Infernal'],spells:[[1,'fire-bolt'],[3,'hellish-rebuke'],[5,'darkness']]}
+ ]}
+ if(info.id===118){r.sub=[
+   {k:'cloud',n:['Passo das Nuvens','Passo das Nuvens','Passo das Nuvens']},
+   {k:'fire',n:['Chama do Fogo','Chama do Fogo','Chama do Fogo']},
+   {k:'frost',n:['Frio da Geada','Frio da Geada','Frio da Geada']},
+   {k:'hill',n:['Queda da Colina','Queda da Colina','Queda da Colina']},
+   {k:'stone',n:['Resistência da Pedra','Resistência da Pedra','Resistência da Pedra']},
+   {k:'storm',n:['Trovão da Tempestade','Trovão da Tempestade','Trovão da Tempestade']}
+ ]}
+ if(info.id===100){r.sz='Médio ou Pequeno';r.skPick=[1,Object.keys(D.SK)]}
+ if(info.id===101)r.sz='Médio ou Pequeno';
+}
 const bgs={
  acolyte:{n:['Acólito','Acólita','Acólite'],sk:['intu','reli'],tools:'Suprimentos de calígrafo',at:['INT','SAB','CAR'],gold:8,eq:'Suprimentos de calígrafo, livro de orações, símbolo sagrado, 10 pergaminhos, vestes',originFeat:'magic-initiate',originList:'Cleric'},
  criminal:{n:['Criminoso','Criminosa','Criminose'],sk:['ades','furt'],tools:'Ferramentas de ladrão',at:['DES','CON','INT'],gold:16,eq:'Duas adagas, ferramentas de ladrão, pé de cabra, duas bolsas, roupas de viajante',originFeat:'alert'},
