@@ -29,7 +29,18 @@ for(const[k,t]of Object.entries(T.classes)){
  if(['bard','druid','sorcerer','wizard'].includes(k))c.wpn=['simples'];
  if(k==='monk')c.wpn=['simples','marciais leves'];
  if(k==='rogue')c.wpn=['simples','marciais leves ou com Acuidade'];
- if(t.core['Starting Equipment']){c.startEquipment2024=t.core['Starting Equipment'];c.eq=[[[t.core['Starting Equipment']]]]}
+ if(t.core['Starting Equipment']){
+  const equipment=t.core['Starting Equipment'];
+  c.startEquipment2024=equipment;
+  const a=/\(A\)\s*([\s\S]*?)(?=;\s*\(B\)|;\s*or\s*\(B\)|$)/.exec(equipment);
+  const bs=/\(B\)\s*([\s\S]*?)(?=;\s*or\s*\(C\)|;\s*\(C\)|$)/.exec(equipment);
+  const cOption=/\(C\)\s*([\s\S]*)/.exec(equipment);
+  const parts=[a?.[1],cOption?bs?.[1]:null].filter(Boolean).map(v=>v.replace(/;\s*or\s*$/,'').trim());
+  c.eq=[parts.map(v=>[v])];
+  c.packGold2024=parts.map(v=>+(v.match(/(?:and |, )(\d+) GP\s*$/i)||[])[1]||0);
+  const finalGold=cOption?.[1]||(bs?.[1]||'');
+  c.gold2024=+(finalGold.match(/([\d,]+)\s*GP/i)||[])[1]?.replace(/,/g,'')||0;
+}
  if(c.cast){c.cast.start=1;if(t.cantrips)c.cast.cant=t.cantrips;
   if(t.prepared){c.cast.prepared=t.prepared;if(k==='wizard'){c.cast.prep='table';c.cast.book=true;delete c.cast.known}else{c.cast.known=t.prepared;delete c.cast.prep}}
  }
