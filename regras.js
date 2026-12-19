@@ -27,7 +27,9 @@ function inl(s){
  t=t.replace(/\*\*\*([^*]+?)\*\*\*/g,'<b><i>$1</i></b>').replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g,'$1<i>$2</i>');
  t=t.replace(/(^|[^\wÀ-ÿ])_([^_]+?)_(?![\wÀ-ÿ])/g,'$1<i>$2</i>');
  return t.replace(/\*\*/g,'')}
-function tblHtml(t){if(!t||(!t.rows.length&&!t.head))return'';const w=Math.max(t.head?t.head.length:0,...t.rows.map(r=>r.length));const fill=r=>{const a=r.slice();while(a.length<w)a.push('');return a};
+/* Rafael (2026-12-19): nada de World of Warcraft, Unearthed Arcana nem Arcana Unleashed na Biblioteca */
+const NOPE=/unearthed arcana|arcanos? desenterrad|\(UA\)|warcraft|arcana unleashed/i;
+function tblHtml(t){if(t)t={head:t.head,rows:t.rows.filter(r=>!r.some(c=>NOPE.test(c)))};if(!t||(!t.rows.length&&!t.head))return'';const w=Math.max(t.head?t.head.length:0,...t.rows.map(r=>r.length));const fill=r=>{const a=r.slice();while(a.length<w)a.push('');return a};
  return`<div class="rgtw"><table class="rgt">${t.head?`<thead><tr>${fill(t.head).map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(r=>`<tr>${fill(r).map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function headSplit(s){const tk=s.split(/ +/);const isUp=w=>/^[A-ZÀ-Ý0-9]/.test(w),isLo=w=>/^[a-zà-ÿ]/.test(w);let i=1;
  if(/^[_*|\[(\u0001]/.test(tk[0]||''))return[ '',s];
@@ -43,19 +45,21 @@ function md(src,opt){
  s=s.replace(/(^|\s)[-•]\s+(?=\*\*|_|\[|[A-ZÀ-Ý0-9(])/g,'\n- ');
  s=s.replace(/\s(?=\*\*\*?_?[^*\n]{1,70}?[.:!]_?\*\*\*?)/g,'\n\n');
  s=s.replace(/\s*(\u0001\d+\u0001)\s*/g,'\n\n$1\n\n');
- const out=[];let list=[];const HD=(opt&&opt.heads||[]).map(x=>String(x).replace(/^#+\s*/,'').trim()).filter(Boolean);let hi=0;const flush=()=>{if(list.length){out.push(`<ul>${list.map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`);list=[]}};
+ let skipLv=0;const out=[];let list=[];const HD=(opt&&opt.heads||[]).map(x=>String(x).replace(/^#+\s*/,'').trim()).filter(Boolean);let hi=0;const flush=()=>{if(list.length){out.push(`<ul>${list.map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`);list=[]}};
  for(let blk of s.split(/\n{2,}/)){blk=blk.trim();if(!blk)continue;
   const tm=blk.match(/^\u0001(\d+)\u0001$/);if(tm){flush();out.push(tblHtml(keep[+tm[1]]));continue}
   const hm=blk.match(/^(#{1,6}) +([\s\S]*)$/);
+  if(skipLv){if(hm&&hm[1].length<=skipLv)skipLv=0;else continue}
+  if(hm&&NOPE.test(hm[2].split('\n')[0].slice(0,60))){flush();skipLv=hm[1].length;continue}
   if(hm){flush();const lv=hm[1].length;let ttl,rest;const nl=hm[2].indexOf('\n');if(nl>0&&nl<90){ttl=hm[2].slice(0,nl);rest=hm[2].slice(nl+1)}else{const nb=norm(hm[2]);let k=-1;for(let j=hi;j<Math.min(HD.length,hi+4);j++){const hn=norm(HD[j]);if(nb.startsWith(hn)&&/^(\s|$|[.:])/.test(nb.slice(hn.length))){k=j;break}}
    if(k>=0){const n=HD[k].split(/\s+/).length;const tk=hm[2].split(/ +/);ttl=tk.slice(0,n).join(' ');rest=tk.slice(n).join(' ');hi=k+1}else{[ttl,rest]=headSplit(hm[2]);if(HD[hi]&&norm(ttl).split(' ')[0]===norm(HD[hi]).split(' ')[0]){const n=HD[hi].split(/\s+/).length;const tk=hm[2].split(/ +/);ttl=tk.slice(0,n).join(' ');rest=tk.slice(n).join(' ')}if(HD.length)hi++}}
    if(ttl&&!(opt&&opt.skipTitle&&!out.length&&norm(ttl)===norm(opt.skipTitle)))out.push(`<h${Math.min(6,Math.max(3,lv+2))} class="rgh">${inl(cap(ttl))}</h${Math.min(6,Math.max(3,lv+2))}>`);blk=rest.trim();if(!blk)continue}
-  for(const ln of blk.split('\n')){const l=ln.trim().replace(/^>\s?/,'').trim();if(!l){flush();continue}if(/^[-*] /.test(l)){list.push(l.slice(2));continue}
+  for(const ln of blk.split('\n')){const l=ln.trim().replace(/^>\s?/,'').trim();if(!l){flush();continue}if(NOPE.test(l))continue;if(/^[-*] /.test(l)){list.push(l.slice(2));continue}
    if(list.length&&!/^[-*] /.test(l)&&out.length&&false){}flush();out.push(`<p>${inl(l)}</p>`)}flush()}
  return out.join('').replace(/<\/p><p>/g,'</p><p>')}
 
 /* ---------- utilitários ---------- */
-const T=(head,rows,cls)=>rows&&rows.length?`<div class="rgtw"><table class="rgt${cls?' '+cls:''}"><thead><tr>${head.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0&&r._href?`<a href="${esc(r._href)}">${inl(c)}</a>`:c&&c.__html!==undefined?c.__html:inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+const T=(head,rows,cls)=>(rows=rows&&rows.filter(r=>!r.some(c=>typeof c==='string'&&NOPE.test(c))))&&rows.length?`<div class="rgtw"><table class="rgt${cls?' '+cls:''}"><thead><tr>${head.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0&&r._href?`<a href="${esc(r._href)}">${inl(c)}</a>`:c&&c.__html!==undefined?c.__html:inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
 const fromBook=s=>{s=String(s||'').replace(/^fonte:?\s*/i,'').trim();return/^n[aã]o |^none$|n[aã]o declarad|n[aã]o informad|n[aã]o indicad|n[aã]o explícit/i.test(s)?'':s};
 const prereq=t=>{const m=String(t||'').match(/_?\s*pr[ée][- ]?requisit[eo]s?\s*:\s*([^_]{1,120})_/i);return m?cap(m[1].trim().replace(/[.;]$/,'')):''};
 const stripSrc=t=>String(t||'').replace(/^[\s\S]{0,120}?Fonte:?\s*[^_]{0,90}?(?=_)/,m=>/Fonte/.test(m)?'':m);
@@ -181,8 +185,8 @@ A['talentos-raciais']=d=>{const e=[];const add=(l,g)=>l.forEach((x,i)=>e.push({i
 const CATS={'Antecedentes':[['antecedentes',49,'antecedente','antecedentes']],'Armaduras':[['armaduras-e-escudos',14,'armadura ou escudo','armaduras e escudos']],'Armas':[['armas',40,'arma','armas']],'Bugigangas':[['bugigangas',16,'tabela','tabelas']],
  'Classes':[['classes',15,'classe ou anexo','classes e anexos'],['ajudantes',3,'ajudante','ajudantes']],'Comércio e Despesas':[['comercio-e-despesas',3,'tabela','tabelas']],'Equipamentos de Aventura':[['equipamentos-e-aventura',100,'item','itens'],['venenos',14,'veneno','venenos']],
  'Ferramentas':[['ferramentas',4,'grupo','grupos']],'Idiomas':[['idiomas',29,'idioma','idiomas']],'Itens Mágicos':[['itens-magicos',904,'item mágico','itens mágicos']],'Maestrias de Arma':[['maestrias-de-armas',8,'maestria','maestrias']],
- 'Magias':[['magias',574,'magia','magias']],'Monstros':[['monstros',330,'monstro','monstros']],'Montarias e Veículos':[['montarias-de-veiculos',29,'item','itens']],'Raças':[['racas',35,'raça','raças']],'Regras':[['regras',6,'capítulo','capítulos']],
- 'Subclasses':[['subclasses',120,'subclasse ou anexo','subclasses e anexos']],'Talentos':[['talentos',70,'talento','talentos'],['talentos-raciais',25,'talento racial','talentos raciais']],
+ 'Magias':[['magias',524,'magia','magias']],'Monstros':[['monstros',330,'monstro','monstros']],'Montarias e Veículos':[['montarias-de-veiculos',29,'item','itens']],'Raças':[['racas',35,'raça','raças']],'Regras':[['regras',6,'capítulo','capítulos']],
+ 'Subclasses':[['subclasses',120,'subclasse ou anexo','subclasses e anexos']],'Talentos':[['talentos',70,'talento','talentos'],['talentos-raciais',17,'talento racial','talentos raciais']],
  'Bênçãos':[['bencaos',7,'bênção','bênçãos']],'Encantos':[['encantos',74,'encanto','encantos']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skull'],['Regras da Casa','scroll']];
 
@@ -190,8 +194,8 @@ const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skul
    O texto completo fica no Firestore (coleção hub_rules), que só a mesa lê (mestre e jogadores aprovados).
    Cada módulo é um JSON em pedaços: hub_rules/<mod>__0, __1… ({mod, n, of, data}). Enquanto um módulo não
    existir lá, a Biblioteca continua mostrando o arquivo antigo de regras/en. Em português nada muda. */
-const W24={'classes':['classes',16,'classe ou opção','classes e opções'],'subclasses':['subclasses',87,'subclasse','subclasses'],'racas':['species',42,'espécie','espécies'],
- 'antecedentes':['backgrounds',77,'antecedente','antecedentes'],'talentos':['feats',222,'talento','talentos'],'magias':['spells',528,'magia','magias'],'itens-magicos':['magic-items',506,'item mágico','itens mágicos'],
+const W24={'classes':['classes',16,'classe ou opção','classes e opções'],'subclasses':['subclasses',70,'subclasse','subclasses'],'racas':['species',26,'espécie','espécies'],
+ 'antecedentes':['backgrounds',67,'antecedente','antecedentes'],'talentos':['feats',182,'talento','talentos'],'magias':['spells',426,'magia','magias'],'itens-magicos':['magic-items',398,'item mágico','itens mágicos'],
  'equipamentos-e-aventura':['adventuring-gear',3,'seção','seções'],'armaduras-e-escudos':['armor',2,'seção','seções'],'armas':['weapons',6,'seção','seções'],'maestrias-de-armas':['weapon-masteries',1,'seção','seções'],
  'montarias-de-veiculos':['mounts-and-vehicles',15,'seção','seções'],'bugigangas':['trinkets',1,'tabela','tabelas'],'comercio-e-despesas':['currency',1,'seção','seções'],'venenos':['poisons',3,'seção','seções'],'ferramentas':['tools',2,'seção','seções']};
 const w24on=file=>!!(window.I18N&&I18N.en&&W24[file]);
@@ -205,12 +209,16 @@ A.w24=j=>{const ent=(j.entries||[]).map(e=>Object.assign({},e,{type:e.type&&e.ty
   list:ent.length?{cols:j.cols||[],filters:(j.filters||[]).map(k=>[k,FL[k]||k,opts(k)]),group:j.group?(x=>x.grp||''):null,paged:!!j.paged}:null,
   note:'Rules text from dnd2024.wikidot.com (D&D 2024). Only members of this table can read it.'}};
 
+/* tira da lista os itens de Unearthed Arcana e de World of Warcraft (nome, livro, grupo ou a linha de fonte) */
+function noUA(m){if(!m)return m;if(!m.entries)m.entries=[];const bad=x=>NOPE.test([x.name,x.sub,x.kind,x.src,x.group,x.grp,x.type].filter(v=>typeof v==='string').join(' '))||NOPE.test(String(x.md||'').slice(0,300).split(/\n\n/).filter(l=>/fonte|source|livro/i.test(l)).join(' '));
+ m.entries=m.entries.filter(x=>!bad(x));if(m.secs)m.secs=m.secs.filter(x=>!NOPE.test(x.t||''));if(m.list&&m.list.filters)m.list.filters=m.list.filters.map(([k,l,o])=>[k,l,(o||[]).filter(v=>!NOPE.test(String(v)))]);return m}
+
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
  const done=()=>{if(window.RGrender)window.RGrender()};const fail=e=>{console.error('regras',file,e);ST[file]='err'};
- const old=()=>I18N.json(file).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){fail(e)}});
- (w24on(file)?w24load(file).then(j=>{if(!j)return old();DATA[file]=A.w24(j);ST[file]='ok'},e=>{if(e&&e.code==='permission-denied'){ST[file]='deny';return}return old()}):old()).catch(fail).then(done)}
+ const old=()=>I18N.json(file).then(j=>{try{DATA[file]=noUA(A[file](j));ST[file]='ok'}catch(e){fail(e)}});
+ (w24on(file)?w24load(file).then(j=>{if(!j)return old();DATA[file]=noUA(A.w24(j));ST[file]='ok'},e=>{if(e&&e.code==='permission-denied'){ST[file]='deny';return}return old()}):old()).catch(fail).then(done)}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
@@ -287,5 +295,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={W24,w24on,sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
+window.RG={noUA,W24,w24on,sovereign,CATS,NEWCATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
 })();
