@@ -5,7 +5,7 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pl=(n,a,b)=>`${n.toLocaleString(I18N.loc)} ${n===1?a:b}`;
+const pl=(n,a,b)=>`${n.toLocaleString(I18N.en?'en-GB':'pt-BR')} ${n===1?a:b}`;
 
 /* ---------- Markdown (muitos textos vieram em uma linha só) ---------- */
 function htmlTables(s,keep){
@@ -178,7 +178,7 @@ A['talentos-raciais']=d=>{const e=[];const add=(l,g)=>l.forEach((x,i)=>e.push({i
  return{title:'Talentos raciais',entries:e,list:{cols:[['pre','Pré-requisito'],['sub','Livro']],group:x=>x.group}}};
 
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Antecedentes':[['antecedentes',48,'antecedente','antecedentes']],'Armaduras':[['armaduras-e-escudos',14,'armadura ou escudo','armaduras e escudos']],'Armas':[['armas',40,'arma','armas']],'Bugigangas':[['bugigangas',16,'tabela','tabelas']],
+const CATS={'Antecedentes':[['antecedentes',49,'antecedente','antecedentes']],'Armaduras':[['armaduras-e-escudos',14,'armadura ou escudo','armaduras e escudos']],'Armas':[['armas',40,'arma','armas']],'Bugigangas':[['bugigangas',16,'tabela','tabelas']],
  'Classes':[['classes',15,'classe ou anexo','classes e anexos'],['ajudantes',3,'ajudante','ajudantes']],'Comércio e Despesas':[['comercio-e-despesas',3,'tabela','tabelas']],'Equipamentos de Aventura':[['equipamentos-e-aventura',100,'item','itens'],['venenos',14,'veneno','venenos']],
  'Ferramentas':[['ferramentas',4,'grupo','grupos']],'Idiomas':[['idiomas',29,'idioma','idiomas']],'Itens Mágicos':[['itens-magicos',904,'item mágico','itens mágicos']],'Maestrias de Arma':[['maestrias-de-armas',8,'maestria','maestrias']],
  'Magias':[['magias',574,'magia','magias']],'Monstros':[['monstros',330,'monstro','monstros']],'Montarias e Veículos':[['montarias-de-veiculos',29,'item','itens']],'Raças':[['racas',35,'raça','raças']],'Regras':[['regras',6,'capítulo','capítulos']],
