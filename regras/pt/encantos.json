@@ -351,8 +351,8 @@
             "inicio_caractere": 5743,
             "fim_caractere": 5956
           },
-          "markdown_integral": "### Charme do Mirage Este charme permite que você conjure o [Terreno Alucinatório] (https://dnd5e.wikidot.com/spell:hallucinatory-terrain) (Save DC 15) como uma ação. Uma vez usado, esse charme desaparece de você.",
-          "descricao_integral": "Este encanto permite que você conjure o feitiço [Hellucinatory Terrain] (https://dnd5e.wikidot.com/spell:hallucinatory-terrain) (Save DC 15) como uma ação. Uma vez usado, esse charme desaparece de você.",
+          "markdown_integral": "### Charme do Mirage Este charme permite que você conjure o [Terreno Alucinatório] (https://dnd5e.wikidot.com/spell:hallucinatory-terrain) (Save CD 15) como uma ação. Uma vez usado, esse charme desaparece de você.",
+          "descricao_integral": "Este encanto permite que você conjure o feitiço [Hellucinatory Terrain] (https://dnd5e.wikidot.com/spell:hallucinatory-terrain) (Save CD 15) como uma ação. Uma vez usado, esse charme desaparece de você.",
           "links_referenciados": [
             {
               "texto": "Terreno alucinatório",
@@ -634,8 +634,8 @@
             "inicio_caractere": 10745,
             "fim_caractere": 11239
           },
-          "markdown_integral": "### Presente sombrio de Norganas, o dedo do Oblivion, o dom de Norganas é o poder de transformar a vida em mortos-vivos. Este presente escuro permite que seu beneficiário conjure o [dedo da morte](https://dnd5e.wikidot.com/spell:finger-of-death) feitiço como uma ação. Depois de ter sido usado três vezes, o presente escuro desaparece. Quando desaparece, o beneficiário deve ter sucesso em um DC 15 Constituição Salvaguarda ou cair para 0 Pontos de Vida. Este presente escuro torna o sangue do beneficiário preto e viscoso, como alcatrão.\n\n",
-          "descricao_integral": "\n\nO dom de Norganas é o poder de transformar a vida em mortos-vivos. Este presente escuro permite que seu beneficiário conjure o [dedo da morte](https://dnd5e.wikidot.com/spell:finger-of-death) feitiço como uma ação. Depois de ter sido usado três vezes, o presente escuro desaparece. Quando desaparece, o beneficiário deve ter sucesso em um DC 15 Constituição Salvaguarda ou cair para 0 Pontos de Vida. Este presente escuro torna o sangue do beneficiário preto e viscoso, como alcatrão.\n\n",
+          "markdown_integral": "### Presente sombrio de Norganas, o dedo do Oblivion, o dom de Norganas é o poder de transformar a vida em mortos-vivos. Este presente escuro permite que seu beneficiário conjure o [dedo da morte](https://dnd5e.wikidot.com/spell:finger-of-death) feitiço como uma ação. Depois de ter sido usado três vezes, o presente escuro desaparece. Quando desaparece, o beneficiário deve ter sucesso em um CD 15 Constituição Salvaguarda ou cair para 0 Pontos de Vida. Este presente escuro torna o sangue do beneficiário preto e viscoso, como alcatrão.\n\n",
+          "descricao_integral": "\n\nO dom de Norganas é o poder de transformar a vida em mortos-vivos. Este presente escuro permite que seu beneficiário conjure o [dedo da morte](https://dnd5e.wikidot.com/spell:finger-of-death) feitiço como uma ação. Depois de ter sido usado três vezes, o presente escuro desaparece. Quando desaparece, o beneficiário deve ter sucesso em um CD 15 Constituição Salvaguarda ou cair para 0 Pontos de Vida. Este presente escuro torna o sangue do beneficiário preto e viscoso, como alcatrão.\n\n",
           "links_referenciados": [
             {
               "texto": "Dedo da morte",
@@ -1080,8 +1080,8 @@
             "inicio_caractere": 19649,
             "fim_caractere": 20194
           },
-          "markdown_integral": "### Charme de Euryale _Supernatural Gift (charme)_ Como uma ação, você pode liberar uma onda de magia petrificante de seus olhos em um 9 m Cone. Cada criatura nessa área deve fazer um DC 15 Constituição Salvaguarda. Em um salvamento com falha, uma criatura tem a condição petrificada de 1 hora. Em uma defesa bem-sucedida, uma criatura é parcialmente transformada em pedra e tem a condição contida. Uma criatura contida pode repetir a defesa no final de cada uma de suas voltas, encerrando o efeito sobre si mesma em um sucesso. Depois de usar esse charme, ele desaparece de você.\n\n",
-          "descricao_integral": "_Supernatural Gift (charme)_ Como ação, você pode liberar uma onda de magia petrificante de seus olhos em um cone 9 m. Cada criatura nessa área deve fazer um DC 15 Constituição Salvaguarda. Em um salvamento com falha, uma criatura tem a condição de petrificação para 1 Hour. Em uma defesa bem-sucedida, uma criatura é parcialmente transformada em pedra e tem a condição contida. Uma criatura contida pode repetir a defesa no final de cada uma de suas voltas, encerrando o efeito sobre si mesma em um sucesso. Depois de usar esse charme, ele desaparece de você.",
+          "markdown_integral": "### Charme de Euryale _Supernatural Gift (charme)_ Como uma ação, você pode liberar uma onda de magia petrificante de seus olhos em um 9 m Cone. Cada criatura nessa área deve fazer um CD 15 Constituição Salvaguarda. Em um salvamento com falha, uma criatura tem a condição petrificada de 1 hora. Em uma defesa bem-sucedida, uma criatura é parcialmente transformada em pedra e tem a condição contida. Uma criatura contida pode repetir a defesa no final de cada uma de suas voltas, encerrando o efeito sobre si mesma em um sucesso. Depois de usar esse charme, ele desaparece de você.\n\n",
+          "descricao_integral": "_Supernatural Gift (charme)_ Como ação, você pode liberar uma onda de magia petrificante de seus olhos em um cone 9 m. Cada criatura nessa área deve fazer um CD 15 Constituição Salvaguarda. Em um salvamento com falha, uma criatura tem a condição de petrificação para 1 Hour. Em uma defesa bem-sucedida, uma criatura é parcialmente transformada em pedra e tem a condição contida. Uma criatura contida pode repetir a defesa no final de cada uma de suas voltas, encerrando o efeito sobre si mesma em um sucesso. Depois de usar esse charme, ele desaparece de você.",
           "links_referenciados": []
         },
         {
@@ -1210,8 +1210,8 @@
             "inicio_caractere": 22700,
             "fim_caractere": 23191
           },
-          "markdown_integral": "### charme da gema _supernatural dom (charme)_ como ação, você cria um spray de 4d10 Gemas em um 9 m cone originário de você. Cada criatura nessa área deve fazer um DC 15 Destreza Salvaguarda. Em uma defesa com falha, uma criatura recebe uma quantidade de dano de concussão igual ao número de gemas criadas. Em uma defesa bem-sucedida, uma criatura recebe metade do dano. As gemas permanecem após o efeito terminar, e cada uma vale a pena 10 GP. Uma vez usado três vezes, o charme desaparece de você.\n\n",
-          "descricao_integral": "_Supernatural Gift (Charm)_ Como ação, você cria um spray de gems 4d10 em um cone 9 m originário de você. Cada criatura nessa área deve fazer um DC 15 Destreza Salvaguarda. Em uma defesa com falha, uma criatura recebe uma quantidade de dano de concussão igual ao número de gemas criadas. Em uma defesa bem-sucedida, uma criatura recebe metade do dano. As gemas permanecem após o efeito terminar, e cada uma vale a pena 10 GP. Uma vez usado três vezes, o charme desaparece de você.",
+          "markdown_integral": "### charme da gema _supernatural dom (charme)_ como ação, você cria um spray de 4d10 Gemas em um 9 m cone originário de você. Cada criatura nessa área deve fazer um CD 15 Destreza Salvaguarda. Em uma defesa com falha, uma criatura recebe uma quantidade de dano de concussão igual ao número de gemas criadas. Em uma defesa bem-sucedida, uma criatura recebe metade do dano. As gemas permanecem após o efeito terminar, e cada uma vale a pena 10 GP. Uma vez usado três vezes, o charme desaparece de você.\n\n",
+          "descricao_integral": "_Supernatural Gift (Charm)_ Como ação, você cria um spray de gems 4d10 em um cone 9 m originário de você. Cada criatura nessa área deve fazer um CD 15 Destreza Salvaguarda. Em uma defesa com falha, uma criatura recebe uma quantidade de dano de concussão igual ao número de gemas criadas. Em uma defesa bem-sucedida, uma criatura recebe metade do dano. As gemas permanecem após o efeito terminar, e cada uma vale a pena 10 GP. Uma vez usado três vezes, o charme desaparece de você.",
           "links_referenciados": []
         },
         {
