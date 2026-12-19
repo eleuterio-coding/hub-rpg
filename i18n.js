@@ -1,0 +1,90 @@
+/* Idioma do hub. Inglês é a base (padrão); português é a outra opção, escolhida em Configurações.
+   O código do hub foi escrito em português, então em inglês as telas são traduzidas pelo dicionário de i18n-en.js
+   (texto exato, com números trocados por {n}, e alguns padrões). Em inglês as regras vêm de regras/en,
+   com as medidas convertidas para o sistema métrico, como nos arquivos de regras/pt. */
+(function(){
+'use strict';
+const LANGS=['en','pt'];
+let lang='en';
+try{const s=localStorage.getItem('rpg.lang');if(LANGS.includes(s))lang=s}catch(e){}
+const I=window.I18N={LANGS,lang};
+I.en=lang==='en';
+I.loc=I.en?'en-GB':'pt-BR';
+I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
+document.documentElement.lang=I.en?'en':'pt-BR';
+
+/* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
+const FILES={'ajudantes':'sidekicks','antecedentes':'backgrounds','armaduras-e-escudos':'armor-and-Shields','armas':'weapons','bencaos':'blessings','bugigangas':'trinkets','classes':'classes','comercio-e-despesas':'currency','encantos':'charms','equipamentos-e-aventura':'adventuring-gear','ferramentas':'tools','idiomas':'languages','itens-magicos':'magic-items','maestrias-de-armas':'weapon-masteries','magias':'spells','maldicoes':'curses','monstros':'monsters','montarias-de-veiculos':'mounts-and-vehicles','racas':'Races','regras-da-casa':'house-rules','regras':'rules','subclasses':'subclasses','talentos-raciais':'racial-feats','talentos':'feats','venenos':'poisons'};
+I.FILES=FILES;
+I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json';
+
+/* ---------- sistema métrico (mesmas contas dos arquivos em português: 1,5 m a cada 5 pés) ---------- */
+const WORDS={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,hundred:100};
+const num=s=>{s=String(s).toLowerCase();return s in WORDS?WORDS[s]:parseFloat(s.replace(/,/g,''))};
+const fmt=v=>{const r=Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
+const N="(\\d[\\d,]*(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
+const RX=[
+ // 20/60 ft. (alcances de arma e de arremesso)
+ [new RegExp('\\b(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,b)=>fmt(num(a)*0.3)+'/'+fmt(num(b)*0.3)+' m'],
+ [new RegExp('\\b'+N+'[ -]square[ -](?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.09)+' m²'],
+ [new RegExp('\\b'+N+'[ -]cubic[ -](?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.027)+' m³'],
+ [new RegExp('\\b'+N+'-(?:foot|feet)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.3)+'-meter'],
+ [new RegExp('\\b'+N+'\\s?(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.3)+' m'],
+ [new RegExp('\\b'+N+'-mile(?![a-z])','gi'),(m,a)=>fmt(num(a)*1.609)+'-kilometer'],
+ [new RegExp('\\b'+N+'\\s?(?:miles?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*1.609)+' km'],
+ [new RegExp('\\b'+N+'-pound(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.4536)+'-kilogram'],
+ [new RegExp('\\b(\\d[\\d,]*(?:\\.\\d+)?|\\d*\\.\\d+)\\s?(?:lbs?\\.?|pounds?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.4536)+' kg'],
+ [new RegExp('\\b'+N+'-inch(?![a-z])','gi'),(m,a)=>fmt(num(a)*2.5)+'-centimeter'],
+ [new RegExp('\\b'+N+'\\s?(?:inch(?:es)?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*2.5)+' cm'],
+ [new RegExp('\\b'+N+'-yard(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.9)+'-meter'],
+ [new RegExp('\\b'+N+'\\s?yards?(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.9)+' m'],
+ [new RegExp('\\b'+N+'\\s?gallons?(?![a-z])','gi'),(m,a)=>fmt(num(a)*3.785)+' L'],
+ [/\b(\d+)\s?mph\b/gi,(m,a)=>fmt(num(a)*1.609)+' km/h'],
+ // unidades soltas em cabeçalhos de tabela e textos ("Weight (lb.)", "in feet")
+ [/\((?:lbs?\.?|pounds)\)/gi,'(kg)'],[/\((?:ft\.?|feet)\)/gi,'(m)'],[/\bin feet\b/gi,'in meters'],[/\bper mile\b/gi,'per kilometer']
+];
+I.metric=function(s){if(typeof s!=='string')return s;for(const[r,f]of RX)s=s.replace(r,f);return s};
+I.json=function(f){return fetch(I.ruleUrl(f),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>JSON.parse(I.en?I.metric(t):t))};
+
+/* ---------- tradução das telas ---------- */
+const D=window.I18N_EN||{};const P=window.I18N_EN_P||[];
+const map=new Map(Object.entries(D));
+const NUM=/\d+(?:[.,]\d+)*/g;
+function tr(s){
+ const t=s.trim();if(!t||t.length>400||!/[A-Za-zÀ-ÿ]/.test(t))return null;
+ let r=map.get(t);
+ if(r==null&&/\d/.test(t)){const ns=t.match(NUM);const k=t.replace(NUM,'{n}');const v=map.get(k);if(v!=null){let i=0;r=v.replace(/\{n\}/g,()=>ns[i++]);if(ns.length===1)r=r.replace(/\{s\}/g,+ns[0].replace(',','.')===1?'':'s')}}
+ if(r==null)for(const[re,f]of P){if(re.test(t)){r=t.replace(re,f);break}}
+ // partes separadas por " · " ou " / " e rótulos "Rótulo: valor"
+ if(r==null&&/ [·\/•|] /.test(t)){const ps=t.split(/( [·\/•|] )/);let any=false;const o=ps.map((x,i)=>{if(i%2)return x;const y=tr(x);if(y!=null){any=true;return y}return x});if(any)r=o.join('')}
+ if(r==null){const m=t.match(/^([^:]{1,40}):\s+([\s\S]+)$/);if(m){const l=map.get(m[1])||map.get(m[1]+':')||tr(m[1]);if(l!=null){const v=tr(m[2]);r=l.replace(/:$/,'')+': '+(v==null?m[2]:v.trim())}}}
+ // listas: "Intuição, Religião", "Força ou Destreza" (só quando todas as partes têm tradução)
+ if(r==null&&/, | ou | e /.test(t)){const ps=t.split(/(, | ou | e )/);const o=[];let all=true;for(let i=0;i<ps.length;i++){if(i%2){o.push({', ':', ',' ou ':' or ',' e ':' and '}[ps[i]]);continue}const y=map.get(ps[i])!=null?map.get(ps[i]):tr(ps[i]);if(y==null){all=false;break}o.push(y)}if(all)r=o.join('')}
+ if(r==null||r===t)return null;
+ const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0];return a+r+b}
+I.t=s=>{if(!I.en||s==null)return s;const r=tr(String(s));return r==null?s:r};
+I.tr=tr;
+if(!I.en)return;
+const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','NOSCRIPT']);
+const ATTR=['placeholder','title','aria-label','alt','data-tip'];
+function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
+function textNode(n){if(!n.parentElement||skip(n.parentElement))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
+function attrs(el){if(!el.getAttribute)return;for(const a of ATTR){const v=el.getAttribute(a);if(v){const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
+ if(el.tagName==='INPUT'&&/^(button|submit)$/i.test(el.type)&&el.value){const r=tr(el.value);if(r!=null)el.value=r}}
+const rej=n=>SKIP.has(n.tagName)||n.isContentEditable||'noi18n' in n.dataset;
+function walk(root){
+ if(root.nodeType===3){textNode(root);return}
+ if(root.nodeType!==1)return;
+ if(skip(root))return;
+ attrs(root);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&rej(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.parentElement.tagName==='TEXTAREA')continue;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}else attrs(n)}}
+I.walk=walk;
+const mo=new MutationObserver(ms=>{for(const m of ms){
+ if(m.type==='childList')m.addedNodes.forEach(walk);
+ else if(m.type==='characterData')textNode(m.target);
+ else if(m.type==='attributes')attrs(m.target)}
+ const t=tr(document.title);if(t!=null)document.title=t});
+function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR.concat('value')});const t=tr(document.title);if(t!=null)document.title=t}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();

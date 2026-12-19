@@ -2,11 +2,10 @@
    Os arquivos são estáticos e públicos, então nada disso usa o Firestore. */
 (function(){
 'use strict';
-const BASE='regras/pt/';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pl=(n,a,b)=>`${n.toLocaleString('pt-BR')} ${n===1?a:b}`;
+const pl=(n,a,b)=>`${n.toLocaleString(I18N.loc)} ${n===1?a:b}`;
 
 /* ---------- Markdown (muitos textos vieram em uma linha só) ---------- */
 function htmlTables(s,keep){
@@ -136,7 +135,7 @@ A.magias=d=>{const cat=d.catalogo_de_magias;const e=Object.entries(cat).map(([k,
   const cl=Object.keys(x.classes_identificadas_na_fonte||{}).map(c=>CLS[c]||c).sort((a,b)=>a.localeCompare(b,'pt'));
   return{id:k,name:cap(x.nome_original),lvl:x.circulo,lvlT:x.circulo===0?'Truque':x.circulo+'º círculo',school:cap(x.escola_no_registro_individual||x.escola_no_catalogo_geral||String(r.School||'').replace(/_/g,'')),time:cap(g('Casting Time')),range:cap(g('Range')),dur:cap(g('Duration')),comp:String(g('Components')).toUpperCase(),cls:cl,clsT:cl.join(', '),sub:fromBook(x.livro_ou_fonte_do_registro),md:stripSpell(x.texto_integral&&x.texto_integral.content)}}).sort((a,b)=>a.lvl-b.lvl||a.name.localeCompare(b.name,'pt'));
  const schools=[...new Set(e.map(x=>x.school).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
- return{entries:e,list:{cols:[['lvlT','Círculo'],['school','Escola'],['time','Conjuração'],['range','Alcance'],['dur','Duração'],['comp','Comp.']],filters:[['lvlT','Círculo',['Truque',...[1,2,3,4,5,6,7,8,9].map(n=>n+'º círculo')]],['school','Escola',schools],['cls','Classe',Object.values(CLS).sort((a,b)=>a.localeCompare(b,'pt'))]],group:x=>x.lvlT,paged:true},
+ return{entries:e,list:{cols:[['lvlT','Círculo'],['school','Escola'],['time',I18N.en?'Casting time':'Conjuração'],['range','Alcance'],['dur','Duração'],['comp','Comp.']],filters:[['lvlT','Círculo',['Truque',...[1,2,3,4,5,6,7,8,9].map(n=>n+'º círculo')]],['school','Escola',schools],['cls','Classe',Object.values(CLS).sort((a,b)=>a.localeCompare(b,'pt'))]],group:x=>x.lvlT,paged:true},
   facts:x=>[['Círculo',x.lvlT],['Escola',x.school],['Tempo de conjuração',x.time],['Alcance',x.range],['Componentes',x.comp],['Duração',x.dur],['Classes',x.clsT||'—']]}};
 function stripSpell(t){
  t=String(t||'');
@@ -190,7 +189,7 @@ const NEWCATS=[['Bênçãos','star'],['Encantos','diamond'],['Maldições','skul
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
 function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
- fetch(BASE+file+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){console.error('regras',file,e);ST[file]='err'}}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
+ I18N.json(file).then(j=>{try{DATA[file]=A[file](j);ST[file]='ok'}catch(e){console.error('regras',file,e);ST[file]='err'}}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
 const ready=fs=>fs.every(f=>DATA[f]);
 
 /* ---------- telas ---------- */
