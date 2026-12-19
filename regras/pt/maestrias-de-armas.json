@@ -220,8 +220,8 @@
     {
       "id": "mastery-topple",
       "nome_original": "Cair",
-      "descricao_integral_original": "Se você acertar uma criatura com esta arma, você pode forçar a criatura a fazer um Constituição Salvaguarda (DC 8 mais o modificador de Abilidade usado para fazer a rolagem de ataque e seu Bônus de Proficiência). Em um salvamento com falha, a criatura tem a condição de bruços.",
-      "conteudo_original_markdown": "### Derrube uma criatura com esta arma, você pode forçar a criatura a fazer um Constituição Salvaguarda (DC 8 Além disso, o modificador de habilidade usado para fazer a rolagem de ataque e seu Bônus de Proficiência). Em um salvamento com falha, a criatura tem a condição de bruços.",
+      "descricao_integral_original": "Se você acertar uma criatura com esta arma, você pode forçar a criatura a fazer um Constituição Salvaguarda (CD 8 mais o modificador de Abilidade usado para fazer a rolagem de ataque e seu Bônus de Proficiência). Em um salvamento com falha, a criatura tem a condição de bruços.",
+      "conteudo_original_markdown": "### Derrube uma criatura com esta arma, você pode forçar a criatura a fazer um Constituição Salvaguarda (CD 8 Além disso, o modificador de habilidade usado para fazer a rolagem de ataque e seu Bônus de Proficiência). Em um salvamento com falha, a criatura tem a condição de bruços.",
       "fonte_pagina_editorial": 90,
       "mecanica_estruturada_em_portugues": {
         "gatilho": "Acertar Criatura com Esta Arma.",
