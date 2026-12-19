@@ -48,7 +48,7 @@ function draw(){if(!host)return;const need=[...CR.MODS.base,...CR.MODS.gear,'reg
 CR.redraw=draw;
 
 /* remove escolhas que deixaram de valer (outra classe, outro nível…) */
-const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],expert:['expert'],meta:['meta'],invoc:['invoc'],pact:['pact'],maneuver:['maneuver'],discipline:['disc'],infusion:['infusion'],enemy:['enemy'],terrain:['terrain'],mcskill:['mcsk'],tool:['mctools'],skillpick:['skillpick','spExpert']};
+const KEYS={mastery:['mastery'],order:['order'],feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],expert:['expert'],meta:['meta'],invoc:['invoc'],pact:['pact'],maneuver:['maneuver'],discipline:['disc'],infusion:['infusion'],enemy:['enemy'],terrain:['terrain'],mcskill:['mcsk'],tool:['mctools'],skillpick:['skillpick','spExpert']};
 function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
  const{ord}=CR.clsMap(b);for(const c of Object.keys(b.cc||{}))if(!ord.includes(c))delete b.cc[c];
@@ -84,7 +84,7 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
 
 PANE.raca=d=>{const b=st.b;const rs=CR.races();const r=R[b.race];
  if(!r||st.q.pickRace){const g=new Map();for(const x of rs){if(!g.has(x.grp))g.set(x.grp,[]);g.get(x.grp).push(x)}
-  return`<h2>Raça</h2><p class="cw-hint">Escolha a raça. Os números vêm dos dados da criação e o texto vem do módulo Raças.</p>${[...g].map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l.map(x=>{const rr=R[x.key];const asi=rr.flex?'+2/+1 à escolha':Object.entries(rr.asi||{}).map(([a,v])=>a+' +'+v).join(', ');return`<button class="cw-card${+b.race===x.key?' on':''}" data-cr="race" data-v="${x.key}"><b>${esc(gn(rr.n))}</b><small>${esc(asi)} · ${esc(rr.sz)} · ${String(rr.sp).replace('.',',')} m</small><small class="cw-mod">Módulo: ${esc(x.mod)}</small></button>`}).join('')}</div>`).join('')}`}
+  return`<h2>Raça</h2><p class="cw-hint">Escolha a raça. Os números vêm dos dados da criação e o texto vem do módulo Raças.</p>${[...g].map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l.map(x=>{const rr=R[x.key];const asi=D.version==='2024'?'Atributos pelo antecedente':rr.flex?'+2/+1 à escolha':Object.entries(rr.asi||{}).map(([a,v])=>a+' +'+v).join(', ');return`<button class="cw-card${+b.race===x.key?' on':''}" data-cr="race" data-v="${x.key}"><b>${esc(gn(rr.n))}</b><small>${esc(asi)} · ${esc(rr.sz)} · ${String(rr.sp).replace('.',',')} m</small><small class="cw-mod">Módulo: ${esc(x.mod)}</small></button>`}).join('')}</div>`).join('')}`}
  const x=rs.find(y=>y.key===+b.race);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};const a0=CR.abAt({...b,levels:[]},0);
  let h=`<h2>Raça</h2><div class="cw-pick"><div><b>${esc(d.raceN||gn(r.n))}</b><small>${esc([r.sz,String((s&&s.sp)||r.sp).replace('.',',')+' m de deslocamento',(s&&s.dv)||r.dv?`visão no escuro ${(s&&s.dv)||r.dv} m`:'',r.fly?`voo ${r.fly} m`:'',r.swim?`natação ${r.swim} m`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar raça</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box('Sub-raça',one('sub',r.sub.map(y=>[y.k,gn(y.n)+(y.asi&&Object.keys(y.asi).length?' ('+Object.entries(y.asi).map(([a,v])=>a+' +'+v).join(', ')+')':'')])));
@@ -97,7 +97,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.races();const r=R[b.race];
  if(r.dragon)h+=box('Ancestralidade dracônica',sel('rc.dragon',DRAGONS.map(([n,t],i)=>[i,`${n} (dano ${t})`]),'Escolha'));
  const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=(CR.spells().o)||{};h+=box('Magias da raça',`<ul class="cw-ul">${sps.map(([l,id,n])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''} ${n?`<small>${esc(n)}</small>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',[['INT','Inteligência'],['SAB','Sabedoria'],['CAR','Carisma']],'Escolha')}</label>`:''}`)}
  if(s&&s.cantrip)h+=box(st.b.g==='f'?'Truque da alta elfa':st.b.g==='n'?'Truque de alte elfe':'Truque do alto elfo','<p class="cw-hint">Você escolhe o truque da lista de mago no passo Magias.</p>');
- if(s&&s.feat)h+=box('Talento do humano variante',featPick('rc.feat',0,{}));
+ if(s&&s.feat||D.version==='2024'&&r.feat)h+=box(D.version==='2024'?'Talento de origem adicional (Humano)':'Talento do humano variante',featPick('rc.feat',0,D.version==='2024'?{origin:1}:{}));
  return h};
 
 PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);const c0=ord[0];
@@ -141,7 +141,7 @@ PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  h+=box('Aumento de atributos (Regra da Casa 08)',`<p class="cw-hint">Os bônus vão só para os três atributos associados a este antecedente: <b>${at.map(a=>ABN[a]).join(', ')}</b>. Nenhum atributo passa de 20 por esta escolha. ${H['08']?`<a href="${H['08'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}</p>
   ${one('bc.asiMode',[['21','+2 em um e +1 em outro'],['111','+1 em cada um dos três']])}
   ${mode==='21'?`<div class="cw-row"><label>+2${sel('bc.asiP.A',at.map(a=>[a,ABN[a],(bc.asiP||{}).B===a]),'Escolha')}</label><label>+1${sel('bc.asiP.B',at.map(a=>[a,ABN[a],(bc.asiP||{}).A===a]),'Escolha')}</label></div>`:`<p>${at.map(a=>`<span class="pill">${ABN[a]} +1</span>`).join(' ')}</p>`}`);
- h+=box('Talento de origem (Regra da Casa 03)',`<p class="cw-hint">Qualquer talento de origem, desde que faça sentido com a história do personagem.</p>${featPick('bc.feat',0,{origin:1})}`);
+ h+=box('Talento de origem (Regra da Casa 03)',`<p class="cw-hint">${D.version==='2024'&&bg.originFeat?'Talento previsto no antecedente: '+(CR.feats()[bg.originFeat]?.mod||bg.originFeat)+(bg.originList?' ('+bg.originList+')':'')+'. A Regra da Casa 03 permite outro talento de origem coerente com a história.':'Qualquer talento de origem, desde que faça sentido com a história do personagem.'}</p>${featPick('bc.feat',0,{origin:1})}`);
  return h};
 
 /* seletor de talento: path do objeto {id, a, sk, lang, list} */
@@ -178,6 +178,8 @@ PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c)
  return h};
 function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.abAt(b,t.i);const an=CR.annex();const all=(k)=>Object.entries(b.lc||{}).filter(([j])=>+j!==t.i).flatMap(([,v])=>v[k]||[]);
  switch(x.t){
+ case'mastery':{const P=CR.profs(b);const taken=new Set(all('mastery'));const opts=CR.weapons().filter(w=>w.cat==='simples'||P.wpn.has('marciais')).map(w=>[w.id,w.n+' ('+w.mastery+')',taken.has(w.id),'já escolhido em outro nível']);return box('Maestria em Arma (escolha '+x.n+')',chips(p+'.mastery',opts,x.n))}
+ case'order':return box(t.c==='cleric'?'Ordem Divina':'Ordem Primordial',one(p+'.order',x.values.map(v=>[v,v])));
  case'sub':{const l2=CR.subclasses(t.c);const cur=((b.cc||{})[t.c]||{}).sub;const sx=l2.find(y=>y.slug===cur);return box(esc(c.subN),`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.slug,y.mod+(y.book?` (${y.book})`:'')]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
  case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab)));
@@ -187,7 +189,7 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
  case'meta':return box(`Metamagia (escolha ${x.n})`,chips(p+'.meta',META.map(n=>[n,n,all('meta').includes(n),'já escolhida']),x.n));
  case'pact':return box('Dádiva do pacto',one(p+'.pact',PACTS.map(n=>[n,n])));
  case'invoc':{const wl=t.k;const pact=Object.values(b.lc||{}).map(v=>v.pact).find(Boolean)||'';const knowsEB=Object.values(b.sp||{}).some(v=>v.includes('eldritch-blast'));
-  const opts=an.invocations.map(v=>{let why='';if(v.lv>wl)why=`pede nível ${v.lv} de bruxo`;else if(v.pact&&v.pact!==pact)why=`pede ${v.pact}`;else if(v.eb&&!knowsEB)why='pede o truque explosão mística';else if(all('invoc').includes(v.id))why='já escolhida';return[v.id,v.n,!!why,why]});
+  const opts=an.invocations.map(v=>{let why='';if(v.lv>wl)why=`pede nível ${v.lv} de bruxo`;else if(v.pact&&v.pact!==pact)why=`pede ${v.pact}`;else if(v.eb&&!knowsEB)why='pede o truque explosão mística';else if(D.version==='2024'&&v.pa&&!new Set([...all('invoc'),...(l.invoc||[])]).has('pact-of-the-'+v.pa.toLowerCase()))why='pede Pacto da '+v.pa;else if(all('invoc').includes(v.id))why='já escolhida';return[v.id,v.n,!!why,why]});
   const chosen=(l.invoc||[]).map(id=>an.invocations.find(v=>v.id===id)).filter(Boolean);
   return box(`Invocações místicas (escolha ${x.n})`,chips(p+'.invoc',opts,x.n)+chosen.map(v=>txt(v.md,v.lib,'Ler: '+v.n)).join(''))}
  case'maneuver':{const opts=an.maneuvers.map(v=>[v.id,v.n,all('maneuver').includes(v.id),'já escolhida']);const chosen=(l.maneuver||[]).map(id=>an.maneuvers.find(v=>v.id===id)).filter(Boolean);return box(`Manobras (escolha ${x.n})`,chips(p+'.maneuver',opts,x.n)+chosen.map(v=>txt(v.md,v.lib,'Ler: '+v.n)).join(''))}
