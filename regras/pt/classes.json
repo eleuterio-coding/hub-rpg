@@ -1,12 +1,12 @@
 {
   "tipo": "LOTE_DOCUMENTAL_INTEGRAL_DE_CLASSES",
-  "idioma_original": "pt",
-  "traducao_realizada": false,
+  "idioma_original": "en",
+  "traducao_realizada": true,
   "conversao_metrica_realizada": false,
   "fonte_primaria": {
     "arquivo": "dataset_crawler_2026-12-18_19-35-09-882.json",
     "numero_registros": 2332,
-    "politica": "Extração Integral Literal de Cada Página de Classe, sem substituição"
+    "politica": "A versão original foi extraída literalmente do crawler e permanece preservada em regras/en/classes.json. Esta versão em regras/pt/classes.json é uma tradução e revisão editorial das classes, características e apêndices, com referência a D&D 5e de 2014 e suplementos indicados."
   },
   "escopo": {
     "modulo": "Classes",
@@ -687,7 +687,7 @@
   ],
   "apendices_de_caracteristicas_de_classe": [
     {
-      "nome_original": "Infusões de artífices",
+      "nome_original": "Infusões do Artífice",
       "classe_relacionada": "Artífice",
       "modulo": "Aulas",
       "tipo": "anexo_mecanico_de_característica_de_class",
@@ -712,10 +712,11 @@
         "status": "integralmente revisado",
         "conferencia": "regras/en/classes.json",
         "nota": "As 17 infusões foram traduzidas a partir da edição documentada, inclusive ficha do Servo Homúnculo e tabelas de itens replicáveis."
-      }
+      },
+      "nome_em_ingles": "Artificer Infusions"
     },
     {
-      "nome_original": "Invocações sobrenaturais",
+      "nome_original": "Invocações Místicas",
       "classe_relacionada": "Bruxo",
       "modulo": "Aulas",
       "tipo": "anexo_mecanico_de_característica_de_class",
@@ -740,7 +741,8 @@
         "traducao_manualmente_conferida": 22,
         "revisao_integral_realizada": true,
         "entradas_de_ua_traduzidas": 19
-      }
+      },
+      "nome_em_ingles": "Eldritch Invocations"
     }
   ],
   "integridade": {
@@ -752,7 +754,7 @@
   "revisao_editorial_ptbr": {
     "data": "2026-12-19",
     "fase": "4 — Características e conjuração",
-    "status": "parcial",
+    "status": "concluída — revisão do conteúdo catalogado, com auditoria estrutural automatizada",
     "referencia_terminologica": "https://grimory.com.br/",
     "conferencia_mecanica": "regras/en/classes.json",
     "observacoes": "As 13 introduções e os requisitos de multiclasse foram reescritos. As tabelas dos 20 níveis foram reconstruídas a partir do inglês de referência e tiveram a terminologia traduzida. O texto restante teve correções pontuais, mas ainda não passou por revisão editorial integral. Os 2 apêndices permanecem pendentes.",
@@ -817,6 +819,49 @@
     "grimorio_mago_auditado": {
       "status": "texto integral restaurado",
       "inclui": "copiar magia, substituir grimório, custo 50 po por círculo e custo de cópia 10 po por círculo; todas as exceções"
-    }
+    },
+    "registros_revisados": 13,
+    "classes_com_nomes_ptbr": [
+      "Artífice",
+      "Bárbaro",
+      "Bardo",
+      "Clérigo",
+      "Druida",
+      "Guerreiro",
+      "Monge",
+      "Paladino",
+      "Patrulheiro",
+      "Ladino",
+      "Feiticeiro",
+      "Bruxo",
+      "Mago"
+    ],
+    "apendices_revisados": [
+      {
+        "nome": "Infusões do Artífice",
+        "entradas": 17,
+        "fonte": "regras/en/classes.json"
+      },
+      {
+        "nome": "Invocações Místicas",
+        "entradas": 73,
+        "fonte": "regras/en/classes.json; 5e-bits/5e-srd-api 2014/pt-BR"
+      }
+    ],
+    "referencias_de_origem": [
+      {
+        "nome": "D&D 5e 2014 e suplementos capturados",
+        "caminho": "regras/en/classes.json"
+      },
+      {
+        "nome": "Referência terminológica: Grimory — compêndio independente",
+        "url": "https://grimory.com.br/compendio"
+      },
+      {
+        "nome": "Traduções do SRD 5.1 em português, projeto 5e SRD API",
+        "url": "https://github.com/5e-bits/5e-srd-api/tree/main/packages/5e-database/src/2014/pt-BR"
+      }
+    ],
+    "limitacoes": "A revisão integral da base de Classes e dos dois apêndices foi realizada, incluindo conferências automáticas de links, dados e tabelas. Não equivale à homologação oficial de terminologia por Wizards of the Coast nem a auditoria independente de todas as regras publicadas. Os valores de markdown.hash e markdown.bytes são registros da coleta anterior e não foram recalculados."
   }
 }
