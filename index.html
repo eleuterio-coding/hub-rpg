@@ -548,7 +548,7 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .cbtools{display:flex;flex-wrap:wrap;gap:10px}.cbtools button{display:inline-flex;align-items:center;gap:8px}.cbtools svg{width:16px;height:16px}
 .cbgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 .cblist{display:flex;flex-direction:column;gap:8px}
-.cbrow{display:grid;grid-template-columns:64px minmax(0,1fr) 190px 52px auto 34px;gap:12px;align-items:center;padding:10px 12px;border:var(--bd);border-radius:10px;background:var(--s1)}
+.cbrow{display:grid;grid-template-columns:22px 64px minmax(0,1fr) 190px 52px auto 34px;gap:12px;align-items:center;padding:10px 12px;border:var(--bd);border-radius:10px;background:var(--s1)}
 .cbrow.pl{grid-template-columns:64px minmax(0,1fr) 190px}.cbrow.cur{background:#2598fe14;box-shadow:inset 3px 0 0 var(--blue)}.cbrow.cbon{outline:1px solid #2598fe66}.cbrow.down .cbn b{text-decoration:line-through;color:var(--mute)}.cbrow.mine .cbn b{color:#8fcaff}
 .cbi input{width:58px;height:36px;text-align:center;padding:0 4px}.cbi b{font-size:20px;color:#fff}
 .cbn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;text-align:left;background:none;border:0;padding:0;min-height:0;font-weight:400;justify-content:flex-start;cursor:pointer;color:var(--ink)}.cbn b{font:700 17px/1.2 var(--serif);color:#fff}.cbn small{flex-basis:100%;color:var(--mute);font-size:13px}
@@ -557,7 +557,7 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .cbca{text-align:center}.cbca b{font-size:18px;color:#fff}
 .cbdm{display:flex;gap:6px;align-items:center}.cbdm input{width:64px;height:34px}
 .cbrm{width:34px;height:34px;padding:0;font-size:18px}
-.cbcd{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}.cbchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 6px 3px 10px;border:var(--bd);border-radius:99px;background:var(--s2);color:var(--ink2)}.cbchip button{border:0;background:none;padding:0 4px;min-height:0;height:auto;color:var(--mute);font-size:15px}
+.cbcd{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:6px}.cbchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 6px 3px 10px;border:var(--bd);border-radius:99px;background:var(--s2);color:var(--ink2)}.cbchip button{border:0;background:none;padding:0 4px;min-height:0;height:auto;color:var(--mute);font-size:15px}
 .cbside{display:flex;flex-direction:column;gap:14px;padding:16px}.cbside h2{font:700 22px/1.2 var(--serif);color:#fff;margin:0}
 .cbst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cbst>div{border:var(--bd);border-radius:8px;background:var(--s2);padding:6px 8px}.cbst b{color:#fff}
 .cbat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cbat button{display:flex;flex-direction:column;align-items:center;gap:0;height:auto;padding:6px 4px;font-weight:400}.cbat small{font-size:11px;color:var(--mute);font-weight:700}.cbat b{color:#fff}.cbat span{font-size:12.5px;color:var(--ink2)}
@@ -566,7 +566,8 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .cblog{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto;padding:12px 16px}.cblog>div{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--ink2)}.cblog .ntag{flex:none}
 .cbpk{flex-direction:column;max-height:50vh}
 @media(max-width:1100px){.cbgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:800px){.cbtop{grid-template-columns:1fr}.cbrow{grid-template-columns:56px minmax(0,1fr) 46px 34px;grid-template-areas:'i n n x' 'h h h h' 'd d c c' 'k k k k'}.cbrow .cbi{grid-area:i}.cbrow .cbn{grid-area:n}.cbrow .cbrm{grid-area:x}.cbrow .cbhp{grid-area:h}.cbrow .cbdm{grid-area:d}.cbrow .cbca{grid-area:c;display:flex;gap:6px;align-items:center;justify-content:flex-end}.cbrow .cbcd{grid-area:k}.cbrow.pl{grid-template-columns:56px minmax(0,1fr);grid-template-areas:'i n' 'h h' 'k k'}.cbcd{grid-column:auto}}
+.cbdrag{display:grid;place-items:center;height:40px;color:var(--mute);cursor:grab;touch-action:none;border-radius:6px;user-select:none}.cbdrag:hover,.cbdrag:focus{color:#cfe8ff;background:var(--s2)}.cbdrag svg{width:18px;height:18px}.cbrow.drag{opacity:.85;outline:1px dashed var(--blue);cursor:grabbing}.cbmng{grid-column:1/-1;justify-content:flex-end}
+@media(max-width:800px){.cbtop{grid-template-columns:1fr}.cbrow{grid-template-columns:22px 56px minmax(0,1fr) 46px 34px;grid-template-areas:'g i n n x' 'h h h h h' 'd d d c c' 'k k k k k'}.cbrow .cbdrag{grid-area:g}.cbrow .cbi{grid-area:i}.cbrow .cbn{grid-area:n}.cbrow .cbrm{grid-area:x}.cbrow .cbhp{grid-area:h}.cbrow .cbdm{grid-area:d}.cbrow .cbca{grid-area:c;display:flex;gap:6px;align-items:center;justify-content:flex-end}.cbrow .cbcd{grid-area:k}.cbrow.pl{grid-template-columns:56px minmax(0,1fr);grid-template-areas:'i n' 'h h' 'k k'}.cbcd{grid-column:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -741,6 +742,7 @@ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
 star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
 starf:'<path fill="currentColor" d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
 chev:'<path d="M9 6l6 6-6 6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',arl:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+grip:'<circle cx="9" cy="6" r="1.6" fill="currentColor"/><circle cx="15" cy="6" r="1.6" fill="currentColor"/><circle cx="9" cy="12" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="9" cy="18" r="1.6" fill="currentColor"/><circle cx="15" cy="18" r="1.6" fill="currentColor"/>',
 dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
 dotsh:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
 link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -1463,10 +1465,9 @@ const cbBand=(hp,max)=>{const r=(+hp)/(+max||1);return hp<=0?'Caído':r>=1?'Iles
 const cbBandCls=b=>b==='Ileso'?'on':b==='Ferido'?'next':b==='Muito ferido'?'pause':'cancel';
 function cbHp(x){if(x.k==='pc'){const c=findChar(x.ow+'~'+x.ch);return c?{hp:+c.hp||0,max:+c.hpMax||0,c}:{hp:0,max:0}}return{hp:+x.hp||0,max:+x.max||0}}
 function cbSort(l){return l.slice().sort((a,b)=>(+b.init||0)-(+a.init||0)||(+b.ib||0)-(+a.ib||0)||(a.k==='pc'?-1:0)-(b.k==='pc'?-1:0)||String(a.n).localeCompare(b.n,'pt',{numeric:true}))}
-function cbLog(f,m){f.log=[{t:Date.now(),r:f.round||1,m},...(f.log||[])].slice(0,80)}
 function cbGet(id){const e=S.gmI[id];return e&&e.fight?JSON.parse(JSON.stringify(e.fight)):null}
-function cbSave(id,f,keepCur){const e={...S.gmI[id]};const curId=keepCur!==undefined?keepCur:(cbSort(e.fight?.list||[])[e.fight?.turn||0]||{}).id;
- f.list=cbSort(f.list||[]);if(!f.started)f.turn=0;else if(curId){const i=f.list.findIndex(x=>x.id===curId);if(i>=0)f.turn=i}if(!(f.turn<f.list.length))f.turn=0;
+function cbSave(id,f,keepCur){const e={...S.gmI[id]};const curId=keepCur!==undefined?keepCur:((e.fight?.list||[])[e.fight?.turn||0]||{}).id;
+ f.list=f.list||[];delete f.log;if(!f.started)f.turn=0;else if(curId){const i=f.list.findIndex(x=>x.id===curId);if(i>=0)f.turn=i}if(!(f.turn<f.list.length))f.turn=0;
  e.fight=f;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);cbPush(id);renderNow()}
 function cbPush(id){const e=S.gmI[id];if(!e)return;const f=e.fight;
  if(!f||!f.on){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
@@ -1477,11 +1478,11 @@ function cbStats(ref){const[t,id]=String(ref||'').split(':');const it=S.gmI[id]|
 function cbFoes(e){const out=[];for(const f of e.foes||[]){const s=cbStats(f.ref);const q=Math.max(1,+f.q||1);
  for(let i=1;i<=q;i++){const n=f.name?(q>1?f.name+' '+i:f.name):(q>1?s.base+' '+i:s.base);
   const x={id:uid(),k:'foe',ref:f.ref,src:'enc',n,base:s.base,init:0,ib:s.ib,hp:s.hp,max:s.hp,ca:s.ca,atk:s.atk,note:f.note||'',conds:[]};for(const a of ATTR)if(s[a]!=null)x[a]=s[a];out.push(x)}}return out}
-function cbStart(id){const e={...S.gmI[id]};if(!e.fight)e.fight={on:true,round:1,turn:0,list:[],log:[]};else e.fight={...e.fight,on:true};cbLog(e.fight,'Combate aberto.');e.status='Em andamento';e.done=false;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);syncReveal();cbPush(id);location.hash='#combates/'+id}
+function cbStart(id){const e={...S.gmI[id]};if(!e.fight)e.fight={on:true,round:1,turn:0,list:[]};else e.fight={...e.fight,on:true};e.status='Em andamento';e.done=false;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);syncReveal();cbPush(id);location.hash='#combates/'+id}
 /* páginas */
 function cbRowsGM(id,f,e){const cur=(f.list[f.turn]||{}).id;
  return f.list.map(x=>{const{hp,max}=cbHp(x);const p=max?Math.max(0,Math.min(100,hp/max*100)):0;const b=cbBand(hp,max);
-  return`<div class="cbrow${x.id===cur&&f.on?' cur':''}${x.id===S.cbSel?' cbon':''}${hp<=0&&max?' down':''}"><label class="cbi" title="Iniciativa"><small>Inic.</small><input type="number" value="${h(x.init||0)}" data-cbi="${h(x.id)}" aria-label="Iniciativa de ${h(x.n)}"></label>
+  return`<div class="cbrow${x.id===cur&&f.on?' cur':''}${x.id===S.cbSel?' cbon':''}${hp<=0&&max?' down':''}" data-row="${h(x.id)}"><span class="cbdrag" data-drag="${h(x.id)}" tabindex="0" role="button" aria-label="Arrastar ${h(x.n)} para mudar a ordem (setas para cima e para baixo)" title="Arraste para mudar a ordem">${ic('grip')}</span><label class="cbi" title="Iniciativa"><small>Inic.</small><input type="number" value="${h(x.init||0)}" data-cbi="${h(x.id)}" aria-label="Iniciativa de ${h(x.n)}"></label>
   <div class="cbn" role="button" tabindex="0" data-a="cbsel" data-x="${h(x.id)}"><b>${h(x.n)}</b><span class="ntag ${x.k==='pc'?'next':x.k==='ally'?'on':'cancel'}">${CB_K[x.k]}</span>${x.id===cur&&f.on?'<span class="ntag cbturn">Na vez</span>':''}${x.note?`<small>${h(x.note)}</small>`:''}</div>
   <div class="cbhp"><div class="cbhpt"><b>${hp}</b> / ${max} PV<span class="ntag ${cbBandCls(b)}">${b}</span></div><div class="nbar"><i style="width:${p}%"></i></div></div>
   <div class="cbca"><small>CA</small><b>${h(x.k==='pc'?(cbHp(x).c||{}).ca??'—':x.ca)}</b></div>
@@ -1502,11 +1503,11 @@ function cbSide(id,f){const x=f.list.find(z=>z.id===S.cbSel)||f.list[f.turn];if(
 function cbView(id){const e={id,...S.gmI[id]};const f=e.fight;const cur=f.list[f.turn];const nfo=foeCount(e);
  const top=`<div class="box cbtop"><div><div class="nlab">${f.on?'Combate em andamento':'Combate encerrado'}</div><h1>${h(e.name||'Combate')}</h1><div class="nsub"><a href="#encontros/${h(id)}">Ver encontro</a>${e.session&&S.gmI[e.session]?` · Sessão: <a href="#sessoes/${h(e.session)}">${h(S.gmI[e.session].name)}</a>`:''}</div></div>
  <div class="cbrd"><div><small>Rodada</small><b>${f.round||1}</b></div><div><small>Vez de</small><b>${h(cur?cur.n:'Ninguém')}</b></div></div>
- <div class="row">${f.on?`<button data-a="cbprev">‹ Voltar turno</button><button class="p" data-a="cbnext">Próximo turno ›</button><button class="d" data-a="cbend">Encerrar combate</button>`:`<button class="p" data-a="cbopen" data-id="${h(id)}">Reabrir combate</button>`}</div></div>`;
- const tools=f.on?`<div class="cbtools"><button data-a="cbfoes"${nfo?'':' disabled title="Este encontro não tem inimigos cadastrados"'}>${ic('swords')}Trazer inimigos do encontro${nfo?` (${nfo})`:''}</button><button data-a="cbpcs">${ic('users')}Adicionar personagens</button><button data-a="cbone">${ic('plus')}Combatente avulso</button><button data-a="cbinit">${ic('bolt')}Rolar iniciativa dos inimigos</button></div>`:'';
- return`<div class="vstack npg">${top}${tools}<div class="cbgrid"><section class="ngrp"><h2>Ordem de iniciativa (${f.list.length})</h2>${f.list.length?`<div class="cblist">${cbRowsGM(id,f,e)}</div>`:'<div class="empty">Ninguém no combate ainda. Traga os inimigos do encontro e adicione os personagens.</div>'}</section>
+ <div class="row">${f.on?`<button data-a="cbprev">‹ Voltar turno</button><button class="p" data-a="cbnext">Próximo turno ›</button><button class="d" data-a="cbend">Encerrar combate</button>`:`<button class="p" data-a="cbopen" data-id="${h(id)}">Reabrir combate</button>`}</div><div class="row cbmng">${f.on?'<button class="sm" data-a="cbreset">Resetar combate</button>':''}<button class="sm d" data-a="cbdel">Excluir combate</button></div></div>`;
+ const tools=f.on?`<div class="cbtools"><button data-a="cbfoes"${nfo?'':' disabled title="Este encontro não tem inimigos cadastrados"'}>${ic('swords')}Trazer inimigos do encontro${nfo?` (${nfo})`:''}</button><button data-a="cbpcs">${ic('users')}Adicionar personagens</button><button data-a="cbone">${ic('plus')}Combatente avulso</button></div>`:'';
+ return`<div class="vstack npg">${top}${tools}<div class="cbgrid"><section class="ngrp"><div class="nsech"><h2>Ordem do combate (${f.list.length})</h2>${f.list.length>1?'<span class="nsub">Arraste pelo ícone para mudar a ordem</span>':''}</div>${f.list.length?`<div class="cblist">${cbRowsGM(id,f,e)}</div>`:'<div class="empty">Ninguém no combate ainda. Traga os inimigos do encontro e adicione os personagens.</div>'}</section>
  <section class="ngrp"><h2>Combatente</h2>${cbSide(id,f)}</section></div>
- <section class="ngrp"><h2>Registro do combate</h2><div class="box cblog">${(f.log||[]).length?f.log.map(l=>`<div><span class="ntag">Rodada ${l.r}</span>${h(l.m)}</div>`).join(''):'<p class="nsub">Nada registrado ainda.</p>'}</div></section></div>`}
+</div>`}
 function cbPlayer(){const f=S.live.fight;
  if(!f)return`<div class="vstack npg">${nHead('Combates','O combate da mesa, em tempo real')}<div class="empty">Nenhum combate em andamento. Quando o mestre abrir um combate, ele aparece aqui.</div></div>`;
  const cur=(f.list[f.turn]||{});
@@ -1534,36 +1535,45 @@ function cbPcsPage(){const id=S.did,f=cbGet(id);if(!f)return;const e=S.gmI[id];c
 function cbOnePage(){open(`<h2>Combatente avulso</h2><form id="cbof" class="fields"><label>Lado<select name="k"><option value="foe">Inimigo</option><option value="ally">Aliado</option></select></label><label>Ficha base (opcional)<select name="ref">${foeOpts('')}</select></label>
  <label>Nome<input name="n" placeholder="Ex.: Lobo da névoa"></label><label>Quantidade<input type="number" name="q" min="1" value="1"></label><label>PV<input type="number" name="hp" placeholder="Da ficha ou 10"></label><label>CA<input type="number" name="ca" placeholder="Da ficha ou 10"></label><label>Bônus de iniciativa<input type="number" name="ib" placeholder="0"></label><label>Observação<input name="note"></label></form>
  <div class="row"><button class="p" data-a="cbonego">Adicionar</button><button data-a="close">Cancelar</button></div>`)}
+function cbOrder(ids){const id=S.did,f=cbGet(id);if(!f)return;const by=Object.fromEntries(f.list.map(x=>[x.id,x]));const nl=ids.map(k=>by[k]).filter(Boolean);if(nl.length!==f.list.length||nl.every((x,i)=>x===f.list[i]))return;f.list=nl;cbSave(id,f,f.started?undefined:null)}
+document.addEventListener('pointerdown',ev=>{const hd=ev.target.closest('[data-drag]');if(!hd||ev.button>0)return;ev.preventDefault();const row=hd.closest('.cbrow'),wrap=row.parentElement;row.classList.add('drag');
+ const move=e=>{let before=null;for(const r of wrap.children){if(r===row)continue;const b=r.getBoundingClientRect();if(e.clientY<b.top+b.height/2){before=r;break}}if(row.nextElementSibling!==before)wrap.insertBefore(row,before);if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-70)scrollBy(0,14)};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('drag');cbOrder([...wrap.children].map(r=>r.dataset.row))};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+document.addEventListener('keydown',ev=>{const hd=ev.target.closest&&ev.target.closest('[data-drag]');if(!hd||(ev.key!=='ArrowUp'&&ev.key!=='ArrowDown'))return;ev.preventDefault();const row=hd.closest('.cbrow'),wrap=row.parentElement;const k=hd.dataset.drag;
+ if(ev.key==='ArrowUp'&&row.previousElementSibling)wrap.insertBefore(row,row.previousElementSibling);else if(ev.key==='ArrowDown'&&row.nextElementSibling)wrap.insertBefore(row.nextElementSibling,row);cbOrder([...wrap.children].map(r=>r.dataset.row));setTimeout(()=>document.querySelector(`[data-drag="${k}"]`)?.focus(),0)});
 function cbAct(a,el){
  if(a==='cbopen'){cbStart(el.dataset.id);return}
  const id=S.did;const f=cbGet(id);if(!f)return;const find=x=>f.list.find(z=>z.id===x);const e=S.gmI[id];
  if(a==='cbsel'){S.cbSel=el.dataset.x;renderNow();return}
- if(a==='cbfoes'){const has=f.list.some(x=>x.src==='enc');if(has&&el.dataset.c!=='1'){el.dataset.c='1';el.lastChild.textContent='Já trazidos. Trazer de novo?';return}const add=cbFoes(e);f.list.push(...add);cbLog(f,plural(add.length,'inimigo entrou','inimigos entraram')+' no combate: '+add.map(x=>x.n).join(', ')+'.');cbSave(id,f);toast(plural(add.length,'inimigo trazido','inimigos trazidos')+' do encontro.');return}
+ if(a==='cbreset'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: resetar';return}for(const x of f.list){x.conds=[];if(x.k!=='pc')x.hp=x.max}f.round=1;f.turn=0;f.started=false;f.on=true;cbSave(id,f,null);toast('Combate resetado: rodada 1, inimigos com PV cheio e sem condições.');return}
+ if(a==='cbdel'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: excluir combate';return}const n={...S.gmI[id],upd:Date.now()};delete n.fight;if(n.status==='Em andamento')n.status='Planejada';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}S.cbSel=null;toast('Combate excluído. O encontro continua em Encontros.');location.hash='#combates';return}
+ if(a==='cbfoes'){const has=f.list.some(x=>x.src==='enc');if(has&&el.dataset.c!=='1'){el.dataset.c='1';el.lastChild.textContent='Já trazidos. Trazer de novo?';return}const add=cbFoes(e);f.list.push(...add);cbSave(id,f);toast(plural(add.length,'inimigo trazido','inimigos trazidos')+' do encontro.');return}
  if(a==='cbpcs'){cbPcsPage();return}
  if(a==='cbone'){cbOnePage();return}
  if(a==='cbpcsgo'){const ks=[...document.querySelectorAll('input[name=cbpc]:checked')].map(x=>x.value);if(!ks.length){toast('Marque pelo menos um personagem.');return}const ns=[];
   for(const k of ks){const c=findChar(k);if(!c)continue;f.list.push({id:uid(),k:'pc',ow:c.owner,ch:c.id,n:c.name||'Personagem',init:0,ib:(+c.initB||0)+mod(c.DES??10),conds:[]});ns.push(c.name)}
-  cbLog(f,'Entraram no combate: '+ns.join(', ')+'.');S.fp=null;cbSave(id,f);return}
+  S.fp=null;cbSave(id,f);return}
  if(a==='cbonego'){const fm=$('#cbof').elements;const ref=fm.ref.value;const s=ref?cbStats(ref):{base:'Combatente',hp:10,ca:10,ib:0,atk:''};const q=Math.max(1,Math.min(20,+fm.q.value||1));const nm0=fm.n.value.trim()||s.base;const hp=+fm.hp.value||s.hp,ca=+fm.ca.value||s.ca,ib=fm.ib.value!==''?+fm.ib.value:s.ib;const ns=[];
   for(let i=1;i<=q;i++){const x={id:uid(),k:fm.k.value,ref,n:q>1?nm0+' '+i:nm0,base:s.base,init:0,ib,hp,max:hp,ca,atk:s.atk||'',note:fm.note.value.trim(),conds:[]};for(const at of ATTR)if(s[at]!=null)x[at]=s[at];f.list.push(x);ns.push(x.n)}
-  cbLog(f,'Entrou no combate: '+ns.join(', ')+'.');S.fp=null;cbSave(id,f);return}
- if(a==='cbinit'){const rs=[];for(const x of f.list)if(x.k!=='pc'){const r=rnd(20);x.init=r+(+x.ib||0);rs.push(x.n+' '+x.init)}if(!rs.length){toast('Nenhum inimigo ou aliado no combate.');return}cbLog(f,'Iniciativa rolada: '+rs.join(', ')+'.');cbSave(id,f,f.started?undefined:null);return}
- if(a==='cbrm'){const x=find(el.dataset.x);if(!x)return;if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Tirar?';return}const cur=(f.list[f.turn]||{}).id;f.list=f.list.filter(z=>z!==x);cbLog(f,x.n+' saiu do combate.');cbSave(id,f,cur===x.id?(f.list[f.turn]||{}).id:cur);return}
+  S.fp=null;cbSave(id,f);return}
+
+ if(a==='cbrm'){const x=find(el.dataset.x);if(!x)return;if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Tirar?';return}const cur=(f.list[f.turn]||{}).id;f.list=f.list.filter(z=>z!==x);cbSave(id,f,cur===x.id?(f.list[f.turn]||{}).id:cur);return}
  if(a==='cbdmg'||a==='cbheal'){const x=find(el.dataset.x);const v=Math.abs(+$('#cd-'+el.dataset.x)?.value||0);if(!x||!v){toast('Digite o valor primeiro.');return}
-  if(x.k==='pc'){setCharHp(x.ow,x.ch,(hp,max)=>a==='cbdmg'?hp-v:Math.min(max,hp+v));const{hp,max}=cbHp(x);cbLog(f,`${x.n} ${a==='cbdmg'?'sofreu '+v+' de dano':'recuperou '+v+' PV'} (${hp}/${max}).`)}
-  else{x.hp=a==='cbdmg'?(+x.hp||0)-v:Math.min(+x.max||0,(+x.hp||0)+v);cbLog(f,`${x.n} ${a==='cbdmg'?'sofreu '+v+' de dano':'recuperou '+v+' PV'} (${x.hp}/${x.max}).`);if(x.hp<=0)cbLog(f,x.n+' caiu.')}
+  if(x.k==='pc'){setCharHp(x.ow,x.ch,(hp,max)=>a==='cbdmg'?hp-v:Math.min(max,hp+v));const{hp,max}=cbHp(x);}
+  else{x.hp=a==='cbdmg'?(+x.hp||0)-v:Math.min(+x.max||0,(+x.hp||0)+v);}
   cbSave(id,f);return}
- if(a==='cbcadd'){const x=find(el.dataset.x);if(!x)return;const n=$('#cbCn').value,r=Math.max(0,+$('#cbCr').value||0);x.conds=(x.conds||[]).filter(c=>c.n!==n);x.conds.push({n,r});cbLog(f,`${x.n}: ${n}${r?' por '+plural(r,'rodada','rodadas'):''}.`);cbSave(id,f);return}
- if(a==='cbcdel'){const x=find(el.dataset.x);if(!x)return;const c=(x.conds||[])[+el.dataset.i];x.conds=x.conds.filter((_,i)=>i!==+el.dataset.i);if(c)cbLog(f,`${x.n} não está mais ${c.n.toLowerCase()}.`);cbSave(id,f);return}
+ if(a==='cbcadd'){const x=find(el.dataset.x);if(!x)return;const n=$('#cbCn').value,r=Math.max(0,+$('#cbCr').value||0);x.conds=(x.conds||[]).filter(c=>c.n!==n);x.conds.push({n,r});cbSave(id,f);return}
+ if(a==='cbcdel'){const x=find(el.dataset.x);if(!x)return;const c=(x.conds||[])[+el.dataset.i];x.conds=x.conds.filter((_,i)=>i!==+el.dataset.i);cbSave(id,f);return}
  if(a==='cbnext'||a==='cbprev'){const n=f.list.length;if(!n)return;let t=(f.turn||0)+(a==='cbnext'?1:-1);
-  if(t>=n){t=0;f.round=(f.round||1)+1;cbLog(f,'Começou a rodada '+f.round+'.');for(const x of f.list){const keep=[];for(const c of x.conds||[]){if(!c.r){keep.push(c);continue}if(c.r>1)keep.push({...c,r:c.r-1});else cbLog(f,`${x.n}: ${c.n} terminou.`)}x.conds=keep}}
+  if(t>=n){t=0;f.round=(f.round||1)+1;for(const x of f.list){const keep=[];for(const c of x.conds||[]){if(!c.r){keep.push(c);continue}if(c.r>1)keep.push({...c,r:c.r-1});}x.conds=keep}}
   if(t<0){if((f.round||1)>1){f.round--;t=n-1}else t=0}
   f.turn=t;f.started=true;cbSave(id,f,f.list[t].id);return}
- if(a==='cbend'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: encerrar';return}f.on=false;cbLog(f,'Combate encerrado na rodada '+(f.round||1)+'.');const n={...S.gmI[id],fight:f,status:'Concluída',done:true,upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();cbPush(id);renderNow();toast('Combate encerrado. O encontro foi marcado como concluído.');return}
+ if(a==='cbend'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: encerrar';return}f.on=false;const n={...S.gmI[id],fight:f,status:'Concluída',done:true,upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();cbPush(id);renderNow();toast('Combate encerrado. O encontro foi marcado como concluído.');return}
  const x=find(el.dataset.x);if(!x)return;const src=x.k==='pc'?(cbHp(x).c||{}):x;
- if(a==='cbtest'){const k=el.dataset.k;const r=roll('1d20'+sg(mod(src[k])));cbLog(f,`${x.n} testou ${k}: ${r.t} (${r.d}).`);cbSave(id,f);toast(`${x.n}: ${k} → ${r.t}`);return}
+ if(a==='cbtest'){const k=el.dataset.k;const r=roll('1d20'+sg(mod(src[k])));cbSave(id,f);toast(`${x.n}: ${k} → ${r.t} (${r.d})`);return}
  if(a==='cbatk'||a==='cbdam'){const ex=(a==='cbatk'?$('#cbAe'):$('#cbDe')).value.trim();const r=roll(ex);if(!r){toast('Expressão inválida. Use algo como 1d20+5 ou 2d6+3.');return}if(a==='cbatk')x.ae=ex;else x.de=ex;
-  cbLog(f,`${x.n} ${a==='cbatk'?'atacou':'causou dano'}: ${r.t} (${r.d})${a==='cbatk'&&r.nat===20?' · crítico!':a==='cbatk'&&r.nat===1?' · falha crítica':''}.`);cbSave(id,f);toast(`${x.n}: ${a==='cbatk'?'ataque':'dano'} → ${r.t}`);return}
+  cbSave(id,f);toast(`${x.n}: ${a==='cbatk'?'ataque':'dano'} → ${r.t} (${r.d})${a==='cbatk'&&r.nat===20?' · crítico!':a==='cbatk'&&r.nat===1?' · falha crítica':''}`);return}
 }
 
 /* ---------- eventos ---------- */
@@ -1668,7 +1678,7 @@ document.addEventListener('change',ev=>{const el=ev.target;
  if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
  if(el.dataset.slot){setSlot(el.dataset.slot,el.files[0]);return}
  if(el.id==='libimpIn'){libImport(el.files[0]);return}
- if(el.dataset.cbi){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbi);if(!x)return;x.init=+el.value||0;el.blur();cbSave(id,f,f.started?undefined:null);return}
+ if(el.dataset.cbi){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbi);if(!x)return;x.init=+el.value||0;el.blur();const cur=(f.list[f.turn]||{}).id;f.list=cbSort(f.list);cbSave(id,f,f.started?cur:null);return}
  if(el.dataset.cbnote){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbnote);if(!x)return;x.cnote=el.value;const e={...S.gmI[id],fight:f};S.gmI[id]=e;put('hub_gm/'+id,e);return}
  if(el.dataset.c&&el.dataset.x)encField(el)});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.dirty&&!$('#main').contains(document.activeElement))render()},0));
