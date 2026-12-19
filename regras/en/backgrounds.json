@@ -4,8 +4,8 @@
     "modulo": "Antecedentes",
     "arquivo_fonte": "dataset_crawler_2026-12-18_19-35-09-882.json",
     "total_registros_arquivo_fonte": 2332,
-    "total_antecedentes": 48,
-    "total_antecedentes_principais": 42,
+    "total_antecedentes": 49,
+    "total_antecedentes_principais": 43,
     "total_variantes": 6,
     "paginas_de_origem_unicas": 42,
     "idioma_conteudo": "inglês (original, sem tradução)",
@@ -2574,6 +2574,32 @@
         ]
       },
       "conteudo_original_integral": "_You crept into the Witchlight Carnival as a child or youth and never looked back, earning a place among those who work behind the scenes to keep the carnival in business. As a hand, you work hard and party hard. The carnival has borne you to many fantastic worlds, circling back around to your home world once every eight years, but you know almost nothing about these worlds because you spend all your time in the carnival. You know the other hands well, but the carnival's owners-Mister Witch and Mister Light-remain mysterious to you even after all these years._\n\n_Maybe you joined the carnival to escape a dismal life at home, or maybe you were enchanted by the idea of visiting new places or the dream of becoming one of the carnival's star attractions. Now that you're older, carnival life has lost some of its appeal. The daily routine has grown tedious, the cyclical nature of the carnival's journey monotonous. The carnival no longer fills your heart with a sense of wonder. Perhaps greater adventures await you beyond the carnival's gates._\n\nSource: The Wild Beyond the Witchlight\n\n**Skill Proficiencies:** Performance, Sleight of Hand  \n**Tool Proficiencies:** Disguise kit or one type of musical instrument  \n**Languages:** One of your choice  \n**Equipment:** A disguise kitValue: 25gp Weight: 3lbs or a musical instrument of your choice, a deck of cardsValue: 5sp Weight: 0, a carnival uniform or costumeValue: 5gp Weight: 4lbs, one trinket (determind by rolling on the [Feywild Trinkets](http://dnd5e.wikidot.com/trinkets) table), and a pouchValue:5sp Weight:1lb containing 8gp\n\n# Features\n\n## Carnival Companion\n\nOver the years, you have earned the friendship of another carnival fixture. Roll a d8 and consult the Carnival Companion table to determine whom or what you've befriended, or you can choose an option that you like. Work with your DM to flesh out this friendship. This companion hangs around you while you're in the carnival, but it won't voluntarily leave the carnival.\n\nThe DM can use the **Witchlight Hand** stat block to represent hands, performers, and animal trainers who serve as carnival companions. Statistics for the other companions appear in the _Monster Manual_.\n\n| d8  | Companion |\n| --- | --- |\n| 1   | Old, cantankerous Witchlight hand |\n| 2   | Young, impressionable Witchlight hand |\n| 3   | Performer (such as an acrobat, a clown, or a musician) |\n| 4   | Retired performer |\n| 5   | Seasoned animal trainer |\n| 6   | Old **blink dog** |\n| 7   | Cheery **sprite** |\n| 8   | Harmless, magical wisp of light (no stat block required) that has a flying speed of 30 feet, can hover, and sheds bright light in a 5-foot radius and dim light for an additional 5 feet |\n\n## Carnival Fixture\n\nThe Witchlight Carnival provides you with free, modest lodging and food. In addition, you may wander about the carnival and partake of its many wonders at no cost to you, provided you don't disrupt its shows or cause any other trouble.\n\n# Suggested Characteristics\n\nThese tables, while optional, are well suited to Feywild-themed adventurers and are ideal for any character who has the Witchlight Hand background.\n\n## Personality Traits\n\n| d8  | Personality Trait |\n| --- | --- |\n| 1   | I'm haunted by fey laughter that only I can hear, though I know it's just my mind playing tricks on me. |\n| 2   | Like a nomad, I can't settle down in one place for very long. |\n| 3   | Good music makes me weep like a baby. |\n| 4   | Wherever I go, I try to bring a little of the warmth and tranquility of home with me. |\n| 5   | I have never lost my childlike sense of wonder. |\n| 6   | When I have a new idea, I get wildly excited about it until I come up with another, better idea. |\n| 7   | I live by my own set of weird and wonderful rules. |\n| 8   | I can't bring myself to trust most adults. |\n\n## Ideals\n\n| d8  | Ideal |\n| --- | --- |\n| 1   | **Friendship.** I never leave a friend behind. (Good) |\n| 2   | **Empathy.** No creature should be made to suffer. (Good) |\n| 3   | **Wanderlust.** I prefer to take the less traveled path. (Chaotic) |\n| 4   | **Changeability.** Change is good, which is why I live by an ever-changing set of rules. (Chaotic) |\n| 5   | **Honor.** A deal is a deal, and I would never break one. (Lawful) |\n| 6   | **Rule of Three.** Everything in the multiverse happens in threes. I see the \"rule of three\" everywhere. (Lawful) |\n| 7   | **Obsession.** I won't let go of a grudge. (Evil) |\n| 8   | **Greed.** I will do whatever it takes to get what I want, regardless of the harm it might cause. (Evil) |\n\n## Bonds\n\n| d8  | Bond |\n| --- | --- |\n| 1   | I would never break my word. |\n| 2   | I find magic in all its forms to be compelling. The more magical a place, the more I am drawn to it. |\n| 3   | I do what I can to protect the natural world. |\n| 4   | A trusted friend is the most important thing in the multiverse to me. |\n| 5   | I can't bring myself to harm a Fey creature, either because I consider myself one or because I fear the repercussions. |\n| 6   | The Witchlight Carnival feels like home to me. |\n| 7   | I'm drawn to the Feywild and long to return there, if only for a short while. |\n| 8   | I feel indebted to Mister Witch and Mister Light for giving me a home and a purpose. |\n\n## Flaws\n\n| d8  | Flaw |\n| --- | --- |\n| 1   | I easily lose track of time. My poor sense of time means I'm always late. |\n| 2   | I think the whole multiverse is out to get me. |\n| 3   | I'm always operating under a tight timeline, and I'm obsessed with keeping everything on schedule. |\n| 4   | I'm a kleptomaniac who covets shiny, sparkling treasure. |\n| 5   | I'm forgetful. Sometimes I can't remember even the simplest things. |\n| 6   | I never give away anything for free and always expect something in return. |\n| 7   | I have many vices and tend to indulge them. |\n| 8   | I'm always changing my mind-well, almost always. |"
+    },
+    {
+      "nome_original": "Guide",
+      "modulo_hub": "Antecedentes",
+      "tipo": "antecedente",
+      "origem": {
+        "arquivo": "hub (escrito para o hub, só a mecânica)",
+        "indice_registro_json_base_zero": null,
+        "url_no_indice_do_arquivo": "https://dnd5e.wikidot.com/background:guide",
+        "livro_declarado_na_pagina": "Player's Handbook (2024)",
+        "livros_mencionados_em_linhas_source": [
+          "Player's Handbook (2024)"
+        ],
+        "hash_md5_original": null,
+        "bytes_utf8_originais": null
+      },
+      "variante": null,
+      "estrutura_original": {
+        "cabecalhos_markdown": [
+          {
+            "nivel": 1,
+            "titulo": "Notes"
+          }
+        ]
+      },
+      "conteudo_original_integral": "_A guide lives in the wild places between settlements, leading travelers along trails, through forests and over mountains, and reads the land well enough to bring a group home alive._\n\n**Ability Scores:** Dexterity, Constitution, Wisdom\n\n**Origin Feat:** Magic Initiate (Druid) is the suggestion. Under the House Rules, any origin feat that fits the character's story can be chosen.\n\n**Skill Proficiencies:** Stealth, Survival\n\n**Tool Proficiency:** Cartographer's Tools\n\n**Equipment:** Choose A or B: (A) Shortbow, 20 Arrows, Quiver, Cartographer's Tools, Bedroll, Tent, Traveler's Clothes, 3 GP; or (B) 50 GP.\n\n# Notes\n\nThis entry was written for the hub and records only the background's game mechanics, from the Player's Handbook (2024)."
     }
   ],
   "auditoria_resumida": {
