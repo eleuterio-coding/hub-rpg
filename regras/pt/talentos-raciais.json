@@ -60,7 +60,7 @@
         "markdown": {
           "hash": "be968c3267d8c3bf7454d675645122de",
           "bytes": 736,
-          "content": "Dragon Fear Fonte: Guia de Xanathar para tudo _Pré-requisito: Dragonborn_ Quando irritado, você irradia ameaça. Você obtém os seguintes benefícios: - Aumente seu Força, Constituição, ou Carisma Pontue por 1, no máximo 20. - Em vez de exalar energia destrutiva, você pode gastar o uso do traço da arma de respiração para rugir, forçando cada criatura de sua escolha dentro 9 m de você para fazer um Sabedoria Salvaguarda (DC 8 + seu Bônus de Proficiência + seu Carisma modificador). Um alvo é automaticamente bem-sucedido no salvamento se não puder ouvi-lo ou vê-lo. Em um salvamento com falha, um alvo fica com medo de 1 minuto. Se o alvo assustado sofrer algum dano, ele pode repetir o Salvaguarda, encerrando o efeito sobre si mesmo em um sucesso."
+          "content": "Dragon Fear Fonte: Guia de Xanathar para tudo _Pré-requisito: Draconato_ Quando irritado, você irradia ameaça. Você obtém os seguintes benefícios: - Aumente seu Força, Constituição, ou Carisma Pontue por 1, no máximo 20. - Em vez de exalar energia destrutiva, você pode gastar o uso do traço da arma de respiração para rugir, forçando cada criatura de sua escolha dentro 9 m de você para fazer um Sabedoria Salvaguarda (DC 8 + seu Bônus de Proficiência + seu Carisma modificador). Um alvo é automaticamente bem-sucedido no salvamento se não puder ouvi-lo ou vê-lo. Em um salvamento com falha, um alvo fica com medo de 1 minuto. Se o alvo assustado sofrer algum dano, ele pode repetir o Salvaguarda, encerrando o efeito sobre si mesmo em um sucesso."
         }
       },
       {
@@ -81,7 +81,7 @@
         "markdown": {
           "hash": "627b1c5f47528b1d1dec9a734ee5c1a9",
           "bytes": 784,
-          "content": "Dragon Hide Fonte: Guia de Xanathar para tudo _Pré-requisito: Dragonborn_ Você manifesta escalas e garras que lembram seus ancestrais dracônicos. Você obtém os seguintes benefícios: - Aumente seu Força, Constituição, ou Carisma Pontue por 1, até um máximo de 20. - Suas balanças endurecem. Enquanto você não está vestindo uma armadura, você pode calcular seu AC como 13 + seu Destreza modificador. Você pode usar um escudo e ainda assim obter esse benefício. - Você pode cultivar garras retráteis a partir das pontas dos dedos. Estender ou retrair as garras não requer ação. As garras são armas naturais, que você pode usar para fazer golpes desarmados. Se você acertar com eles, você causa dano de corte igual a 1d4 + seu Força modificador, em vez do dano normal de concussão de um Ataque Desarmado."
+          "content": "Dragon Hide Fonte: Guia de Xanathar para tudo _Pré-requisito: Draconato_ Você manifesta escalas e garras que lembram seus ancestrais dracônicos. Você obtém os seguintes benefícios: - Aumente seu Força, Constituição, ou Carisma Pontue por 1, até um máximo de 20. - Suas balanças endurecem. Enquanto você não está vestindo uma armadura, você pode calcular seu AC como 13 + seu Destreza modificador. Você pode usar um escudo e ainda assim obter esse benefício. - Você pode cultivar garras retráteis a partir das pontas dos dedos. Estender ou retrair as garras não requer ação. As garras são armas naturais, que você pode usar para fazer golpes desarmados. Se você acertar com eles, você causa dano de corte igual a 1d4 + seu Força modificador, em vez do dano normal de concussão de um Ataque Desarmado."
         }
       },
       {
@@ -291,7 +291,7 @@
         "markdown": {
           "hash": "0bfff715f5d81ba906a5c74001896617",
           "bytes": 472,
-          "content": "Revenant Blade Fonte: Eberron - Rising From The Last War _Pré-requisito: Elf_ Você é descendente de um mestre da cimitarra de lâmina dupla, e parte desse domínio passou para você. Você obtém os seguintes benefícios: - Aumente sua pontuação Destreza ou Força por 1, no máximo de 20. - Enquanto você segura uma cimitarra de lâmina dupla com as duas mãos, você ganha um bônus +1 em Classe de Armadura. - Uma cimitarra de lâmina dupla tem a propriedade finesse quando você a empunha."
+          "content": "Revenant Blade Fonte: Eberron - Rising From The Last War _Pré-requisito: Elfo_ Você é descendente de um mestre da cimitarra de lâmina dupla, e parte desse domínio passou para você. Você obtém os seguintes benefícios: - Aumente sua pontuação Destreza ou Força por 1, no máximo de 20. - Enquanto você segura uma cimitarra de lâmina dupla com as duas mãos, você ganha um bônus +1 em Classe de Armadura. - Uma cimitarra de lâmina dupla tem a propriedade finesse quando você a empunha."
         }
       },
       {
@@ -419,7 +419,7 @@
         "markdown": {
           "hash": "bf2c852be55c8613bf5278b4ff4e2d1e",
           "bytes": 688,
-          "content": "Critter Friend (UA) Fonte: Unearthed Arcana 39 - Talentos Para raças _Pré-requisito: GNOME (FLORESTA)_ Sua amizade com animais se aprofunda misticamente. Você obtém os seguintes benefícios: - Você ganha proficiência na habilidade de manuseio de animais. Se você já é proficiente nisso, seu Bônus de Proficiência É dobrado para qualquer verificação que você fizer com ele. - Você aprende o feitiço Speak With Animals e pode lançá-lo à vontade, sem gastar um Espaço de Magia. Você também aprende o feitiço da amizade animal e pode lançá-lo uma vez com essa façanha, sem gastar um Espaço de Magia. Você recupera a capacidade de lançá-lo dessa maneira quando terminar um Descanso Longo. Sabedoria É sua habilidade de conjuração para esses feitiços."
+          "content": "Critter Friend (UA) Fonte: Unearthed Arcana 39 - Talentos Para raças _Pré-requisito: GNOME (FLORESTA)_ Sua amizade com animais se aprofunda misticamente. Você obtém os seguintes benefícios: - Você ganha proficiência na habilidade de manuseio de animais. Se você já é proficiente nisso, seu Bônus de Proficiência É dobrado para qualquer verificação que você fizer com ele. - Você aprende o feitiço Falar com Animais e pode lançá-lo à vontade, sem gastar um Espaço de Magia. Você também aprende o feitiço da amizade animal e pode lançá-lo uma vez com essa façanha, sem gastar um Espaço de Magia. Você recupera a capacidade de lançá-lo dessa maneira quando terminar um Descanso Longo. Sabedoria É sua habilidade de conjuração para esses feitiços."
         }
       },
       {
@@ -440,7 +440,7 @@
         "markdown": {
           "hash": "9d26f8ebba796660a6e73ba6b58e9c9c",
           "bytes": 253,
-          "content": "Dragon Wings (UA) Fonte: Unearthed Arcana 39 - Talentos para corridas _Pré-requisito: Dragonborn_ You Sprout Draconic Wings. Com suas asas, você tem uma Deslocamento voadora de 6 m se não estiver vestindo uma armadura pesada e não excedendo sua capacidade de carga."
+          "content": "Dragon Wings (UA) Fonte: Unearthed Arcana 39 - Talentos para corridas _Pré-requisito: Draconato_ Você desenvolve asas dracônicas. Com suas asas, você tem uma Deslocamento voadora de 6 m se não estiver vestindo uma armadura pesada e não excedendo sua capacidade de carga."
         }
       },
       {
