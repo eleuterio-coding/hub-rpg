@@ -608,9 +608,44 @@ body.cmp .box{padding:10px 12px}body.cmp .nhd h1{font-size:30px}body.cmp .lob{mi
 @media(max-width:700px){.uinv{grid-template-columns:1fr}.uqr{margin:0 auto}}
 .gqr{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}.gqr .uqr{width:120px;height:120px;padding:4px}.gqr b{color:#fff;font-size:15px}.gqr p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
 @media(max-width:700px){.gqr{display:none}}
+/* Regras da Biblioteca */
+.rg{display:flex;flex-direction:column;gap:22px}
+.rgsec{display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
+.rg .rgst{font:700 21px var(--serif);margin:0;color:var(--ink);display:flex;align-items:baseline;gap:10px}.rgst small{font:500 13px var(--sans,inherit);color:var(--mute)}
+.rgmod{font:700 26px var(--serif);margin:8px 0 0}
+.rgg{font:600 15px inherit;margin:8px 0 2px;color:var(--ink2);display:flex;gap:8px;align-items:center;text-transform:none}.rgg small{color:var(--mute);font-weight:500}
+.rgmd{color:var(--ink2);line-height:1.62;font-size:15px}.rgmd p{margin:0 0 10px}.rgmd ul{margin:0 0 10px;padding-left:20px}.rgmd li{margin:3px 0}.rgmd b{color:var(--ink)}
+.rg .rgmd .rgh,.rg .rgbody .rgh{font:700 17px var(--serif);color:var(--ink);margin:16px 0 6px}
+.rgintro{background:var(--s1);border:var(--bd);border-radius:10px;padding:14px 18px}
+.rgtw{overflow-x:auto;border:var(--bd);border-radius:10px;background:var(--s1);margin:4px 0 12px}
+.rgt{width:100%;border-collapse:collapse;font-size:14px}.rgt th{position:sticky;top:0;background:var(--s2);color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px 12px;white-space:nowrap}
+.rgt td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2)}.rgt tbody tr:nth-child(even) td{background:#ffffff05}.rgt tbody tr:hover td{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.rgt td:first-child{color:var(--ink);font-weight:600}.rgt.rgdice td:first-child,.rgt.num td{text-align:center;width:1%;white-space:nowrap}.rgt.num td:first-child{font-weight:700}
+.rgt.sheet td{max-width:260px}.rgt.sheet td:first-child{white-space:normal;min-width:180px}.rgt a{color:var(--ink);text-decoration:none}.rgt a:hover{color:var(--link);text-decoration:underline}
+.rgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rgcard{border:var(--bd);border-radius:10px;background:var(--s1);padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.rg .rgcard h4{margin:0;font:700 17px var(--serif)}.rgcard h4 a{color:inherit;text-decoration:none}.rgcard p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
+a.rgl:hover{border-color:var(--blue2)}.rgsub{font-size:13px;color:var(--mute)}
+.rgclamp{font-size:14px}.rgclamp .rgmd,.rgclamp p{margin:0 0 6px}
+.rgtags{display:flex;flex-wrap:wrap;gap:6px}
+.rgdl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:4px 0;font-size:14px}.rgdl dt{color:var(--mute)}.rgdl dd{margin:0;color:var(--ink2)}
+.rgtoc{display:flex;flex-wrap:wrap;gap:6px}.rgtoc button{height:30px;padding:0 12px;font-size:13px;border-radius:99px}
+.rgfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.rgfacts div{border:var(--bd);border-radius:10px;background:var(--s1);padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.rgfacts small{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}.rgfacts b{font-weight:600;color:var(--ink)}
+.rgbody{padding:18px 22px}.rgent{gap:14px}
+.rgstat{display:flex;flex-direction:column;gap:12px}.rgsth{color:var(--ink2)}
+.rgabil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.rgabil div{border:var(--bd);border-radius:10px;background:var(--s2);text-align:center;padding:8px 4px;display:flex;flex-direction:column}
+.rgabil small{font-size:11.5px;color:var(--mute);letter-spacing:.06em}.rgabil b{font-size:20px}.rgabil span{font-size:12px;color:var(--ink2)}
+@media(max-width:700px){.rgabil{grid-template-columns:repeat(3,minmax(0,1fr))}.rgbody{padding:14px}}
+.rgnav{display:flex;justify-content:space-between;gap:10px}.rgnav a{color:var(--link);text-decoration:none;font-size:14px}
+.rgmore{display:flex;justify-content:center;margin-top:8px}
+.rgload{display:flex;align-items:center;gap:10px;color:var(--mute);padding:26px;border:var(--bd);border-radius:10px;justify-content:center}
+.rgspin{width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--blue);border-radius:50%;animation:rgs .8s linear infinite}@keyframes rgs{to{transform:rotate(360deg)}}
+.rgnote{font-size:12.5px;color:var(--mute);margin:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="qrcode.js"></script>
+<script src="regras.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -816,7 +851,7 @@ const ic=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const ORN2='<span class="orn2" aria-hidden="true"><i></i><b></b><i></i></span>';
 const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['encontros','Encontros','swords'],['combates','Combates','bolt'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['jogadores','Usuários','shield'],['config','Configurações','gear']];
 const GMONLY=['jogadores','npcs'];
-const LIBCATS=[['Antecedentes','scroll'],['Armaduras','shield'],['Armas','sword'],['Bugigangas','diamond'],['Classes','chart'],['Comércio e Despesas','tag'],['Equipamentos de Aventura','folder'],['Ferramentas','gear'],['Idiomas','file'],['Itens Mágicos','diamond'],['Maestrias de Arma','swords'],['Magias','book'],['Monstros','mask'],['Montarias e Veículos','map'],['Raças','user'],['Regras','scroll'],['Subclasses','layers'],['Talentos','star']];
+const LIBCATS=[['Antecedentes','scroll'],['Armaduras','shield'],['Armas','sword'],['Bugigangas','diamond'],['Classes','chart'],['Comércio e Despesas','tag'],['Equipamentos de Aventura','folder'],['Ferramentas','gear'],['Idiomas','file'],['Itens Mágicos','diamond'],['Maestrias de Arma','swords'],['Magias','book'],['Monstros','mask'],['Montarias e Veículos','map'],['Raças','user'],['Regras','scroll'],['Subclasses','layers'],['Talentos','star'],['Bênçãos','starf'],['Encantos','diamond'],['Maldições','fire'],['Regras da Casa','scroll']];
 const ROLES=[['Aliado','#2f9e5c','star'],['Mentor','#7b5cd6','star'],['Comerciante','#d6a536','star'],['Informante','#2f8ff5','star'],['Vilão','#d9434f','star'],['Antagonista','#c0392b','star'],['Neutro','#7d8794','user']];
 const roleOf=r=>ROLES.find(x=>x[0]===r)||[r||'Sem papel','#5b6b7d','user'];
 const CSTAT=['Ativo','Aposentado','Desaparecido','Morto'];
@@ -891,7 +926,7 @@ function renderNow(){
  const lg=layImg('logo');$('#logoimg').innerHTML=lg?imgEl(lg):'';$('#logoimg').hidden=!lg;
  const sa=layImg('side');$('#sideart').innerHTML=sa?imgEl(sa):'';
  $('#nav').innerHTML=tabs.map(([k,n,i])=>(k==='jogadores'?'<div class="nlab">Administração</div>':(k==='ajuda'?'<div class="nlab">Suporte</div>':''))+`<a href="#${k}" title="${n}" class="${S.tab===k?'on'+(k==='personagens'?' gold':''):''}">${ic(i)}<span>${n}</span></a>`).join('');
- const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?S.did:S.tab==='jogadores'?(S.access[S.did]?nm(S.did):'Não encontrado'):((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
+ const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did&&S.tab==='biblioteca'&&S.did.includes('/')?libCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?S.did:S.tab==='jogadores'?(S.access[S.did]?nm(S.did):'Não encontrado'):((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
  $('#role').textContent=!S.ok||S.gm?'':'Jogador';$('#role').hidden=!S.ok||S.gm;
  $('#usel').hidden=!S.gm||!S.ok;$('#usel select').value=S.preview?'j':'m';for(const b of document.querySelectorAll('#usel [data-pv]')){const on=b.dataset.pv===(S.preview?'j':'m');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
  const me=$('#me');me.hidden=!(S.me&&S.ok);if(S.me&&S.ok)me.innerHTML=`<div class="tok" style="background:${col(S.me)}">${h((nm(S.me)||'?')[0].toUpperCase())}</div><div><b>${h(nm(S.me))}</b><small>${S.gm?'Mestre':'Jogador'}</small></div>${ic('chev')}`;
@@ -1102,11 +1137,19 @@ function nEncontros(){
  ${feat}${grpL}${all.length?'':`<div class="empty">${allOf('encounter').length?'Nenhum encontro encontrado.':'Nenhum encontro ainda. Todo encontro pertence a uma sessão.'}</div>`}</div>`}
 /* Biblioteca: categorias ainda sem conteúdo */
 function nBiblioteca(){
- const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;
- if(S.did){const c=cats.find(x=>x[0]===S.did)||[S.did,'book'];const l=all.filter(x=>x.cat===c[0]);
-  return`<div class="vstack npg">${nHead(h(c[0]),plural(l.length,'item','itens'))}${l.length?`<div class="nlist">${l.map(x=>`<div class="nrow">${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(x.mod||'')}</div></div><div class="nright"></div></div>`).join('')}</div>`:'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
+ const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
+ if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+  const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
+  if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(c[0]))}${R?R.entryView(c[0],ek):''}</div>`;
+  const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):''].filter(Boolean).join(' · ')||'Nenhum item';
+  const own=l.length?`<section class="ngrp">${rg?'<div class="nsech"><h2>Itens da mesa</h2></div>':''}<div class="nlist">${l.map(x=>`<div class="nrow">${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(x.mod||'')}</div></div><div class="nright"></div></div>`).join('')}</div></section>`:'';
+  return`<div class="vstack npg">${nHead(h(c[0]),sub)}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
+ const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0);
  return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}
- <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(k)}</b><small>${plural(n(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
+ <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(k)}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
+window.RGrender=()=>render();
+window.RGmore=file=>{const f=fl();f.rgpg=f.rgpg||{};f.rgpg[file]=(f.rgpg[file]||1)+1;renderNow()};
+window.RGfilter=(k,v)=>{const f=fl();f['rg_'+k]=v;f.rgpg={};renderNow()};
 /* Página de cada item */
 function nDetail(){
  const it={id:S.did,...(items()[S.did]||{})};
@@ -1166,6 +1209,7 @@ function nInicio(){
  <div class="n2">${blk('Campanha em andamento',cc)}${blk('Aventura atual',ac)}</div>
  <div class="n2">${blk('Resumo da última sessão',rec)}${blk('Recado do mestre',msg)}</div></div>`}
 /* Ante-salas */
+function libCrumb(t){const i=S.did.indexOf('/'),c=S.did.slice(0,i);return`<a href="#visao">Início</a> ${ic('chev')} <a href="#biblioteca">${t[1]}</a> ${ic('chev')} <a href="#biblioteca/${encodeURIComponent(c)}">${h(c)}</a> ${ic('chev')} <b>${h(window.RG?RG.entryName(c,S.did.slice(i+1)):'')}</b>`}
 function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='editar'?nm2[0]:nm2[1];
  const base=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;
  if(parts.length<2)return base+`<b>${lab}</b>`;

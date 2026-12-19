@@ -62,9 +62,9 @@ await p.select('#itf select[name=etype]','Evento');await w(200);ok((await vis())
 await p.screenshot({path:'v7-form.png'});await p.click('[data-a=close]');await w(300);
 await p.goto(U+'#encontros');await w(800);await p.screenshot({path:'v7-encontros.png',fullPage:true});
 // Biblioteca
-await p.goto(U+'#biblioteca');await w(1000);const nc=await p.$$eval('.lcat',e=>e.length);ok(nc===18,'Biblioteca com 18 cartões: '+nc);t=await txt();ok(t.includes('Itens Mágicos')&&t.includes('0 itens'),'categorias vazias');
+await p.goto(U+'#biblioteca');await w(1000);const nc=await p.$$eval('.lcat',e=>e.length);ok(nc===22,'Biblioteca com 22 cartões: '+nc);t=await txt();ok(t.includes('Itens Mágicos')&&t.includes('0 itens'),'categorias vazias');
 await p.screenshot({path:'v6-biblioteca.png',fullPage:true});
-await p.click('.lcat');await w(800);ok((await crumb()).includes('Biblioteca')&&(await txt()).includes('Nenhum conteúdo'),'categoria abre página vazia: '+await crumb());
+await p.click('.lcat');await w(2000);ok((await crumb()).includes('Biblioteca')&&(await txt()).includes('Acólito'),'categoria abre página com as regras: '+await crumb());
 // formulário da sessão sem o texto
 await p.goto(U+'#sessoes');await w(900);await p.click('.nhd [data-a=new]');await w(600);const ft=await p.$eval('#main',e=>e.innerText);ok(!ft.includes('passa a usar a campanha'),'texto retirado do formulário');await p.click('[data-a=close]');
 // excluir na página volta à lista
