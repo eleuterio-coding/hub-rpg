@@ -1,0 +1,16 @@
+name: Verificar SRD 2024
+on:
+  push:
+    branches: [main, "feat/migracao-srd-2024-global-20261219"]
+  pull_request:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sintaxe, fontes, criador e encontros
+        run: node --test tests/migracao2024.test.mjs tests/forja.test.mjs

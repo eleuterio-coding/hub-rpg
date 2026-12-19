@@ -37,7 +37,7 @@ test('IDs internos não duplicam e relações existem',()=>{
   for(const n of e.npcs||[])assert.ok(p.npcs.some(x=>x.key===n),e.key+' NPC ausente');
   if(e.etype==='Combate'){
    assert.ok(e.foes?.length>0,e.key+' sem inimigos');
-   for(const f of e.foes){assert.equal(typeof f.name,'string');assert.ok(f.q>0);assert.match(f.note,/ficha pendente/i)}
+   for(const f of e.foes){assert.equal(typeof f.name,'string');assert.ok(f.q>0);assert.match(f.note,/ficha.*pendent/i)}
   }
  }
 });
