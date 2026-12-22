@@ -1551,7 +1551,7 @@ function vNpcs(){
  ${recentPanel(rec,'det')}</div></div></div>`}
 /* ----- Biblioteca ----- */
 function libItems(){return Object.entries(items()).filter(([,i])=>i.type==='lib'||i.type==='lore'||i.type==='place').map(([id,i])=>({id,...i,cat:i.type==='lore'?(i.cat||'Regras'):i.type==='place'?'Locais':i.cat||'Regras'}))}
-function libCats(all){const cats=LIBCATS.map(c=>[...c]);for(const x of all)if(!cats.find(c=>c[0]===x.cat))cats.push([x.cat,x.cat==='Locais'?'pin':'book']);return cats}
+function libCats(all){const cats=LIBCATS.map(c=>[...c]);for(const x of all)if(!cats.find(c=>c[0]===x.cat))cats.push([x.cat,x.cat==='Locais'?'pin':'book']);return cats.sort((a,b)=>a[0].localeCompare(b[0],'pt'))}
 function vBiblioteca(){
  const f=fl(),all=libItems(),mods=[...new Set(all.map(x=>x.mod).filter(Boolean))].sort();let shown=all;if(f.mod)shown=shown.filter(x=>x.mod===f.mod);
  const cats=libCats(all);let views={};try{views=JSON.parse(localStorage.getItem('rpg.libv')||'{}')}catch(e){}
@@ -1934,7 +1934,7 @@ function nConfig(){
  const opt=(k,v,body,lab,sub)=>`<button class="cfo${PREF[k]===v?' on':''}" data-a="pref" data-k="${k}" data-v="${v}" aria-pressed="${PREF[k]===v}">${body}<b>${lab}</b><small>${sub||'&nbsp;'}</small></button>`;
  const blk=(t,d,opts)=>`<section class="ngrp"><h2>${t}</h2><div class="box cfb"><p class="nsub">${d}</p><div class="cfopts">${opts}</div></div></section>`;
  return`<div class="vstack npg">${nHead('Configurações','Ajustes só seus. Valem para você em qualquer aparelho e não mudam a tela dos outros.')}
- ${blk('Idioma das regras','O idioma da Biblioteca e da criação de personagens e NPCs. O resto do site fica sempre em português. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
+ ${blk('Idioma das regras','O idioma das regras da Biblioteca e da criação de personagens e NPCs. Na Biblioteca só o texto das regras muda: os cards, os títulos e as telas ficam em português, como o resto do site. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
  ${blk('Tamanho da fonte','O tamanho do texto nas páginas.',opt('font','p','<span class="cfa" style="font-size:16px">Aa</span>','Pequeno')+opt('font','m','<span class="cfa" style="font-size:22px">Aa</span>','Médio','Padrão')+opt('font','g','<span class="cfa" style="font-size:29px">Aa</span>','Grande'))}
  ${blk('Layout','O espaço entre os cards e o tamanho das imagens.',opt('dens','conf','<span class="cfi conf"><i></i><i></i></span>','Confortável','Padrão, mais espaço')+opt('dens','cmp','<span class="cfi cmpi"><i></i><i></i><i></i><i></i></span>','Compacto','Cabe mais na tela'))}
  ${blk('Menu lateral','Como o menu da esquerda aparece.',opt('menu','full',`<span class="cfm">${ic('home')}<em>Início</em></span>`,'Completo','Ícones e nomes')+opt('menu','mini',`<span class="cfm">${ic('home')}</span>`,'Só ícones','Mais espaço para as páginas'))}
