@@ -1,7 +1,7 @@
-/* Idioma da Biblioteca e da criação de personagens e NPCs. O resto do site é sempre em português.
+/* Idioma das regras (Biblioteca e criação de personagens e NPCs). O resto do site é sempre em português.
    Inglês é o padrão; português é a outra opção (Configurações ou o seletor no alto dessas páginas).
-   Em inglês, as regras vêm de regras/en, com as medidas convertidas para o sistema métrico, e as telas da
-   Biblioteca e da criação são traduzidas pelo dicionário de i18n-en.js (texto exato, {n} = números, e alguns padrões). */
+   Biblioteca: só o texto das regras muda (regras/en, em metros); cards, títulos e telas ficam em português.
+   Criação: as telas também são traduzidas, pelo dicionário de i18n-en.js (texto exato, {n} = números, e alguns padrões). */
 (function(){
 'use strict';
 const LANGS=['en','pt'];
@@ -68,8 +68,8 @@ if(!I.en)return;
 const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','NOSCRIPT']);
 const ATTR=['placeholder','title','aria-label','alt','data-tip'];
 function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
-/* só a Biblioteca e a criação de personagens e NPCs (dentro de #main) mudam de idioma */
-const ROUTE=/^#(biblioteca|personagens\/criar|npcs\/criar)(\/|$)/;
+/* só as telas da criação de personagens e NPCs (dentro de #main) são traduzidas; a Biblioteca fica em português */
+const ROUTE=/^#(personagens\/criar|npcs\/criar)(\/|$)/;
 function inScope(n){if(!ROUTE.test(location.hash))return false;const e=n.nodeType===1?n:n.parentElement;return!!(e&&e.closest&&e.closest('#main'))}
 I.inScope=inScope;
 function textNode(n){if(!n.parentElement||skip(n.parentElement)||!inScope(n))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
