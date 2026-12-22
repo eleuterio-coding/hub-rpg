@@ -1,9 +1,8 @@
-/* Motor da criação de personagem (D&D 2024: Player's Handbook 2024 + Artífice de Eberron).
-   O texto das regras vem dos módulos de 2024 guardados no Firestore (hub_rules, só a mesa lê); os números
-   e as escolhas ficam em criacao-dados.js. Ordem de precedência: Regras da Casa > dados estruturados > texto. */
+/* Motor da criação de personagens e NPCs. Os números, as escolhas e os textos vêm de criacao-dados.js (hoje sem regras,
+   só com a estrutura). Ordem de precedência: Regras da Casa > dados. Um passo sem regras cadastradas não gera pendência. */
 (function(){
 'use strict';
-const D=window.CRD;const{AB,ABN,ABEN,SK,ALLSK,C,FPT,SUBX,R,B,F,HOUSE,FULL,WEAP,ARM,TOOLS,LANGS,RARE,MASTERY,DTY,SPAB}=D;
+const D=window.CRD;const{AB,ABN,ABEN,SK,ALLSK,C,FPT,SUB,R,B,F,SPELLS,ANNEX,HOUSE,FULL,WEAP,ARM,GEAR,TOOLS,LANGS,RARE,MASTERY,DTY}=D;
 const pl=(n,a,b)=>(+n===1?a:b);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase().trim();
@@ -13,7 +12,8 @@ const sg=n=>(n>=0?'+':'')+n;
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const GI={m:0,f:1,n:2};
 const EN=()=>!!(window.I18N&&I18N.en);
-const CR=window.CR={D,esc,norm,cap,mod,sg,pl,EN,V:2};
+const CR=window.CR={D,esc,norm,cap,mod,sg,pl,EN,V:3};
+const has=o=>Object.keys(o).length>0;CR.has=has;
 
 /* ---------- nomes no idioma das regras ---------- */
 const gname=(n,g)=>n?n[GI[g]??0]||n[0]:'';
@@ -34,98 +34,35 @@ CR.propN=t=>EN()?t:String(t||'').replace(/Two-Handed|unless mounted|Light|Finess
 /* itens dos pacotes: armas e armaduras conhecidas aparecem em português */
 CR.itemN=t=>{if(EN())return t;const m=String(t).match(/^(?:(\d+) )?(.+)$/);const q=m[1],n=m[2];const x=[...WEAP,...ARM].find(y=>y.en===n||(q&&y.en+'s'===n)||(q&&y.en.replace(/f$/,'ves')===n));return x?x.pt+(q?' ×'+q:''):t};
 
-/* ---------- carregamento dos módulos de 2024 (Firestore hub_rules) ---------- */
-const MODS={base:['species','classes','subclasses','backgrounds','feats'],spells:['spells'],gear:['adventuring-gear'],house:['regras-da-casa']};
-MODS.all=[...MODS.base,...MODS.spells,...MODS.gear,...MODS.house];
+/* ---------- carregamento: só as Regras da Casa vêm de arquivo ---------- */
+const MODS={house:['regras-da-casa']};
+MODS.all=[...MODS.house];
 CR.MODS=MODS;
 const RAW={},ST={},X={};
 CR.onload=null;
-function w24(mod){const col=firebase.firestore().collection('hub_rules');
- return col.doc(mod+'__0').get().then(d=>{if(!d.exists)return null;const a=d.data();const rest=[];for(let i=1;i<(a.of||1);i++)rest.push(col.doc(mod+'__'+i).get());
-  return Promise.all(rest).then(ds=>JSON.parse(I18N.metric([a.data,...ds.map(x=>x.exists?x.data().data:'')].join(''))))})}
-function load(f){return f==='regras-da-casa'?I18N.json(f):w24(f)}
 CR.need=fs=>{let ok=true;for(const f of fs){if(RAW[f])continue;ok=false;if(ST[f])continue;ST[f]='load';
- load(f).then(j=>{if(!j){ST[f]='missing';return}RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k]})
-  .catch(e=>{console.error('criação',f,e);ST[f]=e&&e.code==='permission-denied'?'deny':'err'}).then(()=>{if(CR.onload)CR.onload()})}
+ I18N.json(f).then(j=>{RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k]}).catch(e=>{console.error('criação',f,e);ST[f]='err'}).then(()=>{if(CR.onload)CR.onload()})}
  return ok};
-/* '' se está tudo certo; senão 'deny', 'missing' ou 'err' */
-CR.failed=fs=>{for(const f of fs)if(['deny','missing','err'].includes(ST[f]))return ST[f];return''};
-CR.failMsg=w=>w==='deny'?'Só quem entrou na mesa pode ler as regras de 2024.':w==='missing'?'As regras de 2024 ainda não foram importadas para a mesa. Peça ao mestre.':'Não consegui abrir as regras. Recarregue a página.';
-CR.raw=f=>RAW[f];
+CR.failed=fs=>fs.some(f=>ST[f]==='err')?'err':'';
+CR.failMsg=()=>'Não consegui abrir as regras. Recarregue a página.';
 const memo=(k,fn)=>X[k]||(X[k]=fn());
-/* link para a Biblioteca (só em inglês: em português a Biblioteca mostra os módulos antigos) */
-const lib=(cat,file,id)=>EN()?`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`:'';
-CR.lib=lib;
-const srcOk=e=>HOUSE.srcs.includes(e&&e.src);
-const ents=f=>((RAW[f]||{}).entries||[]).filter(srcOk);
-/* seções "### Level N: Nome" */
-function lvSecs(md){const out=[];String(md||'').split(/\n(?=### )/).forEach(p=>{const m=p.match(/^### Level (\d+):\s*([^\n]+)/);if(m)out.push({lv:+m[1],n:m[2].trim(),md:p.replace(/^### [^\n]*\n/,'').trim()})});return out}
-CR.lvSecs=lvSecs;
 
-CR.species=()=>memo('species',()=>ents('species').filter(e=>R[e.id]).map(e=>({id:e.id,name:e.name,md:e.md,src:e.src,lib:lib('Raças','racas',e.id)})));
-CR.classes=()=>memo('classes',()=>{const m={};for(const e of ents('classes'))if(C[e.id])m[e.id]={id:e.id,name:e.name,md:e.md,secs:lvSecs(e.md),lib:lib('Classes','classes',e.id)};return m});
-CR.subclasses=c=>memo('sub:'+c,()=>ents('subclasses').filter(e=>String(e.id).startsWith(c+'-')).map(e=>({id:e.id,name:e.name,md:e.md,src:e.src,secs:lvSecs(e.md),lib:lib('Subclasses','subclasses',e.id)})));
-CR.subName=(c,id)=>{const s=CR.subclasses(c).find(x=>x.id===id);return s?s.name:''};
-const skByEn=n=>{n=norm(n);return ALLSK.find(k=>norm(SK[k][2])===n)};
-const abByEn=n=>{n=norm(n);return AB.find(k=>norm(ABEN[k])===n)};
-const GOLD=s=>{const m=String(s||'').match(/([\d,.]+)\s*(GP|SP|CP|PP|EP)\b/i);if(!m)return 0;const v=+m[1].replace(/,/g,'');return v*({gp:1,sp:.1,cp:.01,pp:10,ep:.5}[m[2].toLowerCase()])};
-CR.gold=GOLD;
-CR.bgs=()=>memo('bgs',()=>ents('backgrounds').filter(e=>B[e.id]).map(e=>{
- const at=String(e.ab||'').split(/,\s*|\s+and\s+|\s+or\s+/).map(abByEn).filter(Boolean);
- const sk=String(e.skills||'').split(/,\s*|\s+and\s+/).map(skByEn).filter(Boolean);
- const fm=String(e.feat||'').match(/^([^(]+?)\s*(?:\(([^)]+)\))?$/)||[];const fe=ents('feats').find(f=>norm(f.name)===norm(fm[1]));
- const tl=String(e.tool||'').replace(/[’]/g,"'");const tp=tl.match(/Choose one kind of (Artisan|Musical|Gaming)/i);
- const em=String(e.md||'').match(/Equipment:?\*\*:?\s*([^\n]+)/);const eqT=em?em[1].trim():'';const ea=eqT.match(/\(A\)\s*([^]*?);?\s*or\s*\(B\)/i);const eqA=ea?ea[1].replace(/[;,]\s*$/,'').trim():'';
- return{id:e.id,name:e.name,md:e.md,src:e.src,lib:lib('Antecedentes','antecedentes',e.id),n:B[e.id][0],band:B[e.id][1],at,sk,feat:fe?{id:fe.id,list:fm[2]||''}:null,
-  tool:tp?null:tl,toolPick:tp?[1,{artisan:'art',musical:'mus',gaming:'jog'}[tp[1].toLowerCase()]]:null,eqA,goldA:GOLD((eqA.match(/[\d,.]+\s*GP\s*$/i)||[''])[0])}}));
-CR.bg=k=>CR.bgs().find(x=>x.id===k)||null;
-CR.bgName=(k,g)=>{const x=CR.bg(k);if(!x)return'';return EN()?x.name:gname(x.n,g)};
-/* pré-requisitos dos talentos, a partir do texto */
-const ABRE='(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)';
-function parsePre(t){t=String(t||'').replace(/[’]/g,"'");const P={};if(!t||t==='—')return P;
- const lv=t.match(/Level (\d+)\+/);if(lv)P.lv=+lv[1];
- const ab=t.match(new RegExp('('+ABRE+'(?:,? (?:or )?'+ABRE+')*) (\\d+)\\+'));if(ab){P.ab=ab[1].split(/,\s*|\s+or\s+/).map(abByEn).filter(Boolean);P.abv=+ab[2]}
- if(/Spellcasting or Pact Magic/i.test(t))P.cast=1;
- const ar=t.match(/(Light|Medium|Heavy) Armor Training/i);if(ar)P.arm={light:'L',medium:'M',heavy:'H'}[ar[1].toLowerCase()];
- if(/Shield Training/i.test(t))P.arm='S';
- if(/Fighting Style Feature/i.test(t))P.style=1;
- if(/Can't have another Dragonmark/i.test(t))P.noMark=1;
- const pf=t.match(/(?:^|, )([A-Z][^,]*?) Feat(?:$|,)/);if(pf&&!/Dragonmark Feat$/.test(pf[0].trim())||pf&&/Aberrant Dragonmark/.test(pf[1]))P.feat=pf[1].trim();
- return P}
-/* aumento de atributo do talento, a partir do texto */
-function parseAsi(md){const m=String(md||'').match(/Ability Score Increase[^.]*\.[*_ ]*([^\n]{0,220})/);if(!m)return null;const t=m[1];const max=/maximum of 30/.test(t)?30:20;
- if(/lack saving throw/i.test(t))return{list:AB.slice(),max,save:1};if(/ability score of your choice/i.test(t))return{list:AB.slice(),max};if(/spellcasting ability/i.test(t))return{list:SPAB.slice(),max};
- const head=t.split(/ by \d/)[0];const list=AB.filter(k=>new RegExp('\\b'+ABEN[k]+'\\b').test(head));return list.length?{list,max}:null}
-CR.feats=()=>memo('feats',()=>{const o={};for(const e of ents('feats')){const asi=parseAsi(e.md);
- o[e.id]={id:e.id,name:e.name,md:e.md,src:e.src,cat:e.cat,pre:e.pre&&e.pre!=='—'?e.pre:'',P:parsePre(e.pre),asi:asi&&asi.list,asiMax:asi?asi.max:20,save:!!(asi&&asi.save),repeat:/\bRepeatable\b/i.test(e.md),lib:lib('Talentos','talentos',e.id),...(F[e.id]||{})}}
- const ids=Object.fromEntries(Object.values(o).map(f=>[norm(f.name),f.id]));for(const f of Object.values(o))if(f.P.feat)f.P.featId=ids[norm(f.P.feat)]||slug(f.P.feat);
- return o});
+/* ---------- catálogos (criacao-dados.js) ---------- */
+CR.species=()=>Object.entries(R).map(([id,x])=>({...x,id}));
+CR.classes=()=>C;
+CR.subclasses=c=>Object.entries(SUB).filter(([,x])=>x.c===c).map(([id,x])=>({secs:[],...x,id}));
+CR.subName=(c,id)=>(SUB[id]||{}).name||'';
+CR.bg=k=>B[k]?{sk:[],at:[],band:'Regular',goldA:0,...B[k],id:k}:null;
+CR.bgs=()=>Object.keys(B).map(CR.bg);
+CR.bgName=(k,g)=>CR.nm(B[k],g);
+CR.feats=()=>memo('feats',()=>Object.fromEntries(Object.entries(F).map(([id,f])=>[id,{P:{},...f,id}])));
 const featName=id=>{const f=CR.feats()[id];return f?f.name:id};
 CR.featName=featName;
-CR.spells=()=>memo('spells',()=>{const o={},lists={};for(const e of ents('spells')){const cls=Array.isArray(e.cls)?e.cls:String(e.cls||'').split(/,\s*/).filter(Boolean);
-  o[e.id]={id:e.id,n:e.name,c:+e.lv||0,school:e.school||'',cls,md:e.md,ritual:/ritual/i.test(e.ct||'')||/\bRitual\b/.test(String(e.lvl||'')),dmg:/\bdamage\b/i.test(e.md||''),lib:lib('Magias','magias',e.id)};
-  for(const c of cls)(lists[c]=lists[c]||new Set()).add(e.id)}
- return{o,lists}});
-/* anexos das classes: invocações, metamagia, manobras, planos do artífice */
-CR.annex=()=>memo('annex',()=>{const o={invocations:[],metamagic:[],maneuvers:[],plans:[]};const cl=(RAW.classes||{}).entries||[];const sb=(RAW.subclasses||{}).entries||[];
- const iv=cl.find(e=>e.id==='warlock-eldritch-invocation');
- if(iv)String(iv.md).split(/\n### /).slice(1).forEach(p=>{const n=p.split('\n')[0].trim();const src=(p.match(/Source:\s*([^\n_*]+)/)||[])[1]||'';if(!/Player's Handbook/.test(src))return;
-  const pre=((p.match(/Prerequisite:?\s*([^_\n]+)/)||[])[1]||'').replace(/[’]/g,"'").trim();const lv=pre.match(/Level (\d+)\+/);const inv=pre.match(/([A-Z][\w' ]+?) Invocation/);
-  o.invocations.push({id:slug(n),n,lv:lv?+lv[1]:1,pre,inv:inv?slug(inv[1]):'',dmg:/Cantrip That Deals Damage/i.test(pre),repeat:/more than once|multiple times/i.test(p),md:p.replace(/^[^\n]*\n/,'').trim(),lib:lib('Classes','classes','warlock-eldritch-invocation')})});
- const mm=cl.find(e=>e.id==='sorcerer-metamagic');
- if(mm){const t=String(mm.md);const i=t.indexOf('Metamagic Options');(i<0?'':t.slice(i)).split(/\n### /).slice(1).forEach(p=>{const n=p.split('\n')[0].trim();o.metamagic.push({id:slug(n),n,md:p.replace(/^[^\n]*\n/,'').trim(),lib:lib('Classes','classes','sorcerer-metamagic')})})}
- const bm=sb.find(e=>e.id==='fighter-battle-master');
- if(bm){const t=String(bm.md);const i=t.lastIndexOf('Maneuver Options');const part=i<0?'':t.slice(i);const re=/\*\*([^*\n]+?)\.\*\*/g;let m,last=null;const L=lib('Subclasses','subclasses','fighter-battle-master');
-  while((m=re.exec(part))){if(last)last.md=part.slice(last.at,m.index).trim();last={id:slug(m[1]),n:m[1].trim(),at:re.lastIndex,lib:L};o.maneuvers.push(last)}if(last)last.md=part.slice(last.at).trim();o.maneuvers.forEach(x=>delete x.at)}
- const ar=cl.find(e=>e.id==='artificer');
- if(ar)String(ar.md).replace(/#+ Magic Item Plans \(Artificer Level (\d+)\+\)\s*\n+((?:\|[^\n]*\n?)+)/g,(all,lv,tb)=>{tb.split('\n').filter(l=>l.startsWith('|')).slice(2).forEach(l=>{const c=l.split('|').map(s=>s.trim());if(c[1])o.plans.push({id:slug(c[1]),n:c[1],lv:+lv,att:/yes/i.test(c[2]||'')})});return''});
- return o});
+CR.spells=()=>memo('spells',()=>{const o={},lists={};for(const[id,x]of Object.entries(SPELLS)){o[id]={...x,id};for(const c of x.cls||[])(lists[c]=lists[c]||new Set()).add(id)}return{o,lists}});
+CR.annex=()=>ANNEX;
 CR.weapons=()=>WEAP.map(w=>({...w,n:CR.wN(w)}));
 CR.armors=()=>ARM.map(a=>({...a,n:CR.wN(a)}));
-CR.gear=()=>memo('gear',()=>{const r=RAW['adventuring-gear'];if(!r)return[];const out=[];
- for(const s of r.secs||[]){const L=String(s.md||'').split('\n').filter(l=>l.startsWith('|'));if(L.length<3)continue;const H=L[0].split('|').map(x=>norm(x));const ic=H.indexOf('item'),cc=H.indexOf('cost');if(ic<0||cc<0)continue;
-  for(const l of L.slice(2)){const c=l.split('|').map(x=>x.trim());const n=c[ic].replace(/\*|\[|\]\([^)]*\)/g,'').trim();const v=GOLD(c[cc]);if(n&&v)out.push({id:'g'+out.length,n,cost:v,grp:s.t||''})}}
- return out});
+CR.gear=()=>GEAR.map(x=>({...x,n:CR.wN(x)}));
 CR.house=()=>memo('house',()=>{const r=RAW['regras-da-casa'];if(!r)return{};const o={};const hl=id=>`#biblioteca/${encodeURIComponent('Regras da Casa')}/${encodeURIComponent('regras-da-casa~'+id)}`;
  (r.conjuntos_de_regras||[]).forEach((c,i)=>{o[c.numero]={n:cap(c.nome_original),md:c.texto_original_integral,lib:hl('C'+i)}});return o});
 
@@ -152,14 +89,14 @@ CR.featsOf=featsOf;
 /* atributos depois dos i primeiros níveis */
 function abAt(b,i){const a={};for(const k of AB)a[k]=+((b.base||{})[k])||10;const add=(k,v,max)=>{if(AB.includes(k))a[k]=Math.min(Math.max(max||20,a[k]),a[k]+(+v||0))};
  const bc=b.bc||{};for(const k in bc.asi||{})add(k,bc.asi[k]);
- const FS=RAW.feats?CR.feats():{};
+ const FS=CR.feats();
  const fa=(fo)=>{const f=FS[fo.f.id]||{};const mx=f.asiMax||20;if(f.asi2){for(const k in fo.f.aa||{})add(k,fo.f.aa[k],mx)}else if(fo.f.a&&(f.asi||[]).includes(fo.f.a))add(fo.f.a,1,mx);else if(f.asi&&f.asi.length===1)add(f.asi[0],1,mx)};
  for(const fo of featsOf(b))if(fo.tl<=i)fa(fo);
  for(const[j,l]of lcAll(b)){if(j>=i)continue;if(l.plus)add(l.plus,1);if(l.asi&&l.asi.mode!=='feat')for(const k in l.asi.a||{})add(k,l.asi.a[k])}
  return a}
 CR.abAt=abAt;
 /* conjuradores */
-function casts(b){const{m,ord}=clsMap(b);const o=[];for(const c of ord){const sx=SUBX[subOf(b,c)];const cast=C[c].cast||(sx&&sx.cast);if(cast&&m[c]>=cast.start)o.push({c,cast,k:m[c]})}return o}
+function casts(b){const{m,ord}=clsMap(b);const o=[];for(const c of ord){const sx=SUB[subOf(b,c)];const cast=C[c].cast||(sx&&sx.cast);if(cast&&m[c]>=cast.start)o.push({c,cast,k:m[c]})}return o}
 CR.casts=casts;
 const maxC=(cast,k)=>{if(!cast||k<cast.start)return 0;const t=cast.type;if(t==='full')return FULL[k].length;if(t==='half'||t==='art')return FULL[Math.ceil(k/2)].length;if(t==='third')return FULL[Math.ceil(k/3)].length;if(t==='pact')return Math.min(5,Math.ceil(k/2));return 0};
 CR.maxC=maxC;
@@ -178,21 +115,15 @@ function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
   if(sp.lists){const lst=fo.f.list;if(!lst){g.push({key:fo.path+':list',tl:t0,who,type:'needlist',n:0,feat:fo});continue}
    g.push({key:fo.path+':cant',tl:t0,who,type:'cant',n:sp.cant,list:[lst],src:fo.path});g.push({key:fo.path+':lv1',tl:t0,who,type:'known',n:sp.lv1,list:[lst],exactC:1,maxC:1,src:fo.path})}
   else if(sp.lv1)g.push({key:fo.path+':lv1',tl:t0,who,type:'known',n:sp.lv1,list:null,exactC:1,maxC:1,school:sp.schools,fixed:sp.fixed,src:fo.path})}
- const invOf=new Set(lcAll(b).flatMap(([,l])=>l.invoc||[]));
- for(const t of tl){if(!t.c)continue;const cl=C[t.c];const sx=SUBX[subOf(b,t.c)];const cast=cl.cast||(sx&&sx.cast);const who=clsWho(b,t.c,t.k);const l=(b.lc||{})[t.i]||{};
-  if(l.style==='_blessed'||l.style==='_druidic')g.push({key:`${t.c}:${t.tl}:style`,tl:t.tl,who,type:'cant',n:2,list:[l.style==='_blessed'?'Cleric':'Druid'],src:t.c+':style'});
+ for(const t of tl){if(!t.c)continue;const cl=C[t.c];const sx=SUB[subOf(b,t.c)];const cast=cl.cast||(sx&&sx.cast);const who=clsWho(b,t.c,t.k);
   if(cast&&t.k>=cast.start){const mc=maxC(cast,t.k);
    if(cast.cant){const n=cast.cant[t.k]-(t.k>cast.start?cast.cant[t.k-1]:0);if(n>0)g.push({key:`${t.c}:${t.tl}:cant`,tl:t.tl,who,type:'cant',n,list:[cast.list],src:t.c,fixed:t.k===cast.start?cast.fixed:null})}
-   if(l.order==='thaumaturge'||l.order==='magician')g.push({key:`${t.c}:${t.tl}:ocant`,tl:t.tl,who,type:'cant',n:1,list:[cast.list],src:t.c});
-   if(cast.book){g.push({key:`${t.c}:${t.tl}:book`,tl:t.tl,who,type:'book',n:t.k===1?6:2,list:[cast.list],maxC:mc,src:t.c})}
+   if(cast.book){g.push({key:`${t.c}:${t.tl}:book`,tl:t.tl,who,type:'book',n:t.k===cast.start?cast.book[0]:cast.book[1],list:[cast.list],maxC:mc,src:t.c})}
    const n=cast.prep[t.k]-(t.k>cast.start?cast.prep[t.k-1]:0);
-   const lists=t.c==='bard'&&t.k>=10?['Bard','Cleric','Druid','Wizard']:[cast.list];
-   if(n>0)g.push({key:`${t.c}:${t.tl}:prep`,tl:t.tl+.1,who,type:'prep',n,list:lists,maxC:mc,src:t.c,book:!!cast.book})}
+   if(n>0)g.push({key:`${t.c}:${t.tl}:prep`,tl:t.tl+.1,who,type:'prep',n,list:[cast.list],maxC:mc,src:t.c,book:!!cast.book})}
   const chs=[...(cl.ch||[]),...((sx&&sx.ch)||[])].filter(x=>x.lv===t.k);
   for(const x of chs){if(x.t==='secrets')g.push({key:`${t.c}:${t.tl}:secrets`,tl:t.tl,who,type:'known',n:x.n,list:x.lists,maxC:maxC(cast,t.k),src:t.c,tag:'secrets'});
-   if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who,type:'known',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c,tag:'arcanum'})}
-  if((l.invoc||[]).includes('pact-of-the-tome')){g.push({key:`${t.c}:${t.tl}:tomec`,tl:t.tl,who:who+' (Pact of the Tome)',type:'cant',n:3,list:null,src:'tome'});g.push({key:`${t.c}:${t.tl}:tomer`,tl:t.tl,who:who+' (Pact of the Tome)',type:'known',n:2,list:null,exactC:1,maxC:1,ritual:1,src:'tome'})}}
- void invOf;
+   if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who,type:'known',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c,tag:'arcanum'})}}
  return g.sort((a,c)=>a.tl-c.tl)}
 CR.spellGroups=spellGroups;
 /* livro do mago até um nível total */
@@ -219,14 +150,14 @@ CR.spellState=spellState;
 
 /* escolhas por nível (passo Evolução) */
 function levelChoices(b){const out=[];const tl=timeline(b);
- for(const t of tl){const L=[];const cl=t.c&&C[t.c];
+ for(const t of tl){const L=[];const cl=t.c&&C[t.c];if(!cl){out.push({...t,L});continue}
   if(cl){if(t.k===1&&t.i>0){const mc=cl.mc;if(mc.skill)L.push({t:'mcskill',n:mc.skill[0],from:mc.skill[1]});if(mc.toolPick)L.push({t:'toolpick',n:mc.toolPick[0],grp:mc.toolPick[1],mc:1})}
    if(t.k===cl.sub)L.push({t:'sub'});
    for(const[lv,n]of cl.mastery||[]){if(lv!==t.k)continue;const prev=(cl.mastery.filter(x=>x[0]<lv).pop()||[0,0])[1];L.push({t:'mastery',n:n-prev})}
-   const sx=SUBX[subOf(b,t.c)];
+   const sx=SUB[subOf(b,t.c)];
    for(const x of[...(cl.ch||[]),...((sx&&sx.ch)||[])])if(x.lv===t.k&&!['secrets','arcanum'].includes(x.t))L.push({...x});
    if((cl.extraAsi||[]).includes(t.k))L.push({t:'asi'})}
-  if(HOUSE.featLv.includes(t.tl))L.push({t:'feat'});
+  if(has(F)&&HOUSE.featLv.includes(t.tl))L.push({t:'feat'});
   if(HOUSE.plusLv.includes(t.tl))L.push({t:'plus'});
   if(t.i>0)L.push({t:'hp'});
   out.push({...t,L})}
@@ -234,8 +165,7 @@ function levelChoices(b){const out=[];const tl=timeline(b);
 CR.levelChoices=levelChoices;
 
 /* proficiências */
-const ORD={protector:{arm:'H',wpn:['marciais']},warden:{arm:'M',wpn:['marciais']}};
-function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);const bg=CR.bg(b.bg)||{};const bc=b.bc||{},rc=b.rc||{},cc=b.cc||{};const FS=RAW.feats?CR.feats():{};
+function profs(b){const{ord}=clsMap(b);const c0=ord[0];const{r}=race(b);const bg=CR.bg(b.bg)||{};const bc=b.bc||{},rc=b.rc||{},cc=b.cc||{};const FS=CR.feats();
  const sk={},src={};const addS=(k,w)=>{if(SK[k]&&!sk[k]){sk[k]=1;src[k]=w}};
  for(const k of rc.sk||[])addS(k,'Espécie');
  if(c0)for(const k of(cc[c0]||{}).sk||[])addS(k,'Classe');
@@ -243,35 +173,33 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  for(const fo of featsOf(b))for(const k of fo.f.sk||[])addS(k,'Talento');
  const lcs=lcAll(b).filter(([j])=>j<(b.levels||[]).length);
  for(const[,l]of lcs){for(const k of l.mcsk||[])addS(k,'Multiclasse');for(const k of l.skillpick||[])addS(k,'Classe')}
- for(const c of ord){const sx=SUBX[subOf(b,c)];for(const k of(sx&&sx.sk)||[])addS(k,'Subclasse')}
- if(featsOf(b).some(x=>x.f.id==='boon-of-skill'))for(const k of ALLSK)addS(k,'Talento');
+ for(const c of ord){const sx=SUB[subOf(b,c)];for(const k of(sx&&sx.sk)||[])addS(k,'Subclasse')}
+ if(featsOf(b).some(x=>(FS[x.f.id]||{}).allSkills))for(const k of ALLSK)addS(k,'Talento');
  const ex={};for(const[,l]of lcs)for(const k of l.expert||[])ex[k]=1;
  for(const fo of featsOf(b)){if(fo.f.ex)ex[fo.f.ex]=1;const f=FS[fo.f.id]||{};if(f.expertOpt&&fo.f.obs){if(sk[fo.f.obs])ex[fo.f.obs]=1;else addS(fo.f.obs,'Talento')}}
  const sv=new Set(c0?C[c0].sv:[]);for(const fo of featsOf(b)){const f=FS[fo.f.id]||{};if(f.save&&fo.f.a)sv.add(fo.f.a)}
  const arm=new Set(String(c0?C[c0].arm:'').split(''));for(const c of ord.slice(1))for(const x of(C[c].mc.arm||''))arm.add(x);
  const wpn=new Set(c0?C[c0].wpn:[]);for(const c of ord.slice(1))for(const x of C[c].mc.wpn||[])wpn.add(x);
- for(const c of ord){const sx=SUBX[subOf(b,c)];if(sx&&sx.arm)for(const x of sx.arm)arm.add(x);if(sx&&sx.wpn)sx.wpn.forEach(x=>wpn.add(x))}
- for(const[,l]of lcs){const o=ORD[l.order];if(o){for(const x of o.arm)arm.add(x);o.wpn.forEach(x=>wpn.add(x))}}
+ for(const c of ord){const sx=SUB[subOf(b,c)];if(sx&&sx.arm)for(const x of sx.arm)arm.add(x);if(sx&&sx.wpn)sx.wpn.forEach(x=>wpn.add(x))}
  for(const fo of featsOf(b)){const gr=(FS[fo.f.id]||{}).grant;if(gr&&gr.arm)for(const x of gr.arm)arm.add(x);if(gr&&gr.wpn)gr.wpn.forEach(x=>wpn.add(x))}
  arm.delete('');
  const tools=[];const addT=t=>{if(t&&!tools.includes(t))tools.push(t)};
  if(c0){(C[c0].tools||[]).forEach(addT);((cc[c0]||{}).tools||[]).forEach(addT)}
  for(const c of ord.slice(1))(C[c].mc.tools||[]).forEach(addT);
- for(const c of ord){const sx=SUBX[subOf(b,c)];((sx&&sx.tools)||[]).forEach(addT)}
+ for(const c of ord){const sx=SUB[subOf(b,c)];((sx&&sx.tools)||[]).forEach(addT)}
  for(const[,l]of lcs)(l.tools||[]).forEach(addT);
  if(bg.tool)addT(bg.tool);(bc.tools||[]).forEach(addT);(rc.tools||[]).forEach(addT);
  for(const fo of featsOf(b))(fo.f.tools||[]).forEach(addT);
  const langs=[];const addL=l=>{if(l&&!langs.includes(l))langs.push(l)};((r&&r.lang)||[]).forEach(addL);(rc.lang||[]).forEach(addL);for(const[,l]of lcs)(l.langs||[]).forEach(addL);
- if(m.druid)addL('Druidic');if(m.rogue)addL("Thieves' Cant");
  return{sk,src,ex,sv,arm,wpn,tools,langs}}
 CR.profs=profs;
-const wProf=(P,w)=>P.wpn.has(w.cat)||P.wpn.has(w.id)||(w.cat==='marciais'&&((P.wpn.has('marciais-leves')&&/\bLight\b/.test(w.props))||(P.wpn.has('marciais-fin')&&/\b(Finesse|Light)\b/.test(w.props))));
+const wProf=(P,w)=>P.wpn.has(w.cat)||P.wpn.has(w.id);
 CR.wProf=wProf;
 CR.masteries=b=>{const s=new Set();for(const[j,l]of lcAll(b))if(j<(b.levels||[]).length)(l.mastery||[]).forEach(x=>s.add(x));return s};
 
 /* ficha calculada */
-CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=(b.levels||[]).filter(l=>l&&C[l.c]).length;const{r,s}=race(b);const bg=CR.bg(b.bg);
- const ab=abAt(b,lvl);const M={};for(const k of AB)M[k]=mod(ab[k]);const pb=2+Math.floor((Math.max(1,lvl)-1)/4);const P=profs(b);const fos=featsOf(b);const has=id=>fos.some(f=>f.f.id===id);
+CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=has(C)?(b.levels||[]).filter(l=>l&&C[l.c]).length:(b.levels||[]).length;const{r,s}=race(b);const bg=CR.bg(b.bg);
+ const ab=abAt(b,lvl);const M={};for(const k of AB)M[k]=mod(ab[k]);const pb=2+Math.floor((Math.max(1,lvl)-1)/4);const P=profs(b);const fos=featsOf(b);const FS=CR.feats();const ff=fos.map(x=>FS[x.f.id]).filter(Boolean);
  const raceN=s&&R[b.race].subName!==0?CR.nm(s,g):r?CR.nm(r,g):'';
  const clsN=ord.map(c=>({c,n:CR.nm(C[c],g),lv:m[c],sub:CR.subName(c,subOf(b,c))}));
  const bgN=bg?CR.bgName(b.bg,g):'';
@@ -280,26 +208,26 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  timeline(b).forEach(t=>{if(!t.c)return;const hd=C[t.c].hd;const L=b.levels[t.i]||{};const v=t.i===0?hd:(L.hpMode==='roll'&&L.hp!=null?+L.hp:hd/2+1);hp+=Math.max(1,v+M.CON);hpRows.push({tl:t.tl,c:t.c,v,con:M.CON})});
  const extra=[];
  if(r&&r.hpPer){hp+=lvl*r.hpPer;extra.push(`+${lvl} (${CR.nm(r,g)})`)}
- if(has('tough')){hp+=2*lvl;extra.push(`+${2*lvl} (${featName('tough')})`)}
- const drac=m.sorcerer&&subOf(b,'sorcerer')==='sorcerer-draconic-sorcery'&&m.sorcerer>=3;if(drac){hp+=m.sorcerer;extra.push(`+${m.sorcerer} (${CR.subName('sorcerer','sorcerer-draconic-sorcery')})`)}
+ for(const f of ff)if(f.hpPer){hp+=f.hpPer*lvl;extra.push(`+${f.hpPer*lvl} (${f.name})`)}
+ for(const c of ord){const sx=SUB[subOf(b,c)];if(sx&&sx.hpPer){hp+=sx.hpPer*m[c];extra.push(`+${sx.hpPer*m[c]} (${sx.name})`)}}
+ /* sem regras de classe não há dado de vida: usa os mesmos 10 PV da criação rápida */
+ if(!has(C)){hp=10;extra.push('provisório, sem regras de classe')}
  /* CA */
- const eq=b.eq||{};const worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');const shield=!!eq.shield;
+ const eq=b.eq||{};const worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');const shd=CR.armors().find(a=>a.k==='S');const shield=!!(eq.shield&&shd);
  const opts=[];
  if(worn)opts.push([worn.ac+(worn.dex===99?M.DES:Math.min(M.DES,worn.dex)),worn.n]);
- else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);if(m.barbarian)opts.push([10+M.DES+M.CON,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.barbarian,g)+')']);if(m.monk&&!shield)opts.push([10+M.DES+M.SAB,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.monk,g)+')']);
-  if(drac)opts.push([10+M.DES+M.CAR,EN()?'Draconic Resilience':'Resiliência dracônica'])}
- opts.sort((a,c)=>c[0]-a[0]);let ac=opts[0][0],acW=opts[0][1];if(shield){ac+=2;acW+=EN()?' + shield':' + escudo'}
+ else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);for(const c of ord){const u=C[c].unarmored,na=(SUB[subOf(b,c)]||{}).natAC;if(u)opts.push([10+M.DES+M[u],(EN()?'Unarmored':'Sem armadura')+' ('+CR.nm(C[c],g)+')']);if(na)opts.push([10+M.DES+M[na],SUB[subOf(b,c)].name])}}
+ opts.sort((a,c)=>c[0]-a[0]);let ac=opts[0][0],acW=opts[0][1];if(shield){ac+=shd.ac;acW+=EN()?' + shield':' + escudo'}
  if(r&&r.acBonus){ac+=r.acBonus;acW+=' + '+CR.nm(r,g)}
- if(worn&&has('defense')){ac+=1;acW+=' + '+featName('defense')}
+ if(worn)for(const f of ff)if(f.acArmor){ac+=f.acArmor;acW+=' + '+f.name}
  /* deslocamento */
- let sp=(s&&s.sp)||(r&&r.sp)||9;if(m.monk>=2&&!worn&&!shield)sp+=m.monk>=18?9:m.monk>=14?7.5:m.monk>=10?6:m.monk>=6?4.5:3;if(m.barbarian>=5&&!(worn&&worn.k==='H'))sp+=3;
+ let sp=(s&&s.sp)||(r&&r.sp)||9;
  if(worn&&worn.str&&ab.FOR<worn.str)sp=Math.max(0,sp-3);
  /* perícias */
- const jack=m.bard>=2;const wisB=Math.max(1,M.SAB);const ordB={};for(const[,l]of lcAll(b)){if(l.order==='thaumaturge'){ordB.arca=1;ordB.reli=1}if(l.order==='magician'){ordB.arca=1;ordB.natu=1}}
- const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:jack?Math.floor(pb/2):0)+(ordB[k]?wisB:0)}});
+ const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:0)}});
  const saves=AB.map(k=>({k,p:P.sv.has(k),v:M[k]+(P.sv.has(k)?pb:0)}));
  const passive=10+skills.find(x=>x.k==='perc').v;
- const init=M.DES+(has('alert')?pb:0);
+ const init=M.DES+(ff.some(f=>f.init==='pb')?pb:0);
  /* ataques */
  const ms=CR.masteries(b);
  const atk=(eq.weapons||[]).map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
@@ -308,7 +236,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const cs=casts(b);const spc=cs.map(k=>{const a=k.cast.ab;return{c:k.c,n:CR.nm(C[k.c],g),ab:a,dc:8+pb+M[a],atk:pb+M[a]}});
  const raceSp=[];const rsp=[...((r&&r.spells)||[]),...((s&&s.spells)||[])];const rab=(r&&r.spAb)||(b.rc||{}).spAb||'';
  for(const[l,id]of rsp)if(Math.max(1,lvl)>=l)raceSp.push({id,lv:l,ab:rab});
- const sl=slots(b);const sps=RAW.spells?spellState(b):[];
+ const sl=slots(b);const sps=spellState(b);
  /* riqueza (Regra da Casa 07) */
  const c0=ord[0];const C0=C[c0];const cc0=(b.cc||{})[c0]||{};const opt=C0&&cc0.pack&&C0.eq[cc0.pack];
  const goldC=opt?opt.gp:0;const band=(bg&&bg.band)||'Regular';const bp=(b.bc||{}).pack;const goldB=bg?(bp==='A'?bg.goldA:bp==='B'?HOUSE.bgGold:0):0;
@@ -321,7 +249,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
 /* pendências: o que falta em cada passo */
 CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg);const d=CR.derive(b);const{r,s}=race(b);const bg=CR.bg(b.bg);const{ord}=clsMap(b);const cc=b.cc||{},rc=b.rc||{},bc=b.bc||{};
  if(!b.g)add('inicio','Escolha o gênero.');
- if(!r)add('raca','Escolha a espécie.');else{
+ if(!r){if(has(R))add('raca','Escolha a espécie.')}else{
   if(r.sub&&!s)add('raca',`Escolha: ${r.subN}.`);
   if(r.skPick&&(rc.sk||[]).length<r.skPick[0])add('raca',`Escolha ${r.skPick[0]} ${pl(r.skPick[0],'perícia','perícias')} da espécie.`);
   if(r.langPick&&(rc.lang||[]).length<r.langPick)add('raca',`Escolha ${r.langPick} ${pl(r.langPick,'idioma','idiomas')}.`);
@@ -329,28 +257,27 @@ CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg
   if(r.dragon&&rc.dragon==null)add('raca','Escolha o ancestral dracônico.');
   if(r.spAbPick&&!rc.spAb)add('raca','Escolha o atributo de conjuração das magias da espécie.');
   if(r.sz==='MP'&&!rc.size)add('raca','Escolha o tamanho.');
-  if(r.feat&&!(rc.feat&&rc.feat.id))add('raca','Escolha o talento de origem da espécie.')}
- const c0=ord[0];if(!c0)add('classe','Escolha a classe.');else{const cs=cc[c0]||{};const c=C[c0];
+  if(r.feat&&has(F)&&!(rc.feat&&rc.feat.id))add('raca','Escolha o talento de origem da espécie.')}
+ const c0=ord[0];if(!c0){if(has(C))add('classe','Escolha a classe.')}else{const cs=cc[c0]||{};const c=C[c0];
   if((cs.sk||[]).length<c.sk[0])add('classe',`Escolha ${c.sk[0]} ${pl(c.sk[0],'perícia','perícias')} da classe.`);
   if(c.toolPick&&(cs.tools||[]).length<c.toolPick[0])add('classe',`Escolha ${c.toolPick[0]} ${pl(c.toolPick[0],'ferramenta ou instrumento','ferramentas ou instrumentos')}.`);
-  const a=CR.abAt(b,0);void a;
   for(const t of timeline(b)){if(t.i===0||!t.c||t.k!==1)continue;const why=CR.mcBlock(b,t);if(why)add('classe',`Nível ${t.tl}: ${why}`)}}
- if(!bg)add('antecedente','Escolha o antecedente.');else{
+ if(!bg){if(has(B))add('antecedente','Escolha o antecedente.')}else{
   if(bg.toolPick&&(bc.tools||[]).length<bg.toolPick[0])add('antecedente','Escolha a ferramenta do antecedente.');
   const rep=CR.bgOverlap(b);if(rep.length&&(bc.rep||[]).length<rep.length)add('antecedente',`Escolha ${rep.length} ${pl(rep.length,'perícia','perícias')} no lugar das repetidas.`);
   const mode=bc.asiMode||'21';if(mode==='21'&&Object.keys(bc.asi||{}).length<2)add('antecedente','Escolha os atributos que recebem +2 e +1.');
-  if(!(bc.feat&&bc.feat.id))add('antecedente','Escolha o talento de origem.')}
+  if(has(F)&&!(bc.feat&&bc.feat.id))add('antecedente','Escolha o talento de origem.')}
  const bs=CR.baseCheck(b.base);if(bs)add('atributos',bs);
  for(const fo of featsOf(b)){const st=fo.path.startsWith('lc')?'evolucao':fo.path.startsWith('bc')?'antecedente':'raca';for(const x of CR.featMissing(b,fo))add(st,`${featName(fo.f.id)}: ${x}.`);const bad=CR.featBlock(b,fo.f.id,Math.max(0,fo.tl-1),fo.path);if(bad)add(st,`${featName(fo.f.id)}: ${bad}`)}
  for(const t of levelChoices(b)){const l=(b.lc||{})[t.i]||{};for(const x of t.L){const miss=CR.choiceMissing(b,t,x,l);if(miss)add('evolucao',`Nível ${t.tl}: ${miss}`)}}
  for(const g of d.spells)if(g.type==='needlist')add('magias',`${g.who}: escolha a lista de magias do talento.`);else if(!g.done){const n=g.need-g.picks.length;add('magias',`${g.who}: escolha ${n} ${g.type==='cant'?pl(n,'truque','truques'):pl(n,'magia','magias')}.`)}
- if(c0&&!(cc[c0]||{}).pack)add('equipamento','Escolha a opção de equipamento da classe.');
+ if(c0&&has(C[c0].eq||{})&&!(cc[c0]||{}).pack)add('equipamento','Escolha a opção de equipamento da classe.');
  if(bg&&!bc.pack)add('equipamento','Escolha a opção de equipamento do antecedente.');
  if(d.gold.total<0)add('equipamento','As compras passam do ouro disponível.');
  if(d.worn&&!d.P.arm.has(d.worn.k))add('equipamento','Você não tem treino com a armadura vestida.');
  if(d.shield&&!d.P.arm.has('S'))add('equipamento','Você não tem treino com escudo.');
  return P};
-/* multiclasse: requisitos (2024: atributo mínimo 13 na classe nova e na(s) atual(is)) */
+/* multiclasse: requisitos da classe nova e da(s) atual(is), em C[classe].mc */
 CR.mcBlock=(b,t)=>{const a=abAt(b,t.i);const ok=c=>{const mc=C[c].mc;const all=l=>l.every(([k,v])=>a[k]>=v);return all(mc.req)||(mc.alt&&all(mc.alt))};
  const before=new Set(timeline(b).filter(x=>x.i<t.i&&x.c).map(x=>x.c));const bad=[t.c,...before].filter(c=>!ok(c));
  return bad.length?`a multiclasse pede ${bad.map(c=>CR.nm(C[c],b.g)+' ('+C[c].mc.req.map(([k,v])=>CR.abN(k)+' '+v).join(' e ')+(C[c].mc.alt?' ou '+C[c].mc.alt.map(([k,v])=>CR.abN(k)+' '+v).join(' e '):'')+')').join(', ')}.`:''};
@@ -372,7 +299,7 @@ CR.featMissing=(b,fo)=>{const f=CR.feats()[fo.f.id];if(!f)return[];const x=fo.f;
  if(f.spAbPick&&!x.spAb)out.push('escolha o atributo de conjuração');
  return out};
 /* talento: pré-requisito não cumprido (texto) ou '' */
-CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas fontes escolhidas.';const P=f.P||{};const tl=i+1;
+CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas regras.';const P=f.P||{};const tl=i+1;
  const origin=path==='bc.feat'||path==='rc.feat';const style=/\.style$/.test(path||'');
  if(origin){if(!['Origin','Dragonmark'].includes(f.cat))return'não é talento de origem.'}
  else if(style){if(f.cat!=='Fighting Style')return'não é estilo de luta.'}
@@ -413,16 +340,16 @@ CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;sw
  default:return''}};
 
 /* diferenças entre duas versões da ficha (para o histórico do mestre) */
-CR.diff=function(oldC,newC){const out=[];const o=oldC||{},n=newC||{};const ob=o.b&&o.b.v===2?o.b:null,nb=n.b&&n.b.v===2?n.b:null;
+CR.diff=function(oldC,newC){const out=[];const o=oldC||{},n=newC||{};const ob=o.b&&o.b.v===CR.V?o.b:null,nb=n.b&&n.b.v===CR.V?n.b:null;
  const f=(l,a,c)=>{a=a??'';c=c??'';if(String(a)!==String(c))out.push(`${l}: ${a===''?'—':a} → ${c===''?'—':c}`)};
  f('Nome',o.name,n.name);if(o.img!==n.img)out.push(n.img?'Trocou o retrato':'Removeu o retrato');
  f('Espécie',o.race,n.race);f('Classe',o.cls,n.cls);f('Nível',o.level,n.level);f('Antecedente',o.bgN,n.bgN);
  for(const k of AB)f(k,o[k],n[k]);f('PV máximos',o.hpMax,n.hpMax);f('PV atuais',o.hp,n.hp);f('CA',o.ca,n.ca);
  f('Perícias',o.skills,n.skills);f('Status',o.status,n.status);
- if(ob||nb){const have=!!RAW.feats;const ls=x=>{x=x||{};const t=[];if(!have)return t;const an=CR.annex();const nmA=(k,v)=>((an[k]||[]).find(y=>y.id===v)||{}).n||v;
+ if(ob||nb){const ls=x=>{x=x||{};const t=[];const an=CR.annex();const nmA=(k,v)=>((an[k]||[]).find(y=>y.id===v)||{}).n||v;
    for(const fo of featsOf(x))t.push('Talento '+featName(fo.f.id));
-   if(RAW.spells){const O=CR.spells().o;for(const v of Object.values(x.sp||{}))for(const id of v)t.push('Magia '+((O[id]||{}).n||id))}
-   for(const[,l]of lcAll(x)){if(l.plus)t.push('+1 em '+l.plus);if(l.order)t.push('Ordem: '+l.order);if(l.opt)t.push('Opção: '+l.opt);if(String(l.style||'').startsWith('_'))t.push('Estilo de luta: '+l.style);
+   {const O=CR.spells().o;for(const v of Object.values(x.sp||{}))for(const id of v)t.push('Magia '+((O[id]||{}).n||id))}
+   for(const[,l]of lcAll(x)){if(l.plus)t.push('+1 em '+l.plus);if(l.order)t.push('Ordem: '+l.order);if(l.opt)t.push('Opção: '+l.opt);
     for(const k of l.expert||[])t.push('Especialização: '+CR.skN(k));for(const k of l.mastery||[])t.push('Maestria: '+k);for(const k of l.langs||[])t.push('Idioma: '+k);
     for(const[k,a]of[['meta','metamagic'],['invoc','invocations'],['maneuver','maneuvers'],['plans','plans']])for(const v of l[k]||[])t.push(({meta:'Metamagia',invoc:'Invocação',maneuver:'Manobra',plans:'Plano'})[k]+': '+nmA(a,v))}
    const e=x.eq||{};for(const id of e.weapons||[])t.push('Arma '+id);if(e.armor)t.push('Armadura '+e.armor);if(e.shield)t.push('Escudo');for(const p of e.buy||[])t.push('Compra '+p.n+' x'+(p.q||1));return t};
