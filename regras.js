@@ -6,7 +6,7 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pl=(n,a,b)=>`${n.toLocaleString(I18N.en?'en-GB':'pt-BR')} ${n===1?a:b}`;
+const pl=(n,a,b)=>`${n.toLocaleString('pt-BR')} ${n===1?a:b}`;
 
 /* ---------- Markdown (muitos textos vieram em uma linha só) ---------- */
 function htmlTables(s,keep){
