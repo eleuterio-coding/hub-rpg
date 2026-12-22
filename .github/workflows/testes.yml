@@ -1,7 +1,7 @@
-name: Verificar SRD 2024
+name: Verificar o hub
 on:
   push:
-    branches: [main, "feat/migracao-srd-2024-global-20261219"]
+    branches: [main]
   pull_request:
     branches: [main]
 jobs:
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Sintaxe, fontes, criador e encontros
-        run: node --test tests/migracao2024.test.mjs tests/forja.test.mjs
+      - name: Biblioteca, criador e encontros
+        run: node --test tests/recomeco.test.mjs tests/forja.test.mjs

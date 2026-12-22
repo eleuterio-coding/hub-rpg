@@ -73,7 +73,7 @@ service cloud.firestore {
       allow update: if isDM();
       allow delete: if isDM() || (isPlayer() && resource.data.owner == request.auth.uid);
     }
-    // Texto completo das regras de 2024 (dnd2024.wikidot.com), em pedaços: só a mesa lê, só o mestre grava.
+    // Textos de regras que não podem ficar no repositório público (vazio desde 2026-12-22): só a mesa lê, só o mestre grava.
     match /hub_rules/{id} {
       allow read: if isMember();
       allow write: if isDM() && request.resource.data.data is string && request.resource.data.data.size() <= 900000;

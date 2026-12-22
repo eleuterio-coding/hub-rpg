@@ -8,17 +8,17 @@ const lvTxt=n=>n===0?'Truques':n+'º círculo';
 const abS=k=>CR.EN()?({FOR:'STR',DES:'DEX',CON:'CON',INT:'INT',SAB:'WIS',CAR:'CHA'})[k]:k;
 const TAGN={book:'grimório',prep:'preparada',secrets:'segredo mágico',arcanum:'arcano místico'};
 /* magias da ficha, por círculo */
-function spellBook(b,d){if(!CR.raw('spells'))return[];const O=CR.spells().o;const out=[];const add=(id,src,tag)=>{const x=O[id];if(!x)return;if(out.some(y=>y.id===id&&y.src===src))return;out.push({id,n:x.n,c:x.c,school:x.school,lib:x.lib,src,tag})};
+function spellBook(b,d){const O=CR.spells().o;const out=[];const add=(id,src,tag)=>{const x=O[id];if(!x)return;if(out.some(y=>y.id===id&&y.src===src))return;out.push({id,n:x.n,c:x.c,school:x.school,lib:x.lib,src,tag})};
  const books=new Set();for(const g of d.spells||[])if(g.type==='book')g.picks.forEach(i=>books.add(i));
  for(const g of d.spells||[]){if(g.type==='needlist')continue;const who=g.who.replace(/ \d+$/,'');for(const id of[...(g.fixedList||[]),...g.picks]){if(g.type==='book')continue;add(id,who,g.type==='prep'?(g.book?'grimório, preparada':'preparada'):TAGN[g.tag]||'')}}
- for(const id of books)if(!out.some(x=>x.id===id))add(id,CR.nm(C.wizard,b.g),'grimório');
+ for(const id of books)if(!out.some(x=>x.id===id))add(id,'','grimório');
  for(const x of d.raceSp)add(x.id,CR.EN()?'Species':'Espécie','');
  return out.sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n))}
 CR.spellBook=spellBook;
 function choicesTxt(b){const an=CR.annex();const out=[];const nm=(l,id)=>((an[l]||[]).find(x=>x.id===id)||{}).n||id;const fs=CR.feats();const g=b.g;
- const OPT={protector:['Protector','Protetor'],thaumaturge:['Thaumaturge','Taumaturgo'],magician:['Magician','Mago'],warden:['Warden','Guardião'],divine:['Divine Strike','Golpe divino'],potent:['Potent Spellcasting','Conjuração potente'],primal:['Primal Strike','Golpe primal'],_blessed:['Blessed Warrior','Guerreiro abençoado'],_druidic:['Druidic Warrior','Guerreiro druídico']};const on=k=>OPT[k]?OPT[k][CR.EN()?0:1]:k;
+ const on=(l,t,k)=>{const c=(b.levels[+l]||{}).c;const x=((C[c]||{}).ch||[]).filter(y=>y.t===t).flatMap(y=>y.opts||[]).find(o=>o[0]===k);return x?x[CR.EN()?1:2]:k};
  Object.entries(b.lc||{}).sort((a,c)=>+a[0]-+c[0]).forEach(([j,l])=>{const tl=+j+1;if(tl>(b.levels||[]).length)return;
-  if(l.order)out.push([tl,'Ordem',on(l.order)]);if(l.opt)out.push([tl,'Opção',on(l.opt)]);if(String(l.style||'').startsWith('_'))out.push([tl,'Estilo de luta',on(l.style)]);
+  if(l.order)out.push([tl,'Ordem',on(j,'order',l.order)]);if(l.opt)out.push([tl,'Opção',on(j,'opt',l.opt)]);
   if((l.mastery||[]).length)out.push([tl,'Maestria com armas',l.mastery.map(id=>{const w=CR.weapons().find(x=>x.id===id);return w?`${w.n} (${CR.mastN(w.mastery)})`:id}).join(', ')]);
   if((l.expert||[]).length)out.push([tl,'Especialização',l.expert.map(CR.skN).join(', ')]);
   if((l.langs||[]).length)out.push([tl,'Idiomas',l.langs.map(CR.langN).join(', ')]);
@@ -40,7 +40,7 @@ const dl=rows=>`<dl class="cw-dl">${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([
 
 CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const P=d.P;
  const head=`<div class="cs-head">${o.img?`<div class="cs-av">${o.img}</div>`:''}<div><div class="nlab">${b.kind==='npc'?'NPC':'Personagem'}</div><h2>${esc(b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN].filter(Boolean).join(' · '))}</p><p class="cs-sub">${esc(['Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '))}</p></div>${o.actions||''}</div>`;
- const stats=[['CA',d.ac,d.acW],['PV máximos',d.hp,d.hpExtra.join(' ')],['Iniciativa',sg(d.init),''],['Deslocamento',String(d.sp).replace('.',',')+' m',[d.fly?'voo '+d.fly+' m':'',d.swim?'natação '+d.swim+' m':'',d.climb?'escalada '+d.climb+' m':''].filter(Boolean).join(', ')],['Proficiência',sg(d.pb),''],['Percepção passiva',d.passive,''],['Dados de vida',d.hd,''],['Tamanho',d.size,d.dv?`visão no escuro ${d.dv} m`:'']];
+ const stats=[['CA',d.ac,d.acW],['PV máximos',d.hp,d.hpExtra.join(' ')],['Iniciativa',sg(d.init),''],['Deslocamento',String(d.sp).replace('.',',')+' m',[d.fly?'voo '+d.fly+' m':'',d.swim?'natação '+d.swim+' m':'',d.climb?'escalada '+d.climb+' m':''].filter(Boolean).join(', ')],['Proficiência',sg(d.pb),''],['Percepção passiva',d.passive,''],['Dados de vida',d.hd||'—',''],['Tamanho',d.size||'—',d.dv?`visão no escuro ${d.dv} m`:'']];
  const abil=`<div class="cs-ab">${AB.map(k=>{const s=d.saves.find(x=>x.k===k);return`<div><small>${ABN[k]}</small><b>${d.ab[k]}</b><span>${sg(d.M[k])}</span><em class="${s.p?'p':''}">Salvaguarda ${sg(s.v)}</em></div>`}).join('')}</div>`;
  const skills=`<div class="cs-sk">${d.skills.map(s=>`<div class="${s.e?'e':s.p?'p':''}"><i title="${s.e?'Aptidão':s.p?'Proficiente':''}"></i><span>${esc(s.n)} <small>${abS(s.a)}</small></span><b>${sg(s.v)}</b></div>`).join('')}</div>`;
  const atk=d.atk.length||d.spc.length?`<table class="rgt cs-t"><thead><tr><th>Ataque</th><th>Bônus</th><th>Dano</th><th>Propriedades</th></tr></thead><tbody>${d.atk.map(a=>`<tr><td>${esc(a.n)}${a.prof?'':' <small>(sem prof.)</small>'}</td><td>${sg(a.bonus)}</td><td>${esc(a.dmg)} ${esc(a.ty)}</td><td>${esc(a.props||'—')}${a.mastery?` · <b>${esc(a.mastery)}</b>`:''}</td></tr>`).join('')}${d.spc.map(s=>`<tr><td>Magia (${esc(s.n)})</td><td>${sg(s.atk)}</td><td>CD ${s.dc}</td><td>${ABN[s.ab]}</td></tr>`).join('')}</tbody></table>`:'<p class="cw-hint">Nenhum ataque escolhido.</p>';

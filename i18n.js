@@ -14,7 +14,7 @@ I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Ru
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
-const FILES={'ajudantes':'sidekicks','antecedentes':'backgrounds','armaduras-e-escudos':'armor-and-Shields','armas':'weapons','bencaos':'blessings','bugigangas':'trinkets','classes':'classes','comercio-e-despesas':'currency','encantos':'charms','equipamentos-e-aventura':'adventuring-gear','ferramentas':'tools','idiomas':'languages','itens-magicos':'magic-items','maestrias-de-armas':'weapon-masteries','magias':'spells','maldicoes':'curses','monstros':'monsters','montarias-de-veiculos':'mounts-and-vehicles','racas':'Races','regras-da-casa':'house-rules','regras':'rules','subclasses':'subclasses','talentos-raciais':'racial-feats','talentos':'feats','venenos':'poisons'};
+const FILES={'maldicoes':'curses','regras-da-casa':'house-rules'};
 I.FILES=FILES;
 I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json';
 
