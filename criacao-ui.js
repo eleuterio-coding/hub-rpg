@@ -1,5 +1,6 @@
-/* Criação passo a passo (personagens e NPCs) nas regras de 2024: menu fixo de passos, só o que é pertinente
-   ao personagem, e as escolhas de cada nível só liberam quando o nível anterior está completo. */
+/* Criação passo a passo (personagens e NPCs): menu fixo de passos, só o que é pertinente
+   ao personagem, e as escolhas de cada nível só liberam quando o nível anterior está completo.
+   As regras ficam em criacao-dados.js; enquanto uma tabela estiver vazia, o passo continua no menu e avisa. */
 (function(){
 'use strict';
 const CR=window.CR,D=window.CRD;const{esc,norm,sg,pl}=CR;const{AB,SK,ALLSK,C,R,B,HOUSE,DRAGONS,TOOLS,LANGS,SPAB}=D;
@@ -29,22 +30,25 @@ CR.onload=()=>{if(host&&document.body.contains(host))draw();if(CR.onSheet)CR.onS
 function saveDraft(){try{localStorage.setItem('rpg.cr.'+st.key,JSON.stringify({at:Date.now(),b:st.b}))}catch(e){}}
 CR.dropDraft=key=>{try{localStorage.removeItem('rpg.cr.'+key)}catch(e){}};
 
-function visible(d){const hasSp=(d.spells||[]).length||d.raceSp.length||d.spc.length;return STEPS.filter(([k])=>k!=='magias'||hasSp)}
-/* ficha antiga (regras de 2014): oferece refazer em 2024 guardando nome, detalhes e vínculos */
+/* passos que dependem de uma tabela: enquanto ela estiver vazia, não aparecem como completos */
+const EMPTY={raca:R,classe:C,antecedente:B,evolucao:C,magias:D.SPELLS};
+const none=(t,m)=>`<h2>${t}</h2><div class="empty">${m}</div>`;
+function visible(d){const hasSp=!CR.has(C)||(d.spells||[]).length||d.raceSp.length||d.spc.length;return STEPS.filter(([k])=>k!=='magias'||hasSp)}
+/* ficha feita com regras que já saíram do hub: oferece refazer guardando nome, detalhes e vínculos */
 function oldHtml(){const o=st.old;return`<div class="cw"><div class="cw-top"><div><h1>${st.ctx.kind==='npc'?'Editar NPC':'Editar personagem'}</h1>${I18N.switchHtml()}</div></div>
- ${'<div class="cw-box"><h3>Ficha nas regras antigas</h3><p>Esta ficha foi feita com as regras de 2014, que a criação não usa mais. Para continuar no passo a passo, refaça a ficha nas regras de 2024. O nome, o gênero, o retrato, os detalhes e os vínculos continuam; espécie, classe, antecedente, atributos, talentos, magias e equipamento são escolhidos de novo.</p><div class="row"><button class="p" data-cr="redo">Refazer nas regras de 2024</button><button class="s" data-cr="cancel">Cancelar</button></div></div>'}</div>`.replace('{o}',esc(o.name||''))}
+ ${'<div class="cw-box"><h3>Ficha nas regras antigas</h3><p>Esta ficha foi feita com regras que saíram do hub. Para continuar no passo a passo, refaça a ficha. O nome, o gênero, o retrato, os detalhes e os vínculos continuam; espécie, classe, antecedente, atributos, talentos, magias e equipamento são escolhidos de novo.</p><div class="row"><button class="p" data-cr="redo">Refazer a ficha</button><button class="s" data-cr="cancel">Cancelar</button></div></div>'}</div>`.replace('{o}',esc(o.name||''))}
 function draw(){if(!host)return;
  if(!st.b){host.innerHTML=oldHtml();if(window.CRhydrate)CRhydrate(host);return}
- const need=[...CR.MODS.base,...CR.MODS.gear,...CR.MODS.house];const ok=CR.need(need);CR.need(CR.MODS.spells);
+ const need=CR.MODS.all;const ok=CR.need(need);
  const bad=CR.failed(need);if(bad){host.innerHTML=`<div class="empty">${esc(CR.failMsg(bad))}</div>`;return}
- if(!ok){host.innerHTML='<div class="rgload"><span class="rgspin"></span>Carregando as regras de 2024…</div>';return}
+ if(!ok){host.innerHTML='<div class="rgload"><span class="rgspin"></span>Carregando…</div>';return}
  clean();syncAsi();const b=st.b;b._lvl=b.levels.length;const d=CR.derive(b);const pend=CR.pending(b);const vis=visible(d);if(!vis.some(s=>s[0]===st.step))st.step='resumo';
  const a=document.activeElement;const focus=a&&host.contains(a)&&a.dataset&&a.dataset.f?{f:a.dataset.f,s:a.selectionStart}:null;const y=scrollY;
  const i=vis.findIndex(s=>s[0]===st.step);
- const nav=vis.map(([k,n],j)=>{const p=(pend[k]||[]).length;return`<button class="cw-st${k===st.step?' on':''}${p?' pend':' ok'}" data-cr="step" data-v="${k}" aria-current="${k===st.step?'step':'false'}"><i>${p?j+1:'✓'}</i><span>${n}</span></button>`}).join('');
+ const nav=vis.map(([k,n],j)=>{const p=(pend[k]||[]).length,o=EMPTY[k]&&!CR.has(EMPTY[k]);return`<button class="cw-st${k===st.step?' on':''}${p||o?' pend':' ok'}" data-cr="step" data-v="${k}" aria-current="${k===st.step?'step':'false'}"><i>${p||o?j+1:'✓'}</i><span>${n}</span></button>`}).join('');
  const title=st.ctx.kind==='npc'?(st.ctx.cur?'Editar NPC':'Criar NPC'):(st.ctx.cur?'Editar personagem':'Criar personagem');
  const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl?` · Nível ${d.lvl}`:''}</small></div></div>`;
- host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p>${I18N.switchHtml()}</div>${sum}</div>
+ host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>${CR.has(C)?'':'As novas regras ainda não foram cadastradas; preencha o que já está disponível. '}As Regras da Casa valem acima de tudo.</p>${I18N.switchHtml()}</div>${sum}</div>
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
@@ -58,7 +62,7 @@ const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['orde
 function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
  const{ord}=CR.clsMap(b);for(const c of Object.keys(b.cc||{}))if(!ord.includes(c))delete b.cc[c];
- if(CR.raw('spells')){const keys=new Set(CR.spellGroups(b).map(g=>g.key));for(const k of Object.keys(b.sp||{}))if(!keys.has(k))delete b.sp[k]}
+ {const keys=new Set(CR.spellGroups(b).map(g=>g.key));for(const k of Object.keys(b.sp||{}))if(!keys.has(k))delete b.sp[k]}
  const P=CR.profs(b);for(const l of Object.values(b.lc))if(l.expert)l.expert=l.expert.filter(k=>P.sk[k])}
 
 /* ---------- peças de interface ---------- */
@@ -79,12 +83,13 @@ const toolOpts=(grp,have)=>String(grp).split('|').flatMap(x=>TOOLS[x]||[]).map((
 const langOpts=have=>LANGS.filter(([en])=>en!=='Common').map(([en])=>[en,CR.langN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já fala':'']);
 const lvTxt=n=>n===0?'Truque':n+'º círculo';
 const mt=n=>String(n).replace('.',',')+' m';
-const srcTxt=s=>/Eberron/.test(s||'')?'Eberron':"Player's Handbook";
+const srcTxt=s=>s||'';
+const gh=k=>k?`<h3 class="cw-gh">${esc(k)}</h3>`:'';
 
 /* ---------- passos ---------- */
 const PANE={};
 PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
- const ex=b.g?`<p class="cw-hint">Nos termos em português, a ficha fica assim: <b>${esc([CR.gname(R.elf.n,b.g),CR.gname(C.fighter.n,b.g),CR.gname(B.acolyte[0],b.g)].join(' · '))}</b>${b.g==='n'?'. Para Outro, uso a linguagem neutra com terminação em “e” (sistema Elu), como Elfe, Acólite e Guerreire.':'.'}</p>`:'';
+ const ex=b.g==='n'?'<p class="cw-hint">Para Outro, uso a linguagem neutra com terminação em “e” (sistema Elu).</p>':'';
  return`<h2>Início</h2><div class="cw-two">${box('Quem é',`<label>Nome${inp('name','Ex.: Lyra Vensari')}</label>
  <label>Gênero</label>${one('g',[['f','Mulher'],['m','Homem'],['n','Outro']])}${ex}
  <label>Nível do ${npc?'NPC':'personagem'}${sel('_lvl',[...Array(20)].map((_,i)=>[i+1,'Nível '+(i+1)]))}</label><p class="cw-hint">Você escolhe classe, talentos, pontos de vida e magias nível por nível, na ordem.</p>`)}
@@ -93,9 +98,9 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
   <label class="full">O que os jogadores sabem${area('npc.summary')}</label><label class="full">Segredos do mestre (nunca liberados)${area('npc.secret')}</label><label class="full">Quem pode ver${sel('npc.reveal',[['none','Só o mestre'],['all','Todos os jogadores'],...(x.revealSome?[['some','Jogadores escolhidos (como está hoje)']]:[])])}</label></div>`)
  :box('Vínculo',`<div class="fields"><label>Campanha${sel('link.campaign',(x.camps||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Aventura${sel('link.adventure',(x.advs||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Sessão${sel('link.session',(x.sess||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Status${sel('link.status',['Ativo','Aposentado','Desaparecido','Morto'].map(s=>[s,s]))}</label></div>`)}`};
 
-PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
+PANE.raca=d=>{if(!CR.has(R))return none('Espécie','Ainda não há espécies cadastradas.');const b=st.b;const rs=CR.species();const r=R[b.race];
  if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=srcTxt(x.src);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Espécie</h2><p class="cw-hint">Em 2024 a espécie não dá aumento de atributo: os bônus vêm do antecedente.</p>${[...grp].map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l.map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
+  return`<h2>Espécie</h2>${[...grp].map(([k,l])=>`${gh(k)}<div class="cw-cards">${l.map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
  const x=rs.find(y=>y.id===b.race);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
  let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
@@ -104,16 +109,16 @@ PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
  if(r.langPick)h+=box(`Idiomas: ${CR.langN('Common')} e mais ${r.langPick}`,chips('rc.lang',langOpts(),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));
  if(r.dragon)h+=box('Ancestral dracônico',sel('rc.dragon',DRAGONS.map(([en,pt,de,dp],i)=>[i,CR.EN()?`${en} (${de})`:`${pt} (dano de ${dp})`]),'Escolha'));
- const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.raw('spells')?CR.spells().o:{};h+=box('Magias da espécie',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}
+ const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.spells().o;h+=box('Magias da espécie',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}
  if(r.feat)h+=box('Talento de origem da espécie',featPick('rc.feat',0,{origin:1}));
  return h};
 
 function armTxt(a){a=String([...(a||'')].join(''));if(!a)return'Nenhuma';const m={L:'leves',M:'médias',H:'pesadas'};const l=[...a].filter(x=>m[x]).map(x=>m[x]);return(l.length?'Armaduras '+l.join(', '):'')+(a.includes('S')?(l.length?' e escudos':'Escudos'):'')}
-const WG={simples:'Armas simples',marciais:'Armas marciais','marciais-leves':'Armas marciais com a propriedade Leve','marciais-fin':'Armas marciais com Acuidade ou Leve'};
+const WG={simples:'Armas simples',marciais:'Armas marciais'};
 function wpnTxt(w){return(w||[]).map(x=>WG[x]||x).join(', ')||'Nenhuma'}
 CR.armTxt=armTxt;CR.wpnTxt=wpnTxt;
-PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);const c0=ord[0];
- if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${Object.keys(C).filter(k=>cl[k]).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}${c.src==='E'?' · Eberron':''}</small></button>`}).join('')}</div>`;
+PANE.classe=d=>{if(!CR.has(C))return none('Classe','Ainda não há classes cadastradas.');const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);const c0=ord[0];
+ if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${Object.keys(C).filter(k=>cl[k]).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}${c.src?' · '+esc(c.src):''}</small></button>`}).join('')}</div>`;
  const c=C[c0];const x=cl[c0]||{};const cc=(b.cc||{})[c0]||{};
  let h=`<h2>Classe</h2><div class="cw-pick"><div><b>${esc(nm(c))}</b><small>Dado de vida d${c.hd} · Salvaguardas: ${c.sv.map(CR.abN).join(' e ')}</small></div><button class="sm" data-cr="repick" data-v="cls">Trocar classe</button></div>${txt(x.md,x.lib)}`;
  h+=box('Proficiências',`<dl class="cw-dl"><dt>Armaduras</dt><dd>${esc(armTxt(c.arm))}</dd><dt>Armas</dt><dd>${esc(wpnTxt(c.wpn))}</dd><dt>Ferramentas</dt><dd>${esc((c.tools||[]).map(CR.toolN).join(', ')||'Nenhuma')}</dd></dl>`);
@@ -121,7 +126,7 @@ PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);con
  h+=box(`Perícias da classe (escolha ${c.sk[0]})`,chips(`cc.${c0}.sk`,skOpts(c.sk[1],have),c.sk[0]));
  if(c.toolPick)h+=box('Ferramentas ou instrumentos',chips(`cc.${c0}.tools`,toolOpts(c.toolPick[1],c.tools),c.toolPick[0]));
  const lv=b.levels.length;
- h+=box('Multiclasse',lv<2?'<p class="cw-hint">Com nível 2 ou mais você pode dividir os níveis entre classes. Ajuste o nível no passo Início.</p>':`<p class="cw-hint">Escolha a classe de cada nível, na ordem em que ele foi ganho. Para entrar numa nova classe é preciso ter 13 no atributo principal dela e no da classe atual naquele momento.</p>
+ h+=box('Multiclasse',lv<2?'<p class="cw-hint">Com nível 2 ou mais você pode dividir os níveis entre classes. Ajuste o nível no passo Início.</p>':`<p class="cw-hint">Escolha a classe de cada nível, na ordem em que ele foi ganho. Para entrar numa nova classe é preciso cumprir os requisitos dela e os da classe atual naquele momento.</p>
   <div class="cw-lvls">${b.levels.map((l,i)=>`<label><span>Nível ${i+1}</span>${i===0?`<b>${esc(nm(c))}</b>`:sel(`levels.${i}.c`,Object.keys(C).filter(k=>cl[k]).map(k=>[k,nm(C[k])]))}</label>`).join('')}</div>`);
  if(ord.length>1)for(const k of ord.slice(1)){const mc=C[k].mc;h+=box(`${esc(nm(C[k]))} (multiclasse)`,`<dl class="cw-dl"><dt>Ganha</dt><dd>${esc([mc.arm?armTxt(mc.arm):'',(mc.wpn||[]).length?wpnTxt(mc.wpn):'',(mc.tools||[]).map(CR.toolN).join(', ')].filter(Boolean).join('; ')||'Nenhuma proficiência')}</dd></dl>${mc.skill||mc.toolPick?'<p class="cw-hint">As escolhas da multiclasse ficam no passo Evolução, no nível em que entra na classe.</p>':''}`)}
  h+=box('Características por nível',featList(b));
@@ -136,9 +141,9 @@ function featList(b){const cl=CR.classes();const rows=[];
  return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${libA(l)}</details>`).join('')}</div><p class="cw-hint">As melhorias de atributo e a dádiva épica das classes são trocadas pela progressão universal das Regras da Casa.</p>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
 CR.featList=featList;
 
-PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
+PANE.antecedente=d=>{if(!CR.has(B))return none('Antecedente','Ainda não há antecedentes cadastrados.');const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  if(!bg||st.q.pickBg){const q=norm(st.q.bgq||'');const l=bgs.filter(x=>!q||norm(CR.gname(x.n,g())+' '+x.name).includes(q));const grp=new Map();for(const x of l){const k=srcTxt(x.src);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Antecedente</h2><div class="ntool"><label class="srch"><input data-q="bgq" value="${esc(st.q.bgq||'')}" placeholder="Buscar antecedente…" aria-label="Buscar antecedente"></label></div>${[...grp].map(([k,l2])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l2.map(y=>`<button class="cw-card${b.bg===y.id?' on':''}" data-cr="bg" data-v="${esc(y.id)}"><b>${esc(CR.bgName(y.id,g()))}</b><small>${esc(y.sk.map(CR.skN).join(', '))}</small><small class="cw-mod">${esc(y.at.map(CR.abN).join(', '))}</small></button>`).join('')}</div>`).join('')||'<p class="cw-hint">Nada encontrado.</p>'}`}
+  return`<h2>Antecedente</h2><div class="ntool"><label class="srch"><input data-q="bgq" value="${esc(st.q.bgq||'')}" placeholder="Buscar antecedente…" aria-label="Buscar antecedente"></label></div>${[...grp].map(([k,l2])=>`${gh(k)}<div class="cw-cards">${l2.map(y=>`<button class="cw-card${b.bg===y.id?' on':''}" data-cr="bg" data-v="${esc(y.id)}"><b>${esc(CR.bgName(y.id,g()))}</b><small>${esc(y.sk.map(CR.skN).join(', '))}</small><small class="cw-mod">${esc(y.at.map(CR.abN).join(', '))}</small></button>`).join('')}</div>`).join('')||'<p class="cw-hint">Nada encontrado.</p>'}`}
  const bc=b.bc||{};const H=CR.house();const rep=CR.bgOverlap(b);
  let h=`<h2>Antecedente</h2><div class="cw-pick"><div><b>${esc(d.bgN)}</b><small>Faixa econômica: ${esc(bg.band)}</small></div><button class="sm" data-cr="repick" data-v="bg">Trocar antecedente</button></div>${txt(bg.md,bg.lib)}`;
  h+=box('Perícias',`<p>${bg.sk.map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
@@ -183,7 +188,7 @@ PANE.atributos=d=>{const b=st.b;const{bud,sum}=CR.budget(b.base);const H=CR.hous
  ${AB.map(k=>{const v=+((b.base||{})[k])||10;const bg=aB[k]-a0[k],lv=d.ab[k]-aB[k];return`<div class="cw-abr"><b>${esc(CR.abN(k))}</b><span class="cw-step"><button class="sm" data-cr="base" data-k="${k}" data-v="-1" aria-label="Diminuir ${esc(CR.abN(k))}"${v<=8?' disabled':''}>−</button><input type="number" min="8" max="18" data-f="base.${k}" data-redraw="1" value="${v}" aria-label="Base de ${esc(CR.abN(k))}"><button class="sm" data-cr="base" data-k="${k}" data-v="1" aria-label="Aumentar ${esc(CR.abN(k))}"${v>=18?' disabled':''}>+</button></span><span>${bg?sg(bg):'—'}</span><span>${lv?sg(lv):'—'}</span><b class="cw-tot">${d.ab[k]}</b><span class="cw-mod2">${sg(d.M[k])}</span></div>`}).join('')}</div>
  <p class="cw-hint">Os bônus de talentos e níveis entram no passo Evolução. Nenhuma fonte leva um atributo acima de 20.</p>`};
 
-PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c))return'<h2>Evolução por nível</h2><div class="empty">Escolha a classe primeiro.</div>';
+PANE.evolucao=d=>{if(!CR.has(C))return none('Evolução por nível','As escolhas de cada nível aparecem aqui quando houver classes cadastradas.');const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c))return'<h2>Evolução por nível</h2><div class="empty">Escolha a classe primeiro.</div>';
  const cl=CR.classes();let open=true;let h=`<h2>Evolução por nível</h2><p class="cw-hint">Cada nível libera quando o anterior está completo. As Regras da Casa trocam as melhorias de atributo e a dádiva épica das classes por uma progressão universal: talento nos níveis totais ${HOUSE.featLv.join(', ')} e +1 em um atributo nos níveis ${HOUSE.plusLv.join(', ')}.</p>`;
  for(const t of lcs){if(!t.c)continue;const c=C[t.c];const l=(b.lc||{})[t.i]||{};const miss=t.L.map(x=>CR.choiceMissing(b,t,x,l)).filter(Boolean);
   const secs=((cl[t.c]||{}).secs||[]).filter(s=>s.lv===t.k).map(s=>s.n);const feats=(secs.length?secs:c.f.filter(f=>f[0]===t.k).map(f=>f[1])).filter(n=>!HOUSEF.test(n)&&!/Subclass Feature$/.test(n)).map(n=>/ Subclass$/.test(n)?'Subclasse':CR.featureN(n));
@@ -198,21 +203,20 @@ PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c)
 function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.abAt(b,t.i);const an=CR.annex();const all=k=>Object.entries(b.lc||{}).filter(([j])=>+j!==t.i).flatMap(([,v])=>v[k]||[]);const P=CR.profs(b);
  const list=(k,items,n,label,extra)=>{const chosen=(l[k]||[]).map(id=>items.find(v=>v.id===id)).filter(Boolean);return box(label,chips(`${p}.${k}`,items.map(v=>extra?extra(v):[v.id,v.n,all(k).includes(v.id)&&!v.repeat,'já escolhida']),n)+chosen.map(v=>txt(v.md,v.lib,'Ler: '+v.n)).join(''))};
  switch(x.t){
- case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name+(/Eberron/.test(y.src)?' (Eberron)':'')]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
+ case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
  case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab)));
  case'asi':{const m=(l.asi||{}).mode||'asi';return box('Melhoria de atributo (extra da classe)',`${one(p+'.asi.mode',[['asi','+2 em um ou +1 em dois'],['feat','Talento']])}${m!=='feat'?`<div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.asi.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`:featPick(p+'.asi.f',t.i,{})}`)}
  case'style':{const fs=CR.feats();const opts=Object.values(fs).filter(f=>f.cat==='Fighting Style').map(f=>{const bad=CR.featBlock(b,f.id,t.i,p+'.style');return[f.id,f.name,!!bad&&l.style!==f.id,bad]});
-  if(t.c==='paladin')opts.push(['_blessed',CR.EN()?'Blessed Warrior (2 Cleric cantrips)':'Guerreiro abençoado (2 truques de clérigo)']);if(t.c==='ranger')opts.push(['_druidic',CR.EN()?'Druidic Warrior (2 Druid cantrips)':'Guerreiro druídico (2 truques de druida)']);
   const f=fs[l.style];return box('Estilo de luta',one(p+'.style',opts)+(f?txt(f.md,f.lib):''))}
- case'order':return box(c.f.some(f=>f[1]==='Divine Order')?CR.featureN('Divine Order'):CR.featureN('Primal Order'),one(p+'.order',x.opts.map(([k,en,pt])=>[k,CR.EN()?en:pt])));
- case'opt':return box(CR.featureN(t.c==='cleric'?'Blessed Strikes':'Elemental Fury'),one(p+'.opt',x.opts.map(([k,en,pt])=>[k,CR.EN()?en:pt])));
- case'mastery':{const ms=new Set(all('mastery'));const ws=CR.weapons().filter(w=>CR.wProf(P,w)&&(t.c!=='barbarian'||!w.rng));return box(`Maestria com armas (escolha ${x.n})`,chips(p+'.mastery',ws.map(w=>[w.id,`${w.n} (${CR.mastN(w.mastery)})`,ms.has(w.id),'já tem']),x.n)+'<p class="cw-hint">Você pode trocar uma destas armas sempre que terminar um descanso longo.</p>')}
+ case'order':return box(x.label||'Ordem',one(p+'.order',x.opts.map(([k,en,pt])=>[k,CR.EN()?en:pt])));
+ case'opt':return box(x.label||'Opção',one(p+'.opt',x.opts.map(([k,en,pt])=>[k,CR.EN()?en:pt])));
+ case'mastery':{const ms=new Set(all('mastery'));const ws=CR.weapons().filter(w=>CR.wProf(P,w));return box(`Maestria com armas (escolha ${x.n})`,chips(p+'.mastery',ws.map(w=>[w.id,`${w.n} (${CR.mastN(w.mastery)})`,ms.has(w.id),'já tem']),x.n))}
  case'expert':{const ex=new Set(all('expert'));const from=x.from||Object.keys(P.sk);return box(`Especialização (escolha ${x.n})`,chips(p+'.expert',from.map(k=>[k,CR.skN(k),ex.has(k)||!P.sk[k],ex.has(k)?'já tem':!P.sk[k]?'sem proficiência':'']),x.n))}
  case'langs':{const have=CR.profs({...b,lc:{...b.lc,[t.i]:{...l,langs:[]}}}).langs;return box(`Idiomas (escolha ${x.n})`,chips(p+'.langs',langOpts(have),x.n))}
  case'meta':return list('meta',an.metamagic,x.n,`Metamagia (escolha ${x.n})`);
- case'invoc':{const wl=t.k;const known=new Set([...all('invoc'),...(l.invoc||[])]);const cant=Object.entries(b.sp||{}).filter(([k])=>k.startsWith('warlock:')).flatMap(([,v])=>v);const O=CR.raw('spells')?CR.spells().o:{};const dmg=cant.some(id=>O[id]&&O[id].c===0&&O[id].dmg);
-  return list('invoc',an.invocations,x.n,`Invocações místicas (escolha ${x.n})`,v=>{let why='';if(v.lv>wl)why=`pede nível ${v.lv} de ${nm(C.warlock)}`;else if(v.inv&&!known.has(v.inv))why='pede outra invocação';else if(v.dmg&&!dmg)why='pede um truque de dano';else if(all('invoc').includes(v.id)&&!v.repeat)why='já escolhida';return[v.id,v.n,!!why,why]})}
+ case'invoc':{const wl=t.k;const known=new Set([...all('invoc'),...(l.invoc||[])]);const cant=Object.entries(b.sp||{}).filter(([k])=>k.startsWith(t.c+':')).flatMap(([,v])=>v);const O=CR.spells().o;const dmg=cant.some(id=>O[id]&&O[id].c===0&&O[id].dmg);
+  return list('invoc',an.invocations,x.n,`Invocações místicas (escolha ${x.n})`,v=>{let why='';if(v.lv>wl)why=`pede nível ${v.lv} de ${nm(c)}`;else if(v.inv&&!known.has(v.inv))why='pede outra invocação';else if(v.dmg&&!dmg)why='pede um truque de dano';else if(all('invoc').includes(v.id)&&!v.repeat)why='já escolhida';return[v.id,v.n,!!why,why]})}
  case'plans':{const al=x.lv;return list('plans',an.plans,x.n,`Planos de itens mágicos (escolha ${x.n})`,v=>[v.id,v.n+(v.att?' ·A':''),v.lv>al||all('plans').includes(v.id),v.lv>al?`pede nível ${v.lv}`:'já conhecido'])+''}
  case'maneuver':return list('maneuver',an.maneuvers,x.n,`Manobras (escolha ${x.n})`);
  case'mcskill':return box('Perícia da multiclasse',chips(p+'.mcsk',skOpts(x.from,new Set(Object.keys(P.sk).filter(k=>!(l.mcsk||[]).includes(k)))),x.n));
@@ -221,12 +225,12 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
  case'hp':{const hd=c.hd;const L=b.levels[t.i]||{};const avg=hd/2+1;return box(`Pontos de vida (d${hd})`,`${one(`levels.${t.i}.hpMode`,[['avg',`Média (${avg})`],['roll','Rolar o dado']])}${L.hpMode==='roll'?`<div class="cw-row"><button class="sm" data-cr="rollhp" data-i="${t.i}" data-d="${hd}">${L.hp!=null?'Rolar de novo':'Rolar 1d'+hd}</button>${L.hp!=null?`<span class="pill on">Resultado: ${L.hp}</span>`:''}</div>`:''}<p class="cw-hint">Mais o modificador de Constituição (${sg(d.M.CON)}) em cada nível.</p>`)}
  }return''}
 
-PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div class="rgload"><span class="rgspin"></span>Carregando as magias…</div>';const O=CR.spells().o;
+PANE.magias=d=>{if(!CR.has(D.SPELLS))return none('Magias','Ainda não há magias cadastradas.');const b=st.b;const O=CR.spells().o;
  let h=`<h2>Magias</h2>`;
  if(d.spc.length)h+=`<div class="cw-sl">${d.spc.map(s=>`<div><small>${esc(s.n)}</small><b>CD ${s.dc}</b><span>Ataque ${sg(s.atk)} · ${esc(CR.abN(s.ab))}</span></div>`).join('')}${d.slots.sl.length?`<div><small>Espaços de magia</small><b>${d.slots.sl.map((n,i)=>`${i+1}º: ${n}`).join(' · ')}</b></div>`:''}${d.slots.pact?`<div><small>Magia de pacto</small><b>${d.slots.pact.n} ${pl(d.slots.pact.n,'espaço','espaços')} de ${d.slots.pact.c}º círculo</b></div>`:''}</div>`;
  if(d.raceSp.length)h+=box('Magias da espécie',`<ul class="cw-ul">${d.raceSp.map(x=>`<li>${spLink(x.id)}</li>`).join('')}</ul>`);
  if(!d.spells.length)return h+(d.raceSp.length?'':'<div class="empty">Este personagem não tem escolhas de magia.</div>');
- h+=`<p class="cw-hint">Escolha na ordem dos níveis. O próximo grupo só libera quando o anterior está completo, e cada grupo só mostra magias que você pode preparar naquele nível. Em 2024 você pode trocar as magias preparadas conforme as regras da sua classe.</p>`;
+ h+=`<p class="cw-hint">Escolha na ordem dos níveis. O próximo grupo só libera quando o anterior está completo, e cada grupo só mostra magias que você pode preparar naquele nível.</p>`;
  for(const g of d.spells){const lock=!g.open;const P1=g.need===1;const lab=g.type==='cant'?(P1?'truque':'truques'):g.type==='book'?(P1?'magia para o grimório':'magias para o grimório'):g.type==='prep'?(P1?'magia preparada':'magias preparadas'):(P1?'magia':'magias');
   const lim=g.type==='cant'?'':g.exactC?` (${g.exactC}º círculo)`:` (até o ${g.maxC}º círculo)`;
   const from=g.list?` da lista de ${g.list.map(CR.listN).join(', ')}`:' de qualquer lista';
@@ -252,18 +256,19 @@ const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+
 CR.fmtPO=fmtPO;
 const eqItems=o=>(o.items||[]).map(s=>CR.itemN(s.replace(/[’]/g,"'")));
 PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const bg=CR.bg(b.bg);const H=CR.house();let h='<h2>Equipamento</h2>';
- if(c0){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
+ if(c0&&CR.has(C[c0].eq||{})){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqA||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));
  const gd=d.gold;h+=box('Ouro (Regra da Casa 07)',`<dl class="cw-dl"><dt>Ouro da classe</dt><dd>${fmtPO(gd.cls)}</dd><dt>Ouro do antecedente</dt><dd>${fmtPO(gd.bg)}</dd><dt>Riqueza adicional do nível ${d.lvl}</dt><dd>${d.lvl>=2?`${fmtPO(HOUSE.wealth[d.lvl])} × ${HOUSE.bands[gd.band].toFixed(2).replace('.',',')} (faixa ${esc(gd.band)}) = ${fmtPO(gd.extra)}`:'Nenhuma no nível 1'}</dd><dt>Compras</dt><dd>− ${fmtPO(gd.spent)}</dd><dt>Saldo</dt><dd><b class="${gd.total<0?'cw-bad':''}">${fmtPO(gd.total)}</b></dd></dl>${H['07']?`<a href="${H['07'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}`);
  const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
  const found=q?cat.filter(x=>norm(x.n+' '+x.grp).includes(q)).slice(0,40):[];
- h+=box('Comprar itens',`<div class="cw-spf"><input data-q="buyq" value="${esc(st.q.buyq||'')}" placeholder="Buscar arma, armadura ou equipamento…" aria-label="Buscar item para comprar"></div>
+ if(cat.length)h+=box('Comprar itens',`<div class="cw-spf"><input data-q="buyq" value="${esc(st.q.buyq||'')}" placeholder="Buscar arma, armadura ou equipamento…" aria-label="Buscar item para comprar"></div>
   ${found.length?`<div class="cw-spl">${found.map(x=>`<div class="cw-spr"><button class="sm" data-cr="buy" data-v="${esc(x.k)}"${x.cost>gd.total?' disabled':''} aria-label="Comprar ${esc(x.n)}">+</button><span>${esc(x.n)}</span><small>${esc(x.grp)} · ${fmtPO(x.cost)}</small></div>`).join('')}</div>`:q?'<p class="cw-hint">Nada encontrado.</p>':''}
   ${(b.eq.buy||[]).length?`<h4>Comprados</h4><div class="cw-spl">${b.eq.buy.map((x,i)=>`<div class="cw-spr"><button class="sm" data-cr="unbuy" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO(x.cost*(x.q||1))}</small></div>`).join('')}</div>`:''}`);
  const P=d.P;const ms=CR.masteries(b);
- h+=box('Em uso',`<div class="fields"><label>Armadura vestida${sel('eq.armor',CR.armors().filter(a=>a.k!=='S').map(a=>[a.id,`${a.n} (${{L:'leve',M:'média',H:'pesada'}[a.k]}, CA ${a.ac}${a.k==='L'?' + Des':a.k==='M'?' + Des máx. 2':''})${P.arm.has(a.k)?'':' · sem treino'}`]),'Nenhuma')}</label><label class="cb"><input type="checkbox" data-f="eq.shield" data-redraw="1"${b.eq.shield?' checked':''}> Escudo (+2 CA)${P.arm.has('S')?'':' · sem treino'}</label></div>
+ if(CR.weapons().length||CR.armors().length)h+=box('Em uso',`<div class="fields"><label>Armadura vestida${sel('eq.armor',CR.armors().filter(a=>a.k!=='S').map(a=>[a.id,`${a.n} (${{L:'leve',M:'média',H:'pesada'}[a.k]}, CA ${a.ac}${a.k==='L'?' + Des':a.k==='M'?' + Des máx. 2':''})${P.arm.has(a.k)?'':' · sem treino'}`]),'Nenhuma')}</label><label class="cb"><input type="checkbox" data-f="eq.shield" data-redraw="1"${b.eq.shield?' checked':''}> Escudo${P.arm.has('S')?'':' · sem treino'}</label></div>
   <label>Armas que o personagem usa (aparecem como ataques)</label>${chips('eq.weapons',CR.weapons().map(w=>[w.id,w.n+(CR.wProf(P,w)?'':' (sem prof.)')+(ms.has(w.id)?' ★':'')]),12)}
   <p class="cw-hint">★ = arma com maestria. CA atual: <b>${d.ac}</b> (${esc(d.acW)}).</p>`);
+ if(!cat.length)h+='<div class="empty">Ainda não há armas, armaduras nem equipamentos cadastrados. Anote os itens abaixo.</div>';
  h+=box('Outros itens',area('det.inv','Itens que não estão nas regras, presentes, tesouros…'));
  return h};
 
@@ -273,7 +278,7 @@ PANE.detalhes=d=>{const bg=CR.bg(st.b.bg);const AL=['Leal e bom','Neutro e bom',
  ${box('História',area('det.story','De onde veio, o que busca, quem deixou para trás…'))}`};
 
 PANE.resumo=(d,pend)=>{const all=Object.entries(pend).filter(([,v])=>v.length);const vis=new Map(STEPS);
- return`<h2>Resumo</h2>${all.length?`<div class="cw-pl"><b>Antes de salvar, falta:</b>${all.map(([k,v])=>`<div><button class="sm s" data-cr="step" data-v="${k}">${esc(vis.get(k))} ›</button><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="cw-ok">Tudo certo. A ficha segue as regras de 2024 e as Regras da Casa.</div>'}
+ return`<h2>Resumo</h2>${all.length?`<div class="cw-pl"><b>Antes de salvar, falta:</b>${all.map(([k,v])=>`<div><button class="sm s" data-cr="step" data-v="${k}">${esc(vis.get(k))} ›</button><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:`<div class="cw-ok">${CR.has(C)?'Tudo certo.':'Tudo certo com o que já está disponível. Quando houver novas regras, complete a ficha.'}</div>`}
  <div class="row"><button class="p" data-cr="save"${all.length?' disabled':''}>${st.ctx.cur?'Salvar alterações':st.ctx.kind==='npc'?'Criar NPC':'Criar personagem'}</button></div>
  ${CR.sheetHtml?CR.sheetHtml({...st.b},d,{preview:1,img:st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}):''}`};
 
