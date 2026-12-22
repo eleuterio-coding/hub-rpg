@@ -27,47 +27,4 @@ test('SRD com 16 fontes 2024 estruturadas e atribuição CC BY',()=>{
  assert.equal(data('armas').entries.length,38);
  assert.equal(data('racas').entries.length,9);
 });
-test('Ranger 2024 recebe magias e maestrias no 1º nível, sem inimigo/terreno 2014',async()=>{
- const {CR,D}=creator();await load(CR);
- assert.equal(D.C.ranger.cast.start,1);
- assert.equal(D.C.ranger.cast.prepared[1],2);
- assert.ok(!D.C.ranger.ch.some(x=>['enemy','terrain'].includes(x.t)));
- const a=CR.levelChoices({levels:[{c:'ranger'}],lc:{},cc:{}})[0].L;
- assert.equal(a.find(x=>x.t==='mastery')?.n,2);
- assert.equal(CR.spells().o['hunter-s-mark'].n,"Hunter's Mark");
-});
-test('12 classes básicas têm subclasse no nível 3 e progressões revisadas',()=>{
- const{CR,D}=creator();for(const k of cls){assert.equal(D.C[k].sub,3,k);assert.ok(D.C[k].f.some(f=>f[0]===1),k)}
- assert.ok(!D.C.artificer);
- for(const[k,n]of Object.entries({barbarian:2,fighter:3,paladin:2,ranger:2,rogue:2})){const m=CR.levelChoices({levels:[{c:k}],lc:{},cc:{}})[0].L.find(x=>x.t==='mastery');assert.equal(m?.n,n,k)}
- assert.equal(CR.levelChoices({levels:[{c:'cleric'}],lc:{},cc:{}})[0].L.find(x=>x.t==='order').values[0],'Protector');
- assert.equal(CR.levelChoices({levels:[{c:'druid'}],lc:{},cc:{}})[0].L.find(x=>x.t==='order').values[0],'Magician');
-});
-test('raças de 2024 não fornecem bônus raciais fixos; linhagens são selecionáveis',()=>{
- const{D}=creator();
- assert.equal(Object.keys(D.R).length,9);
- for(const r of Object.values(D.R))assert.equal(Object.keys(r.asi||{}).length,0);
- assert.ok(D.R[84].sub.some(x=>x.k==='drow'));
- assert.ok(D.R[87].sub.some(x=>x.k==='forest'));
- assert.ok(D.R[101].sub.some(x=>x.k==='chthonic'));
- assert.equal(D.R[100].feat,1);
-});
-test('antecedentes, talentos, equipamentos e conjuração 2024 integrados',async()=>{
- const{CR,D}=creator();await load(CR);
- assert.equal(CR.bgs().length,5);
- assert.equal(CR.subclasses('ranger').length,1);
- assert.equal(Object.keys(CR.feats()).length,17);
- assert.equal(Object.keys(CR.spells().o).length,339);
- assert.equal(CR.weapons().length,38);
- assert.equal(CR.armors().length,13);
- assert.equal(D.C.fighter.gold2024,155);
- assert.equal(D.C.ranger.packGold2024[0],7);
- assert.equal(D.C.wizard.cast.prepared[1],4);
- assert.deepEqual(Array.from(D.F['magic-initiate'].spells.lists),['Cleric','Druid','Wizard']);
-});
-test('2014 é preservado apenas se selecionado explicitamente',()=>{
- const{D}=creator(true);
- assert.equal(D.version,undefined);
- assert.ok(D.C.ranger.ch.some(x=>x.t==='terrain'));
- assert.ok(D.R[83].asi.CON===2);
-});
+// A criação de personagem de 2024 (PHB 2024 + Artífice de Eberron, regras em hub_rules) é testada em tests/criacao.test.mjs.
