@@ -25,7 +25,7 @@ const termo=s=>TERMOS[s.trim().toLowerCase()]||s.replace(/(\d)\s?(PO|PP|PC|PL|PE
 const emPt=s=>/[ãõç]|\b(você|não|uma|umas|dos|das|pela|pelo|escudos?|armaduras?|desvantagem|vantagem|com|quando)\b/i.test(s);
 /* medidas sempre em sistema métrico, nos dois idiomas, inclusive em itens gravados antes de uma conversão nova */
 const LOC=new WeakMap();
-function loc(x){let r=LOC.get(x);if(!r){const y=locId(x);r={...y,text:metric(y.text),f:y.f.map(([k,v])=>[k,metric(v)])};LOC.set(x,r)}return r}
+function loc(x){let r=LOC.get(x);if(!r){const y=locId(x);r={...y,name:unlink(y.name),text:tabelas(metric(y.text)),f:y.f.map(([k,v])=>[k,metric(v)])};LOC.set(x,r)}return r}
 function locId(x){if(!(window.I18N&&window.I18N.en))return x;const e=x.en||{};return{...x,name:e.name||termo(x.name),text:e.text||x.text,f:e.f||x.f.map(([k,v])=>[k,termo(v)])}}
 const semEn=x=>{const e=x.en||{};return emPt([e.name||termo(x.name),e.text||x.text,...(e.f||x.f).map(q=>termo(q[1]))].join('\n').replace(/^.*\|.*\n(?=\s*\|?\s*:?-{3,})/gm,''))};
 const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
@@ -38,18 +38,21 @@ function mdRows(t,cat,any){
  const ls=t.split(/\r?\n/),out=[];
  for(let i=1;i<ls.length;i++){if(!/^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*(:?-{3,}:?)?\s*$/.test(ls[i])||!ls[i-1].includes('|'))continue;
   const hd=cells(ls[i-1]);let ni=hd.findIndex(x=>nomes.includes(flat(x)));if(ni<0){if(!any)continue;ni=0}
+  if(hd.length===1&&!any)continue;
   /* subtítulo (## ou negrito) logo acima da tabela vira o Tipo, se ela não tiver essa coluna */
   let u=i-2;while(u>=0&&!ls[u].trim())u--;const g=u>=0&&(ls[u].match(/^#{2,6}\s+(.+)$/)||ls[u].match(/^\s*\*\*([^*]+)\*\*\s*$/));const tipo=g&&!hd.some(x=>/^(tipo|type|categoria|category)$/.test(flat(x)))?g[1].trim():'';
-  for(let j=i+1;j<ls.length&&ls[j].includes('|');j++){const c=cells(ls[j]);if(c.length!==hd.length){out.push({_erro:`linha ${j+1}: tem ${c.length} colunas e o título tem ${hd.length}`});continue}
+  for(let j=i+1;j<ls.length&&ls[j].includes('|');j++){const c=cells(ls[j]).map(unlink);if(c.length!==hd.length){out.push({_erro:`linha ${j+1}: tem ${c.length} colunas e o título tem ${hd.length}`});continue}
    const o=[['nome',c[ni]]];if(tipo)o.push(['Tipo',tipo]);hd.forEach((x,k)=>{if(k!==ni&&x)o.push([x,c[k]])});out.push({_p:o})}}
  return out}
 /* página em Markdown: cada título "# Nome" é um item; linhas "**Campo:** valor" viram campos e o resto é o texto */
-function mdPages(t){return t.split(/^#[ \t]+/m).slice(1).map(s=>{const ls=s.split(/\r?\n/),o=[['nome',unlink(ls[0]).replace(/[*_#]/g,'').trim()]],tx=[];
- for(const l of ls.slice(1)){const m=l.match(/^\s*\*\*([^*:]{1,60}):\*\*\s*(\S.*)$/)||l.match(/^\s*\*\*([^*:]{1,60})\*\*:\s*(\S.*)$/)||l.match(/^(Categoria|Category):\s*(\S.*)$/);if(m)o.push([m[1].trim(),unlink(m[2]).trim()]);else if(!/^\s*-{3,}\s*$/.test(l))tx.push(unlink(l).trimEnd())}
+function mdPages(t){return t.split(/^#[ \t]+/m).slice(1).map(s=>{const ls=s.split(/\r?\n/),o=[['nome',unlink(ls[0]).replace(/[*_#]/g,'').trim()]],tx=[];let topo=true;
+ for(const l of ls.slice(1)){if(/^\s*(#|\|)/.test(l))topo=false;const m=topo&&!/^\s*\*\*[^*]*\.:?\*\*/.test(l)&&(l.match(/^\s*\*\*([^*:]{1,60}):\*\*\s*(\S.*)$/)||l.match(/^\s*\*\*([^*:]{1,60})\*\*:\s*(\S.*)$/)||l.match(/^(Categoria|Category):\s*(\S.*)$/));if(m)o.push([m[1].trim(),unlink(m[2]).trim()]);else if(!/^\s*-{3,}\s*$/.test(l))tx.push(unlink(l).trimEnd())}
  const x=tx.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(x)o.push(['texto',x]);return{_p:o}}).filter(x=>x._p.length>1)}
+/* nestes módulos cada página é um item; tabela dentro da página faz parte do texto */
+const PAGINAS=['Antecedentes','Classes','Subclasses','Monstros','Raças','Regras','Talentos'];
 /* arquivo com tabelas de itens e regras: "**Nome.** texto" vira o texto do item; páginas com texto próprio entram como regras */
 function mdMix(src,cat){
- const rows=mdRows(src,cat),pages=mdPages(src);if(!rows.length)return pages.length?pages:mdRows(src,cat,true);
+ const pages=mdPages(src),rows=PAGINAS.includes(cat)&&pages.length?[]:mdRows(src,cat);if(!rows.length)return pages.length?pages:mdRows(src,cat,true);
  const def=[...src.matchAll(/^\*\*([^*\n]{1,60})[.]\*\*[ \t]+(\S.*)$/gm)].map(m=>[m[1].trim(),m[2].trim()]);
  for(const r of rows){if(!r._p||r._p.some(p=>TEXTO.includes(flat(p[0]))))continue;const k=key(r._p[0][1]);const d=def.find(x=>key(x[0])===k)||def.find(x=>key(x[0]).endsWith('-'+k));if(d){r._p[0][1]=d[0];r._p.push(['texto',unlink(d[1])])}}
  const prosa=p=>{const t=p._p.find(x=>x[0]==='texto');return t&&t[1].split('\n').some(l=>l.trim()&&!/^\s*(\||#)/.test(l))};
@@ -68,13 +71,49 @@ function parse(src,cat){
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
   if(seen.has(k)){erros.push(`${name}: repetido no arquivo; valeu o primeiro`);return}seen.set(k,1);const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length)it.en={name,text,f:f.length?f:null}}if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
  return{items,erros}}
+/* ---------- Classes e Subclasses ---------- */
+const CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
+const TRACOS=[['primary ability','Atributo principal'],['hit point die','Dado de vida'],['saving throw proficiencies','Salvaguardas']];
+const campo=(x,k)=>{const p=x.f.find(q=>flat(q[0])===flat(k));return p?p[1]:''};
+/* "Bard" + "Becoming a Bard …" + "Bard Class Features" = uma classe só, com tudo na ordem do livro */
+function juntaClasses(l){
+ const by=new Map(l.map(x=>[x.k,x])),fora=new Set(),out=new Map();
+ for(const x of l){const n=(x.name.match(/^(.+?) Class Features$/i)||x.name.match(/^Becoming an? (.+?)\s*(?:…|\.{3})?$/i)||[])[1];if(!n)continue;const k=key(n);if(k===x.k)continue;
+  fora.add(x.k);if(!out.has(k))out.set(k,{n,p:[]});out.get(k).p.push(x)}
+ const res=[];const feito=new Set();
+ const add=(k,b,g)=>{if(feito.has(k))return;feito.add(k);const p=(g?g.p:[]).slice().sort((a,c)=>/^Becoming/i.test(c.name)-/^Becoming/i.test(a.name));
+  let text=b?b.text:'';const f=b?b.f.slice():[];
+  for(const q of p){let t=q.text;for(const[c,v]of q.f){const ln='**'+c.replace(/\.$/,'')+'.** '+v,de=t.match(/Deft Explorer[ \t]*\n+[^\n]+/);t=de&&/^Languages/i.test(c)?t.replace(de[0],()=>de[0]+'\n\n'+ln):t+'\n\n'+ln}
+   text+=(text?'\n\n':'')+'# '+q.name.replace(/\s*(…|\.{3})$/,'')+'\n\n'+t}
+  for(const m of text.matchAll(/^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*$/gm)){const r=TRACOS.find(z=>z[0]===flat(m[1]));if(r&&!f.some(q=>q[0]===r[1]))f.push([r[1],unlink(m[2])])}
+  const rs=[b,...p].filter(Boolean).map(x=>x.rv);const rv=rs.every(r=>JSON.stringify(r)===JSON.stringify(rs[0]))?rs[0]:'none';
+  const r={k,name:b?b.name:g.n,text,f};if(rv!==undefined)r.rv=rv;if(b&&b.en)r.en=b.en;res.push(r)};
+ for(const x of l){if(fora.has(x.k)){const k=[...out].find(([,g])=>g.p.includes(x))[0];add(k,by.get(k),out.get(k))}else if(out.has(x.k)||CLASSES.some(c=>key(c)===x.k))add(x.k,x,out.get(x.k));else res.push(x)}
+ return res}
+/* em Subclasses, "Classe" diz de qual classe ela é */
+function daClasse(x){if(campo(x,'Classe'))return x;const i=x.f.findIndex(q=>/^(tipo|categoria)$/.test(flat(q[0]))&&CLASSES.some(c=>new RegExp('\\b'+c+'\\b','i').test(q[1])));if(i<0)return x;
+ const f=x.f.slice();f.splice(i,1);f.unshift(['Classe',CLASSES.find(c=>new RegExp('\\b'+c+'\\b','i').test(x.f[i][1]))]);return{...x,f}}
+/* arruma o que já está gravado em Classes: junta os pedaços e separa as subclasses. Nada é apagado: devolve null se perder algum item */
+function organiza(cl,sub){
+ const ehSub=x=>/ Subclasses?$/i.test(campo(x,'Tipo')),limpa=x=>{const name=unlink(x.name);return name===x.name?x:{...x,name,k:key(name)}};
+ const vai=cl.filter(ehSub).map(limpa).map(daClasse),fica=juntaClasses(cl.filter(x=>!ehSub(x)).map(limpa));
+ const by=new Map(sub.map(x=>[x.k,x]));let novas=0;
+ for(const x of vai){const o=by.get(x.k);if(!o){by.set(x.k,x);novas++}else if(!o.text&&x.text)by.set(x.k,{...x,rv:o.rv});else if(!campo(o,'Classe'))by.set(x.k,{...o,f:[['Classe',campo(x,'Classe')],...o.f]})}
+ const az=(a,b)=>a.name.localeCompare(b.name,'en');const classes=fica.sort(az),subclasses=[...by.values()].sort(az);
+ const txt=[...classes,...subclasses].map(x=>x.text).join('\n').replace(/\s+/g,'');
+ for(const x of cl){const partes=x.text.split(/\n+/).map(t=>t.replace(/\s+/g,'')).filter(Boolean);if(partes.some(t=>!txt.includes(t)))return null}
+ return{classes,subclasses,movidas:vai.length,novas,juntas:cl.length-vai.length-classes.length,muda:vai.length>0||classes.length!==cl.length}}
 /* vários arquivos de uma vez */
-function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items,erros}}
+function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items:cat==='Classes'?juntaClasses(items):cat==='Subclasses'?items.map(daClasse):items,erros}}
 const same=(a,b)=>JSON.stringify([a.name,a.text,a.f,a.en||0])===JSON.stringify([b.name,b.text,b.f,b.en||0]);
 /* compara com o que já existe; quem já foi importado é atualizado e mantém a visibilidade */
+/* tabela com título de uma coluna e linhas de duas ou mais: completa o título */
+function tabelas(t){if(!/^\s*\|/m.test(t))return t;const ls=t.split('\n'),n=l=>l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).length;
+ for(let i=1;i<ls.length;i++){if(!/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(ls[i])||!/^\s*\|/.test(ls[i-1]))continue;let m=0;for(let j=i+1;j<ls.length&&/^\s*\|/.test(ls[j]);j++)m=Math.max(m,n(ls[j]));const h=n(ls[i-1]),d=m-n(ls[i]);if(d>0){ls[i]=ls[i].trimEnd()+' --- |'.repeat(d);if(m>h)ls[i-1]=ls[i-1].trimEnd()+'  |'.repeat(m-h)}}
+ return ls.join('\n')}
 function plan(items,cur,fixos){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[]};
- for(const x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
+ for(let x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
  r.lista=[...by.values()];return r}
 const pre=cat=>'imp-'+key(cat)+'-';
 function pack(cat,list){const out={};let i=0,cur=[],n=2;const end=()=>{if(cur.length)out[pre(cat)+i]={type:'pack',cat,i:i++,data:'['+cur.join(',')+']'};cur=[];n=2};
@@ -91,5 +130,5 @@ const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é o
 /* nome mostrado na tela; a chave interna (links, imagens e itens gravados) não muda */
 const NOMES={'Armaduras':'Armaduras e Escudos'};
 const catN=c=>NOMES[c]||c;
-window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
+window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,organiza,campo,plan,pack,pre,list,read,project,model};
 })();
