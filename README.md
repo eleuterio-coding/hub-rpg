@@ -45,7 +45,7 @@ A importação grava apenas quando o mestre autenticado clicar no botão; o repo
 
 ## Importar itens na Biblioteca
 
-Ligado em todos os módulos (`ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) uma tabela em Markdown ou páginas em Markdown (uma por item, várias de uma vez); os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
+Ligado em todos os módulos (`ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) uma tabela em Markdown ou páginas em Markdown (uma por item, várias de uma vez ou uma pasta inteira); os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
 
 O módulo `Armaduras` aparece como **Armaduras e Escudos** (`NOMES` no `importar.js`); a chave interna continua `Armaduras`, para não perder links, imagens e itens.
 

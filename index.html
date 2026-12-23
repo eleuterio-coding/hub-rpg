@@ -626,7 +626,7 @@ body.cmp .box{padding:10px 12px}body.cmp .nhd h1{font-size:30px}body.cmp .lob{mi
 .rgt.sheet td{max-width:260px}.rgt.sheet td:first-child{white-space:normal;min-width:180px}.rgt a{color:var(--ink);text-decoration:none}.rgt a:hover{color:var(--link);text-decoration:underline}
 .rgt.sheet.gear td:nth-child(2),.rgt.sheet.gear td:nth-child(3){white-space:nowrap}.rgt.sheet.gear td:nth-child(4){max-width:none;min-width:320px}
 .rgt.sheet.tool td:nth-child(3),.rgt.sheet.tool td:nth-child(4){white-space:nowrap}.rgt.sheet.tool td:nth-child(5){max-width:none;min-width:280px}
-.impbar{display:flex;flex-direction:column;gap:6px}.impbar button svg,.npg>.row button.sm svg{width:18px;height:18px;flex:none}.impbar button,.npg>.row button.sm{display:inline-flex;align-items:center;gap:8px;width:auto}.impbar .note{margin:0}.impl{margin:0;padding-left:20px;line-height:1.55}.impl small{color:var(--mute)}.impl li{margin:6px 0}
+.impbar{display:flex;flex-direction:column;gap:6px}.impbar button svg,#impPasta button svg,.npg>.row button.sm svg{width:18px;height:18px;flex:none}.impbar button,#impPasta button,.npg>.row button.sm{display:inline-flex;align-items:center;gap:8px;width:auto}.impbar .note{margin:0}.impl{margin:0;padding-left:20px;line-height:1.55}.impl small{color:var(--mute)}.impl li{margin:6px 0}
 #impf{display:flex;flex-direction:column;gap:10px}.impg{max-height:46vh;overflow:auto;border:var(--bd);border-radius:10px;padding:4px 12px}.impg .cb span:first-of-type{flex:1}
 .rgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .rgcard{border:var(--bd);border-radius:10px;background:var(--s1);padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=5a797a2942"></script>
-<script src="i18n.js?v=5a797a2942"></script>
-<script src="qrcode.js?v=5a797a2942"></script>
-<script src="regras.js?v=5a797a2942"></script>
-<script src="importar.js?v=5a797a2942"></script>
-<script src="criacao-dados.js?v=5a797a2942"></script>
-<script src="criacao.js?v=5a797a2942"></script>
-<script src="criacao-ui.js?v=5a797a2942"></script>
-<script src="criacao-ficha.js?v=5a797a2942"></script>
+<script src="i18n-en.js?v=0c560d66ed"></script>
+<script src="i18n.js?v=0c560d66ed"></script>
+<script src="qrcode.js?v=0c560d66ed"></script>
+<script src="regras.js?v=0c560d66ed"></script>
+<script src="importar.js?v=0c560d66ed"></script>
+<script src="criacao-dados.js?v=0c560d66ed"></script>
+<script src="criacao.js?v=0c560d66ed"></script>
+<script src="criacao-ui.js?v=0c560d66ed"></script>
+<script src="criacao-ficha.js?v=0c560d66ed"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=5a797a2942"></script>
-<script src="config.js?v=5a797a2942"></script>
+<script src="forja-encontros.js?v=0c560d66ed"></script>
+<script src="config.js?v=0c560d66ed"></script>
 </head>
 <body>
 <div class="app">
@@ -1273,13 +1273,15 @@ const impVis=x=>visTag({reveal:x.rv});
 function impBar(cat){if(!asGM()||!IMP.on(cat))return'';const l=impItems(cat),oc=l.filter(x=>x.rv==='none').length;
  return`<div class="impbar"><div class="row"><button class="p" data-a="impopen" data-v="${h(cat)}">${ic('download')}Importar itens</button><button data-a="impmodel" data-v="${h(cat)}">Baixar modelo</button>${l.length?`<button data-a="impgest" data-v="${h(cat)}">${ic('eye')}Liberar ou excluir importados</button>`:''}${cat==='Classes'&&l.length&&(impOrgPlan()||{}).muda?`<button data-a="imporg">${ic('layers')}Organizar classes e subclasses</button>`:''}</div>${l.length?`<p class="note">${plural(l.length,'item importado','itens importados')}: ${oc?plural(oc,'oculto dos jogadores','ocultos dos jogadores'):'todos liberados para algum jogador'}.${cat==='Subclasses'&&l.some(x=>!x.text)?` ${l.filter(x=>!x.text).length} ainda sem descrição: importe os arquivos das subclasses aqui e elas são completadas.`:''}</p>`:''}</div>`}
 function impEntryBar(cat,ek){const k=RG.impKey(ek);if(!k||!asGM())return'';const x=impItems(cat).find(i=>i.k===k);return x?`<div class="row">${impVis(x)}<button class="sm" data-a="impgest" data-v="${h(cat)}" data-k="${h(k)}">${ic('eye')}Quem pode ver</button></div>`:''}
-function impOpen(cat){S.imp=null;open(`<h2>Importar itens: ${h(catN(cat))}</h2><p style="margin:0">Escolha um arquivo JSON (como o de <b>Baixar modelo</b>) ou Markdown: uma tabela com uma linha por item, ou uma página por item. Dá para escolher vários arquivos de uma vez. Nada é gravado antes de você conferir.</p><input type="file" multiple id="impIn" data-v="${h(cat)}" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" aria-label="Arquivos para importar"><div id="impPv" aria-live="polite"></div><div class="row"><button class="p" id="impGo" data-a="impgo" disabled>Importar</button><button data-a="close">Cancelar</button></div>`)}
-async function impRead(el){const fs=[...el.files],cat=el.dataset.v,pv=$('#impPv'),go=$('#impGo');S.imp=null;go.disabled=true;go.textContent='Importar';if(!fs.length){pv.innerHTML='';return}
+function impOpen(cat){S.imp=null;open(`<h2>Importar itens: ${h(catN(cat))}</h2><p style="margin:0">Escolha um arquivo JSON (como o de <b>Baixar modelo</b>) ou Markdown: uma tabela com uma linha por item, ou uma página por item. Escolha um ou mais arquivos, ou uma pasta inteira. Nada é gravado antes de você conferir.</p><input type="file" multiple id="impIn" data-v="${h(cat)}" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" aria-label="Arquivos para importar"><div class="row" id="impPasta"><button type="button" data-a="impdir">${ic('folder')}Escolher uma pasta</button><label class="cb"><input type="checkbox" id="impSub" checked> Incluir as subpastas</label><input type="file" id="impDir" data-v="${h(cat)}" webkitdirectory multiple hidden></div><div id="impPv" aria-live="polite"></div><div class="row"><button class="p" id="impGo" data-a="impgo" disabled>Importar</button><button data-a="close">Cancelar</button></div>`);if(!('webkitdirectory' in document.createElement('input')))$('#impPasta').hidden=true}
+async function impRead(el){const dir=el.id==='impDir',tok=S.impTok={},P=dir?IMP.daPasta([...el.files],$('#impSub').checked):null,fs=P?P.lista:[...el.files],cat=el.dataset.v,pv=$('#impPv'),go=$('#impGo');S.imp=null;go.disabled=true;go.textContent='Importar';if(!el.files.length){pv.innerHTML='';return}$(dir?'#impIn':'#impDir').value='';
+ const nota=P?`<p class="note">Pasta <b>${h((el.files[0].webkitRelativePath||'').split('/')[0])}</b>: ${plural(fs.length,'arquivo lido','arquivos lidos')}${P.subs?$('#impSub').checked?`, ${P.subs} de subpastas`:`; ${P.subs} em subpastas ficaram de fora`:''}${P.fora?`; ${plural(P.fora,'arquivo ignorado','arquivos ignorados')} por não ser JSON, Markdown ou texto`:''}.</p>`:'';
+ if(!fs.length){pv.innerHTML=nota+'<p>Não encontrei arquivos para importar nesta pasta.</p>';go.textContent='Nada para importar';return}
  if(!RG.loaded(cat)){pv.innerHTML='<p class="note">O módulo ainda está carregando. Feche esta página, espere a lista aparecer e tente de novo.</p>';el.value='';return}
  if(fs.reduce((a,f)=>a+f.size,0)>2e7){pv.innerHTML='<p>Os arquivos passam de 20 MB.</p>';return}
- const tx=await Promise.all(fs.map(async f=>[f.name,await f.text()]));if($('#impIn')!==el||el.files.length!==fs.length||fs.some((f,i)=>el.files[i]!==f))return;const r=IMP.parseAll(tx,cat);const p=IMP.plan(r.items,impItems(cat),RG.names(cat));const n=p.novos.length+p.mudam.length;
+ const tx=await Promise.all(fs.map(async f=>[P&&f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name,await f.text()]));if(S.impTok!==tok||!$('#impPv'))return;const r=IMP.parseAll(tx,cat);const p=IMP.plan(r.items,impItems(cat),RG.names(cat));const n=p.novos.length+p.mudam.length;
  const nl=(t,l)=>l.length?`<li><b>${l.length}</b> ${t}<br><small>${h(l.slice(0,12).map(x=>x.name).join(', '))}${l.length>12?` e mais ${l.length-12}`:''}</small></li>`:'';
- pv.innerHTML=`<ul class="impl">${nl(p.novos.length===1?'novo (entra oculto)':'novos (entram ocultos)',p.novos)}${nl('com texto diferente: será atualizado, com a mesma visibilidade',p.mudam)}${nl('sem mudança',p.iguais)}${nl('já no conteúdo fixo do hub: não será importado de novo',p.noHub)}${r.erros.length?`<li><b>${r.erros.length}</b> com problema, fora da importação<br><small>${r.erros.slice(0,12).map(h).join('<br>')}${r.erros.length>12?`<br>e mais ${r.erros.length-12}`:''}</small></li>`:''}</ul>`;
+ pv.innerHTML=nota+`<ul class="impl">${nl(p.novos.length===1?'novo (entra oculto)':'novos (entram ocultos)',p.novos)}${nl('com texto diferente: será atualizado, com a mesma visibilidade',p.mudam)}${nl('sem mudança',p.iguais)}${nl('já no conteúdo fixo do hub: não será importado de novo',p.noHub)}${r.erros.length?`<li><b>${r.erros.length}</b> com problema, fora da importação<br><small>${r.erros.slice(0,12).map(h).join('<br>')}${r.erros.length>12?`<br>e mais ${r.erros.length-12}`:''}</small></li>`:''}</ul>`;
  const pt=[...p.novos,...p.mudam].filter(IMP.semEn);if(pt.length)pv.insertAdjacentHTML('beforeend',`<div class="msg"><b>${plural(pt.length,'item ainda tem','itens ainda têm')} português na versão English:</b> ${h(pt.slice(0,12).map(x=>x.name).join(', '))}${pt.length>12?` e mais ${pt.length-12}`:''}. Dá para importar mesmo assim; para corrigir, o arquivo precisa trazer a versão em inglês ("en").</div>`);
  if(n){S.imp={cat,items:r.items,n};go.disabled=false;go.textContent='Importar '+plural(n,'item','itens')}else go.textContent='Nada para importar'}
 /* grava os pacotes do módulo de uma vez só: ou vai tudo, ou não vai nada */
@@ -2020,6 +2022,7 @@ document.addEventListener('click',ev=>{
  else if(a==='impopen')impOpen(el.dataset.v);
  else if(a==='imporg')impOrg();
  else if(a==='imporggo')impOrgGo(el);
+ else if(a==='impdir'){$('#impDir').value='';$('#impDir').click()}
  else if(a==='impmodel')impModel(el.dataset.v);
  else if(a==='impgo')impGo(el);
  else if(a==='impgest')impGest(el.dataset.v,el.dataset.k);
@@ -2119,7 +2122,8 @@ document.addEventListener('change',ev=>{const el=ev.target;if(el.closest&&el.clo
  if(el.id==='lnkAll'){for(const x of document.querySelectorAll('input[name=lnk]'))x.checked=el.checked;return}
  if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
  if(el.dataset.slot){setSlot(el.dataset.slot,el.files[0]);return}
- if(el.id==='impIn'){impRead(el);return}
+ if(el.id==='impIn'||el.id==='impDir'){impRead(el);return}
+ if(el.id==='impSub'){const d=$('#impDir');if(d.files.length)impRead(d);return}
  if(el.id==='impAll'){for(const x of document.querySelectorAll('input[name=ik]'))x.checked=el.checked;return}
  if(el.id==='libimpIn'){libImport(el.files[0]);return}
  if(el.dataset.cbi){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbi);if(!x)return;x.init=+el.value||0;el.blur();const cur=(f.list[f.turn]||{}).id;f.list=cbSort(f.list);cbSave(id,f,f.started?cur:null);return}

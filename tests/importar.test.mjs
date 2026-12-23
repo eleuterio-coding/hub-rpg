@@ -79,3 +79,7 @@ test('Subclasses agrupadas pela classe, em ordem alfabética',()=>{
  const it=[['Zeal','Bard'],['Abjurer','Wizard'],['Alchemist','Artificer'],['Dance','Bard']].map(([n,k])=>({k:n.toLowerCase(),name:n,text:n==='Dance'?'x':'',f:[['Classe',k]]}));
  const c=createContext({window:{I18N:{en:false},RGextra:x=>x==='Subclasses'?it:[]},document:{addEventListener(){}},console,location:{hash:''}});c.I18N=c.window.I18N;runInContext(rd('regras.js'),c);
  const h=c.window.RG.catView('Subclasses',{q:''});assert.deepEqual([...h.matchAll(/<h3 class="rgg">(\w+)|<h4>(\w+)/g)].map(m=>m[1]||m[2]),['Artificer','Alchemist','Bard','Dance','Zeal','Wizard','Abjurer'])});
+test('pasta: só arquivos legíveis, com ou sem subpastas',()=>{
+ const f=p=>({name:p.split('/').pop(),webkitRelativePath:p});const l=['P/b.md','P/a10.md','P/a2.md','P/img.png','P/.DS_Store','P/Sub/c.json','P/Sub/x.pdf','P/.git/z.md'].map(f);
+ const r=IMP.daPasta(l,true);assert.deepEqual(J(r.lista.map(x=>x.name)),['a2.md','a10.md','b.md','c.json']);assert.deepEqual([r.subs,r.fora],[1,4]);
+ const q=IMP.daPasta(l,false);assert.deepEqual(J(q.lista.map(x=>x.name)),['a2.md','a10.md','b.md']);assert.deepEqual([q.subs,q.fora],[1,2])});
