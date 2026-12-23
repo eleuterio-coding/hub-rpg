@@ -47,9 +47,14 @@ test('Regras do SRD: 180 textos, ids únicos e as duas versões iguais',()=>{
  const src=createContext({window:{I18N:{en:false}},document:{addEventListener(){}},console,location:{hash:''}});src.I18N=src.window.I18N;runInContext(rd('regras.js'),src);const RG=src.window.RG;
  const pt=rd('regras/pt/regras-srd.json');assert.equal(ctx.window.I18N.metric(rd('regras/en/srd-rules.json')),pt);const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
  assert.equal(e.length,RG.count('Regras'));assert.equal(new Set(e.map(x=>x.id)).size,180);assert.equal(e.filter(x=>x.tag==='Condition').length,15);assert.ok(e.every(x=>RG.md(x.md,{heads:x.heads}).length>30))});
-test('Idiomas: 17, com os elementais só como Primordial',()=>{const a=rd('regras/en/languages.json');assert.equal(a,rd('regras/pt/idiomas.json'));const n=JSON.parse(a).items.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort());assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))});
-test('Despesas do SRD: quatro páginas e preços conferidos',()=>{const a=rd('regras/en/expenses.json');assert.equal(a,rd('regras/pt/despesas.json'));const i=JSON.parse(a).items;assert.deepEqual(i.map(x=>x.item),['Lifestyle Expenses','Food, Drink, and Lodging','Hirelings','Spellcasting']);
- const t=i[1].text.replace(/ +/g,' ');for(const x of['| Comfortable | 8 SP |','| Wealthy | 2 GP |','| Aristocratic | 4 GP |','| Meal, Aristocratic | 6 SP |','| Ale (mug) | 4 CP |'])assert.ok(t.includes(x),x);assert.equal(i[0].text.match(/^### /gm).length,7)});
+test('Idiomas: 17 nas duas línguas, com os elementais só como Primordial',()=>{const en=JSON.parse(rd('regras/en/languages.json')).items,pt=JSON.parse(rd('regras/pt/idiomas.json')).items;
+ for(const l of[en,pt]){const n=l.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))}
+ assert.deepEqual(pt.map(x=>x.id).sort(),en.map(x=>x.item.toLowerCase()).sort())});
+test('Despesas do SRD: quatro páginas e preços conferidos nas duas línguas',()=>{const i=JSON.parse(rd('regras/en/expenses.json')).items,p=JSON.parse(rd('regras/pt/despesas.json')).items;assert.deepEqual(i.map(x=>x.item),['Lifestyle Expenses','Food, Drink, and Lodging','Hirelings','Spellcasting']);
+ const t=i[1].text.replace(/ +/g,' ');for(const x of['| Comfortable | 8 SP |','| Wealthy | 2 GP |','| Aristocratic | 4 GP |','| Meal, Aristocratic | 6 SP |','| Ale (mug) | 4 CP |'])assert.ok(t.includes(x),x);assert.equal(i[0].text.match(/^### /gm).length,7);
+ assert.deepEqual(p.map(x=>x.id),i.map(x=>x.item.toLowerCase().replace(/[^a-z0-9]+/g,'-')));
+ /* mesmos números, na mesma ordem (o separador de milhar e o decimal mudam de vírgula para ponto e vice-versa) */
+ const nums=s=>(s.match(/\d[\d.,]*\d|\d/g)||[]).map(x=>x.replace(/[.,]/g,''));i.forEach((x,k)=>assert.deepEqual(nums(p[k].text),nums(x.text),x.item))});
 test('Ferramentas do SRD e libras fracionadas',()=>{
  const pt=rd('regras/pt/ferramentas.json');assert.equal(ctx.window.I18N.metric(rd('regras/en/tools.json')),pt);const i=JSON.parse(pt).items;assert.equal(i.length,27);assert.equal(i.find(x=>x.item==="Thieves' Tools").weight,'0.454 kg');assert.ok(i.slice(2).every(x=>x.ability&&x.cost&&x.utilize));
  for(const g of["Artisan's Tools",'Other Tools']){const n=i.filter(x=>x.group===g).map(x=>x.item);assert.deepEqual(n,[...n].sort())}

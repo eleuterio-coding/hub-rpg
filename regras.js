@@ -84,16 +84,16 @@ A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
  facts:x=>[['Capítulo',x.cap],['Tipo',x.tag]].filter(p=>p[1]),
  list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
 /* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
-A.idiomas=d=>({note:d.note,enOnly:true,entries:d.items.map(x=>({id:norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
+A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* despesas do SRD 5.2.1, uma página por assunto */
-A.despesas=d=>({attribution:d.attribution,enOnly:true,entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
+A.despesas=d=>({attribution:d.attribution,entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
 A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":"Artisan's Tools",'Other Tools':'Other Tools'};return{attribution:d.attribution,enOnly:true,
  entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,grp:L[x.group],ab:x.ability||'',weight:x.weight||'',cost:x.cost||'',ut:x.utilize||'',md:x.text||[['Utilize',x.utilize],['Craft',x.craft],['Variants',x.variants]].filter(p=>p[1]).map(p=>`**${p[0]}.** ${p[1]}`).join('\n\n'),heads:[...(x.text||'').matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
  facts:x=>x.ab?[['Tipo',x.grp],['Atributo',x.ab],['Peso',x.weight],['Custo',x.cost]]:[],
  list:{cls:'tool',cards:true,group:x=>x.grp,cols:[['ab','Atributo'],['weight','Peso'],['cost','Custo'],['ut','Utilizar']]}}};
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',4,'página do SRD','páginas do SRD']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
@@ -108,6 +108,9 @@ function get(cat,file){
   /* Armaduras e Escudos: tudo à vista, um bloco por categoria, na ordem do livro. Armas: as tabelas abrem no próprio módulo (pedido do Rafael, 2026-12-23) */
   if(cat==='Armaduras'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/leve|light/i,/m[eé]dia|medium/i,/pesada|heavy/i,/escudo|shield/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,group:x=>x.grupo}}}
+  /* Montarias e Veículos: tudo nas tabelas, um grupo por Tipo, com as regras do grupo logo abaixo (pedido do Rafael, 2026-12-23) */
+  if(cat==='Montarias e Veículos'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/outros animais|other animals/i,/arreio|tack|tra[cç][aã]o|drawn/i,/^selas?|saddle/i,/barda|barding/i,/aqu[aá]tic|a[eé]reo|waterborne|airborne/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
+   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,notes:true,group:x=>x.grupo}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
@@ -151,12 +154,40 @@ function listHtml(cat,file,m,f){
  const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
  let body;
  if(L.group&&!(f.rg_lvlT||q)&&!L.paged||L.group&&L.cards){const g=new Map();for(const x of l){const k=L.group(x);if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
-  body=[...g].map(([k,a])=>g.size>1?`<h3 class="rgg">${esc(k)} <small>${a.length}</small></h3>${block(a)}`:block(a)).join('')}
+  const notes=a=>L.notes?[...new Set(a.map(x=>x.md).filter(Boolean))].map(t=>`<div class="rgmd">${md(t,{})}</div>`).join(''):'';
+  body=[...g].map(([k,a])=>g.size>1?`<h3 class="rgg">${esc(k)} <small>${a.length}</small></h3>${block(a)}${notes(a)}`:block(a)+notes(a)).join('')}
  else body=block(l);
  return body+more}
 function filtersHtml(file,m,f){const L=m.list||{};if(!L.filters)return'';return L.filters.map(([k,lab,opts])=>`<label class="nsel"><select data-rgf="${k}" aria-label="${esc(lab)}"><option value="">${esc(lab)}: todos</option>${opts.map(o=>`<option value="${esc(o)}"${f['rg_'+k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}
 function secsHtml(secs){return(secs||[]).filter(s=>s.html).map(s=>`<section class="rgsec">${s.t?`<h3 class="rgst">${esc(s.t)}${s.sub?` <small>${esc(s.sub)}</small>`:''}</h3>`:''}<div class="rgmd">${s.html}</div></section>`).join('')}
 function toc(secs){const t=(secs||[]).filter(s=>s.t&&s.html);return t.length>2?`<div class="rgtoc">${t.map((s,i)=>`<button data-rgjump="${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
+/* Comércio e Despesas: uma única tabela, agrupada por assunto, com as linhas das páginas do SRD e dos itens importados;
+   o texto de regras de cada página fica abaixo (pedido do Rafael, 2026-12-23) */
+const ONE='Comércio e Despesas';
+const cel=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+const isSep=l=>/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(l||'');
+/* separa um texto em grupos de linhas (tabelas e títulos "### Nome (preço)") e o que sobra de regra */
+function split(name,text){const groups=[],rest=[],ls=String(text||'').split('\n');let tit='';
+ const add=(g,row)=>{let x=groups.find(q=>q.g===g);if(!x)groups.push(x={g,rows:[]});x.rows.push(row)};
+ for(let i=0;i<ls.length;i++){const l=ls[i];
+  const h=l.match(/^###\s+(.+?)\s*\(([^()]+)\)\s*$/);
+  if(h){const d=[];while(i+1<ls.length&&!/^#|^\s*\||^\*\*/.test(ls[i+1])){i++;if(ls[i].trim())d.push(ls[i].trim())}add(name,[h[1],h[2],d.join(' ')]);continue}
+  const b=l.match(/^\s*(?:\*\*([^*]+)\*\*|#{2,6}\s+(.+?))\s*$/);
+  if(b){let j=i+1;while(j<ls.length&&!ls[j].trim())j++;if(/^\s*\|/.test(ls[j]||'')&&isSep(ls[j+1])){tit=(b[1]||b[2]).trim();continue}}
+  if(/^\s*\|/.test(l)&&isSep(ls[i+1])){const hd=cel(l);let c=hd.findIndex(x=>/cost|custo|value|valor/i.test(x));if(c<1)c=hd.length-1;const un=(hd[c].match(/\b(GP|PO)\b/)||[])[1];
+   for(i+=2;i<ls.length&&/^\s*\|/.test(ls[i]);i++){const r=cel(ls[i]);const first=/^[\d–-]+$/.test(r[0])?`${hd[0]} ${r[0]}`:r[0];add(tit||name,[first,(r[c]||'—')+(un?' '+un:''),hd.map((x,k)=>k&&k!==c&&r[k]?r[k]:'').filter(Boolean).join(' · ')])}
+   i--;tit='';continue}
+  rest.push(l)}
+ return{groups,rest:rest.join('\n').replace(/\n{3,}/g,'\n\n').trim()}}
+function oneView(cat,fs,f){const q=norm(f.q),rows=[],notes=[];
+ for(const file of fs){for(const x of get(cat,file).entries||[]){const s=split(x.name,x.md),link=href(cat,file,x.id);for(const g of s.groups)rows.push({g:g.g,link,rows:g.rows});if(s.rest)notes.push([x.name,s.rest,link])}}
+ let n=0;const body=rows.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td><a href="${g.link}">${inl(r[0])}</a></td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
+ const tab=n?`<div class="rgtw"><table class="rgt sheet"><thead><tr><th>${esc('Nome')}</th><th>${esc('Custo')}</th><th>${esc('Detalhes')}</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">Nada encontrado com esses filtros.</div>';
+ const reg=!q&&notes.length?`<section class="rgsec"><h3 class="rgst">${esc('Regras')}</h3>${notes.map(([t,x,l])=>`<h3 class="rgg"><a href="${l}">${esc(t)}</a></h3><div class="rgmd">${md(x,{skipTitle:t})}</div>`).join('')}</section>`:'';
+ return`<section class="rgsec">${tab}</section>${reg}`}
+/* quantos itens há dentro das tabelas importadas (Armas e Comércio gravam uma tabela por página) */
+const ROWMODS=['Armas',ONE];
+function rows(cat,list){if(!ROWMODS.includes(cat))return list.length;return list.reduce((a,x)=>a+(split(x.name,x.text).groups.reduce((n,g)=>n+g.rows.length,0)||1),0)}
 function catView(cat,f){
  const fs=fids(cat);if(!fs.length)return'';fs.forEach(need);
  if(fs.some(x=>ST[x]==='err'))return`<div class="empty">Não consegui abrir as regras desta categoria. Recarregue a página para tentar de novo.</div>`;
@@ -164,7 +195,8 @@ function catView(cat,f){
  const searchable=fs.some(x=>(get(cat,x).entries||[]).length);
  let html='';
  if(searchable)html+=`<div class="ntool"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-q="1" placeholder="Buscar em ${esc(window.IMP?window.IMP.catN(cat):cat)}…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar em ${esc(window.IMP?window.IMP.catN(cat):cat)}"></label>${fs.map(x=>filtersHtml(x,get(cat,x),f)).join('')}</div>`;
- for(const file of fs){const m=get(cat,file);const many=fs.length>1;
+ if(cat===ONE)html+=oneView(cat,fs,f);
+ for(const file of cat===ONE?[]:fs){const m=get(cat,file);const many=fs.length>1;
   let part='';
   if(m.intro&&!f.q)part+=m.introFold?`<section class="rgsec"><h3 class="rgst">${esc(m.introTitle||'Introdução')}</h3><a class="rgcard rgl" href="${href(cat,file,'_intro')}"><h4>${esc(m.introTitle||'Introdução')}</h4><div class="rgsub">Abrir texto completo</div></a></section>`:`<section class="rgsec"><div class="rgmd rgintro">${m.intro}</div></section>`;
   if(!f.q){part+=toc(m.secs)+secsHtml(m.secs)}
@@ -199,5 +231,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
+window.RG={rows,noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
 })();

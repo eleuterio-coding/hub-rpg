@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=f25d1c1f47"></script>
-<script src="i18n.js?v=f25d1c1f47"></script>
-<script src="qrcode.js?v=f25d1c1f47"></script>
-<script src="regras.js?v=f25d1c1f47"></script>
-<script src="importar.js?v=f25d1c1f47"></script>
-<script src="criacao-dados.js?v=f25d1c1f47"></script>
-<script src="criacao.js?v=f25d1c1f47"></script>
-<script src="criacao-ui.js?v=f25d1c1f47"></script>
-<script src="criacao-ficha.js?v=f25d1c1f47"></script>
+<script src="i18n-en.js?v=b583c27ba0"></script>
+<script src="i18n.js?v=b583c27ba0"></script>
+<script src="qrcode.js?v=b583c27ba0"></script>
+<script src="regras.js?v=b583c27ba0"></script>
+<script src="importar.js?v=b583c27ba0"></script>
+<script src="criacao-dados.js?v=b583c27ba0"></script>
+<script src="criacao.js?v=b583c27ba0"></script>
+<script src="criacao-ui.js?v=b583c27ba0"></script>
+<script src="criacao-ficha.js?v=b583c27ba0"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=f25d1c1f47"></script>
-<script src="config.js?v=f25d1c1f47"></script>
+<script src="forja-encontros.js?v=b583c27ba0"></script>
+<script src="config.js?v=b583c27ba0"></script>
 </head>
 <body>
 <div class="app">
@@ -1261,10 +1261,10 @@ function nBiblioteca(){
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
   if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(catN(c[0])))}${I18N.switchHtml()}${impEntryBar(c[0],ek)}${R?R.entryView(c[0],ek):''}</div>`;
-  const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):'',impItems(c[0]).length?plural(impItems(c[0]).length,'importado','importados'):''].filter(Boolean).join(' · ')||'Nenhum item';
+  const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):'',impItems(c[0]).length?plural(R?R.rows(c[0],impItems(c[0])):impItems(c[0]).length,'importado','importados'):''].filter(Boolean).join(' · ')||'Nenhum item';
   const own=l.length?`<section class="ngrp">${rg?'<div class="nsech"><h2>Itens da mesa</h2></div>':''}<div class="nlist">${l.map(x=>`<div class="nrow">${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(x.mod||'')}</div></div><div class="nright"></div></div>`).join('')}</div></section>`:'';
   return`<div class="vstack npg">${nHead(h(catN(c[0])),sub)}${I18N.switchHtml()}${impBar(c[0])}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
- const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0)+impItems(k).length;
+ const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0)+(R?R.rows(k,impItems(k)):impItems(k).length);
  return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}${I18N.switchHtml()}
  <div class="rg">${R?R.sovereign(''):''}</div><div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(catN(k))}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
 window.RGrender=()=>render();

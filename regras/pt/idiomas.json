@@ -1,91 +1,108 @@
 {
- "note": "Languages, typical speakers, and alphabets follow the D&D 3.5 table, with Aquan, Auran, Ignan, and Terran grouped as Primordial.",
+ "note": "Os idiomas, falantes típicos e alfabetos seguem a tabela do D&D 3.5, com Aquan, Auran, Ignan e Terran agrupados como Primordial.",
  "items": [
   {
-   "item": "Abyssal",
-   "speakers": "Demons, chaotic evil outsiders",
+   "id": "abyssal",
+   "item": "Abissal",
+   "speakers": "Demônios, extraplanares caóticos e maus",
    "alphabet": "Infernal"
   },
   {
+   "id": "dwarven",
+   "item": "Anão",
+   "speakers": "Anões",
+   "alphabet": "Anão"
+  },
+  {
+   "id": "celestial",
    "item": "Celestial",
-   "speakers": "Good outsiders",
+   "speakers": "Extraplanares bons",
    "alphabet": "Celestial"
   },
   {
-   "item": "Common",
-   "speakers": "Humans, halflings, half-elves, half-orcs",
-   "alphabet": "Common"
+   "id": "common",
+   "item": "Comum",
+   "speakers": "Humanos, halflings, meio-elfos, meio-orcs",
+   "alphabet": "Comum"
   },
   {
-   "item": "Draconic",
-   "speakers": "Kobolds, troglodytes, lizardfolk, dragons",
-   "alphabet": "Draconic"
+   "id": "draconic",
+   "item": "Dracônico",
+   "speakers": "Kobolds, trogloditas, povo-lagarto, dragões",
+   "alphabet": "Dracônico"
   },
   {
-   "item": "Druidic",
-   "speakers": "Druids (only)",
-   "alphabet": "Druidic"
+   "id": "druidic",
+   "item": "Druídico",
+   "speakers": "Druidas (somente)",
+   "alphabet": "Druídico"
   },
   {
-   "item": "Dwarven",
-   "speakers": "Dwarves",
-   "alphabet": "Dwarven"
+   "id": "elven",
+   "item": "Élfico",
+   "speakers": "Elfos",
+   "alphabet": "Élfico"
   },
   {
-   "item": "Elven",
-   "speakers": "Elves",
-   "alphabet": "Elven"
+   "id": "giant",
+   "item": "Gigante",
+   "speakers": "Ogros, gigantes",
+   "alphabet": "Anão"
   },
   {
-   "item": "Giant",
-   "speakers": "Ogres, giants",
-   "alphabet": "Dwarven"
-  },
-  {
+   "id": "gnoll",
    "item": "Gnoll",
    "speakers": "Gnolls",
-   "alphabet": "Common"
+   "alphabet": "Comum"
   },
   {
-   "item": "Gnome",
-   "speakers": "Gnomes",
-   "alphabet": "Dwarven"
+   "id": "gnome",
+   "item": "Gnômico",
+   "speakers": "Gnomos",
+   "alphabet": "Anão"
   },
   {
+   "id": "goblin",
    "item": "Goblin",
    "speakers": "Goblins, hobgoblins, bugbears",
-   "alphabet": "Dwarven"
+   "alphabet": "Anão"
   },
   {
+   "id": "halfling",
    "item": "Halfling",
    "speakers": "Halflings",
-   "alphabet": "Common"
+   "alphabet": "Comum"
   },
   {
+   "id": "infernal",
    "item": "Infernal",
-   "speakers": "Devils, lawful evil outsiders",
+   "speakers": "Diabos, extraplanares leais e maus",
    "alphabet": "Infernal"
   },
   {
+   "id": "orc",
    "item": "Orc",
    "speakers": "Orcs",
-   "alphabet": "Dwarven"
+   "alphabet": "Anão"
   },
   {
+   "id": "primordial",
    "item": "Primordial",
-   "speakers": "Elementals (water-, air-, fire-, and earth-based creatures)",
-   "alphabet": "Dwarven",
-   "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
+   "speakers": "Elementais (criaturas baseadas em água, ar, fogo e terra)",
+   "alphabet": "Anão",
+   "text": "Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com as que conhecem um diferente."
   },
   {
-   "item": "Sylvan",
-   "speakers": "Dryads, brownies, leprechauns",
-   "alphabet": "Elven"
+   "id": "sylvan",
+   "item": "Silvestre",
+   "speakers": "Dríades, brownies, leprechauns",
+   "alphabet": "Élfico"
   },
   {
-   "item": "Undercommon",
+   "id": "undercommon",
+   "item": "Subcomum",
    "speakers": "Drow",
-   "alphabet": "Elven"
+   "alphabet": "Élfico"
   }
  ]
 }
