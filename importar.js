@@ -4,15 +4,15 @@
    rv: 'none' (só o mestre), 'all' (todos os jogadores) ou lista de UIDs. Para os jogadores vai só a parte liberada, sem rv. */
 (function(){
 'use strict';
-/* módulos com o botão ligado: em teste desde 2026-12-22; para ligar todos, ON='*' */
-const ON=['Antecedentes','Armaduras','Equipamentos de Aventura'];
+/* módulos com o botão ligado: '*' = todos (desde 2026-12-22), ou uma lista de nomes */
+const ON='*';
 const CAMPOS={'Antecedentes':['Atributos','Talento','Perícias','Ferramentas','Equipamento'],'Armaduras':['Tipo','CA','Força','Furtividade','Peso','Custo'],'Armas':['Tipo','Dano','Propriedades','Maestria','Peso','Custo'],'Bugigangas':['d100'],'Classes':['Dado de vida','Atributo principal','Salvaguardas','Armas','Armaduras'],'Comércio e Despesas':['Tipo','Custo'],'Equipamentos de Aventura':['Peso','Custo'],'Ferramentas':['Atributo','Peso','Custo'],'Idiomas':['Falantes','Alfabeto'],'Itens Mágicos':['Tipo','Raridade','Sintonização'],'Maestrias de Arma':['Armas'],'Magias':['Nível','Escola','Tempo de conjuração','Alcance','Componentes','Duração','Classes'],'Monstros':['Tipo','Tamanho','CA','PV','Deslocamento','ND'],'Montarias e Veículos':['Tipo','Deslocamento','Capacidade','Custo'],'Raças':['Tamanho','Deslocamento','Tipo'],'Regras':['Assunto'],'Subclasses':['Classe'],'Talentos':['Categoria','Pré-requisito'],'Maldições':['Efeito','Ritual de quebra'],'Regras da Casa':['Aplicação']};
 const MAXI=3000,MAXT=60000,PACK=200000;
 const flat=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const key=s=>flat(s).replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
 const size=s=>new TextEncoder().encode(s).length;
 /* título da coluna de nomes: vale em qualquer módulo (NOME) ou só naquele (NMOD) */
-const NMOD={'Armaduras':['armor','armadura','shield','escudo'],'Armas':['weapon','arma']};
+const NMOD={'Armaduras':['armor','armadura','shield','escudo'],'Armas':['weapon','arma'],'Antecedentes':['background','antecedente'],'Bugigangas':['trinket','bugiganga'],'Classes':['class','classe'],'Comércio e Despesas':['service','servico','goods','mercadoria','expense','despesa'],'Equipamentos de Aventura':['gear','equipamento'],'Ferramentas':['tool','ferramenta'],'Idiomas':['language','idioma'],'Itens Mágicos':['magic item','item magico'],'Maestrias de Arma':['mastery','mastery property','property','maestria','propriedade'],'Magias':['spell','spell name','magia'],'Monstros':['monster','creature','monstro','criatura'],'Montarias e Veículos':['mount','vehicle','ship','montaria','veiculo'],'Raças':['race','species','raca','especie'],'Regras':['rule','regra'],'Subclasses':['subclass','subclasse'],'Talentos':['feat','talento'],'Maldições':['curse','maldicao']};
 const NOME=['nome','name','item'],TEXTO=['texto','text','descricao','description','funcao','function','efeito completo'];
 const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria','ability scores':'Atributos',feat:'Talento','skill proficiencies':'Perícias','tool proficiency':'Ferramentas','tool proficiencies':'Ferramentas',equipment:'Equipamento','armor class (ac)':'CA','armor class':'CA',ac:'CA','bonus na ca':'CA',strength:'Força','forca necessaria':'Força',stealth:'Furtividade','treinamento necessario':'Treinamento'};
 /* na versão English os títulos de coluna ficam em português; dentro do texto do item, o nome do campo vai em inglês */
