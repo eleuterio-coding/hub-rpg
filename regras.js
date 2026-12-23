@@ -85,8 +85,10 @@ A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
  list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
 /* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
 A.idiomas=d=>({note:d.note,enOnly:true,entries:d.items.map(x=>({id:norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
+/* despesas do SRD 5.2.1, uma página por assunto */
+A.despesas=d=>({attribution:d.attribution,enOnly:true,entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',4,'página do SRD','páginas do SRD']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
@@ -96,8 +98,8 @@ const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
-  /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; no d100, "00" é 100 */
-  const dc=cols.find(c=>/^1?d\d+$/i.test(c[1].trim())),dv=x=>{const p=dc&&x.f.find(q=>norm(q[0])===norm(dc[1])),n=p?parseInt(p[1],10):NaN;return isNaN(n)?1e9:n===0?+dc[1].replace(/^1?d/i,''):n},ord=new Map(ex.map(x=>[IID+x.k,dv(x)]));if(dc){cols.splice(cols.indexOf(dc),1);cols.unshift(dc)}
+  /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; o "00" vem primeiro (pedido do Rafael) */
+  const dc=cols.find(c=>/^1?d\d+$/i.test(c[1].trim())),dv=x=>{const p=dc&&x.f.find(q=>norm(q[0])===norm(dc[1])),n=p?parseInt(p[1],10):NaN;return isNaN(n)?1e9:n},ord=new Map(ex.map(x=>[IID+x.k,dv(x)]));if(dc){cols.splice(cols.indexOf(dc),1);cols.unshift(dc)}
   const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort():[];
   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
