@@ -10,3 +10,10 @@ test('tradução atualiza o mesmo item e o original em inglês não a apaga',()=
  const q=I.plan(I.parse(JSON.stringify(en),C).items,p.lista);
  assert.equal(q.lista.length,1);assert.equal(q.lista[0].name,'Acólito');assert.equal(q.iguais.length,1);
 });
+
+test('_traducao_de copia o inglês do item que já está no hub',()=>{
+ const cur=I.plan(I.parse(JSON.stringify(en),C).items,[]).lista;
+ const t={modulo:C,itens:[{nome:'Acólito',_traducao_de:'Acolyte',texto:'Você se dedicou.',campos:{Categoria:'Comum'}},{nome:'Outro',_traducao_de:'Nada',texto:'x'}]};
+ const p=I.plan(I.parse(JSON.stringify(t),C).items,cur);
+ assert.equal(p.lista.length,1);assert.equal(p.lista[0].name,'Acólito');assert.deepEqual(p.lista[0].en,{name:'Acolyte',text:'You devoted.',f:[['Categoria','Common']]});assert.equal(p.semOrig.length,1);
+});
