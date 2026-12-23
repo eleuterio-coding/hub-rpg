@@ -119,7 +119,7 @@ function get(cat,file){
      e.md=e.fn=t;e.rule=false;e.c0=line('Creature Type|Tipo de Criatura');e.c1=[...new Set(line('Size|Tamanho').match(/Medium|Small|Médio|Pequeno/g)||[])].join(' / ');e.c2=line('Speed|Deslocamento');
      e.c3=one(/\*\*(?:Darkvision|Visão no Escuro)\.?\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/);
      const after=t.split(/^#{0,6}[ \t]*\**(?:[\p{L}’' ]+ Traits|Traços d[eoa] [\p{L}’' ]+)\**[ \t]*$/miu);
-     e.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(m=>m[1].trim()).filter(n=>!/^(Forest|Rock) Gnome$/.test(n)).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:()=>[],list:{title:'Itens importados',cols:use}}}
+     e.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(m=>m[1].trim()).filter(n=>!/^(Forest|Rock)\s+Gnome$/.test(n)).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:()=>[],list:{title:'Itens importados',cols:use}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
