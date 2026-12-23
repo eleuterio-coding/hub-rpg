@@ -45,3 +45,12 @@ test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
  assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
+test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{
+ const src='# Ranger\n\nCategoria: Core\n\n---\n\nFar away.\n\n| CORE RANGER TRAITS |\n| --- |\n| **Primary Ability** | Dexterity and Wisdom |\n| **Hit Point Die** | D10 per Ranger level |\n\n# Becoming a Ranger …\n\n## As a Level 1 Ranger\n\n- Gain.\n\n# Ranger Class Features\n\n## Level 2: Deft Explorer\n\nThanks to your travels.\n\n**Languages:** You know two.\n\n## Ranger Subclasses\n\n| Name |\n| --- |\n| [Hunter](/ranger:hunter) |\n';
+ const r=IMP.parseAll([['r.md',src]],'Classes').items;assert.deepEqual(J(r.map(x=>x.name)),['Ranger']);assert.match(r[0].text,/# Becoming a Ranger\n[\s\S]*# Ranger Class Features\n[\s\S]*\*\*Languages:\*\* You know two/);
+ assert.equal(IMP.campo(r[0],'Atributo principal'),'Dexterity and Wisdom');assert.equal(IMP.campo(r[0],'Dado de vida'),'D10 per Ranger level');assert.match(IMP.loc(r[0]).text,/\| CORE RANGER TRAITS \|  \|\n\| --- \| --- \|/);
+ const i=(name,text,f=[],rv='none')=>({k:IMP.key(name),name,text,f,rv});
+ const cl=[i('[Hunter](/ranger:hunter)','',[['Tipo','Ranger Subclasses']]),i('Bard','Sing.'),i('Bard Class Features','## L1\n\nX'),i('Becoming a Bard …','Y'),i('Ranger Class Features','### Level 2: Deft Explorer\n\nThanks.\n\n### Next',[['Languages.','Two.']]),i('Ranger','R')];
+ const o=IMP.organiza(cl,[]);assert.deepEqual(J(o.classes.map(x=>x.name)),['Bard','Ranger']);assert.equal(o.classes[0].text,'Sing.\n\n# Becoming a Bard\n\nY\n\n# Bard Class Features\n\n## L1\n\nX');assert.match(o.classes[1].text,/Thanks\.\n\n\*\*Languages\.\*\* Two\.\n\n### Next/);
+ assert.deepEqual(J(o.subclasses),[{k:'hunter',name:'Hunter',text:'',f:[['Classe','Ranger']],rv:'none'}]);assert.equal(IMP.organiza(o.classes,o.subclasses).muda,false);
+ const p=IMP.plan(IMP.parseAll([['h.md','# Hunter\n\nStalk.']],'Subclasses').items,o.subclasses,[]);assert.equal(p.mudam.length,1);assert.equal(IMP.campo(p.lista[0],'Classe'),'Ranger');assert.equal(p.lista[0].text,'Stalk.')});
