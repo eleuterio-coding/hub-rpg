@@ -23,7 +23,10 @@ const label=k=>window.I18N&&window.I18N.en&&EN[k]||k;
 const TERMOS={'escudo':'Shield','escudos':'Shield','broquel':'Buckler','escudo padrão':'Standard Shield','escudo torre':'Tower Shield','contra-atacar':'Counterattack','repelir':'Repel','firmar-se':'Brace','desvantagem':'Disadvantage','varia':'Varies','armadura leve':'Light Armor','armadura média':'Medium Armor','armadura pesada':'Heavy Armor'};
 const termo=s=>TERMOS[s.trim().toLowerCase()]||s.replace(/(\d)\s?(PO|PP|PC|PL|PE)\b/g,(m,a,b)=>a+' '+{PO:'GP',PP:'SP',PC:'CP',PL:'PP',PE:'EP'}[b]);
 const emPt=s=>/[ãõç]|\b(você|não|uma|umas|dos|das|pela|pelo|escudos?|armaduras?|desvantagem|vantagem|com|quando)\b/i.test(s);
-function loc(x){if(!(window.I18N&&window.I18N.en))return x;const e=x.en||{};return{...x,name:e.name||termo(x.name),text:e.text||x.text,f:e.f||x.f.map(([k,v])=>[k,termo(v)])}}
+/* medidas sempre em sistema métrico, nos dois idiomas, inclusive em itens gravados antes de uma conversão nova */
+const LOC=new WeakMap();
+function loc(x){let r=LOC.get(x);if(!r){const y=locId(x);r={...y,text:metric(y.text),f:y.f.map(([k,v])=>[k,metric(v)])};LOC.set(x,r)}return r}
+function locId(x){if(!(window.I18N&&window.I18N.en))return x;const e=x.en||{};return{...x,name:e.name||termo(x.name),text:e.text||x.text,f:e.f||x.f.map(([k,v])=>[k,termo(v)])}}
 const semEn=x=>{const e=x.en||{};return emPt([e.name||termo(x.name),e.text||x.text,...(e.f||x.f).map(q=>termo(q[1]))].join('\n').replace(/^.*\|.*\n(?=\s*\|?\s*:?-{3,})/gm,''))};
 const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
 const metric=s=>{s=s.replace(/(\d+(?:,\d+)?)\s?pés(?![\p{L}])/giu,(m,a)=>(Math.round(parseFloat(a.replace(',','.'))*300)/1000).toLocaleString('pt-BR')+' m').replace(/(\d+)½/g,'$1.5').replace(/(^|[^\d/])1\/2(?=\s?(?:lbs?|pounds?|ft|feet|foot)\b)/gi,'$10.5');return window.I18N&&window.I18N.metric?window.I18N.metric(s):s};

@@ -38,5 +38,10 @@ test('itens importados: versão em inglês própria e termos curtos',()=>{
  const r=IMP.parse(JSON.stringify([{nome:'Broquel',texto:'Um escudo.',campos:{Tipo:'Escudos',Custo:'5 PO'},en:{nome:'Buckler',texto:'A shield.'}},{nome:'Torre',texto:'Não tem.'},{nome:'Rope',texto:'Tie a knot.'}]),'Armaduras').items;
  assert.deepEqual(J(r.map(IMP.semEn)),[false,true,false]);const c=createContext({window:{I18N:{en:true}},TextEncoder});runInContext(rd('importar.js'),c);const e=J(c.window.IMP.loc(r[0]));
  assert.equal(e.name,'Buckler');assert.equal(e.text,'A shield.');assert.deepEqual(e.f,[['Tipo','Shield'],['Custo','5 GP']]);assert.equal(IMP.loc(r[0]).name,'Broquel')});
+test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
+ const NU='(?:\\d|½|\\b(?:a|one|two|three|four|five|ten|half|fifth)\\b)',IM=new RegExp(NU+'[ -]?(?:of a |square |cubic )?(?:feet|foot|ft|pounds?|lbs?|miles?|inch(?:es)?|gallons?|pints?|quarts?|ounces?|oz|yards?|p[eé]s|libras?|milhas?|polegadas?|galões|onças?)(?![\\p{L}])','iu');
+ for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
+ const x=IMP.loc({k:'a',name:'A',text:'One pound of fungus; a 4-ounce vial; 1½ pints; half a cubic foot; 5 pés; 3 ounces of gold.',f:[['Peso','1/2 lb.']],rv:'none'});
+ assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
