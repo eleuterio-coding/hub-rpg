@@ -1259,8 +1259,8 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
-  /* só o mestre: a tabela de subclasses de cada classe, como está gravada em português */
-  if(ek==='_subs'&&asGM())return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(impItems('Classes').map(x=>{const i=x.text.search(/^.*Subclasses d[eo] .*\n+\s*\|/m);return'=== '+x.name+'\n'+(i<0?'sem tabela':x.text.slice(i,i+600))}).join('\n\n'))}</pre></div>`;
+  /* só o mestre: conferência temporária entre Subclasses e Classes */
+  if(ek==='_subs'&&asGM()){const subs=impItems('Subclasses');return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(impItems('Classes').map(c=>{const g=k=>(c.f||[]).find(x=>x[0]===k),mine=subs.filter(x=>x.f.some(([k,v])=>k==='Classe'&&v===c.name)),t=c.text.toLowerCase();return'=== '+c.name+' ('+mine.length+')\nsem o nome PT no texto: '+mine.filter(x=>!t.includes(x.name.toLowerCase())).map(x=>x.name).join(', ')+'\nnome EN no texto PT: '+mine.filter(x=>x.en&&new RegExp('\\b'+x.en.name+'\\b').test(c.text)).map(x=>x.en.name).join(', ')+'\n'+c.text.split('\n').filter(l=>/subclasses? .*(detalhad|descrit|apresentad)|(Path|College|Domain|Circle|Oath|Patron|Sorcery|Warrior) (of|[A-Z])/.test(l)).join('\n')}).join('\n\n'))}</pre></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
