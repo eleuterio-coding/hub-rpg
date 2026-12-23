@@ -10,7 +10,7 @@ try{const s=localStorage.getItem('rpg.lang');if(LANGS.includes(s))lang=s}catch(e
 const I=window.I18N={LANGS,lang};
 I.en=lang==='en';
 I.loc='pt-BR';
-I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Rules language</span>${LANGS.map(l=>`<button type="button" class="sm${l===lang?' on':''}" data-lang="${l}" aria-pressed="${l===lang}">${l==='en'?'English':'Português'}</button>`).join('')}</div>`;
+I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>${I.en?'Rules language':'Idioma das regras'}</span>${LANGS.map(l=>`<button type="button" class="sm${l===lang?' on':''}" data-lang="${l}" aria-pressed="${l===lang}">${l==='en'?'English':'Português'}</button>`).join('')}</div>`;
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
