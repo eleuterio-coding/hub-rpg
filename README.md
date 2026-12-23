@@ -6,7 +6,7 @@ Mesa virtual em português para mestre e jogadores: campanhas, aventuras, sessõ
 - Os **jogadores** criam conta, pedem para entrar e só veem a mesa depois que o mestre aprova. Cada um edita as próprias fichas e rolagens.
 - As permissões são garantidas pelas regras do Firestore (`firestore.rules`), não só pela tela. Veja os testes em `tests/`.
 - **Imagens** (retratos, mapas, ilustrações) ficam guardadas dentro da própria mesa, no Firestore: o navegador reduz e comprime cada imagem (WebP) antes de enviar e a divide em pedaços de até 700 KB. Cada imagem tem a mesma visibilidade do item a que pertence. Isso evita o Storage, que exige o plano pago.
-- **Regras**: em 22/12/2026 a Biblioteca recomeçou do zero. Só **Regras da Casa**, **Maldições**, **Equipamentos de Aventura** **Regras** (SRD 5.2.1), **Comércio e Despesas** (SRD 5.2.1) e **Idiomas** (formato do 3.5) têm conteúdo fixo; os outros cartões estão vazios. Veja `regras/README.md`.
+- **Regras**: em 22/12/2026 a Biblioteca recomeçou do zero. Só **Regras da Casa**, **Maldições**, **Equipamentos de Aventura** **Regras** (SRD 5.2.1), **Comércio e Despesas** e **Ferramentas** (SRD 5.2.1) e **Idiomas** (formato do 3.5) têm conteúdo fixo; os outros cartões estão vazios. Veja `regras/README.md`.
 
 Custo zero: o site fica no GitHub Pages (grátis para repositório público) e os dados no plano gratuito (Spark) do Firebase: Authentication e Firestore. Nada aqui exige o plano Blaze nem instalar nada no computador.
 

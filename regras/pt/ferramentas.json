@@ -1,0 +1,237 @@
+{
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Measurements were converted to the metric system.",
+ "items": [
+  {
+   "item": "Tools",
+   "group": "Rules",
+   "text": "A tool helps you make specialized ability checks, craft certain items, or both. A tool's description includes the tool's cost and weight, as well as the following entries:\n\n\n**Ability.** This entry lists the ability to use when making an ability check with the tool.\n\n**Utilize.** This entry lists things you can do with the tool when you take the Utilize action. You can do one of those things each time you take the action. This entry also provides the DC for the action.\n\n**Craft.** This entry lists what, if anything, you can craft with the tool. For crafting rules, see \"Crafting Nonmagical Items,\" \"Brewing Potions of Healing,\" and \"Scribing Spell Scrolls\" later in \"Equipment.\"\n\n**Variants.** This entry appears if the tool has variants, which are listed. Each requires a separate proficiency.\n\n### Artisan's Tools\n\nArtisan's Tools are each focused on crafting items and pursuing a trade. Each of these tools requires a separate proficiency."
+  },
+  {
+   "item": "Tool Proficiency",
+   "group": "Rules",
+   "text": "If you have proficiency with a tool, add your Proficiency Bonus to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have Advantage on the check too.\n\nYour features might give you proficiency with a tool. A monster has proficiency with any tool in its stat block."
+  },
+  {
+   "item": "Alchemist's Supplies",
+   "group": "Artisan's Tools",
+   "ability": "Intelligence",
+   "weight": "3.629 kg",
+   "cost": "50 GP",
+   "utilize": "Identify a substance (DC 15), or start a fire (DC 15)",
+   "craft": "Acid, Alchemist's Fire, Component Pouch, Oil, Paper, Perfume"
+  },
+  {
+   "item": "Brewer's Supplies",
+   "group": "Artisan's Tools",
+   "ability": "Intelligence",
+   "weight": "4.082 kg",
+   "cost": "20 GP",
+   "utilize": "Detect poisoned drink (DC 15), or identify alcohol (DC 10)",
+   "craft": "Antitoxin"
+  },
+  {
+   "item": "Calligrapher's Supplies",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "10 GP",
+   "utilize": "Write text with impressive flourishes that guard against forgery (DC 15)",
+   "craft": "Ink, Spell Scroll"
+  },
+  {
+   "item": "Carpenter's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Strength",
+   "weight": "2.722 kg",
+   "cost": "8 GP",
+   "utilize": "Seal or pry open a door or container (DC 20)",
+   "craft": "Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch"
+  },
+  {
+   "item": "Cartographer's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Wisdom",
+   "weight": "2.722 kg",
+   "cost": "15 GP",
+   "utilize": "Draft a map of a small area (DC 15)",
+   "craft": "Map"
+  },
+  {
+   "item": "Cobbler's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "5 GP",
+   "utilize": "Modify footwear to give Advantage on the wearer's next Dexterity (Acrobatics) check (DC 10)",
+   "craft": "Climber's Kit"
+  },
+  {
+   "item": "Cook's Utensils",
+   "group": "Artisan's Tools",
+   "ability": "Wisdom",
+   "weight": "3.629 kg",
+   "cost": "1 GP",
+   "utilize": "Improve food's flavor (DC 10), or detect spoiled or poisoned food (DC 15)",
+   "craft": "Rations"
+  },
+  {
+   "item": "Glassblower's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Intelligence",
+   "weight": "2.268 kg",
+   "cost": "30 GP",
+   "utilize": "Discern what a glass object held in the past 24 hours (DC 15)",
+   "craft": "Glass Bottle, Magnifying Glass, Spyglass, Vial"
+  },
+  {
+   "item": "Jeweler's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Intelligence",
+   "weight": "0.907 kg",
+   "cost": "25 GP",
+   "utilize": "Discern a gem's value (DC 15)",
+   "craft": "Arcane Focus, Holy Symbol"
+  },
+  {
+   "item": "Leatherworker's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "5 GP",
+   "utilize": "Add a design to a leather item (DC 10)",
+   "craft": "Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
+  },
+  {
+   "item": "Mason's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Strength",
+   "weight": "3.629 kg",
+   "cost": "10 GP",
+   "utilize": "Chisel a symbol or hole in stone (DC 10)",
+   "craft": "Block and Tackle"
+  },
+  {
+   "item": "Painter's Supplies",
+   "group": "Artisan's Tools",
+   "ability": "Wisdom",
+   "weight": "2.268 kg",
+   "cost": "10 GP",
+   "utilize": "Paint a recognizable image of something you've seen (DC 10)",
+   "craft": "Druidic Focus, Holy Symbol"
+  },
+  {
+   "item": "Potter's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Intelligence",
+   "weight": "1.361 kg",
+   "cost": "10 GP",
+   "utilize": "Discern what a ceramic object held in the past 24 hours (DC 15)",
+   "craft": "Jug, Lamp"
+  },
+  {
+   "item": "Smith's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Strength",
+   "weight": "3.629 kg",
+   "cost": "20 GP",
+   "utilize": "Pry open a door or container (DC 20)",
+   "craft": "Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
+  },
+  {
+   "item": "Tinker's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "4.536 kg",
+   "cost": "50 GP",
+   "utilize": "Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)",
+   "craft": "Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
+  },
+  {
+   "item": "Weaver's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "1 GP",
+   "utilize": "Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10)",
+   "craft": "Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler's Clothes"
+  },
+  {
+   "item": "Woodcarver's Tools",
+   "group": "Artisan's Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "1 GP",
+   "utilize": "Carve a pattern in wood (DC 10)",
+   "craft": "Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
+  },
+  {
+   "item": "Disguise Kit",
+   "group": "Other Tools",
+   "ability": "Charisma",
+   "weight": "1.361 kg",
+   "cost": "25 GP",
+   "utilize": "Apply makeup (DC 10)",
+   "craft": "Costume"
+  },
+  {
+   "item": "Forgery Kit",
+   "group": "Other Tools",
+   "ability": "Dexterity",
+   "weight": "2.268 kg",
+   "cost": "15 GP",
+   "utilize": "Mimic 10 or fewer words of someone else's handwriting (DC 15), or duplicate a wax seal (DC 20)"
+  },
+  {
+   "item": "Gaming Set",
+   "group": "Other Tools",
+   "ability": "Wisdom",
+   "weight": "—",
+   "cost": "Varies",
+   "utilize": "Discern whether someone is cheating (DC 10), or win the game (DC 20)",
+   "variants": "Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+  },
+  {
+   "item": "Herbalism Kit",
+   "group": "Other Tools",
+   "ability": "Intelligence",
+   "weight": "1.361 kg",
+   "cost": "5 GP",
+   "utilize": "Identify a plant (DC 10)",
+   "craft": "Antitoxin, Candle, Healer's Kit, Potion of Healing"
+  },
+  {
+   "item": "Musical Instrument",
+   "group": "Other Tools",
+   "ability": "Charisma",
+   "weight": "Varies",
+   "cost": "Varies",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)",
+   "variants": "Bagpipes (30 GP, 2.722 kg), drum (6 GP, 1.361 kg), dulcimer (25 GP, 4.536 kg), flute (2 GP, 0.454 kg), horn (3 GP, 0.907 kg), lute (35 GP, 0.907 kg), lyre (30 GP, 0.907 kg), pan flute (12 GP, 0.907 kg), shawm (2 GP, 0.454 kg), viol (30 GP, 0.454 kg)"
+  },
+  {
+   "item": "Navigator's Tools",
+   "group": "Other Tools",
+   "ability": "Wisdom",
+   "weight": "0.907 kg",
+   "cost": "25 GP",
+   "utilize": "Plot a course (DC 10), or determine position by stargazing (DC 15)"
+  },
+  {
+   "item": "Poisoner's Kit",
+   "group": "Other Tools",
+   "ability": "Intelligence",
+   "weight": "0.907 kg",
+   "cost": "50 GP",
+   "utilize": "Detect a poisoned object (DC 10)",
+   "craft": "Basic Poison"
+  },
+  {
+   "item": "Thieves' Tools",
+   "group": "Other Tools",
+   "ability": "Dexterity",
+   "weight": "0.454 kg",
+   "cost": "25 GP",
+   "utilize": "Pick a lock (DC 15), or disarm a trap (DC 15)"
+  }
+ ]
+}
