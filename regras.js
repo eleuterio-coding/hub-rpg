@@ -75,7 +75,7 @@ A.maldicoes=d=>{const r=d.regras_gerais||{};
 /* texto em inglês nas duas versões (pedido do Rafael, 2026-12-22); a de regras/pt já está em metros */
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
- facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
+ facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],enOnly:true,list:{cls:'gear',tr:true,cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
 const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
@@ -83,12 +83,12 @@ const files=cat=>CATS[cat]||[];
 const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
 const extra=cat=>window.RGextra?window.RGextra(cat):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
-const LONG=80;
-function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${p[0]}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
+function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
   const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,7);
-  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:true}}}
+  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',tr:true,cols:use,paged:true}}}
  const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
@@ -118,7 +118,7 @@ function listHtml(cat,file,m,f){
  if(!total)return`<div class="empty">Nada encontrado com esses filtros.</div>`;
  const one=x=>{if(L.inline)return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}<div class="rgclamp">${md(x.md,{skipTitle:x.name})}</div></div>`;
   return`<a class="rgcard rgl" href="${href(cat,file,x.id)}"><h4>${esc(x.name)}</h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}</a>`};
- const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
+ const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T((L.tr?x=>x.map(lb):x=>x)(['Nome',...C.map(c=>c[1])]),a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
  let body;
  if(L.group&&!(f.rg_lvlT||q)&&!L.paged||L.group&&L.cards){const g=new Map();for(const x of l){const k=L.group(x);if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
   body=[...g].map(([k,a])=>g.size>1?`<h3 class="rgg">${esc(k)} <small>${a.length}</small></h3>${block(a)}`:block(a)).join('')}
@@ -141,7 +141,8 @@ function catView(cat,f){
   if(m.entries&&m.entries.length)part+=`<section class="rgsec">${many||m.secs?`<h3 class="rgst">${esc((m.list&&m.list.title)||m.title||cat)}</h3>`:''}${listHtml(cat,file,m,f)}</section>`;
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
  const m0=get(cat,fs[0]);if(m0.note)html+=`<p class="rgnote">${esc(m0.note)}</p>`;if(m0.attribution)html+=`<p class="rgnote">${esc(m0.attribution)}</p>`;
- return`<div class="rg">${sovereign(cat)}${html}</div>`}
+ const eo=m0.enOnly&&!(window.I18N&&window.I18N.en)?'<p class="rgnote">O texto deste módulo só existe em inglês; em Português mudam apenas os títulos da tabela.</p>':'';
+ return`<div class="rg">${sovereign(cat)}${eo}${html}</div>`}
 function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!fids(cat).includes(file))return null;need(file);const m=get(cat,file);if(!m)return{file,id,loading:ST[file]==='load'};
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
@@ -154,7 +155,7 @@ function entryView(cat,key){const e=getEntry(cat,key);
  else if(x.gloss)body=`<div class="rgtoc">${[...new Set(x.gloss.map(g=>norm(g.t)[0].toUpperCase()))].map(L=>`<button data-rgletter="${L}">${L}</button>`).join('')}</div>${x.gloss.map(g=>`<section class="rgsec rggl" data-l="${norm(g.t)[0].toUpperCase()}"><h3 class="rgst">${esc(g.t)}</h3><div class="rgmd">${g.html}</div></section>`).join('')}`;
  else if(x.secs)body=toc(x.secs)+secsHtml(x.secs);
  else body=`<div class="rgmd">${md(x.md,{skipTitle:x.name,heads:x.heads})}</div>`;
- if(m.facts)facts=m.facts(x);else if(m.list&&m.list.cols)facts=m.list.cols.map(([k,l])=>[l,Array.isArray(x[k])?x[k].join(', '):x[k]]).filter(a=>a[1]&&a[1]!=='—');
+ if(m.facts)facts=m.facts(x).map(([k,v])=>[m.list&&m.list.tr?lb(k):k,v]);else if(m.list&&m.list.cols)facts=m.list.cols.map(([k,l])=>[l,Array.isArray(x[k])?x[k].join(', '):x[k]]).filter(a=>a[1]&&a[1]!=='—');
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
  return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}

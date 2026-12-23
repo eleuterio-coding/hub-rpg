@@ -5,31 +5,39 @@
 (function(){
 'use strict';
 /* módulos com o botão ligado: em teste desde 2026-12-22; para ligar todos, ON='*' */
-const ON=['Equipamentos de Aventura'];
+const ON=['Antecedentes','Equipamentos de Aventura'];
 const CAMPOS={'Antecedentes':['Atributos','Talento','Perícias','Ferramentas','Equipamento'],'Armaduras':['Tipo','CA','Força','Furtividade','Peso','Custo'],'Armas':['Tipo','Dano','Propriedades','Maestria','Peso','Custo'],'Bugigangas':['d100'],'Classes':['Dado de vida','Atributo principal','Salvaguardas','Armas','Armaduras'],'Comércio e Despesas':['Tipo','Custo'],'Equipamentos de Aventura':['Peso','Custo'],'Ferramentas':['Atributo','Peso','Custo'],'Idiomas':['Falantes','Alfabeto'],'Itens Mágicos':['Tipo','Raridade','Sintonização'],'Maestrias de Arma':['Armas'],'Magias':['Nível','Escola','Tempo de conjuração','Alcance','Componentes','Duração','Classes'],'Monstros':['Tipo','Tamanho','CA','PV','Deslocamento','ND'],'Montarias e Veículos':['Tipo','Deslocamento','Capacidade','Custo'],'Raças':['Tamanho','Deslocamento','Tipo'],'Regras':['Assunto'],'Subclasses':['Classe'],'Talentos':['Categoria','Pré-requisito'],'Maldições':['Efeito','Ritual de quebra'],'Regras da Casa':['Aplicação']};
 const MAXI=3000,MAXT=60000,PACK=200000;
 const flat=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const key=s=>flat(s).replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
 const size=s=>new TextEncoder().encode(s).length;
 const NOME=['nome','name','item'],TEXTO=['texto','text','descricao','description','funcao','function','efeito completo'];
-const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria'};
+const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria','ability scores':'Atributos',feat:'Talento','skill proficiencies':'Perícias','tool proficiency':'Ferramentas','tool proficiencies':'Ferramentas',equipment:'Equipamento'};
+/* com as regras em inglês, os nomes de campo conhecidos também aparecem em inglês */
+const EN={'Nome':'Name','Função':'Function','Peso':'Weight','Custo':'Cost','Tipo':'Type','Nível':'Level','Escola':'School','Alcance':'Range','Componentes':'Components','Duração':'Duration','Tempo de conjuração':'Casting Time','Raridade':'Rarity','Categoria':'Category','Atributos':'Ability Scores','Talento':'Feat','Perícias':'Skill Proficiencies','Ferramentas':'Tool Proficiency','Equipamento':'Equipment'};
+const label=k=>window.I18N&&window.I18N.en&&EN[k]||k;
+const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
 const metric=s=>{s=s.replace(/(\d+)½/g,'$1.5').replace(/(^|[^\d/])1\/2(?=\s?(?:lbs?|pounds?|ft|feet|foot)\b)/gi,'$10.5');return window.I18N&&window.I18N.metric?window.I18N.metric(s):s};
 const val=v=>v==null?'':Array.isArray(v)?v.map(val).filter(Boolean).join(', '):typeof v==='object'?null:metric(String(v).trim());
 /* tabela em Markdown: a primeira linha de títulos diz o que é cada coluna */
-function mdRows(t){
+function mdRows(t,any){
  const cells=l=>{const c=[];let cur='';const s=l.trim().replace(/^\|/,'').replace(/\|$/,'');for(let i=0;i<s.length;i++){if(s[i]==='\\'&&s[i+1]==='|'){cur+='|';i++}else if(s[i]==='|'){c.push(cur.trim());cur=''}else cur+=s[i]}c.push(cur.trim());return c};
  const ls=t.split(/\r?\n/),out=[];
  for(let i=1;i<ls.length;i++){if(!/^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*(:?-{3,}:?)?\s*$/.test(ls[i])||!ls[i-1].includes('|'))continue;
-  const hd=cells(ls[i-1]);let ni=hd.findIndex(x=>NOME.includes(flat(x)));if(ni<0)ni=0;
+  const hd=cells(ls[i-1]);let ni=hd.findIndex(x=>NOME.includes(flat(x)));if(ni<0){if(!any)continue;ni=0}
   for(let j=i+1;j<ls.length&&ls[j].includes('|');j++){const c=cells(ls[j]);if(c.length!==hd.length){out.push({_erro:`linha ${j+1}: tem ${c.length} colunas e o título tem ${hd.length}`});continue}
    const o=[['nome',c[ni]]];hd.forEach((x,k)=>{if(k!==ni&&x)o.push([x,c[k]])});out.push({_p:o})}}
  return out}
+/* página em Markdown: cada título "# Nome" é um item; linhas "**Campo:** valor" viram campos e o resto é o texto */
+function mdPages(t){return t.split(/^#[ \t]+/m).slice(1).map(s=>{const ls=s.split(/\r?\n/),o=[['nome',unlink(ls[0]).replace(/[*_#]/g,'').trim()]],tx=[];
+ for(const l of ls.slice(1)){const m=l.match(/^\s*\*\*([^*:]{1,60}):\*\*\s*(\S.*)$/)||l.match(/^\s*\*\*([^*:]{1,60})\*\*:\s*(\S.*)$/)||l.match(/^(Categoria|Category):\s*(\S.*)$/);if(m)o.push([m[1].trim(),unlink(m[2]).trim()]);else if(!/^\s*-{3,}\s*$/.test(l))tx.push(unlink(l).trimEnd())}
+ const x=tx.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(x)o.push(['texto',x]);return{_p:o}}).filter(x=>x._p.length>1)}
 function parse(src,cat){
  const erros=[],items=[],seen=new Map();src=String(src).replace(/^\uFEFF/,'');let arr;
  if(/^\s*[\[{]/.test(src)){let d;try{d=JSON.parse(src)}catch(e){return{items,erros:['O arquivo não é um JSON válido: '+e.message]}}
   if(!Array.isArray(d)){const m=d.modulo||d.module;if(m&&key(m)!==key(cat))return{items,erros:[`Este arquivo é do módulo "${m}", e você está em "${cat}".`]};arr=d.itens||d.items}else arr=d}
- else arr=mdRows(src);
- if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo ou uma tabela em Markdown.']};
+ else{arr=mdRows(src);if(!arr.length)arr=mdPages(src);if(!arr.length)arr=mdRows(src,true)}
+ if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
  arr.forEach((x,i)=>{const at=`item ${i+1}`;if(x&&x._erro){erros.push(x._erro);return}if(!x||typeof x!=='object'||Array.isArray(x)){erros.push(at+': formato inválido');return}
   let name='',text='';const f=[];const add=(k,v)=>{const n=flat(k);if(n==='_ajuda')return;v=val(v);if(v===null){erros.push(`${at}: o campo "${k}" precisa ser texto`);return}if(NOME.includes(n)){name=name||v;return}if(TEXTO.includes(n)){text=text||v;return}if(!v||/^[-—–]$/.test(v))return;const l=(SIN[n]||String(k).trim()).slice(0,60);if(!f.some(q=>flat(q[0])===flat(l)))f.push([l,v])};
@@ -38,6 +46,8 @@ function parse(src,cat){
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
   if(seen.has(k)){erros.push(`${name}: repetido no arquivo; valeu o primeiro`);return}seen.set(k,1);items.push({k,name,text,f})});
  return{items,erros}}
+/* vários arquivos de uma vez */
+function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items,erros}}
 const same=(a,b)=>JSON.stringify([a.name,a.text,a.f])===JSON.stringify([b.name,b.text,b.f]);
 /* compara com o que já existe; quem já foi importado é atualizado e mantém a visibilidade */
 function plan(items,cur,fixos){
@@ -56,5 +66,5 @@ function project(id,d){const all=[],by={};const out=x=>({k:x.k,name:x.name,text:
  const doc=l=>({type:'pack',cat:d.cat,i:d.i,data:JSON.stringify(l)});
  return{all:all.length?doc(all):null,by:Object.fromEntries(Object.entries(by).map(([p,l])=>[p,doc(l)]))}}
 const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é obrigatório; em "campos" você pode criar ou tirar o que quiser.',itens:[{nome:'',texto:'',campos:Object.fromEntries((CAMPOS[cat]||['Tipo']).map(k=>[k,'']))}]});
-window.IMP={ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,parse,plan,pack,pre,list,read,project,model};
+window.IMP={ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
 })();
