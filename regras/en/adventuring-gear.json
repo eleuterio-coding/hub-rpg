@@ -1,0 +1,497 @@
+{
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Measurements were converted to the metric system.",
+ "items": [
+  {
+   "item": "Acid",
+   "weight": "1 lb.",
+   "cost": "25 GP",
+   "function": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+  },
+  {
+   "item": "Alchemist's Fire",
+   "weight": "1 lb.",
+   "cost": "50 GP",
+   "function": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist’s Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see the rules glossary)."
+  },
+  {
+   "item": "Ammunition",
+   "weight": "Varies",
+   "cost": "Varies",
+   "function": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them."
+  },
+  {
+   "item": "Antitoxin",
+   "weight": "—",
+   "cost": "50 GP",
+   "function": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+  },
+  {
+   "item": "Arcane Focus",
+   "weight": "Varies",
+   "cost": "Varies",
+   "function": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+  },
+  {
+   "item": "Backpack",
+   "weight": "5 lb.",
+   "cost": "2 GP",
+   "function": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+  },
+  {
+   "item": "Ball Bearings",
+   "weight": "2 lb.",
+   "cost": "1 GP",
+   "function": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+  },
+  {
+   "item": "Barrel",
+   "weight": "70 lb.",
+   "cost": "2 GP",
+   "function": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+  },
+  {
+   "item": "Basket",
+   "weight": "2 lb.",
+   "cost": "4 SP",
+   "function": "A Basket holds up to 40 pounds within 2 cubic feet."
+  },
+  {
+   "item": "Bedroll",
+   "weight": "7 lb.",
+   "cost": "1 GP",
+   "function": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see the Dungeon Master’s Guide)."
+  },
+  {
+   "item": "Bell",
+   "weight": "—",
+   "cost": "1 GP",
+   "function": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+  },
+  {
+   "item": "Blanket",
+   "weight": "3 lb.",
+   "cost": "5 SP",
+   "function": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see the Dungeon Master’s Guide)."
+  },
+  {
+   "item": "Block and Tackle",
+   "weight": "5 lb.",
+   "cost": "1 GP",
+   "function": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+  },
+  {
+   "item": "Book",
+   "weight": "5 lb.",
+   "cost": "25 GP",
+   "function": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+  },
+  {
+   "item": "Bottle, Glass",
+   "weight": "2 lb.",
+   "cost": "2 GP",
+   "function": "A Glass Bottle holds up to 1½ pints."
+  },
+  {
+   "item": "Bucket",
+   "weight": "2 lb.",
+   "cost": "5 CP",
+   "function": "A Bucket holds up to half a cubic foot of contents."
+  },
+  {
+   "item": "Burglar's Pack",
+   "weight": "42 lb.",
+   "cost": "16 GP",
+   "function": "A Burglar’s Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+  },
+  {
+   "item": "Caltrops",
+   "weight": "2 lb.",
+   "cost": "1 GP",
+   "function": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+  },
+  {
+   "item": "Candle",
+   "weight": "—",
+   "cost": "1 CP",
+   "function": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+  },
+  {
+   "item": "Case, Crossbow Bolt",
+   "weight": "1 lb.",
+   "cost": "1 GP",
+   "function": "A Crossbow Bolt Case holds up to 20 Bolts."
+  },
+  {
+   "item": "Case, Map or Scroll",
+   "weight": "1 lb.",
+   "cost": "1 GP",
+   "function": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+  },
+  {
+   "item": "Chain",
+   "weight": "10 lb.",
+   "cost": "5 GP",
+   "function": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+  },
+  {
+   "item": "Chest",
+   "weight": "25 lb.",
+   "cost": "5 GP",
+   "function": "A Chest holds up to 12 cubic feet of contents."
+  },
+  {
+   "item": "Climber's Kit",
+   "weight": "12 lb.",
+   "cost": "25 GP",
+   "function": "A Climber’s Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber’s Kit to anchor yourself; when you do, you can’t fall more than 25 feet from the anchor point, and you can’t move more than 25 feet from there without undoing the anchor as a Bonus Action."
+  },
+  {
+   "item": "Clothes, Fine",
+   "weight": "6 lb.",
+   "cost": "15 GP",
+   "function": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+  },
+  {
+   "item": "Clothes, Traveler's",
+   "weight": "4 lb.",
+   "cost": "2 GP",
+   "function": "Traveler’s Clothes are resilient garments designed for travel in various environments."
+  },
+  {
+   "item": "Component Pouch",
+   "weight": "2 lb.",
+   "cost": "25 GP",
+   "function": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+  },
+  {
+   "item": "Costume",
+   "weight": "4 lb.",
+   "cost": "5 GP",
+   "function": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+  },
+  {
+   "item": "Crowbar",
+   "weight": "5 lb.",
+   "cost": "2 GP",
+   "function": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar’s leverage can be applied."
+  },
+  {
+   "item": "Diplomat's Pack",
+   "weight": "39 lb.",
+   "cost": "39 GP",
+   "function": "A Diplomat’s Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+  },
+  {
+   "item": "Druidic Focus",
+   "weight": "Varies",
+   "cost": "Varies",
+   "function": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
+  },
+  {
+   "item": "Dungeoneer's Pack",
+   "weight": "55 lb.",
+   "cost": "12 GP",
+   "function": "A Dungeoneer’s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  },
+  {
+   "item": "Entertainer's Pack",
+   "weight": "58.5 lb.",
+   "cost": "40 GP",
+   "function": "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+  },
+  {
+   "item": "Explorer's Pack",
+   "weight": "55 lb.",
+   "cost": "10 GP",
+   "function": "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  },
+  {
+   "item": "Flask",
+   "weight": "1 lb.",
+   "cost": "2 CP",
+   "function": "A Flask holds up to 1 pint."
+  },
+  {
+   "item": "Grappling Hook",
+   "weight": "4 lb.",
+   "cost": "5 GP",
+   "function": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+  },
+  {
+   "item": "Healer's Kit",
+   "weight": "3 lb.",
+   "cost": "5 GP",
+   "function": "A Healer’s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+  },
+  {
+   "item": "Holy Symbol",
+   "weight": "Varies",
+   "cost": "Varies",
+   "function": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus."
+  },
+  {
+   "item": "Holy Water",
+   "weight": "1 lb.",
+   "cost": "25 GP",
+   "function": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+  },
+  {
+   "item": "Hunting Trap",
+   "weight": "25 lb.",
+   "cost": "5 GP",
+   "function": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+  },
+  {
+   "item": "Ink",
+   "weight": "—",
+   "cost": "10 GP",
+   "function": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+  },
+  {
+   "item": "Ink Pen",
+   "weight": "—",
+   "cost": "2 CP",
+   "function": "Using Ink, an Ink Pen is used to write or draw."
+  },
+  {
+   "item": "Jug",
+   "weight": "4 lb.",
+   "cost": "2 CP",
+   "function": "A Jug holds up to 1 gallon."
+  },
+  {
+   "item": "Ladder",
+   "weight": "25 lb.",
+   "cost": "1 SP",
+   "function": "A Ladder is 10 feet tall. You must climb to move up or down it."
+  },
+  {
+   "item": "Lamp",
+   "weight": "1 lb.",
+   "cost": "5 SP",
+   "function": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet."
+  },
+  {
+   "item": "Lantern, Bullseye",
+   "weight": "2 lb.",
+   "cost": "10 GP",
+   "function": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+  },
+  {
+   "item": "Lantern, Hooded",
+   "weight": "2 lb.",
+   "cost": "5 GP",
+   "function": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+  },
+  {
+   "item": "Lock",
+   "weight": "1 lb.",
+   "cost": "10 GP",
+   "function": "A Lock comes with a key. Without the key, a creature can use Thieves’ Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  },
+  {
+   "item": "Magnifying Glass",
+   "weight": "—",
+   "cost": "100 GP",
+   "function": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+  },
+  {
+   "item": "Manacles",
+   "weight": "6 lb.",
+   "cost": "2 GP",
+   "function": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action. Each set of Manacles comes with a key. Without the key, a creature can use Thieves’ Tools to pick the Manacles’ lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  },
+  {
+   "item": "Map",
+   "weight": "—",
+   "cost": "1 GP",
+   "function": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+  },
+  {
+   "item": "Mirror",
+   "weight": "0.5 lb.",
+   "cost": "5 GP",
+   "function": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+  },
+  {
+   "item": "Net",
+   "weight": "3 lb.",
+   "cost": "1 GP",
+   "function": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger. To escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+  },
+  {
+   "item": "Oil",
+   "weight": "1 lb.",
+   "cost": "1 SP",
+   "function": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below. **Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil. **Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn. **Fuel.** Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn’t need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours."
+  },
+  {
+   "item": "Paper",
+   "weight": "—",
+   "cost": "2 SP",
+   "function": "One sheet of Paper can hold about 250 handwritten words."
+  },
+  {
+   "item": "Parchment",
+   "weight": "—",
+   "cost": "1 SP",
+   "function": "One sheet of Parchment can hold about 250 handwritten words."
+  },
+  {
+   "item": "Perfume",
+   "weight": "—",
+   "cost": "5 GP",
+   "function": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+  },
+  {
+   "item": "Poison, Basic",
+   "weight": "—",
+   "cost": "100 GP",
+   "function": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+  },
+  {
+   "item": "Pole",
+   "weight": "7 lb.",
+   "cost": "5 CP",
+   "function": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+  },
+  {
+   "item": "Pot, Iron",
+   "weight": "10 lb.",
+   "cost": "2 GP",
+   "function": "An Iron Pot holds up to 1 gallon."
+  },
+  {
+   "item": "Potion of Healing",
+   "weight": "0.5 lb.",
+   "cost": "50 GP",
+   "function": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+  },
+  {
+   "item": "Pouch",
+   "weight": "1 lb.",
+   "cost": "5 SP",
+   "function": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+  },
+  {
+   "item": "Priest's Pack",
+   "weight": "29 lb.",
+   "cost": "33 GP",
+   "function": "A Priest’s Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+  },
+  {
+   "item": "Quiver",
+   "weight": "1 lb.",
+   "cost": "1 GP",
+   "function": "A Quiver holds up to 20 Arrows."
+  },
+  {
+   "item": "Ram, Portable",
+   "weight": "35 lb.",
+   "cost": "4 GP",
+   "function": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+  },
+  {
+   "item": "Rations",
+   "weight": "2 lb.",
+   "cost": "5 SP",
+   "function": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in the rules glossary for the risks of not eating."
+  },
+  {
+   "item": "Robe",
+   "weight": "4 lb.",
+   "cost": "1 GP",
+   "function": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+  },
+  {
+   "item": "Rope",
+   "weight": "5 lb.",
+   "cost": "1 GP",
+   "function": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check. You can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+  },
+  {
+   "item": "Sack",
+   "weight": "0.5 lb.",
+   "cost": "1 CP",
+   "function": "A Sack holds up to 30 pounds within 1 cubic foot."
+  },
+  {
+   "item": "Scholar's Pack",
+   "weight": "22 lb.",
+   "cost": "40 GP",
+   "function": "A Scholar’s Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+  },
+  {
+   "item": "Shovel",
+   "weight": "5 lb.",
+   "cost": "2 GP",
+   "function": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+  },
+  {
+   "item": "Signal Whistle",
+   "weight": "—",
+   "cost": "5 CP",
+   "function": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+  },
+  {
+   "item": "Spell Scroll (Cantrip)",
+   "weight": "—",
+   "cost": "30 GP",
+   "function": "A Spell Scroll (Cantrip) is a magic item that bears the words of a cantrip determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components. If the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  },
+  {
+   "item": "Spell Scroll (Level 1)",
+   "weight": "—",
+   "cost": "50 GP",
+   "function": "A Spell Scroll (Level 1) is a magic item that bears the words of a level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components. If the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  },
+  {
+   "item": "Spikes, Iron",
+   "weight": "5 lb.",
+   "cost": "1 GP",
+   "function": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+  },
+  {
+   "item": "Spyglass",
+   "weight": "1 lb.",
+   "cost": "1,000 GP",
+   "function": "Objects viewed through a Spyglass are magnified to twice their size."
+  },
+  {
+   "item": "String",
+   "weight": "—",
+   "cost": "1 SP",
+   "function": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+  },
+  {
+   "item": "Tent",
+   "weight": "20 lb.",
+   "cost": "2 GP",
+   "function": "A Tent sleeps up to two Small or Medium creatures."
+  },
+  {
+   "item": "Tinderbox",
+   "weight": "1 lb.",
+   "cost": "5 SP",
+   "function": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+  },
+  {
+   "item": "Torch",
+   "weight": "1 lb.",
+   "cost": "1 CP",
+   "function": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+  },
+  {
+   "item": "Vial",
+   "weight": "—",
+   "cost": "1 GP",
+   "function": "A Vial holds up to 4 ounces."
+  },
+  {
+   "item": "Waterskin",
+   "weight": "5 lb. (full)",
+   "cost": "2 SP",
+   "function": "A Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see the rules glossary)."
+  }
+ ]
+}

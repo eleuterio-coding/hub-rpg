@@ -14,7 +14,7 @@ I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Ru
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
-const FILES={'maldicoes':'curses','regras-da-casa':'house-rules'};
+const FILES={'maldicoes':'curses','regras-da-casa':'house-rules','equipamentos-de-aventura':'adventuring-gear'};
 I.FILES=FILES;
 I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json';
 
