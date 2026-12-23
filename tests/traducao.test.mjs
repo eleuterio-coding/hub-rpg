@@ -23,3 +23,9 @@ test('tabela de rolagem: _por acha o original pelo número e mantém o inglês',
  const p=I.plan(I.parse('| nome | 1d100 | Tipo | _por |\n|---|---|---|---|\n| Uma urna | 00 | Bugigangas | 1d100 |\n| Nada | 55 | Bugigangas | 1d100 |',B).items,cur);
  assert.equal(p.lista.length,2);assert.equal(p.mudam[0].name,'Uma urna');assert.equal(p.mudam[0].en.name,'An urn');assert.equal(p.mudam[0].k,'an-urn');assert.equal(p.semOrig.length,1);
 });
+
+test('tradução de classe mantém o inglês',()=>{
+ const C2='Classes',cur=I.plan(I.parseAll([['a','# Artificer\n\nMasters.']],C2).items,[]).lista;
+ const p=I.plan(I.parseAll([['b','# Artífice\n\n**_traducao_de:** Artificer\n\nMestres.']],C2).items,cur);
+ assert.equal(p.lista.length,1);assert.equal(p.mudam[0].name,'Artífice');assert.equal(p.mudam[0].en.name,'Artificer');assert.equal(p.mudam[0].en.text,'Masters.');
+});

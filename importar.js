@@ -90,7 +90,7 @@ function juntaClasses(l){
    text+=(text?'\n\n':'')+'# '+q.name.replace(/\s*(…|\.{3})$/,'')+'\n\n'+t}
   for(const m of text.matchAll(/^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*$/gm)){const r=TRACOS.find(z=>z[0]===flat(m[1]));if(r&&!f.some(q=>q[0]===r[1]))f.push([r[1],unlink(m[2])])}
   const rs=[b,...p].filter(Boolean).map(x=>x.rv);const rv=rs.every(r=>JSON.stringify(r)===JSON.stringify(rs[0]))?rs[0]:'none';
-  const r={k,name:b?b.name:g.n,text,f};if(rv!==undefined)r.rv=rv;if(b&&b.en)r.en=b.en;res.push(r)};
+  const r={k,name:b?b.name:g.n,text,f};if(rv!==undefined)r.rv=rv;if(b&&b.en)r.en=b.en;if(b&&b.de)r.de=b.de;res.push(r)};
  for(const x of l){if(fora.has(x.k)){const k=[...out].find(([,g])=>g.p.includes(x))[0];add(k,by.get(k),out.get(k))}else if(out.has(x.k)||CLASSES.some(c=>key(c)===x.k))add(x.k,x,out.get(x.k));else res.push(x)}
  return res}
 /* em Subclasses, "Classe" diz de qual classe ela é */
