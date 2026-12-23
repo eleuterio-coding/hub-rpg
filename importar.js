@@ -93,16 +93,18 @@ function juntaClasses(l){
 /* em Subclasses, "Classe" diz de qual classe ela é */
 function daClasse(x){if(campo(x,'Classe'))return x;const i=x.f.findIndex(q=>/^(tipo|categoria)$/.test(flat(q[0]))&&CLASSES.some(c=>new RegExp('\\b'+c+'\\b','i').test(q[1])));if(i<0)return x;
  const f=x.f.slice();f.splice(i,1);f.unshift(['Classe',CLASSES.find(c=>new RegExp('\\b'+c+'\\b','i').test(x.f[i][1]))]);return{...x,f}}
+/* a leitura antiga tirava "Expertise" e "Languages" de dentro de Deft Explorer (Ranger): volta para o lugar */
+function deft(x){const m=x.text.match(/\n+(\*\*Expertise[.:]*\*\*[^\n]+)\s*$/),d=x.text.match(/Deft Explorer[ \t]*\n+[^\n]+/);if(x.k!=='ranger'||!m||!d)return x;const t=x.text.slice(0,m.index);return{...x,text:t.replace(d[0],()=>d[0]+'\n\n'+m[1])}}
 /* arruma o que já está gravado em Classes: junta os pedaços e separa as subclasses. Nada é apagado: devolve null se perder algum item */
 function organiza(cl,sub){
  const ehSub=x=>/ Subclasses?$/i.test(campo(x,'Tipo')),limpa=x=>{const name=unlink(x.name);return name===x.name?x:{...x,name,k:key(name)}};
- const vai=cl.filter(ehSub).map(limpa).map(daClasse),fica=juntaClasses(cl.filter(x=>!ehSub(x)).map(limpa));
+ const vai=cl.filter(ehSub).map(limpa).map(daClasse),fica=juntaClasses(cl.filter(x=>!ehSub(x)).map(limpa)).map(deft);
  const by=new Map(sub.map(x=>[x.k,x]));let novas=0;
  for(const x of vai){const o=by.get(x.k);if(!o){by.set(x.k,x);novas++}else if(!o.text&&x.text)by.set(x.k,{...x,rv:o.rv});else if(!campo(o,'Classe'))by.set(x.k,{...o,f:[['Classe',campo(x,'Classe')],...o.f]})}
  const az=(a,b)=>a.name.localeCompare(b.name,'en');const classes=fica.sort(az),subclasses=[...by.values()].sort(az);
  const txt=[...classes,...subclasses].map(x=>x.text).join('\n').replace(/\s+/g,'');
  for(const x of cl){const partes=x.text.split(/\n+/).map(t=>t.replace(/\s+/g,'')).filter(Boolean);if(partes.some(t=>!txt.includes(t)))return null}
- return{classes,subclasses,movidas:vai.length,novas,juntas:cl.length-vai.length-classes.length,muda:vai.length>0||classes.length!==cl.length}}
+ return{classes,subclasses,movidas:vai.length,novas,juntas:cl.length-vai.length-classes.length,muda:vai.length>0||classes.length!==cl.length||classes.some(x=>!cl.some(o=>o.k===x.k&&o.text===x.text))}}
 /* vários arquivos de uma vez */
 function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items:cat==='Classes'?juntaClasses(items):cat==='Subclasses'?items.map(daClasse):items,erros}}
 const same=(a,b)=>JSON.stringify([a.name,a.text,a.f,a.en||0])===JSON.stringify([b.name,b.text,b.f,b.en||0]);

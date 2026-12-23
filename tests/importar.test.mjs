@@ -54,3 +54,6 @@ test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{
  const o=IMP.organiza(cl,[]);assert.deepEqual(J(o.classes.map(x=>x.name)),['Bard','Ranger']);assert.equal(o.classes[0].text,'Sing.\n\n# Becoming a Bard\n\nY\n\n# Bard Class Features\n\n## L1\n\nX');assert.match(o.classes[1].text,/Thanks\.\n\n\*\*Languages\.\*\* Two\.\n\n### Next/);
  assert.deepEqual(J(o.subclasses),[{k:'hunter',name:'Hunter',text:'',f:[['Classe','Ranger']],rv:'none'}]);assert.equal(IMP.organiza(o.classes,o.subclasses).muda,false);
  const p=IMP.plan(IMP.parseAll([['h.md','# Hunter\n\nStalk.']],'Subclasses').items,o.subclasses,[]);assert.equal(p.mudam.length,1);assert.equal(IMP.campo(p.lista[0],'Classe'),'Ranger');assert.equal(p.lista[0].text,'Stalk.')});
+test('Ranger: Expertise volta para Deft Explorer',()=>{
+ const x={k:'ranger',name:'Ranger',text:'A\n\n## Level 2: Deft Explorer\n\nThanks.\n\n**Languages.** Two.\n\n## Level 20\n\nEnd.\n\n**Expertise.** Choose one.',f:[],rv:'none'};const o=IMP.organiza([x],[]);
+ assert.equal(o.muda,true);assert.equal(o.classes[0].text,'A\n\n## Level 2: Deft Explorer\n\nThanks.\n\n**Expertise.** Choose one.\n\n**Languages.** Two.\n\n## Level 20\n\nEnd.');assert.equal(IMP.organiza(o.classes,[]).muda,false)});
