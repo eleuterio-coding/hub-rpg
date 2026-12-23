@@ -1259,6 +1259,8 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+  /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
+  if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
   if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(catN(c[0])))}${I18N.switchHtml()}${impEntryBar(c[0],ek)}${R?R.entryView(c[0],ek):''}</div>`;
   const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):'',impItems(c[0]).length?plural(R?R.rows(c[0],impItems(c[0])):impItems(c[0]).length,'importado','importados'):''].filter(Boolean).join(' · ')||'Nenhum item';
