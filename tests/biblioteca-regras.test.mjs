@@ -13,10 +13,10 @@ for(const lang of['pt','en']){
  await p.evaluate(l=>localStorage.setItem('rpg.lang',l),lang);await p.reload();await w(1200);
  const idx=await go('#biblioteca');const cards=await p.$$eval('#main .lcat',e=>e.map(x=>[decodeURIComponent(x.getAttribute('href').split('/')[1]),x.querySelector('small').textContent]));
  ok(cards.length===20&&!cards.some(c=>/Encantos|Bênçãos/.test(c[0])),lang+': 20 cartões, sem Encantos e Bênçãos');
- ok(cards.filter(c=>!/^0 /.test(c[1])).map(c=>c[0]).join()==='Equipamentos de Aventura,Maldições,Regras da Casa',lang+': só os três módulos têm itens');
+ ok(cards.filter(c=>!/^0 /.test(c[1])).map(c=>c[0]).join()==='Equipamentos de Aventura,Idiomas,Maldições,Regras,Regras da Casa',lang+': só os cinco módulos têm itens');
  const nm=cards.map(c=>c[0]);ok(nm.join()===[...nm].sort((a,b)=>a.localeCompare(b,'pt')).join(),lang+': cartões em ordem alfabética');ok(/Regras, itens, criaturas/.test(idx)&&/Magias/.test(idx)&&/0 itens/.test(idx)&&!/Spells|items/.test(idx),lang+': layout e títulos em português');
  ok(!/2014|2024|SRD/.test(idx),lang+': sem seletor de edição');if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/biblioteca-${lang}.png`});
- for(const[c]of cards){const t=await go('#biblioteca/'+encodeURIComponent(c));const cheio=/Equipamentos de Aventura|Maldições|Regras da Casa/.test(c);
+ for(const[c]of cards){const t=await go('#biblioteca/'+encodeURIComponent(c));const cheio=/Equipamentos de Aventura|Idiomas|Maldições|^Regras$|Regras da Casa/.test(c);
   if(!cheio)ok(/Nenhum conteúdo nesta categoria ainda/.test(t),`${lang}: ${c} vazio`);
   else{ok(t.length>1000||c==='Regras da Casa'&&(await p.$$('#main .rgt a')).length===11,`${lang}: ${c} com conteúdo`);
    if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/${c==='Maldições'?'maldicoes':c==='Regras da Casa'?'casa':'equipamentos'}-${lang}.png`})}}

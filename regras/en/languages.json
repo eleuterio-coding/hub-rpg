@@ -1,0 +1,91 @@
+{
+ "note": "Languages, typical speakers, and alphabets follow the D&D 3.5 table, with Aquan, Auran, Ignan, and Terran grouped as Primordial.",
+ "items": [
+  {
+   "item": "Abyssal",
+   "speakers": "Demons, chaotic evil outsiders",
+   "alphabet": "Infernal"
+  },
+  {
+   "item": "Celestial",
+   "speakers": "Good outsiders",
+   "alphabet": "Celestial"
+  },
+  {
+   "item": "Common",
+   "speakers": "Humans, halflings, half-elves, half-orcs",
+   "alphabet": "Common"
+  },
+  {
+   "item": "Draconic",
+   "speakers": "Kobolds, troglodytes, lizardfolk, dragons",
+   "alphabet": "Draconic"
+  },
+  {
+   "item": "Druidic",
+   "speakers": "Druids (only)",
+   "alphabet": "Druidic"
+  },
+  {
+   "item": "Dwarven",
+   "speakers": "Dwarves",
+   "alphabet": "Dwarven"
+  },
+  {
+   "item": "Elven",
+   "speakers": "Elves",
+   "alphabet": "Elven"
+  },
+  {
+   "item": "Giant",
+   "speakers": "Ogres, giants",
+   "alphabet": "Dwarven"
+  },
+  {
+   "item": "Gnoll",
+   "speakers": "Gnolls",
+   "alphabet": "Common"
+  },
+  {
+   "item": "Gnome",
+   "speakers": "Gnomes",
+   "alphabet": "Dwarven"
+  },
+  {
+   "item": "Goblin",
+   "speakers": "Goblins, hobgoblins, bugbears",
+   "alphabet": "Dwarven"
+  },
+  {
+   "item": "Halfling",
+   "speakers": "Halflings",
+   "alphabet": "Common"
+  },
+  {
+   "item": "Infernal",
+   "speakers": "Devils, lawful evil outsiders",
+   "alphabet": "Infernal"
+  },
+  {
+   "item": "Orc",
+   "speakers": "Orcs",
+   "alphabet": "Dwarven"
+  },
+  {
+   "item": "Primordial",
+   "speakers": "Elementals (water-, air-, fire-, and earth-based creatures)",
+   "alphabet": "Dwarven",
+   "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
+  },
+  {
+   "item": "Sylvan",
+   "speakers": "Dryads, brownies, leprechauns",
+   "alphabet": "Elven"
+  },
+  {
+   "item": "Undercommon",
+   "speakers": "Drow",
+   "alphabet": "Elven"
+  }
+ ]
+}

@@ -78,8 +78,15 @@ A.maldicoes=d=>{const r=d.regras_gerais||{};
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
  facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],enOnly:true,list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
+/* regras do SRD 5.2.1 (CC BY 4.0): capítulos na ordem do livro e glossário em ordem alfabética; texto em inglês nas duas versões */
+A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
+ entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(x.chapter==='Rules Glossary'?'-glossary':''),name:x.item,cap:x.chapter,tag:x.tag||'',md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
+ facts:x=>[['Capítulo',x.cap],['Tipo',x.tag]].filter(p=>p[1]),
+ list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
+/* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
+A.idiomas=d=>({note:d.note,enOnly:true,entries:d.items.map(x=>({id:norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
