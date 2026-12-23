@@ -45,6 +45,9 @@ const RX=[
  [/\bin meters equal to 10 times your level\b/g,'in meters equal to 3 times your level'],
 // faixas ("4-7 feet"): converte os dois números
  [new RegExp('\\b(\\d[\\d,]*)\\s*([-‐-―−])\\s*(\\d[\\d,]*)\\s?(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,d,b)=>fmt(num(a)*0.3)+d+fmt(num(b)*0.3)+' m'],
+ // faixas por extenso ("5 to 20 feet") e o caso já gravado pela metade no Gate
+ [/\b(\d[\d,]*) (to|or) (\d[\d,]*)\s?(?:feet|foot|ft\.?)(?![a-z])/gi,(m,a,w,b)=>fmt(num(a)*0.3)+' '+w+' '+fmt(num(b)*0.3)+' m'],
+ [/\b5 to 6 m in diameter\b/g,'1.5 to 6 m in diameter'],
  [/\bin feet equal to (\d+) times\b/gi,(m,a)=>'in meters equal to '+fmt(num(a)*0.3)+' times'],
  // 20/60 ft. (alcances de arma e de arremesso)
  [new RegExp('\\b(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,b)=>fmt(num(a)*0.3)+'/'+fmt(num(b)*0.3)+' m'],
