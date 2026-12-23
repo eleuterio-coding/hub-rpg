@@ -13,4 +13,4 @@ jobs:
         with:
           node-version: '22'
       - name: Biblioteca, criador e encontros
-        run: node --test tests/recomeco.test.mjs tests/forja.test.mjs tests/importar.test.mjs
+        run: node --test tests/recomeco.test.mjs tests/forja.test.mjs tests/importar.test.mjs tests/traducao.test.mjs

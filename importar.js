@@ -69,7 +69,8 @@ function parse(src,cat){
   const ler=o=>{for(const[k,v]of o._p||Object.entries(o)){if(k==='en'&&v&&typeof v==='object'){if(o===x)en=v;continue}if(/^(campos|fields)$/i.test(k)&&v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))add(a,b);else add(k,v)}};ler(x);
   const k=key(name);if(!k){erros.push(at+': sem nome');return}if(name.length>200){erros.push(`${at}: nome longo demais`);return}
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
-  if(seen.has(k)){erros.push(`${name}: repetido no arquivo; valeu o primeiro`);return}seen.set(k,1);const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length)it.en={name,text,f:f.length?f:null}}if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
+  const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length){it.en={name,text,f:f.length?f:null};if(key(name))it.k=key(name)}}/* item traduzido é o mesmo item: a chave vem do nome em inglês */
+  if(seen.has(it.k)){erros.push(`${it.name}: repetido no arquivo; valeu o primeiro`);return}seen.set(it.k,1);if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
  return{items,erros}}
 /* ---------- Classes e Subclasses ---------- */
 const CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
@@ -118,7 +119,7 @@ function tabelas(t){if(!/^\s*\|/m.test(t))return t;const ls=t.split('\n'),n=l=>l
  return ls.join('\n')}
 function plan(items,cur,fixos){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[]};
- for(let x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
+ for(let x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(o.en&&!x.en&&x.name===o.en.name&&(x={...o,en:{name:x.name,text:x.text,f:x.f}},same(o,x)))r.iguais.push(o);else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
  r.lista=[...by.values()];return r}
 /* passa itens de um módulo para outro, com a mesma visibilidade; repetido idêntico no destino só sai da origem, e texto diferente não é tocado */
 function move(de,para,ks){const by=new Map(para.map(x=>[x.k,x])),r={de:[],para:para.slice(),movidos:0,repetidos:0,conflitos:[]};
