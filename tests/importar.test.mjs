@@ -31,3 +31,5 @@ test('tabelas de itens junto com páginas de regras',()=>{
  const s='# Armor\n\nIntro a 5 pés.\n\n###### Light, very\n\n| Armor | Strength | Weight |\n| --- | --- | --- |\n| Padded | - | 8 lb. |\n\n# Escudos\n\n**Escudo Torre.** Grande.\n\n**Escudos**\n\n| Escudo | Peso |\n| --- | --- |\n| Torre | 15 lb. |\n';
  const r=IMP.parse(s,'Armaduras');assert.equal(r.erros.length,0);assert.deepEqual(J(r.items.map(x=>x.name)),['Padded','Escudo Torre','Armor','Escudos']);
  assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
+test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
+ const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});

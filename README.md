@@ -20,6 +20,8 @@ Site: https://eleuterio-coding.github.io/hub-rpg/
 4. Abra o site, crie sua conta e clique em **Sou o mestre: assumir a mesa**. Faça isso antes de mandar o link para qualquer pessoa: a primeira conta que assumir vira o mestre.
 5. Mande o link aos jogadores. Os pedidos aparecem na aba **Usuários** para você aprovar.
 
+Antes de cada push, rode `node tests/versao.mjs`: ele carimba os scripts com `?v=`, para o navegador não misturar arquivos antigos e novos.
+
 ## Estrutura
 
 - `index.html`: o aplicativo inteiro (HTML, CSS e JavaScript, sem etapa de build).
