@@ -22,3 +22,8 @@ test('pacotes: poucos documentos, e o jogador só recebe o que foi liberado',()=
  const l=Array.from({length:1000},(_,i)=>({k:'i'+i,name:'I'+i,text:'é'.repeat(500),f:[],rv:i===0?'all':i===1?['ana']:'none'}));const d=IMP.pack(EQ,l);
  assert.ok(Object.keys(d).length<8);assert.ok(Object.values(d).every(x=>IMP.size(x.data)<=2e5));assert.equal(IMP.list(d,EQ).length,1000);assert.equal(IMP.list(d,'Magias').length,0);
  const id=IMP.pre(EQ)+'0',p=IMP.project(id,d[id]);assert.deepEqual(J(JSON.parse(p.all.data)).map(x=>x.k),['i0']);assert.deepEqual(J(JSON.parse(p.by.ana.data)).map(x=>x.k),['i1']);assert.ok(!/"rv"/.test(p.all.data+p.by.ana.data))});
+test('páginas em Markdown: uma por arquivo, campos em negrito e sem links',()=>{
+ const pg=n=>'# '+n+'\n\nCategoria: Common\n\n---\n\nUm texto [aqui](/x:y).\n\n**Ability Scores:** Força  \n**Feat:** [Magic Initiate (Cleric)](/feat:magic-initiate)  \n';
+ const r=IMP.parseAll([['a.md',pg('Um')],['b.md',pg('Dois')],['c.md',pg('Um')],['d.md','nada']],'Antecedentes');
+ assert.deepEqual(J(r.items.map(x=>x.name)),['Um','Dois']);assert.equal(r.erros.length,2);assert.equal(r.items[0].text,'Um texto aqui.');
+ assert.deepEqual(J(r.items[0].f),[['Categoria','Common'],['Atributos','Força'],['Talento','Magic Initiate (Cleric)']])});
