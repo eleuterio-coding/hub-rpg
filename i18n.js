@@ -40,7 +40,10 @@ const RX=[
  [new RegExp('\\b'+N+'-ounce(?![a-z])','gi'),(m,a)=>Math.round(num(a)*28.35)+'-gram'],
  [new RegExp('\\b'+N+'\\s?(?:ounces?|oz\\.?)(?![a-z])','gi'),(m,a)=>Math.round(num(a)*28.35)+' g'],
  [new RegExp('\\b'+N+' pounds?(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.4536)+' kg'],
- // faixas ("4-7 feet"): converte os dois números
+  // textos já gravados pela metade ("4-2.1 m"): o primeiro número ainda está em pés quando é maior que o segundo
+ [/\b(\d+)([-‐-―−])(\d+(?:\.\d+)?) m\b/g,(x,a,d,b)=>+a>+b?fmt(a*0.3)+d+b+' m':x],
+ [/\bin meters equal to 10 times your level\b/g,'in meters equal to 3 times your level'],
+// faixas ("4-7 feet"): converte os dois números
  [new RegExp('\\b(\\d[\\d,]*)\\s*([-‐-―−])\\s*(\\d[\\d,]*)\\s?(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,d,b)=>fmt(num(a)*0.3)+d+fmt(num(b)*0.3)+' m'],
  [/\bin feet equal to (\d+) times\b/gi,(m,a)=>'in meters equal to '+fmt(num(a)*0.3)+' times'],
  // 20/60 ft. (alcances de arma e de arremesso)
