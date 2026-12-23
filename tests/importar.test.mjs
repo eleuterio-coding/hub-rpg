@@ -33,16 +33,21 @@ test('tabelas de itens junto com páginas de regras',()=>{
  assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
 test('versão English sem termos em português (só títulos de coluna)',()=>{
  const PT=/[ãõç]|\b(você|não|uma|dos|das|pela|pelo|escudos?|armaduras?|vantagem|salvaguarda|teste|magia|nível|dano)\b/i;
- for(const f of['adventuring-gear','curses','house-rules']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
+ for(const f of['adventuring-gear','curses','house-rules','srd-rules','languages']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
 test('itens importados: versão em inglês própria e termos curtos',()=>{
  const r=IMP.parse(JSON.stringify([{nome:'Broquel',texto:'Um escudo.',campos:{Tipo:'Escudos',Custo:'5 PO'},en:{nome:'Buckler',texto:'A shield.'}},{nome:'Torre',texto:'Não tem.'},{nome:'Rope',texto:'Tie a knot.'}]),'Armaduras').items;
  assert.deepEqual(J(r.map(IMP.semEn)),[false,true,false]);const c=createContext({window:{I18N:{en:true}},TextEncoder});runInContext(rd('importar.js'),c);const e=J(c.window.IMP.loc(r[0]));
  assert.equal(e.name,'Buckler');assert.equal(e.text,'A shield.');assert.deepEqual(e.f,[['Tipo','Shield'],['Custo','5 GP']]);assert.equal(IMP.loc(r[0]).name,'Broquel')});
 test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
  const NU='(?:\\d|½|\\b(?:a|one|two|three|four|five|ten|half|fifth)\\b)',IM=new RegExp(NU+'[ -]?(?:of a |square |cubic )?(?:feet|foot|ft|pounds?|lbs?|miles?|inch(?:es)?|gallons?|pints?|quarts?|ounces?|oz|yards?|p[eé]s|libras?|milhas?|polegadas?|galões|onças?)(?![\\p{L}])','iu');
- for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
+ for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1],['pt/regras-srd'],['en/srd-rules',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
  const x=IMP.loc({k:'a',name:'A',text:'One pound of fungus; a 4-ounce vial; 1½ pints; half a cubic foot; 5 pés; 3 ounces of gold.',f:[['Peso','1/2 lb.']],rv:'none'});
  assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
+test('Regras do SRD: 180 textos, ids únicos e as duas versões iguais',()=>{
+ const src=createContext({window:{I18N:{en:false}},document:{addEventListener(){}},console,location:{hash:''}});src.I18N=src.window.I18N;runInContext(rd('regras.js'),src);const RG=src.window.RG;
+ const pt=rd('regras/pt/regras-srd.json');assert.equal(ctx.window.I18N.metric(rd('regras/en/srd-rules.json')),pt);const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
+ assert.equal(e.length,RG.count('Regras'));assert.equal(new Set(e.map(x=>x.id)).size,180);assert.equal(e.filter(x=>x.tag==='Condition').length,15);assert.ok(e.every(x=>RG.md(x.md,{heads:x.heads}).length>30))});
+test('Idiomas: 17, com os elementais só como Primordial',()=>{const a=rd('regras/en/languages.json');assert.equal(a,rd('regras/pt/idiomas.json'));const n=JSON.parse(a).items.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort());assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
 test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{

@@ -14,7 +14,7 @@ I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Ru
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
-const FILES={'maldicoes':'curses','regras-da-casa':'house-rules','equipamentos-de-aventura':'adventuring-gear'};
+const FILES={'maldicoes':'curses','regras-da-casa':'house-rules','equipamentos-de-aventura':'adventuring-gear','regras-srd':'srd-rules','idiomas':'languages'};
 I.FILES=FILES;
 I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json';
 
@@ -24,6 +24,8 @@ const num=s=>{s=String(s).toLowerCase();return s in WORDS?WORDS[s]:parseFloat(s.
 const fmt=v=>{const r=Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
 const N="(\\d[\\d,]*(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
 const RX=[
+ [/(^|[^\d\/.])(\d)\/(\d)(?=[ -]?(?:lbs?|pounds?|gallons?|pints?|quarts?|ounces?|miles?|inch))/gi,(m,p,a,b)=>p+(+a/+b)],
+ [/\b(every|each) foot of movement\b/gi,'$1 meter of movement'],[/\b1 extra foot\b/gi,'1 extra meter'],[/\b(\d+) extra feet\b/gi,'$1 extra meters'],
  [/(\d+)½(?=[ -]?(?:lbs?|pounds?|pints?|quarts?|gallons?|ounces?|feet|foot|miles?|inch))/gi,'$1.5'],
  [/\b(?:half a|one-half of a|one-half) cubic (?:foot|feet)\b/gi,()=>fmt(0.5*0.027)+' m³'],
  [/\bone-(third|fourth|quarter|fifth|tenth) of a cubic foot\b/gi,(m,a)=>fmt(0.027/{third:3,fourth:4,quarter:4,fifth:5,tenth:10}[a.toLowerCase()])+' m³'],
@@ -56,7 +58,8 @@ const RX=[
  // unidades soltas em cabeçalhos de tabela e textos ("Weight (lb.)", "in feet")
  [/\((?:lbs?\.?|pounds)\)/gi,'(kg)'],[/\((?:ft\.?|feet)\)/gi,'(m)'],[/\bin feet\b/gi,'in meters'],[/\bper mile\b/gi,'per kilometer']
 ];
-I.metric=function(s){if(typeof s!=='string')return s;for(const[r,f]of RX)s=s.replace(r,f);return s};
+/* "\\n" do JSON vira um caractere só durante a conta, para achar medidas no começo do parágrafo */
+I.metric=function(s){if(typeof s!=='string')return s;s=s.replace(/\\n/g,'\u0002');for(const[r,f]of RX)s=s.replace(r,f);return s.replace(/\u0002/g,'\\n')};
 /* mesma versão (?v=) dos scripts: arquivo novo nunca fica preso no cache do navegador */
 const VER=typeof document!=='undefined'&&document.currentScript&&(document.currentScript.src.match(/\?v=\w+/)||[''])[0]||'';
 I.json=function(f){return fetch(I.ruleUrl(f)+VER,{cache:VER?'force-cache':'default'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>JSON.parse(I.en?I.metric(t):t))};
