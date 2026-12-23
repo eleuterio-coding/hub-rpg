@@ -1,5 +1,5 @@
 /* Regras da Biblioteca: lê os arquivos de regras/pt e regras/en (GitHub Pages) e mostra cada módulo de forma organizada.
-   Em 2026-12-22 a Biblioteca recomeçou do zero: só Regras da Casa e Maldições têm conteúdo. Para um módulo novo,
+   Em 2026-12-22 a Biblioteca recomeçou do zero: com Regras da Casa e Maldições; depois entraram os Equipamentos de Aventura. Para um módulo novo,
    acrescente o arquivo em regras/, um adaptador em A, a linha em CATS e o nome do arquivo em inglês em i18n.js. */
 (function(){
 'use strict';
@@ -72,8 +72,12 @@ A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=
 A.maldicoes=d=>{const r=d.regras_gerais||{};
  return{intro:md((d.introducao_integral&&d.introducao_integral.texto_reconstituido_por_inspecao_visual)||'')+(r.processo_remocao_na_fonte?`<p><b>Remoção.</b> ${inl(r.processo_remocao_na_fonte)}</p>`:''),
   secs:[{t:`Tabela de maldições (${r.rolagem_para_escolha||'1d20'})`,html:T(['d20','Maldição','Descrição','Efeito','Ritual de quebra'],d.maldicoes.map(m=>[String(m.numero_d20),cap(m.nome_original),m.descricao_narrativa_integral||'',m.efeito_mecanico_integral||'',m.ritual_de_quebra_integral||'']),'rgdice rgwide')}]}};
+/* texto em inglês nas duas versões (pedido do Rafael, 2026-12-22); a de regras/pt já está em metros */
+A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
+ entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
+ facts:x=>[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 
 /* tira da lista os itens de Unearthed Arcana e de World of Warcraft (nome, livro, grupo ou a linha de fonte) */
@@ -102,7 +106,7 @@ function listHtml(cat,file,m,f){
  if(!total)return`<div class="empty">Nada encontrado com esses filtros.</div>`;
  const one=x=>{if(L.inline)return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}<div class="rgclamp">${md(x.md,{skipTitle:x.name})}</div></div>`;
   return`<a class="rgcard rgl" href="${href(cat,file,x.id)}"><h4>${esc(x.name)}</h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}</a>`};
- const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'):`<div class="rgcards">${a.map(one).join('')}</div>`};
+ const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
  let body;
  if(L.group&&!(f.rg_lvlT||q)&&!L.paged||L.group&&L.cards){const g=new Map();for(const x of l){const k=L.group(x);if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
   body=[...g].map(([k,a])=>g.size>1?`<h3 class="rgg">${esc(k)} <small>${a.length}</small></h3>${block(a)}`:block(a)).join('')}

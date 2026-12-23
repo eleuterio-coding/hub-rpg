@@ -1,4 +1,4 @@
-// Recomeço da Biblioteca (2026-12-22): só Regras da Casa e Maldições têm conteúdo; a criação guarda a estrutura, sem regras.
+// Recomeço da Biblioteca (2026-12-22): só Regras da Casa, Maldições e Equipamentos de Aventura têm conteúdo; a criação guarda a estrutura, sem regras.
 // Execute com: node --test tests/recomeco.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,19 +11,25 @@ ctx.I18N=ctx.window.I18N={en:false,json:async()=>({}),t:s=>s};
 for(const f of['regras.js','criacao-dados.js','criacao.js'])runInContext(rd(f),ctx);
 const{RG,CR,CRD}=ctx.window;
 
-test('só restam os arquivos de Regras da Casa e Maldições',()=>{
- assert.deepEqual(readdirSync(new URL('regras/pt/',root)).sort(),['maldicoes.json','regras-da-casa.json']);
- assert.deepEqual(readdirSync(new URL('regras/en/',root)).sort(),['curses.json','house-rules.json']);
+test('só há os arquivos dos três módulos com conteúdo',()=>{
+ assert.deepEqual(readdirSync(new URL('regras/pt/',root)).sort(),['equipamentos-de-aventura.json','maldicoes.json','regras-da-casa.json']);
+ assert.deepEqual(readdirSync(new URL('regras/en/',root)).sort(),['adventuring-gear.json','curses.json','house-rules.json']);
  assert.deepEqual(readdirSync(new URL('regras/',root)).sort(),['README.md','en','pt']);
 });
 test('Regras da Casa e Maldições abrem em português e em inglês',()=>{
  for(const[a,f,n]of[['regras-da-casa','pt/regras-da-casa',11],['regras-da-casa','en/house-rules',11]])assert.equal(RG._A[a](json(rd(`regras/${f}.json`))).entries.length,n,f);
  for(const f of['pt/maldicoes','en/curses'])assert.equal((RG._A.maldicoes(json(rd(`regras/${f}.json`))).secs[0].html.match(/<tr>/g)||[]).length,21,f);
 });
+test('Equipamentos de Aventura: mesmo texto em inglês nas duas versões, em metros',()=>{
+ const c=createContext({window:{},localStorage:{getItem:()=>'pt'}});runInContext(rd('i18n.js'),c);
+ const pt=rd('regras/pt/equipamentos-de-aventura.json');assert.equal(c.window.I18N.metric(rd('regras/en/adventuring-gear.json')),pt);
+ const e=RG._A['equipamentos-de-aventura'](json(pt)).entries;assert.equal(e.length,RG.count('Equipamentos de Aventura'));
+ assert.equal(new Set(e.map(x=>x.id)).size,e.length);assert.ok(e.every(x=>x.name&&x.weight&&x.cost&&x.fn));
+});
 test('os 20 cartões continuam, sem Encantos e Bênçãos',()=>{
  const m=rd('index.html').match(/const LIBCATS=(\[\[.*?\]\]);/)[1];const c=Array.from(runInContext(m,ctx),x=>x[0]);
  assert.equal(c.length,20);assert.ok(!c.includes('Encantos')&&!c.includes('Bênçãos'));
- assert.deepEqual([...c.filter(k=>RG.count(k))].sort(),['Maldições','Regras da Casa']);
+ assert.deepEqual([...c.filter(k=>RG.count(k))].sort(),['Equipamentos de Aventura','Maldições','Regras da Casa']);
 });
 test('a criação não tem regras, só a estrutura, e não trava por causa disso',()=>{
  for(const k of['C','SUB','R','B','F','SPELLS'])assert.equal(Object.keys(CRD[k]).length,0,k);

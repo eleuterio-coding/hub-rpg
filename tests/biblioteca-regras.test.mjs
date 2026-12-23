@@ -1,4 +1,4 @@
-// Biblioteca depois do recomeço: 20 cartões, só Regras da Casa e Maldições com conteúdo, sem Encantos e Bênçãos.
+// Biblioteca depois do recomeço: 20 cartões, só Regras da Casa, Maldições e Equipamentos de Aventura com conteúdo, sem Encantos e Bênçãos.
 // Roda com o emulador (auth 9099, firestore 8085) e o site servido em 127.0.0.1:8765 (config.js com emulator:true).
 import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -13,13 +13,13 @@ for(const lang of['pt','en']){
  await p.evaluate(l=>localStorage.setItem('rpg.lang',l),lang);await p.reload();await w(1200);
  const idx=await go('#biblioteca');const cards=await p.$$eval('#main .lcat',e=>e.map(x=>[decodeURIComponent(x.getAttribute('href').split('/')[1]),x.querySelector('small').textContent]));
  ok(cards.length===20&&!cards.some(c=>/Encantos|Bênçãos/.test(c[0])),lang+': 20 cartões, sem Encantos e Bênçãos');
- ok(cards.filter(c=>!/^0 /.test(c[1])).map(c=>c[0]).join()==='Maldições,Regras da Casa',lang+': só os dois módulos têm itens');
+ ok(cards.filter(c=>!/^0 /.test(c[1])).map(c=>c[0]).join()==='Equipamentos de Aventura,Maldições,Regras da Casa',lang+': só os três módulos têm itens');
  const nm=cards.map(c=>c[0]);ok(nm.join()===[...nm].sort((a,b)=>a.localeCompare(b,'pt')).join(),lang+': cartões em ordem alfabética');ok(/Regras, itens, criaturas/.test(idx)&&/Magias/.test(idx)&&/0 itens/.test(idx)&&!/Spells|items/.test(idx),lang+': layout e títulos em português');
  ok(!/2014|2024|SRD/.test(idx),lang+': sem seletor de edição');if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/biblioteca-${lang}.png`});
- for(const[c]of cards){const t=await go('#biblioteca/'+encodeURIComponent(c));const cheio=/Maldições|Regras da Casa/.test(c);
+ for(const[c]of cards){const t=await go('#biblioteca/'+encodeURIComponent(c));const cheio=/Equipamentos de Aventura|Maldições|Regras da Casa/.test(c);
   if(!cheio)ok(/Nenhum conteúdo nesta categoria ainda/.test(t),`${lang}: ${c} vazio`);
   else{ok(t.length>1000||c==='Regras da Casa'&&(await p.$$('#main .rgt a')).length===11,`${lang}: ${c} com conteúdo`);
-   if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/${c==='Maldições'?'maldicoes':'casa'}-${lang}.png`})}}
+   if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/${c==='Maldições'?'maldicoes':c==='Regras da Casa'?'casa':'equipamentos'}-${lang}.png`})}}
  await go('#biblioteca/Regras%20da%20Casa');const hs=await p.$$eval('#main .rgt a',e=>e.map(x=>x.getAttribute('href')));
  for(const h of hs){const t=await go(h);ok(t.length>400&&!/não encontrado|not found/i.test(t),`${lang}: abre ${decodeURIComponent(h).slice(-20)} (${t.length})`)}}
 console.log(errs.length?'ERROS:\n'+errs.join('\n'):'sem erros de página');await b.close();process.exit(fails||errs.length?1:0);
