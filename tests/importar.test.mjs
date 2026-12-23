@@ -33,14 +33,14 @@ test('tabelas de itens junto com páginas de regras',()=>{
  assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
 test('versão English sem termos em português (só títulos de coluna)',()=>{
  const PT=/[ãõç]|\b(você|não|uma|dos|das|pela|pelo|escudos?|armaduras?|vantagem|salvaguarda|teste|magia|nível|dano)\b/i;
- for(const f of['adventuring-gear','curses','house-rules','srd-rules','languages']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
+ for(const f of['adventuring-gear','curses','house-rules','srd-rules','languages','expenses']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
 test('itens importados: versão em inglês própria e termos curtos',()=>{
  const r=IMP.parse(JSON.stringify([{nome:'Broquel',texto:'Um escudo.',campos:{Tipo:'Escudos',Custo:'5 PO'},en:{nome:'Buckler',texto:'A shield.'}},{nome:'Torre',texto:'Não tem.'},{nome:'Rope',texto:'Tie a knot.'}]),'Armaduras').items;
  assert.deepEqual(J(r.map(IMP.semEn)),[false,true,false]);const c=createContext({window:{I18N:{en:true}},TextEncoder});runInContext(rd('importar.js'),c);const e=J(c.window.IMP.loc(r[0]));
  assert.equal(e.name,'Buckler');assert.equal(e.text,'A shield.');assert.deepEqual(e.f,[['Tipo','Shield'],['Custo','5 GP']]);assert.equal(IMP.loc(r[0]).name,'Broquel')});
 test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
  const NU='(?:\\d|½|\\b(?:a|one|two|three|four|five|ten|half|fifth)\\b)',IM=new RegExp(NU+'[ -]?(?:of a |square |cubic )?(?:feet|foot|ft|pounds?|lbs?|miles?|inch(?:es)?|gallons?|pints?|quarts?|ounces?|oz|yards?|p[eé]s|libras?|milhas?|polegadas?|galões|onças?)(?![\\p{L}])','iu');
- for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1],['pt/regras-srd'],['en/srd-rules',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
+ for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1],['pt/regras-srd'],['en/srd-rules',1],['pt/despesas'],['en/expenses',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
  const x=IMP.loc({k:'a',name:'A',text:'One pound of fungus; a 4-ounce vial; 1½ pints; half a cubic foot; 5 pés; 3 ounces of gold.',f:[['Peso','1/2 lb.']],rv:'none'});
  assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
 test('Regras do SRD: 180 textos, ids únicos e as duas versões iguais',()=>{
@@ -48,6 +48,8 @@ test('Regras do SRD: 180 textos, ids únicos e as duas versões iguais',()=>{
  const pt=rd('regras/pt/regras-srd.json');assert.equal(ctx.window.I18N.metric(rd('regras/en/srd-rules.json')),pt);const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
  assert.equal(e.length,RG.count('Regras'));assert.equal(new Set(e.map(x=>x.id)).size,180);assert.equal(e.filter(x=>x.tag==='Condition').length,15);assert.ok(e.every(x=>RG.md(x.md,{heads:x.heads}).length>30))});
 test('Idiomas: 17, com os elementais só como Primordial',()=>{const a=rd('regras/en/languages.json');assert.equal(a,rd('regras/pt/idiomas.json'));const n=JSON.parse(a).items.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort());assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))});
+test('Despesas do SRD: quatro páginas e preços conferidos',()=>{const a=rd('regras/en/expenses.json');assert.equal(a,rd('regras/pt/despesas.json'));const i=JSON.parse(a).items;assert.deepEqual(i.map(x=>x.item),['Lifestyle Expenses','Food, Drink, and Lodging','Hirelings','Spellcasting']);
+ const t=i[1].text.replace(/ +/g,' ');for(const x of['| Comfortable | 8 SP |','| Wealthy | 2 GP |','| Aristocratic | 4 GP |','| Meal, Aristocratic | 6 SP |','| Ale (mug) | 4 CP |'])assert.ok(t.includes(x),x);assert.equal(i[0].text.match(/^### /gm).length,7)});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
 test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{
@@ -65,7 +67,7 @@ test('Ranger: Expertise volta para Deft Explorer',()=>{
 test('mover entre módulos: repetido igual sai da origem, diferente fica',()=>{
  const i=(k,t)=>({k,name:k,text:t,f:[],rv:'none'});const r=IMP.move([i('a','1'),i('b','2'),i('c','3'),i('d','4')],[i('b','2'),i('c','x')],new Set(['a','b','c']));
  assert.deepEqual(J([r.de.map(x=>x.k),r.para.map(x=>x.k),r.movidos,r.repetidos,r.conflitos]),[['c','d'],['b','c','a'],1,1,['c']])});
-test('Bugigangas em ordem de d100, com 00 no fim',()=>{
+test('Bugigangas em ordem de d100, começando no 00',()=>{
  const it=[['A','18'],['B','00'],['C','02'],['D','10'],['E','01']].map(([n,d])=>({k:n.toLowerCase(),name:n,text:'',f:[['Tipo','Trinkets'],['1d100',d]]}));
  const c=createContext({window:{I18N:{en:false},RGextra:x=>x==='Bugigangas'?it:[]},document:{addEventListener(){}},console,location:{hash:''}});c.I18N=c.window.I18N;runInContext(rd('regras.js'),c);
- const h=c.window.RG.catView('Bugigangas',{q:''});assert.deepEqual([...h.matchAll(/>([A-E])<\/a>/g)].map(m=>m[1]),['E','C','D','A','B']);assert.match(h,/<th>Nome<\/th><th>1d100<\/th>/)});
+ const h=c.window.RG.catView('Bugigangas',{q:''});assert.deepEqual([...h.matchAll(/>([A-E])<\/a>/g)].map(m=>m[1]),['B','E','C','D','A']);assert.match(h,/<th>Nome<\/th><th>1d100<\/th>/)});

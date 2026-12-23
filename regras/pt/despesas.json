@@ -1,0 +1,21 @@
+{
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Measurements were converted to the metric system.",
+ "items": [
+  {
+   "item": "Lifestyle Expenses",
+   "text": "Lifestyle expenses summarize the cost of living in a fantasy world. They cover lodging, food, equipment maintenance, and other necessities.\n\nAt the start of each week or month (GM's choice), choose a lifestyle below—Wretched, Squalid, Poor, Modest, Comfortable, Wealthy, or Aristocratic—and pay the price to sustain that lifestyle.\n\nLifestyles have no inherent consequences, but the GM might take them into account when determining risks or how others perceive your character.\n\n### Wretched (Free)\n\nYou survive via chance and charity. You're often exposed to natural dangers as a result of sleeping outside.\n\n### Squalid (1 SP per Day)\n\nYou spend the bare minimum for your necessities. You might be exposed to unhealthy conditions and opportunistic criminals.\n\n### Poor (2 SP per Day)\n\nYou spend frugally for your necessities.\n\n### Modest (1 GP per Day)\n\nYou support yourself at an average level.\n\n### Comfortable (2 GP per Day)\n\nYou spend modestly for your necessities and enjoy a few luxuries.\n\n### Wealthy (4 GP per Day)\n\nYou're accustomed to the finer things in life and might have servants.\n\n### Aristocratic (10 GP per Day)\n\nYou pay for the best and might have a staff that supports your lifestyle. Others notice your wealth and might encourage you to share it, either legally or otherwise."
+  },
+  {
+   "item": "Food, Drink, and Lodging",
+   "text": "The Food, Drink, and Lodging table gives prices for food and a single night's lodging. Prices for daily lodging and meals are included in your lifestyle's expenses.\n\n**Food and Drink**\n\n| Item                   | Cost  |\n|------------------------|-------|\n| Ale (mug)              | 4 CP  |\n| Bread (loaf)           | 2 CP  |\n| Cheese (wedge)         | 1 SP  |\n| Meal, Squalid | 1 CP  |\n| Meal, Poor | 2 CP  |\n| Meal, Modest | 1 SP  |\n| Meal, Comfortable | 2 SP  |\n| Meal, Wealthy | 3 SP  |\n| Meal, Aristocratic | 6 SP  |\n| Wine (bottle), Common | 2 SP  |\n| Wine (bottle), Fine | 10 GP |\n\n**Inn Stay per Day**\n\n| Item             | Cost |\n|------------------|------|\n| Squalid          | 7 CP |\n| Poor             | 1 SP |\n| Modest           | 5 SP |\n| Comfortable      | 8 SP |\n| Wealthy          | 2 GP |\n| Aristocratic     | 4 GP |"
+  },
+  {
+   "item": "Hirelings",
+   "text": "Skilled hirelings include anyone hired to perform a service that involves a proficiency (including weapon, tool, or skill): a mercenary, an artisan, a scribe, or the like. The pay shown on the Hirelings table is a minimum; some expert hirelings require more pay. Untrained hirelings are hired for work that requires no particular proficiencies; they include laborers and porters.\n\n**Hirelings**\n\n| Service            | Cost          |\n|--------------------|---------------|\n| Skilled hireling   | 2 GP per day  |\n| Untrained hireling | 2 SP per day  |\n| Messenger          | 2 CP per 1.6 km |"
+  },
+  {
+   "item": "Spellcasting",
+   "text": "Most settlements contain individuals who are willing to cast spells in exchange for payment. If a spell has expensive components, add the cost of those components to the cost listed in the Spellcasting Services table. The higher the level of a desired spell, the harder it is to find someone to cast it.\n\n**Spellcasting Services**\n\n| Spell Level | Availability           | Cost       |\n|-------------|------------------------|------------|\n| Cantrip     | Village, town, or city | 30 GP      |\n| 1           | Village, town, or city | 50 GP      |\n| 2           | Village, town, or city | 200 GP     |\n| 3           | Town or city only      | 300 GP     |\n| 4–5         | Town or city only      | 2,000 GP   |\n| 6–8         | City only              | 20,000 GP  |\n| 9           | City only              | 100,000 GP |"
+  }
+ ]
+}
