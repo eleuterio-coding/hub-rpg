@@ -265,6 +265,8 @@ window.I18N_EN={
 "Círculo": "Level",
 "DES": "DEX",
 "Dado de vida d{n}": "Hit die d{n}",
+"Atributo principal": "Primary Ability",
+"Dado de vida": "Hit Point Die",
 "Dados de vida": "Hit Dice",
 "Dano": "Damage",
 "Dano/cura": "Damage/healing",
