@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=061ba93d6d"></script>
-<script src="i18n.js?v=061ba93d6d"></script>
-<script src="qrcode.js?v=061ba93d6d"></script>
-<script src="regras.js?v=061ba93d6d"></script>
-<script src="importar.js?v=061ba93d6d"></script>
-<script src="criacao-dados.js?v=061ba93d6d"></script>
-<script src="criacao.js?v=061ba93d6d"></script>
-<script src="criacao-ui.js?v=061ba93d6d"></script>
-<script src="criacao-ficha.js?v=061ba93d6d"></script>
+<script src="i18n-en.js?v=b592fc098f"></script>
+<script src="i18n.js?v=b592fc098f"></script>
+<script src="qrcode.js?v=b592fc098f"></script>
+<script src="regras.js?v=b592fc098f"></script>
+<script src="importar.js?v=b592fc098f"></script>
+<script src="criacao-dados.js?v=b592fc098f"></script>
+<script src="criacao.js?v=b592fc098f"></script>
+<script src="criacao-ui.js?v=b592fc098f"></script>
+<script src="criacao-ficha.js?v=b592fc098f"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=061ba93d6d"></script>
-<script src="config.js?v=061ba93d6d"></script>
+<script src="forja-encontros.js?v=b592fc098f"></script>
+<script src="config.js?v=b592fc098f"></script>
 </head>
 <body>
 <div class="app">
@@ -886,6 +886,8 @@ const ORN2='<span class="orn2" aria-hidden="true"><i></i><b></b><i></i></span>';
 const TABS=[['visao','Início','home'],['campanhas','Campanhas','castle'],['aventuras','Aventuras','map'],['sessoes','Sessões','cal'],['encontros','Encontros','swords'],['combates','Combates','bolt'],['personagens','Personagens','users'],['npcs','NPCs','mask'],['biblioteca','Biblioteca','lib'],['jogadores','Usuários','shield'],['config','Configurações','gear']];
 const GMONLY=['jogadores','npcs'];
 const catN=c=>IMP.catN(c);
+/* nome que aparece na tela: na Biblioteca em inglês, a ordem alfabética é a dos nomes em inglês */
+const libN=c=>location.hash.startsWith('#biblioteca')?I18N.t(catN(c)):catN(c);
 const LIBCATS=[['Antecedentes','scroll'],['Armaduras','shield'],['Armas','sword'],['Bugigangas','diamond'],['Classes','chart'],['Comércio e Despesas','tag'],['Equipamentos de Aventura','folder'],['Ferramentas','gear'],['Idiomas','file'],['Itens Mágicos','diamond'],['Maestrias de Arma','swords'],['Magias','book'],['Monstros','mask'],['Montarias e Veículos','map'],['Raças','user'],['Regras','scroll'],['Subclasses','layers'],['Talentos','star'],['Maldições','fire'],['Regras da Casa','scroll'],['Venenos','vial']];
 const ROLES=[['Aliado','#2f9e5c','star'],['Mentor','#7b5cd6','star'],['Comerciante','#d6a536','star'],['Informante','#2f8ff5','star'],['Vilão','#d9434f','star'],['Antagonista','#c0392b','star'],['Neutro','#7d8794','user']];
 const roleOf=r=>ROLES.find(x=>x[0]===r)||[r||'Sem papel','#5b6b7d','user'];
@@ -1305,7 +1307,7 @@ async function impGo(btn){const m=S.imp;if(!m||S.impBusy)return;S.impBusy=true;b
 function impGest(cat,k){const l=impItems(cat).slice().sort((a,b)=>a.name.localeCompare(b.name,'pt')),ms=players();
  open(`<h2>Itens importados: ${h(catN(cat))}</h2><form id="impf" data-v="${h(cat)}" onsubmit="return false"><label class="cb"><input type="checkbox" id="impAll"> Marcar todos</label><div class="impg">${l.map(x=>`<label class="cb"><input type="checkbox" name="ik" value="${h(x.k)}"${x.k===k?' checked':''}><span>${h(x.name)}</span>${impVis(x)}</label>`).join('')}</div>
  <b>Quem pode ver os marcados</b><div class="row"><label class="cb"><input type="radio" name="rv" value="none" checked> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"> Todos os jogadores</label><label class="cb"><input type="radio" name="rv" value="some"${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
- ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}<div class="row"><label class="nsel"><select id="impDst" aria-label="Mover marcados para o módulo"><option value="">Mover marcados para…</option>${LIBCATS.map(c=>c[0]).filter(c=>c!==cat&&IMP.on(c)).sort((a,b)=>catN(a).localeCompare(catN(b),'pt')).map(c=>`<option value="${h(c)}">${h(catN(c))}</option>`).join('')}</select></label><button type="button" data-a="impmove">Mover</button></div></form><div class="row"><button class="p" data-a="impvis">Aplicar aos marcados</button><button data-a="close">Fechar</button><span style="flex:1"></span><button class="s" data-a="impdel">Excluir marcados</button></div>`)}
+ ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}<div class="row"><label class="nsel"><select id="impDst" aria-label="Mover marcados para o módulo"><option value="">Mover marcados para…</option>${LIBCATS.map(c=>c[0]).filter(c=>c!==cat&&IMP.on(c)).sort((a,b)=>libN(a).localeCompare(libN(b),'pt')).map(c=>`<option value="${h(c)}">${h(catN(c))}</option>`).join('')}</select></label><button type="button" data-a="impmove">Mover</button></div></form><div class="row"><button class="p" data-a="impvis">Aplicar aos marcados</button><button data-a="close">Fechar</button><span style="flex:1"></span><button class="s" data-a="impdel">Excluir marcados</button></div>`)}
 async function impEdit(btn,del){const fm=$('#impf'),cat=fm.dataset.v,ks=new Set([...fm.querySelectorAll('input[name=ik]:checked')].map(x=>x.value));if(S.impBusy)return;if(!ks.size){toast('Marque pelo menos um item.');return}
  let rv=fm.querySelector('input[name=rv]:checked').value;if(!del&&rv==='some'){rv=[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value);if(!rv.length){toast('Escolha pelo menos um jogador.');return}}
  if(del&&btn.dataset.c!==String(ks.size)){btn.dataset.c=ks.size;btn.textContent='Confirmar: excluir '+plural(ks.size,'item','itens');return}
@@ -1611,7 +1613,7 @@ function vNpcs(){
  ${recentPanel(rec,'det')}</div></div></div>`}
 /* ----- Biblioteca ----- */
 function libItems(){return Object.entries(items()).filter(([,i])=>i.type==='lib'||i.type==='lore'||i.type==='place').map(([id,i])=>({id,...i,cat:i.type==='lore'?(i.cat||'Regras'):i.type==='place'?'Locais':i.cat||'Regras'}))}
-function libCats(all){const cats=LIBCATS.map(c=>[...c]);for(const x of all)if(!cats.find(c=>c[0]===x.cat))cats.push([x.cat,x.cat==='Locais'?'pin':'book']);return cats.sort((a,b)=>catN(a[0]).localeCompare(catN(b[0]),'pt'))}
+function libCats(all){const cats=LIBCATS.map(c=>[...c]);for(const x of all)if(!cats.find(c=>c[0]===x.cat))cats.push([x.cat,x.cat==='Locais'?'pin':'book']);return cats.sort((a,b)=>libN(a[0]).localeCompare(libN(b[0]),'pt'))}
 function vBiblioteca(){
  const f=fl(),all=libItems(),mods=[...new Set(all.map(x=>x.mod).filter(Boolean))].sort();let shown=all;if(f.mod)shown=shown.filter(x=>x.mod===f.mod);
  const cats=libCats(all);let views={};try{views=JSON.parse(localStorage.getItem('rpg.libv')||'{}')}catch(e){}
@@ -1994,7 +1996,7 @@ function nConfig(){
  const opt=(k,v,body,lab,sub)=>`<button class="cfo${PREF[k]===v?' on':''}" data-a="pref" data-k="${k}" data-v="${v}" aria-pressed="${PREF[k]===v}">${body}<b>${lab}</b><small>${sub||'&nbsp;'}</small></button>`;
  const blk=(t,d,opts)=>`<section class="ngrp"><h2>${t}</h2><div class="box cfb"><p class="nsub">${d}</p><div class="cfopts">${opts}</div></div></section>`;
  return`<div class="vstack npg">${nHead('Configurações','Ajustes só seus. Valem para você em qualquer aparelho e não mudam a tela dos outros.')}
- ${blk('Idioma das regras','O idioma das regras da Biblioteca e da criação de personagens e NPCs. Na Biblioteca só o texto das regras muda: os cards, os títulos e as telas ficam em português, como o resto do site. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
+ ${blk('Idioma das regras','O idioma das regras da Biblioteca e da criação de personagens e NPCs. Na Biblioteca a página inteira acompanha o idioma; o resto do site é em português. O inglês é o padrão; as medidas ficam no sistema métrico nos dois idiomas. Vale para este aparelho.',I18N.LANGS.map(l=>`<button class="cfo${I18N.lang===l?' on':''}" data-lang="${l}" aria-pressed="${I18N.lang===l}"><span class="cfa" style="font-size:18px" data-noi18n>${l.toUpperCase()}</span><b data-noi18n>${LANGN[l]}</b><small>${l==='en'?'Padrão':'&nbsp;'}</small></button>`).join(''))}
  ${blk('Tamanho da fonte','O tamanho do texto nas páginas.',opt('font','p','<span class="cfa" style="font-size:16px">Aa</span>','Pequeno')+opt('font','m','<span class="cfa" style="font-size:22px">Aa</span>','Médio','Padrão')+opt('font','g','<span class="cfa" style="font-size:29px">Aa</span>','Grande'))}
  ${blk('Layout','O espaço entre os cards e o tamanho das imagens.',opt('dens','conf','<span class="cfi conf"><i></i><i></i></span>','Confortável','Padrão, mais espaço')+opt('dens','cmp','<span class="cfi cmpi"><i></i><i></i><i></i><i></i></span>','Compacto','Cabe mais na tela'))}
  ${blk('Menu lateral','Como o menu da esquerda aparece.',opt('menu','full',`<span class="cfm">${ic('home')}<em>Início</em></span>`,'Completo','Ícones e nomes')+opt('menu','mini',`<span class="cfm">${ic('home')}</span>`,'Só ícones','Mais espaço para as páginas'))}
