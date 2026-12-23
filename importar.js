@@ -65,12 +65,13 @@ function parse(src,cat){
  if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
  arr.forEach((x,i)=>{const at=`item ${i+1}`;if(x&&x._erro){erros.push(x._erro);return}if(!x||typeof x!=='object'||Array.isArray(x)){erros.push(at+': formato inválido');return}
-  let name='',text='',en=null,de='';let f=[];const add=(k,v)=>{const n=flat(k);if(n==='_ajuda')return;v=val(v);if(v===null){erros.push(`${at}: o campo "${k}" precisa ser texto`);return}if(NOME.includes(n)){name=name||v;return}if(TEXTO.includes(n)){text=text||v;return}if(!v||/^[-—–]$/.test(v))return;const l=(SIN[n]||String(k).trim()).slice(0,60);if(!f.some(q=>flat(q[0])===flat(l)))f.push([l,v])};
-  const ler=o=>{for(const[k,v]of o._p||Object.entries(o)){if(k==='_traducao_de'){if(o===x)de=String(v);continue}if(k==='en'&&v&&typeof v==='object'){if(o===x)en=v;continue}if(/^(campos|fields)$/i.test(k)&&v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))add(a,b);else add(k,v)}};ler(x);
+  let name='',text='',en=null,de='',por='';let f=[];const add=(k,v)=>{const n=flat(k);if(n==='_ajuda')return;v=val(v);if(v===null){erros.push(`${at}: o campo "${k}" precisa ser texto`);return}if(NOME.includes(n)){name=name||v;return}if(TEXTO.includes(n)){text=text||v;return}if(!v||/^[-—–]$/.test(v))return;const l=(SIN[n]||String(k).trim()).slice(0,60);if(!f.some(q=>flat(q[0])===flat(l)))f.push([l,v])};
+  const ler=o=>{for(const[k,v]of o._p||Object.entries(o)){if(k==='_traducao_de'){if(o===x)de=String(v);continue}if(k==='_por'){if(o===x)por=String(v);continue}if(k==='en'&&v&&typeof v==='object'){if(o===x)en=v;continue}if(/^(campos|fields)$/i.test(k)&&v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))add(a,b);else add(k,v)}};ler(x);
   const k=key(name);if(!k){erros.push(at+': sem nome');return}if(name.length>200){erros.push(`${at}: nome longo demais`);return}
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
   const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length){it.en={name,text,f:f.length?f:null};if(key(name))it.k=key(name)}}/* item traduzido é o mesmo item: a chave vem do nome em inglês */
   if(de&&key(de)){it.de=de;it.k=key(de)}
+  if(por)it.por=por;/* tradução de tabela de rolagem: acha o original pelo número do dado */
   if(seen.has(it.k)){erros.push(`${it.name}: repetido no arquivo; valeu o primeiro`);return}seen.set(it.k,1);if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
  return{items,erros}}
 /* ---------- Classes e Subclasses ---------- */
@@ -120,7 +121,7 @@ function tabelas(t){if(!/^\s*\|/m.test(t))return t;const ls=t.split('\n'),n=l=>l
  return ls.join('\n')}
 function plan(items,cur,fixos){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[],semOrig:[]};
- for(let x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(x.de){/* tradução: o inglês vem do item que já está no hub */if(!o){r.semOrig.push(x);continue}const{de,...y}=x;x={...y,en:y.en||o.en||{name:o.name,text:o.text,f:o.f}}}if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(o.en&&!x.en&&x.name===o.en.name&&(x={...o,en:{name:x.name,text:x.text,f:x.f}},same(o,x)))r.iguais.push(o);else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
+ for(let x of items){if(x.por){const{por,...y}=x,v=campo(y,por),a=v&&cur.find(c=>campo(c,por)===v);if(!a){r.semOrig.push(y);continue}x={...y,k:a.k,de:a.name}}if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(x.de){/* tradução: o inglês vem do item que já está no hub */if(!o){r.semOrig.push(x);continue}const{de,...y}=x;x={...y,en:y.en||o.en||{name:o.name,text:o.text,f:o.f}}}if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(o.en&&!x.en&&x.name===o.en.name&&(x={...o,en:{name:x.name,text:x.text,f:x.f}},same(o,x)))r.iguais.push(o);else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
  r.lista=[...by.values()];return r}
 /* passa itens de um módulo para outro, com a mesma visibilidade; repetido idêntico no destino só sai da origem, e texto diferente não é tocado */
 function move(de,para,ks){const by=new Map(para.map(x=>[x.k,x])),r={de:[],para:para.slice(),movidos:0,repetidos:0,conflitos:[]};

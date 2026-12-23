@@ -17,3 +17,9 @@ test('_traducao_de copia o inglês do item que já está no hub',()=>{
  const p=I.plan(I.parse(JSON.stringify(t),C).items,cur);
  assert.equal(p.lista.length,1);assert.equal(p.lista[0].name,'Acólito');assert.deepEqual(p.lista[0].en,{name:'Acolyte',text:'You devoted.',f:[['Categoria','Common']]});assert.equal(p.semOrig.length,1);
 });
+
+test('tabela de rolagem: _por acha o original pelo número e mantém o inglês',()=>{
+ const B='Bugigangas',cur=I.plan(I.parse('| nome | 1d100 |\n|---|---|\n| A key | 01 |\n| An urn | 00 |',B).items,[]).lista;
+ const p=I.plan(I.parse('| nome | 1d100 | Tipo | _por |\n|---|---|---|---|\n| Uma urna | 00 | Bugigangas | 1d100 |\n| Nada | 55 | Bugigangas | 1d100 |',B).items,cur);
+ assert.equal(p.lista.length,2);assert.equal(p.mudam[0].name,'Uma urna');assert.equal(p.mudam[0].en.name,'An urn');assert.equal(p.mudam[0].k,'an-urn');assert.equal(p.semOrig.length,1);
+});
