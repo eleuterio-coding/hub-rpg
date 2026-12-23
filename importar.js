@@ -105,6 +105,9 @@ function organiza(cl,sub){
  const txt=[...classes,...subclasses].map(x=>x.text).join('\n').replace(/\s+/g,'');
  for(const x of cl){const partes=x.text.split(/\n+/).map(t=>t.replace(/\s+/g,'')).filter(Boolean);if(partes.some(t=>!txt.includes(t)))return null}
  return{classes,subclasses,movidas:vai.length,novas,juntas:cl.length-vai.length-classes.length,muda:vai.length>0||classes.length!==cl.length||classes.some(x=>!cl.some(o=>o.k===x.k&&o.text===x.text))}}
+/* pasta escolhida: só os arquivos que dá para ler, em ordem; subpastas entram ou não, e nunca viram item */
+function daPasta(files,sub){const ok=[],r={fora:0,subs:0};for(const f of files){const p=(f.webkitRelativePath||f.name).split('/');const fundo=p.length>2;if(p.some(x=>x.startsWith('.'))||!/\.(json|md|markdown|txt)$/i.test(f.name)){if(!fundo||sub)r.fora++;continue}if(fundo)r.subs++;if(fundo&&!sub)continue;ok.push(f)}
+ r.lista=ok.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'pt',{numeric:true}));return r}
 /* vários arquivos de uma vez */
 function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items:cat==='Classes'?juntaClasses(items):cat==='Subclasses'?items.map(daClasse):items,erros}}
 const same=(a,b)=>JSON.stringify([a.name,a.text,a.f,a.en||0])===JSON.stringify([b.name,b.text,b.f,b.en||0]);
@@ -135,5 +138,5 @@ const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é o
 /* nome mostrado na tela; a chave interna (links, imagens e itens gravados) não muda */
 const NOMES={'Armaduras':'Armaduras e Escudos'};
 const catN=c=>NOMES[c]||c;
-window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,organiza,campo,move,plan,pack,pre,list,read,project,model};
+window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,daPasta,organiza,campo,move,plan,pack,pre,list,read,project,model};
 })();
