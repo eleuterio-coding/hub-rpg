@@ -96,7 +96,7 @@ A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":"Artisan's Tools",'O
 const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
-const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
+const MAST='Maestrias de Arma',MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
 const extra=cat=>window.RGextra?window.RGextra(cat):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
@@ -111,6 +111,15 @@ function get(cat,file){
   /* Montarias e Veículos: tudo nas tabelas, um grupo por Tipo, com as regras do grupo logo abaixo (pedido do Rafael, 2026-12-23) */
   if(cat==='Montarias e Veículos'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/outros animais|other animals/i,/arreio|tack|tra[cç][aã]o|drawn/i,/^selas?|saddle/i,/barda|barding/i,/aqu[aá]tic|a[eé]reo|waterborne|airborne/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,notes:true,group:x=>x.grupo}}}
+  /* Maestrias de Arma: só a lista aberta, numa tabela, com as maestrias de escudo num grupo (pedido do Rafael, 2026-12-23) */
+  if(cat===MAST)return{entries:ex.map(impEntry).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',mast:true}};
+  /* Raças: uma tabela com todas; as colunas saem do próprio texto, nas duas línguas (pedido do Rafael, 2026-12-23) */
+  if(cat==='Raças'){const use=[['c0','Tipo de Criatura'],['c1','Tamanho'],['c2','Deslocamento'],['c3','Visão no Escuro'],['c4','Traços']];
+   return{entries:ex.map(x=>{const e=impEntry({...x,f:[]}),t=x.text.replace(/^[ \t]*\*{0,2}(Group|Grupo):.*$/m,'').trim(),one=re=>{const m=t.match(re);return m?m[1].trim():''},line=l=>one(new RegExp('^\\s*\\*{0,2}(?:'+l+')\\s*:\\*{0,2}\\s*(.+)$','mi'));
+     e.md=e.fn=t;e.rule=false;e.c0=line('Creature Type|Tipo de Criatura');e.c1=[...new Set(line('Size|Tamanho').match(/Medium|Small|Médio|Pequeno/g)||[])].join(' / ');e.c2=line('Speed|Deslocamento');
+     e.c3=one(/\*\*(?:Darkvision|Visão no Escuro)\.?\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/);
+     const after=t.split(/^#{0,6}[ \t]*\**(?:[\p{L}’' ]+ Traits|Traços d[eoa] [\p{L}’' ]+)\**[ \t]*$/miu);
+     e.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)[.:]?\*{2,3}/gm)].map(m=>m[1].trim()).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:()=>[],list:{title:'Itens importados',cols:use}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
@@ -141,9 +150,23 @@ function fullHtml(cat,file,l,f){const q=norm(f.q);
  const parts=l.map(x=>{let t=x.md;if(q&&!norm(x.name).includes(q)){let hit=false;t=t.split('\n').filter((s,i,a)=>{if(!/^\s*\|/.test(s))return true;if(/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(s)||/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(a[i+1]||''))return true;const ok=norm(s).includes(q);if(ok)hit=true;return ok}).join('\n');if(!hit)return''}
   return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4><div class="rgmd">${md(t,{skipTitle:x.name,heads:x.heads})}</div></div>`}).join('');
  return parts||'<div class="empty">Nada encontrado com esses filtros.</div>'}
+/* linhas da tabela de maestrias: cada página é uma propriedade; a de escudo vira uma linha por "**Nome.**";
+   a página que traz a tabela repetida só contribui com o texto de introdução */
+function mastRows(l){const g=[{g:'Propriedades de Maestria',rows:[],note:[]},{g:'Maestria com Escudo',rows:[],note:[]}];
+ for(const x of l){const t=String(x.md??x.text??'');
+  if(/escudo|shield/i.test(x.name)){let cur=null;for(const p of t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)){const d=p.match(/^(?:\*{2,3}([^*\n]+?)[.:]?\*{2,3}[.:]?|#{2,6}\s+(.+))\s*([\s\S]*)$/);
+     if(d){cur={name:(d[1]||d[2]).trim(),ps:d[3]?[d[3]]:[],x};g[1].rows.push(cur)}else if(cur)cur.ps.push(p);else g[1].note.push(p)}
+    if(!cur){g[1].rows.push({name:x.name,ps:g[1].note.splice(0),x})}}
+  else if(t.split('\n').some(isSep))g[0].note.push(t.split('\n').filter(s=>!/^\s*\|/.test(s)).join('\n').trim());
+  else g[0].rows.push({name:x.name,ps:t.split(/\n\s*\n/).filter(Boolean),x})}
+ return g}
+function mastHtml(cat,file,l,f){const q=norm(f.q);let n=0;
+ const body=mastRows(l).map(g=>{const a=g.rows.filter(r=>!q||norm(r.name+' '+r.ps.join(' ')).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="2" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td style="white-space:nowrap"><a href="${href(cat,file,r.x.id)}">${esc(r.name)}</a></td><td>${r.ps.map(inl).join('<br><br>')}</td></tr>`).join('')+(!q&&g.note.length?`<tr><td colspan="2">${g.note.map(s=>`<div class="rgmd">${md(s,{})}</div>`).join('')}</td></tr>`:''):''}).join('');
+ return n?`<div class="rgtw"><table class="rgt sheet"><thead><tr><th>Propriedade</th><th>Descrição</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">Nada encontrado com esses filtros.</div>'}
 function listHtml(cat,file,m,f){
  const L=m.list||{};let l=m.entries||[];if(!l.length)return'';
  if(L.full)return fullHtml(cat,file,l,f);
+ if(L.mast)return mastHtml(cat,file,l,f);
  const q=norm(f.q);if(q)l=l.filter(x=>norm(x.name+' '+(x.sub||'')+' '+(x.kind||'')+' '+(x.type||'')+' '+(x.school||'')).includes(q));
  for(const[k]of L.filters||[]){const v=f['rg_'+k];if(v)l=l.filter(x=>Array.isArray(x[k])?x[k].includes(v):x[k]===v)}
  const total=l.length;let more='';
@@ -187,7 +210,7 @@ function oneView(cat,fs,f){const q=norm(f.q),rows=[],notes=[];
  return`<section class="rgsec">${tab}</section>${reg}`}
 /* quantos itens há dentro das tabelas importadas (Armas e Comércio gravam uma tabela por página) */
 const ROWMODS=['Armas',ONE];
-function rows(cat,list){if(!ROWMODS.includes(cat))return list.length;return list.reduce((a,x)=>a+(split(x.name,x.text).groups.reduce((n,g)=>n+g.rows.length,0)||1),0)}
+function rows(cat,list){if(cat===MAST)return mastRows(list).reduce((a,g)=>a+g.rows.length,0);if(!ROWMODS.includes(cat))return list.length;return list.reduce((a,x)=>a+(split(x.name,x.text).groups.reduce((n,g)=>n+g.rows.length,0)||1),0)}
 function catView(cat,f){
  const fs=fids(cat);if(!fs.length)return'';fs.forEach(need);
  if(fs.some(x=>ST[x]==='err'))return`<div class="empty">Não consegui abrir as regras desta categoria. Recarregue a página para tentar de novo.</div>`;
