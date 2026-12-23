@@ -24,6 +24,19 @@ const num=s=>{s=String(s).toLowerCase();return s in WORDS?WORDS[s]:parseFloat(s.
 const fmt=v=>{const r=Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
 const N="(\\d[\\d,]*(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
 const RX=[
+ [/(\d+)½(?=[ -]?(?:lbs?|pounds?|pints?|quarts?|gallons?|ounces?|feet|foot|miles?|inch))/gi,'$1.5'],
+ [/\b(?:half a|one-half of a|one-half) cubic (?:foot|feet)\b/gi,()=>fmt(0.5*0.027)+' m³'],
+ [/\bone-(third|fourth|quarter|fifth|tenth) of a cubic foot\b/gi,(m,a)=>fmt(0.027/{third:3,fourth:4,quarter:4,fifth:5,tenth:10}[a.toLowerCase()])+' m³'],
+ // volumes pequenos; "ounce" só é volume em recipientes (frasco, garrafa); no resto é peso
+ [new RegExp('\\b'+N+'\\s?pints?(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.473)+' L'],
+ [new RegExp('\\b'+N+'-pint(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.473)+'-liter'],
+ [new RegExp('\\b'+N+'\\s?quarts?(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.946)+' L'],
+ [new RegExp('\\b'+N+'-ounce(?= (?:bottle|vial|flask|jar|potion|dose))','gi'),(m,a)=>Math.round(num(a)*29.57)+'-milliliter'],
+ [new RegExp('\\bholds up to '+N+'\\s?ounces?(?![a-z])','gi'),(m,a)=>m.slice(0,12)+Math.round(num(a)*29.57)+' mL'],
+ [new RegExp('\\b'+N+'\\s?(?:fluid ounces?|fl\\.? ?oz\\.?)(?![a-z])','gi'),(m,a)=>Math.round(num(a)*29.57)+' mL'],
+ [new RegExp('\\b'+N+'-ounce(?![a-z])','gi'),(m,a)=>Math.round(num(a)*28.35)+'-gram'],
+ [new RegExp('\\b'+N+'\\s?(?:ounces?|oz\\.?)(?![a-z])','gi'),(m,a)=>Math.round(num(a)*28.35)+' g'],
+ [new RegExp('\\b'+N+' pounds?(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.4536)+' kg'],
  // 20/60 ft. (alcances de arma e de arremesso)
  [new RegExp('\\b(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,b)=>fmt(num(a)*0.3)+'/'+fmt(num(b)*0.3)+' m'],
  [new RegExp('\\b'+N+'[ -]square[ -](?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.09)+' m²'],

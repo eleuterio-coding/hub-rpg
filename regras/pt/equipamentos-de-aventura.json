@@ -89,13 +89,13 @@
    "item": "Bottle, Glass",
    "weight": "0.907 kg",
    "cost": "2 GP",
-   "function": "A Glass Bottle holds up to 1½ pints."
+   "function": "A Glass Bottle holds up to 0.71 L."
   },
   {
    "item": "Bucket",
    "weight": "0.907 kg",
    "cost": "5 CP",
-   "function": "A Bucket holds up to half a cubic foot of contents."
+   "function": "A Bucket holds up to 0.014 m³ of contents."
   },
   {
    "item": "Burglar's Pack",
@@ -209,7 +209,7 @@
    "item": "Flask",
    "weight": "0.454 kg",
    "cost": "2 CP",
-   "function": "A Flask holds up to 1 pint."
+   "function": "A Flask holds up to 0.473 L."
   },
   {
    "item": "Grappling Hook",
@@ -245,7 +245,7 @@
    "item": "Ink",
    "weight": "—",
    "cost": "10 GP",
-   "function": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+   "function": "Ink comes in a 30-milliliter bottle, which provides enough ink to write about 500 pages."
   },
   {
    "item": "Ink Pen",
@@ -341,7 +341,7 @@
    "item": "Perfume",
    "weight": "—",
    "cost": "5 GP",
-   "function": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 1.5 m of yourself."
+   "function": "Perfume comes in a 118-milliliter vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 1.5 m of yourself."
   },
   {
    "item": "Poison, Basic",
@@ -371,7 +371,7 @@
    "item": "Pouch",
    "weight": "0.454 kg",
    "cost": "5 SP",
-   "function": "A Pouch holds up to 2.722 kg within one-fifth of a cubic foot."
+   "function": "A Pouch holds up to 2.722 kg within 0.005 m³."
   },
   {
    "item": "Priest's Pack",
@@ -485,13 +485,13 @@
    "item": "Vial",
    "weight": "—",
    "cost": "1 GP",
-   "function": "A Vial holds up to 4 ounces."
+   "function": "A Vial holds up to 118 mL."
   },
   {
    "item": "Waterskin",
    "weight": "2.268 kg (full)",
    "cost": "2 SP",
-   "function": "A Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see the rules glossary)."
+   "function": "A Waterskin holds up to 1.892 L. If you don’t drink sufficient water, you risk dehydration (see the rules glossary)."
   }
  ]
 }
