@@ -87,8 +87,13 @@ A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
 A.idiomas=d=>({note:d.note,enOnly:true,entries:d.items.map(x=>({id:norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* despesas do SRD 5.2.1, uma página por assunto */
 A.despesas=d=>({attribution:d.attribution,enOnly:true,entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
+/* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
+A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":"Artisan's Tools",'Other Tools':'Other Tools'};return{attribution:d.attribution,enOnly:true,
+ entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,grp:L[x.group],ab:x.ability||'',weight:x.weight||'',cost:x.cost||'',ut:x.utilize||'',md:x.text||[['Utilize',x.utilize],['Craft',x.craft],['Variants',x.variants]].filter(p=>p[1]).map(p=>`**${p[0]}.** ${p[1]}`).join('\n\n'),heads:[...(x.text||'').matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
+ facts:x=>x.ab?[['Tipo',x.grp],['Atributo',x.ab],['Peso',x.weight],['Custo',x.cost]]:[],
+ list:{cls:'tool',cards:true,group:x=>x.grp,cols:[['ab','Atributo'],['weight','Peso'],['cost','Custo'],['ut','Utilizar']]}}};
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',4,'página do SRD','páginas do SRD']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',4,'página do SRD','páginas do SRD']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
@@ -100,9 +105,9 @@ function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
   /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; o "00" vem primeiro (pedido do Rafael) */
   const dc=cols.find(c=>/^1?d\d+$/i.test(c[1].trim())),dv=x=>{const p=dc&&x.f.find(q=>norm(q[0])===norm(dc[1])),n=p?parseInt(p[1],10):NaN;return isNaN(n)?1e9:n},ord=new Map(ex.map(x=>[IID+x.k,dv(x)]));if(dc){cols.splice(cols.indexOf(dc),1);cols.unshift(dc)}
-  const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
+  const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort():[];
-  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
+  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
  const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 

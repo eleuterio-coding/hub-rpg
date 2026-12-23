@@ -14,7 +14,7 @@ I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>Idioma das regras · Ru
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
-const FILES={'maldicoes':'curses','regras-da-casa':'house-rules','equipamentos-de-aventura':'adventuring-gear','regras-srd':'srd-rules','idiomas':'languages','despesas':'expenses'};
+const FILES={'maldicoes':'curses','regras-da-casa':'house-rules','equipamentos-de-aventura':'adventuring-gear','regras-srd':'srd-rules','idiomas':'languages','despesas':'expenses','ferramentas':'tools'};
 I.FILES=FILES;
 I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json';
 
@@ -24,6 +24,7 @@ const num=s=>{s=String(s).toLowerCase();return s in WORDS?WORDS[s]:parseFloat(s.
 const fmt=v=>{const r=Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
 const N="(\\d[\\d,]*(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
 const RX=[
+ [/\b(\d+) (\d)\/(\d)(?=[ -]?(?:lbs?|pounds?|gallons?|pints?|quarts?|ounces?|miles?|inch|feet|foot|ft))/gi,(m,n,a,b)=>String(+n+a/b)],
  [/(^|[^\d\/.])(\d)\/(\d)(?=[ -]?(?:lbs?|pounds?|gallons?|pints?|quarts?|ounces?|miles?|inch))/gi,(m,p,a,b)=>p+(+a/+b)],
  [/\b(every|each) foot of movement\b/gi,'$1 meter of movement'],[/\b1 extra foot\b/gi,'1 extra meter'],[/\b(\d+) extra feet\b/gi,'$1 extra meters'],
  [/(\d+)½(?=[ -]?(?:lbs?|pounds?|pints?|quarts?|gallons?|ounces?|feet|foot|miles?|inch))/gi,'$1.5'],
