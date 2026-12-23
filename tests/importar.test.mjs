@@ -62,3 +62,10 @@ test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{
 test('Ranger: Expertise volta para Deft Explorer',()=>{
  const x={k:'ranger',name:'Ranger',text:'A\n\n## Level 2: Deft Explorer\n\nThanks.\n\n**Languages.** Two.\n\n## Level 20\n\nEnd.\n\n**Expertise.** Choose one.',f:[],rv:'none'};const o=IMP.organiza([x],[]);
  assert.equal(o.muda,true);assert.equal(o.classes[0].text,'A\n\n## Level 2: Deft Explorer\n\nThanks.\n\n**Expertise.** Choose one.\n\n**Languages.** Two.\n\n## Level 20\n\nEnd.');assert.equal(IMP.organiza(o.classes,[]).muda,false)});
+test('mover entre módulos: repetido igual sai da origem, diferente fica',()=>{
+ const i=(k,t)=>({k,name:k,text:t,f:[],rv:'none'});const r=IMP.move([i('a','1'),i('b','2'),i('c','3'),i('d','4')],[i('b','2'),i('c','x')],new Set(['a','b','c']));
+ assert.deepEqual(J([r.de.map(x=>x.k),r.para.map(x=>x.k),r.movidos,r.repetidos,r.conflitos]),[['c','d'],['b','c','a'],1,1,['c']])});
+test('Bugigangas em ordem de d100, com 00 no fim',()=>{
+ const it=[['A','18'],['B','00'],['C','02'],['D','10'],['E','01']].map(([n,d])=>({k:n.toLowerCase(),name:n,text:'',f:[['Tipo','Trinkets'],['1d100',d]]}));
+ const c=createContext({window:{I18N:{en:false},RGextra:x=>x==='Bugigangas'?it:[]},document:{addEventListener(){}},console,location:{hash:''}});c.I18N=c.window.I18N;runInContext(rd('regras.js'),c);
+ const h=c.window.RG.catView('Bugigangas',{q:''});assert.deepEqual([...h.matchAll(/>([A-E])<\/a>/g)].map(m=>m[1]),['E','C','D','A','B']);assert.match(h,/<th>Nome<\/th><th>1d100<\/th>/)});
