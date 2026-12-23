@@ -133,7 +133,7 @@ function catView(cat,f){
  if(!ready(fs))return`<div class="rgload"><span class="rgspin"></span>Carregando regras…</div>`;
  const searchable=fs.some(x=>(get(cat,x).entries||[]).length);
  let html='';
- if(searchable)html+=`<div class="ntool"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-q="1" placeholder="Buscar em ${esc(cat)}…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar em ${esc(cat)}"></label>${fs.map(x=>filtersHtml(x,get(cat,x),f)).join('')}</div>`;
+ if(searchable)html+=`<div class="ntool"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-q="1" placeholder="Buscar em ${esc(window.IMP?window.IMP.catN(cat):cat)}…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar em ${esc(window.IMP?window.IMP.catN(cat):cat)}"></label>${fs.map(x=>filtersHtml(x,get(cat,x),f)).join('')}</div>`;
  for(const file of fs){const m=get(cat,file);const many=fs.length>1;
   let part='';
   if(m.intro&&!f.q)part+=m.introFold?`<section class="rgsec"><h3 class="rgst">${esc(m.introTitle||'Introdução')}</h3><a class="rgcard rgl" href="${href(cat,file,'_intro')}"><h4>${esc(m.introTitle||'Introdução')}</h4><div class="rgsub">Abrir texto completo</div></a></section>`:`<section class="rgsec"><div class="rgmd rgintro">${m.intro}</div></section>`;

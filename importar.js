@@ -47,7 +47,7 @@ function mdMix(src,cat){
 function parse(src,cat){
  const erros=[],items=[],seen=new Map();src=String(src).replace(/^\uFEFF/,'');let arr;
  if(/^\s*[\[{]/.test(src)){let d;try{d=JSON.parse(src)}catch(e){return{items,erros:['O arquivo não é um JSON válido: '+e.message]}}
-  if(!Array.isArray(d)){const m=d.modulo||d.module;if(m&&key(m)!==key(cat))return{items,erros:[`Este arquivo é do módulo "${m}", e você está em "${cat}".`]};arr=d.itens||d.items}else arr=d}
+  if(!Array.isArray(d)){const m=d.modulo||d.module;if(m&&key(m)!==key(cat)&&key(m)!==key(catN(cat)))return{items,erros:[`Este arquivo é do módulo "${m}", e você está em "${catN(cat)}".`]};arr=d.itens||d.items}else arr=d}
  else arr=mdMix(src,cat);
  if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
@@ -78,5 +78,8 @@ function project(id,d){const all=[],by={};const out=x=>({k:x.k,name:x.name,text:
  const doc=l=>({type:'pack',cat:d.cat,i:d.i,data:JSON.stringify(l)});
  return{all:all.length?doc(all):null,by:Object.fromEntries(Object.entries(by).map(([p,l])=>[p,doc(l)]))}}
 const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é obrigatório; em "campos" você pode criar ou tirar o que quiser.',itens:[{nome:'',texto:'',campos:Object.fromEntries((CAMPOS[cat]||['Tipo']).map(k=>[k,'']))}]});
-window.IMP={ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
+/* nome mostrado na tela; a chave interna (links, imagens e itens gravados) não muda */
+const NOMES={'Armaduras':'Armaduras e Escudos'};
+const catN=c=>NOMES[c]||c;
+window.IMP={catN,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
 })();

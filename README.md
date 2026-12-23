@@ -45,6 +45,8 @@ A importação grava apenas quando o mestre autenticado clicar no botão; o repo
 
 Em teste desde 22/12/2026, em Antecedentes, Armaduras e Equipamentos de Aventura (lista `ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) uma tabela em Markdown ou páginas em Markdown (uma por item, várias de uma vez); os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
 
+O módulo `Armaduras` aparece como **Armaduras e Escudos** (`NOMES` no `importar.js`); a chave interna continua `Armaduras`, para não perder links, imagens e itens.
+
 ## Limites do plano gratuito
 
 50 mil leituras e 20 mil gravações por dia no Firestore, e 100 GB de banda por mês no GitHub Pages. O Firestore gratuito guarda 1 GB: com imagens comprimidas (em geral de 100 a 600 KB cada), cabem milhares. Para um grupo de mesa isso sobra com folga.
