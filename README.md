@@ -43,7 +43,7 @@ A importação grava apenas quando o mestre autenticado clicar no botão; o repo
 
 ## Importar itens na Biblioteca
 
-Em teste desde 22/12/2026, em Antecedentes e Equipamentos de Aventura (lista `ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) uma tabela em Markdown ou páginas em Markdown (uma por item, várias de uma vez); os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
+Em teste desde 22/12/2026, em Antecedentes, Armaduras e Equipamentos de Aventura (lista `ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) uma tabela em Markdown ou páginas em Markdown (uma por item, várias de uma vez); os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
 
 ## Limites do plano gratuito
 

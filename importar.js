@@ -5,38 +5,50 @@
 (function(){
 'use strict';
 /* módulos com o botão ligado: em teste desde 2026-12-22; para ligar todos, ON='*' */
-const ON=['Antecedentes','Equipamentos de Aventura'];
+const ON=['Antecedentes','Armaduras','Equipamentos de Aventura'];
 const CAMPOS={'Antecedentes':['Atributos','Talento','Perícias','Ferramentas','Equipamento'],'Armaduras':['Tipo','CA','Força','Furtividade','Peso','Custo'],'Armas':['Tipo','Dano','Propriedades','Maestria','Peso','Custo'],'Bugigangas':['d100'],'Classes':['Dado de vida','Atributo principal','Salvaguardas','Armas','Armaduras'],'Comércio e Despesas':['Tipo','Custo'],'Equipamentos de Aventura':['Peso','Custo'],'Ferramentas':['Atributo','Peso','Custo'],'Idiomas':['Falantes','Alfabeto'],'Itens Mágicos':['Tipo','Raridade','Sintonização'],'Maestrias de Arma':['Armas'],'Magias':['Nível','Escola','Tempo de conjuração','Alcance','Componentes','Duração','Classes'],'Monstros':['Tipo','Tamanho','CA','PV','Deslocamento','ND'],'Montarias e Veículos':['Tipo','Deslocamento','Capacidade','Custo'],'Raças':['Tamanho','Deslocamento','Tipo'],'Regras':['Assunto'],'Subclasses':['Classe'],'Talentos':['Categoria','Pré-requisito'],'Maldições':['Efeito','Ritual de quebra'],'Regras da Casa':['Aplicação']};
 const MAXI=3000,MAXT=60000,PACK=200000;
 const flat=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const key=s=>flat(s).replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
 const size=s=>new TextEncoder().encode(s).length;
+/* título da coluna de nomes: vale em qualquer módulo (NOME) ou só naquele (NMOD) */
+const NMOD={'Armaduras':['armor','armadura','shield','escudo'],'Armas':['weapon','arma']};
 const NOME=['nome','name','item'],TEXTO=['texto','text','descricao','description','funcao','function','efeito completo'];
-const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria','ability scores':'Atributos',feat:'Talento','skill proficiencies':'Perícias','tool proficiency':'Ferramentas','tool proficiencies':'Ferramentas',equipment:'Equipamento'};
+const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria','ability scores':'Atributos',feat:'Talento','skill proficiencies':'Perícias','tool proficiency':'Ferramentas','tool proficiencies':'Ferramentas',equipment:'Equipamento','armor class (ac)':'CA','armor class':'CA',ac:'CA','bonus na ca':'CA',strength:'Força','forca necessaria':'Força',stealth:'Furtividade','treinamento necessario':'Treinamento'};
 /* com as regras em inglês, os nomes de campo conhecidos também aparecem em inglês */
-const EN={'Nome':'Name','Função':'Function','Peso':'Weight','Custo':'Cost','Tipo':'Type','Nível':'Level','Escola':'School','Alcance':'Range','Componentes':'Components','Duração':'Duration','Tempo de conjuração':'Casting Time','Raridade':'Rarity','Categoria':'Category','Atributos':'Ability Scores','Talento':'Feat','Perícias':'Skill Proficiencies','Ferramentas':'Tool Proficiency','Equipamento':'Equipment'};
+const EN={'Nome':'Name','Função':'Function','Peso':'Weight','Custo':'Cost','Tipo':'Type','Nível':'Level','Escola':'School','Alcance':'Range','Componentes':'Components','Duração':'Duration','Tempo de conjuração':'Casting Time','Raridade':'Rarity','Categoria':'Category','Atributos':'Ability Scores','Talento':'Feat','Perícias':'Skill Proficiencies','Ferramentas':'Tool Proficiency','Equipamento':'Equipment','CA':'AC','Força':'Strength','Furtividade':'Stealth','Treinamento':'Training','Maestria':'Mastery'};
 const label=k=>window.I18N&&window.I18N.en&&EN[k]||k;
 const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
-const metric=s=>{s=s.replace(/(\d+)½/g,'$1.5').replace(/(^|[^\d/])1\/2(?=\s?(?:lbs?|pounds?|ft|feet|foot)\b)/gi,'$10.5');return window.I18N&&window.I18N.metric?window.I18N.metric(s):s};
+const metric=s=>{s=s.replace(/(\d+(?:,\d+)?)\s?pés(?![\p{L}])/giu,(m,a)=>(Math.round(parseFloat(a.replace(',','.'))*300)/1000).toLocaleString('pt-BR')+' m').replace(/(\d+)½/g,'$1.5').replace(/(^|[^\d/])1\/2(?=\s?(?:lbs?|pounds?|ft|feet|foot)\b)/gi,'$10.5');return window.I18N&&window.I18N.metric?window.I18N.metric(s):s};
 const val=v=>v==null?'':Array.isArray(v)?v.map(val).filter(Boolean).join(', '):typeof v==='object'?null:metric(String(v).trim());
 /* tabela em Markdown: a primeira linha de títulos diz o que é cada coluna */
-function mdRows(t,any){
+function mdRows(t,cat,any){
+ const nomes=NOME.concat(NMOD[cat]||[]);
  const cells=l=>{const c=[];let cur='';const s=l.trim().replace(/^\|/,'').replace(/\|$/,'');for(let i=0;i<s.length;i++){if(s[i]==='\\'&&s[i+1]==='|'){cur+='|';i++}else if(s[i]==='|'){c.push(cur.trim());cur=''}else cur+=s[i]}c.push(cur.trim());return c};
  const ls=t.split(/\r?\n/),out=[];
  for(let i=1;i<ls.length;i++){if(!/^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*(:?-{3,}:?)?\s*$/.test(ls[i])||!ls[i-1].includes('|'))continue;
-  const hd=cells(ls[i-1]);let ni=hd.findIndex(x=>NOME.includes(flat(x)));if(ni<0){if(!any)continue;ni=0}
+  const hd=cells(ls[i-1]);let ni=hd.findIndex(x=>nomes.includes(flat(x)));if(ni<0){if(!any)continue;ni=0}
+  /* subtítulo (## ou negrito) logo acima da tabela vira o Tipo, se ela não tiver essa coluna */
+  let u=i-2;while(u>=0&&!ls[u].trim())u--;const g=u>=0&&(ls[u].match(/^#{2,6}\s+(.+)$/)||ls[u].match(/^\s*\*\*([^*]+)\*\*\s*$/));const tipo=g&&!hd.some(x=>/^(tipo|type|categoria|category)$/.test(flat(x)))?g[1].trim():'';
   for(let j=i+1;j<ls.length&&ls[j].includes('|');j++){const c=cells(ls[j]);if(c.length!==hd.length){out.push({_erro:`linha ${j+1}: tem ${c.length} colunas e o título tem ${hd.length}`});continue}
-   const o=[['nome',c[ni]]];hd.forEach((x,k)=>{if(k!==ni&&x)o.push([x,c[k]])});out.push({_p:o})}}
+   const o=[['nome',c[ni]]];if(tipo)o.push(['Tipo',tipo]);hd.forEach((x,k)=>{if(k!==ni&&x)o.push([x,c[k]])});out.push({_p:o})}}
  return out}
 /* página em Markdown: cada título "# Nome" é um item; linhas "**Campo:** valor" viram campos e o resto é o texto */
 function mdPages(t){return t.split(/^#[ \t]+/m).slice(1).map(s=>{const ls=s.split(/\r?\n/),o=[['nome',unlink(ls[0]).replace(/[*_#]/g,'').trim()]],tx=[];
  for(const l of ls.slice(1)){const m=l.match(/^\s*\*\*([^*:]{1,60}):\*\*\s*(\S.*)$/)||l.match(/^\s*\*\*([^*:]{1,60})\*\*:\s*(\S.*)$/)||l.match(/^(Categoria|Category):\s*(\S.*)$/);if(m)o.push([m[1].trim(),unlink(m[2]).trim()]);else if(!/^\s*-{3,}\s*$/.test(l))tx.push(unlink(l).trimEnd())}
  const x=tx.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(x)o.push(['texto',x]);return{_p:o}}).filter(x=>x._p.length>1)}
+/* arquivo com tabelas de itens e regras: "**Nome.** texto" vira o texto do item; páginas com texto próprio entram como regras */
+function mdMix(src,cat){
+ const rows=mdRows(src,cat),pages=mdPages(src);if(!rows.length)return pages.length?pages:mdRows(src,cat,true);
+ const def=[...src.matchAll(/^\*\*([^*\n]{1,60})[.]\*\*[ \t]+(\S.*)$/gm)].map(m=>[m[1].trim(),m[2].trim()]);
+ for(const r of rows){if(!r._p||r._p.some(p=>TEXTO.includes(flat(p[0]))))continue;const k=key(r._p[0][1]);const d=def.find(x=>key(x[0])===k)||def.find(x=>key(x[0]).endsWith('-'+k));if(d){r._p[0][1]=d[0];r._p.push(['texto',unlink(d[1])])}}
+ const prosa=p=>{const t=p._p.find(x=>x[0]==='texto');return t&&t[1].split('\n').some(l=>l.trim()&&!/^\s*(\||#)/.test(l))};
+ return rows.concat(pages.filter(prosa))}
 function parse(src,cat){
  const erros=[],items=[],seen=new Map();src=String(src).replace(/^\uFEFF/,'');let arr;
  if(/^\s*[\[{]/.test(src)){let d;try{d=JSON.parse(src)}catch(e){return{items,erros:['O arquivo não é um JSON válido: '+e.message]}}
   if(!Array.isArray(d)){const m=d.modulo||d.module;if(m&&key(m)!==key(cat))return{items,erros:[`Este arquivo é do módulo "${m}", e você está em "${cat}".`]};arr=d.itens||d.items}else arr=d}
- else{arr=mdRows(src);if(!arr.length)arr=mdPages(src);if(!arr.length)arr=mdRows(src,true)}
+ else arr=mdMix(src,cat);
  if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
  arr.forEach((x,i)=>{const at=`item ${i+1}`;if(x&&x._erro){erros.push(x._erro);return}if(!x||typeof x!=='object'||Array.isArray(x)){erros.push(at+': formato inválido');return}
