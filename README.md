@@ -41,6 +41,10 @@ O roteiro de origem é [Forja da Fúria](https://github.com/eleuterio-coding/for
 
 A importação grava apenas quando o mestre autenticado clicar no botão; o repositório não tem acesso direto aos dados privados de Firestore da sua mesa. Execute a checagem estática de regressão com `node --test tests/forja.test.mjs`.
 
+## Importar itens na Biblioteca
+
+Em teste desde 22/12/2026, só em Equipamentos de Aventura (lista `ON` no `importar.js`). O mestre importa um JSON (`{modulo, itens:[{nome, texto, campos}]}`) ou uma tabela em Markdown; os itens vão para o Firestore da mesa, nunca para este repositório, e nascem ocultos. Um módulo inteiro cabe em poucos documentos (`hub_gm/imp-*`, até 200 KB cada), para gastar pouca cota.
+
 ## Limites do plano gratuito
 
 50 mil leituras e 20 mil gravações por dia no Firestore, e 100 GB de banda por mês no GitHub Pages. O Firestore gratuito guarda 1 GB: com imagens comprimidas (em geral de 100 a 600 KB cada), cabem milhares. Para um grupo de mesa isso sobra com folga.
