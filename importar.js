@@ -15,9 +15,16 @@ const size=s=>new TextEncoder().encode(s).length;
 const NMOD={'Armaduras':['armor','armadura','shield','escudo'],'Armas':['weapon','arma']};
 const NOME=['nome','name','item'],TEXTO=['texto','text','descricao','description','funcao','function','efeito completo'];
 const SIN={weight:'Peso',cost:'Custo',price:'Custo',type:'Tipo',level:'Nível',school:'Escola',range:'Alcance',components:'Componentes',duration:'Duração','casting time':'Tempo de conjuração',rarity:'Raridade',category:'Categoria','ability scores':'Atributos',feat:'Talento','skill proficiencies':'Perícias','tool proficiency':'Ferramentas','tool proficiencies':'Ferramentas',equipment:'Equipamento','armor class (ac)':'CA','armor class':'CA',ac:'CA','bonus na ca':'CA',strength:'Força','forca necessaria':'Força',stealth:'Furtividade','treinamento necessario':'Treinamento'};
-/* com as regras em inglês, os nomes de campo conhecidos também aparecem em inglês */
+/* na versão English os títulos de coluna ficam em português; dentro do texto do item, o nome do campo vai em inglês */
 const EN={'Nome':'Name','Função':'Function','Peso':'Weight','Custo':'Cost','Tipo':'Type','Nível':'Level','Escola':'School','Alcance':'Range','Componentes':'Components','Duração':'Duration','Tempo de conjuração':'Casting Time','Raridade':'Rarity','Categoria':'Category','Atributos':'Ability Scores','Talento':'Feat','Perícias':'Skill Proficiencies','Ferramentas':'Tool Proficiency','Equipamento':'Equipment','CA':'AC','Força':'Strength','Furtividade':'Stealth','Treinamento':'Training','Maestria':'Mastery'};
 const label=k=>window.I18N&&window.I18N.en&&EN[k]||k;
+/* REGRA (Rafael, 2026-12-22): nenhum termo em português no conteúdo da versão English. Cada item pode trazer "en"
+   ({name,text,f}); os termos curtos abaixo são trocados mesmo sem isso. */
+const TERMOS={'escudo':'Shield','escudos':'Shield','broquel':'Buckler','escudo padrão':'Standard Shield','escudo torre':'Tower Shield','contra-atacar':'Counterattack','repelir':'Repel','firmar-se':'Brace','desvantagem':'Disadvantage','varia':'Varies','armadura leve':'Light Armor','armadura média':'Medium Armor','armadura pesada':'Heavy Armor'};
+const termo=s=>TERMOS[s.trim().toLowerCase()]||s.replace(/(\d)\s?(PO|PP|PC|PL|PE)\b/g,(m,a,b)=>a+' '+{PO:'GP',PP:'SP',PC:'CP',PL:'PP',PE:'EP'}[b]);
+const emPt=s=>/[ãõç]|\b(você|não|uma|umas|dos|das|pela|pelo|escudos?|armaduras?|desvantagem|vantagem|com|quando)\b/i.test(s);
+function loc(x){if(!(window.I18N&&window.I18N.en))return x;const e=x.en||{};return{...x,name:e.name||termo(x.name),text:e.text||x.text,f:e.f||x.f.map(([k,v])=>[k,termo(v)])}}
+const semEn=x=>{const e=x.en||{};return emPt([e.name||termo(x.name),e.text||x.text,...(e.f||x.f).map(q=>termo(q[1]))].join('\n').replace(/^.*\|.*\n(?=\s*\|?\s*:?-{3,})/gm,''))};
 const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
 const metric=s=>{s=s.replace(/(\d+(?:,\d+)?)\s?pés(?![\p{L}])/giu,(m,a)=>(Math.round(parseFloat(a.replace(',','.'))*300)/1000).toLocaleString('pt-BR')+' m').replace(/(\d+)½/g,'$1.5').replace(/(^|[^\d/])1\/2(?=\s?(?:lbs?|pounds?|ft|feet|foot)\b)/gi,'$10.5');return window.I18N&&window.I18N.metric?window.I18N.metric(s):s};
 const val=v=>v==null?'':Array.isArray(v)?v.map(val).filter(Boolean).join(', '):typeof v==='object'?null:metric(String(v).trim());
@@ -52,15 +59,15 @@ function parse(src,cat){
  if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
  arr.forEach((x,i)=>{const at=`item ${i+1}`;if(x&&x._erro){erros.push(x._erro);return}if(!x||typeof x!=='object'||Array.isArray(x)){erros.push(at+': formato inválido');return}
-  let name='',text='';const f=[];const add=(k,v)=>{const n=flat(k);if(n==='_ajuda')return;v=val(v);if(v===null){erros.push(`${at}: o campo "${k}" precisa ser texto`);return}if(NOME.includes(n)){name=name||v;return}if(TEXTO.includes(n)){text=text||v;return}if(!v||/^[-—–]$/.test(v))return;const l=(SIN[n]||String(k).trim()).slice(0,60);if(!f.some(q=>flat(q[0])===flat(l)))f.push([l,v])};
-  for(const[k,v]of x._p||Object.entries(x)){if(/^(campos|fields)$/i.test(k)&&v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))add(a,b);else add(k,v)}
+  let name='',text='',en=null;let f=[];const add=(k,v)=>{const n=flat(k);if(n==='_ajuda')return;v=val(v);if(v===null){erros.push(`${at}: o campo "${k}" precisa ser texto`);return}if(NOME.includes(n)){name=name||v;return}if(TEXTO.includes(n)){text=text||v;return}if(!v||/^[-—–]$/.test(v))return;const l=(SIN[n]||String(k).trim()).slice(0,60);if(!f.some(q=>flat(q[0])===flat(l)))f.push([l,v])};
+  const ler=o=>{for(const[k,v]of o._p||Object.entries(o)){if(k==='en'&&v&&typeof v==='object'){if(o===x)en=v;continue}if(/^(campos|fields)$/i.test(k)&&v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))add(a,b);else add(k,v)}};ler(x);
   const k=key(name);if(!k){erros.push(at+': sem nome');return}if(name.length>200){erros.push(`${at}: nome longo demais`);return}
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
-  if(seen.has(k)){erros.push(`${name}: repetido no arquivo; valeu o primeiro`);return}seen.set(k,1);items.push({k,name,text,f})});
+  if(seen.has(k)){erros.push(`${name}: repetido no arquivo; valeu o primeiro`);return}seen.set(k,1);const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length)it.en={name,text,f:f.length?f:null}}if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
  return{items,erros}}
 /* vários arquivos de uma vez */
 function parseAll(files,cat){const items=[],erros=[],seen=new Set();for(const[n,t]of files){const r=parse(t,cat);for(const e of r.erros)erros.push(files.length>1?n+': '+e:e);for(const x of r.items){if(seen.has(x.k)){erros.push(`${x.name}: repetido em outro arquivo; valeu o primeiro`);continue}seen.add(x.k);items.push(x)}}return{items,erros}}
-const same=(a,b)=>JSON.stringify([a.name,a.text,a.f])===JSON.stringify([b.name,b.text,b.f]);
+const same=(a,b)=>JSON.stringify([a.name,a.text,a.f,a.en||0])===JSON.stringify([b.name,b.text,b.f,b.en||0]);
 /* compara com o que já existe; quem já foi importado é atualizado e mantém a visibilidade */
 function plan(items,cur,fixos){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[]};
@@ -73,13 +80,13 @@ const cache=new Map();
 function read(d){let a=cache.get(d.data);if(!a){try{a=JSON.parse(d.data);if(!Array.isArray(a))a=[]}catch(e){a=[]}if(cache.size>400)cache.clear();cache.set(d.data,a)}return a}
 function list(docs,cat){return Object.values(docs).filter(d=>d&&d.type==='pack'&&d.cat===cat).sort((a,b)=>a.i-b.i).flatMap(read)}
 /* o que vai para cada jogador: só os itens liberados, sem a lista de quem pode ver */
-function project(id,d){const all=[],by={};const out=x=>({k:x.k,name:x.name,text:x.text,f:x.f});
+function project(id,d){const all=[],by={};const out=x=>({k:x.k,name:x.name,text:x.text,f:x.f,...(x.en?{en:x.en}:{})});
  for(const x of read(d)){if(x.rv==='all')all.push(out(x));else if(Array.isArray(x.rv))for(const p of x.rv)(by[p]||(by[p]=[])).push(out(x))}
  const doc=l=>({type:'pack',cat:d.cat,i:d.i,data:JSON.stringify(l)});
  return{all:all.length?doc(all):null,by:Object.fromEntries(Object.entries(by).map(([p,l])=>[p,doc(l)]))}}
-const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é obrigatório; em "campos" você pode criar ou tirar o que quiser.',itens:[{nome:'',texto:'',campos:Object.fromEntries((CAMPOS[cat]||['Tipo']).map(k=>[k,'']))}]});
+const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é obrigatório; em "campos" você pode criar ou tirar o que quiser. Se o texto estiver em português, preencha "en" com a versão em inglês; se já estiver em inglês, apague "en".',itens:[{nome:'',texto:'',campos:Object.fromEntries((CAMPOS[cat]||['Tipo']).map(k=>[k,''])),en:{nome:'',texto:''}}]});
 /* nome mostrado na tela; a chave interna (links, imagens e itens gravados) não muda */
 const NOMES={'Armaduras':'Armaduras e Escudos'};
 const catN=c=>NOMES[c]||c;
-window.IMP={catN,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
+window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,plan,pack,pre,list,read,project,model};
 })();

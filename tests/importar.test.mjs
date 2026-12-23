@@ -31,5 +31,12 @@ test('tabelas de itens junto com páginas de regras',()=>{
  const s='# Armor\n\nIntro a 5 pés.\n\n###### Light, very\n\n| Armor | Strength | Weight |\n| --- | --- | --- |\n| Padded | - | 8 lb. |\n\n# Escudos\n\n**Escudo Torre.** Grande.\n\n**Escudos**\n\n| Escudo | Peso |\n| --- | --- |\n| Torre | 15 lb. |\n';
  const r=IMP.parse(s,'Armaduras');assert.equal(r.erros.length,0);assert.deepEqual(J(r.items.map(x=>x.name)),['Padded','Escudo Torre','Armor','Escudos']);
  assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
+test('versão English sem termos em português (só títulos de coluna)',()=>{
+ const PT=/[ãõç]|\b(você|não|uma|dos|das|pela|pelo|escudos?|armaduras?|vantagem|salvaguarda|teste|magia|nível|dano)\b/i;
+ for(const f of['adventuring-gear','curses','house-rules']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
+test('itens importados: versão em inglês própria e termos curtos',()=>{
+ const r=IMP.parse(JSON.stringify([{nome:'Broquel',texto:'Um escudo.',campos:{Tipo:'Escudos',Custo:'5 PO'},en:{nome:'Buckler',texto:'A shield.'}},{nome:'Torre',texto:'Não tem.'},{nome:'Rope',texto:'Tie a knot.'}]),'Armaduras').items;
+ assert.deepEqual(J(r.map(IMP.semEn)),[false,true,false]);const c=createContext({window:{I18N:{en:true}},TextEncoder});runInContext(rd('importar.js'),c);const e=J(c.window.IMP.loc(r[0]));
+ assert.equal(e.name,'Buckler');assert.equal(e.text,'A shield.');assert.deepEqual(e.f,[['Tipo','Shield'],['Custo','5 GP']]);assert.equal(IMP.loc(r[0]).name,'Broquel')});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
