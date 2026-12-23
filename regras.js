@@ -105,6 +105,11 @@ function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
   /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; o "00" vem primeiro (pedido do Rafael) */
   const dc=cols.find(c=>/^1?d\d+$/i.test(c[1].trim())),dv=x=>{const p=dc&&x.f.find(q=>norm(q[0])===norm(dc[1])),n=p?parseInt(p[1],10):NaN;return isNaN(n)?1e9:n},ord=new Map(ex.map(x=>[IID+x.k,dv(x)]));if(dc){cols.splice(cols.indexOf(dc),1);cols.unshift(dc)}
+  /* Armaduras e Escudos: tudo à vista, um bloco por categoria, na ordem do livro. Armas: as tabelas abrem no próprio módulo (pedido do Rafael, 2026-12-23) */
+  if(cat==='Armaduras'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/leve|light/i,/m[eé]dia|medium/i,/pesada|heavy/i,/escudo|shield/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
+   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,group:x=>x.grupo}}}
+  if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
+   return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort():[];
   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
@@ -128,8 +133,14 @@ function sovereign(cat){
 }
 const href=(cat,file,id)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`;
 const PG=60;
+/* módulo que mostra o texto inteiro de cada item; a busca filtra as linhas das tabelas */
+function fullHtml(cat,file,l,f){const q=norm(f.q);
+ const parts=l.map(x=>{let t=x.md;if(q&&!norm(x.name).includes(q)){let hit=false;t=t.split('\n').filter((s,i,a)=>{if(!/^\s*\|/.test(s))return true;if(/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(s)||/^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(a[i+1]||''))return true;const ok=norm(s).includes(q);if(ok)hit=true;return ok}).join('\n');if(!hit)return''}
+  return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4><div class="rgmd">${md(t,{skipTitle:x.name,heads:x.heads})}</div></div>`}).join('');
+ return parts||'<div class="empty">Nada encontrado com esses filtros.</div>'}
 function listHtml(cat,file,m,f){
  const L=m.list||{};let l=m.entries||[];if(!l.length)return'';
+ if(L.full)return fullHtml(cat,file,l,f);
  const q=norm(f.q);if(q)l=l.filter(x=>norm(x.name+' '+(x.sub||'')+' '+(x.kind||'')+' '+(x.type||'')+' '+(x.school||'')).includes(q));
  for(const[k]of L.filters||[]){const v=f['rg_'+k];if(v)l=l.filter(x=>Array.isArray(x[k])?x[k].includes(v):x[k]===v)}
  const total=l.length;let more='';
