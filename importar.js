@@ -117,6 +117,9 @@ function plan(items,cur,fixos){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[]};
  for(let x of items){if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:'none'};by.set(x.k,n);r.novos.push(n)}else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
  r.lista=[...by.values()];return r}
+/* passa itens de um módulo para outro, com a mesma visibilidade; repetido idêntico no destino só sai da origem, e texto diferente não é tocado */
+function move(de,para,ks){const by=new Map(para.map(x=>[x.k,x])),r={de:[],para:para.slice(),movidos:0,repetidos:0,conflitos:[]};
+ for(const x of de){if(!ks.has(x.k)){r.de.push(x);continue}const o=by.get(x.k);if(!o){r.para.push(x);r.movidos++}else if(same(o,x))r.repetidos++;else{r.conflitos.push(x.name);r.de.push(x)}}return r}
 const pre=cat=>'imp-'+key(cat)+'-';
 function pack(cat,list){const out={};let i=0,cur=[],n=2;const end=()=>{if(cur.length)out[pre(cat)+i]={type:'pack',cat,i:i++,data:'['+cur.join(',')+']'};cur=[];n=2};
  for(const x of list){const s=JSON.stringify(x),z=size(s)+1;if(n+z>PACK)end();cur.push(s);n+=z}end();return out}
@@ -132,5 +135,5 @@ const model=cat=>({modulo:cat,_ajuda:'Repita o bloco para cada item. "nome" é o
 /* nome mostrado na tela; a chave interna (links, imagens e itens gravados) não muda */
 const NOMES={'Armaduras':'Armaduras e Escudos'};
 const catN=c=>NOMES[c]||c;
-window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,organiza,campo,plan,pack,pre,list,read,project,model};
+window.IMP={catN,loc,semEn,emPt,ON,on:c=>ON==='*'||ON.includes(c),CAMPOS,key,size,label,parse,parseAll,organiza,campo,move,plan,pack,pre,list,read,project,model};
 })();
