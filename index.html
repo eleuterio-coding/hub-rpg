@@ -624,6 +624,8 @@ body.cmp .box{padding:10px 12px}body.cmp .nhd h1{font-size:30px}body.cmp .lob{mi
 .rgt td:first-child{color:var(--ink);font-weight:600}.rgt.rgdice td:first-child,.rgt.num td{text-align:center;width:1%;white-space:nowrap}.rgt.num td:first-child{font-weight:700}
 .rgt.sheet td{max-width:260px}.rgt.sheet td:first-child{white-space:normal;min-width:180px}.rgt a{color:var(--ink);text-decoration:none}.rgt a:hover{color:var(--link);text-decoration:underline}
 .rgt.sheet.gear td:nth-child(2),.rgt.sheet.gear td:nth-child(3){white-space:nowrap}.rgt.sheet.gear td:nth-child(4){max-width:none;min-width:320px}
+.impbar{display:flex;flex-direction:column;gap:6px}.impbar button svg,.npg>.row button.sm svg{width:18px;height:18px;flex:none}.impbar button,.npg>.row button.sm{display:inline-flex;align-items:center;gap:8px;width:auto}.impbar .note{margin:0}.impl{margin:0;padding-left:20px;line-height:1.55}.impl small{color:var(--mute)}.impl li{margin:6px 0}
+#impf{display:flex;flex-direction:column;gap:10px}.impg{max-height:46vh;overflow:auto;border:var(--bd);border-radius:10px;padding:4px 12px}.impg .cb span:first-of-type{flex:1}
 .rgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .rgcard{border:var(--bd);border-radius:10px;background:var(--s1);padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
 .rg .rgcard h4{margin:0;font:700 17px var(--serif)}.rgcard h4 a{color:inherit;text-decoration:none}.rgcard p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
@@ -667,6 +669,7 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 <script src="i18n.js"></script>
 <script src="qrcode.js"></script>
 <script src="regras.js"></script>
+<script src="importar.js"></script>
 <script src="criacao-dados.js"></script>
 <script src="criacao.js"></script>
 <script src="criacao-ui.js"></script>
@@ -748,6 +751,7 @@ function syncReveal(){
  const want={},wh={};
  for(const pid of players())wh[pid]={};
  for(const[id,it]of Object.entries(S.gmI)){
+  if(it.type==='pack'){const p=IMP.project(id,it);if(p.all)want[id]=p.all;for(const[pid,d]of Object.entries(p.by))if(wh[pid])wh[pid][id+'_w']=d;continue}
   if(it.reveal==='all')want[id]=proj(it);
   else if(Array.isArray(it.reveal))for(const pid of it.reveal){(wh[pid]||(wh[pid]={}))[id]=proj(it)}
  }
@@ -1250,14 +1254,52 @@ function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
-  if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(c[0]))}${I18N.switchHtml()}${R?R.entryView(c[0],ek):''}</div>`;
-  const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):''].filter(Boolean).join(' · ')||'Nenhum item';
+  if(ek)return`<div class="vstack npg">${nHead(h(R?R.entryName(c[0],ek):'Conteúdo'),h(c[0]))}${I18N.switchHtml()}${impEntryBar(c[0],ek)}${R?R.entryView(c[0],ek):''}</div>`;
+  const rg=R&&R.has(c[0]);const sub=[l.length?plural(l.length,'item da mesa','itens da mesa'):'',rg?R.countTxt(c[0]):'',impItems(c[0]).length?plural(impItems(c[0]).length,'importado','importados'):''].filter(Boolean).join(' · ')||'Nenhum item';
   const own=l.length?`<section class="ngrp">${rg?'<div class="nsech"><h2>Itens da mesa</h2></div>':''}<div class="nlist">${l.map(x=>`<div class="nrow">${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(x.mod||'')}</div></div><div class="nright"></div></div>`).join('')}</div></section>`:'';
-  return`<div class="vstack npg">${nHead(h(c[0]),sub)}${I18N.switchHtml()}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
- const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0);
+  return`<div class="vstack npg">${nHead(h(c[0]),sub)}${I18N.switchHtml()}${impBar(c[0])}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
+ const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0)+impItems(k).length;
  return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}${I18N.switchHtml()}
  <div class="rg">${R?R.sovereign(''):''}</div><div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(k)}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
 window.RGrender=()=>render();
+/* ----- Importar itens (só o mestre) ----- */
+const impItems=cat=>IMP.list(items(),cat);
+window.RGextra=impItems;
+const impVis=x=>visTag({reveal:x.rv});
+function impBar(cat){if(!asGM()||!IMP.on(cat))return'';const l=impItems(cat),oc=l.filter(x=>x.rv==='none').length;
+ return`<div class="impbar"><div class="row"><button class="p" data-a="impopen" data-v="${h(cat)}">${ic('download')}Importar itens</button><button data-a="impmodel" data-v="${h(cat)}">Baixar modelo</button>${l.length?`<button data-a="impgest" data-v="${h(cat)}">${ic('eye')}Liberar ou excluir importados</button>`:''}</div>${l.length?`<p class="note">${plural(l.length,'item importado','itens importados')}: ${oc?plural(oc,'oculto dos jogadores','ocultos dos jogadores'):'todos liberados para algum jogador'}.</p>`:''}</div>`}
+function impEntryBar(cat,ek){const k=RG.impKey(ek);if(!k||!asGM())return'';const x=impItems(cat).find(i=>i.k===k);return x?`<div class="row">${impVis(x)}<button class="sm" data-a="impgest" data-v="${h(cat)}" data-k="${h(k)}">${ic('eye')}Quem pode ver</button></div>`:''}
+function impOpen(cat){S.imp=null;open(`<h2>Importar itens: ${h(cat)}</h2><p style="margin:0">Escolha um arquivo JSON (como o de <b>Baixar modelo</b>) ou uma tabela em Markdown, com uma linha por item. Nada é gravado antes de você conferir.</p><input type="file" id="impIn" data-v="${h(cat)}" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" aria-label="Arquivo para importar"><div id="impPv" aria-live="polite"></div><div class="row"><button class="p" id="impGo" data-a="impgo" disabled>Importar</button><button data-a="close">Cancelar</button></div>`)}
+async function impRead(el){const file=el.files[0],cat=el.dataset.v,pv=$('#impPv'),go=$('#impGo');S.imp=null;go.disabled=true;go.textContent='Importar';if(!file){pv.innerHTML='';return}
+ if(!RG.loaded(cat)){pv.innerHTML='<p class="note">O módulo ainda está carregando. Feche esta página, espere a lista aparecer e tente de novo.</p>';el.value='';return}
+ if(file.size>2e7){pv.innerHTML='<p>O arquivo passa de 20 MB.</p>';return}
+ const r=IMP.parse(await file.text(),cat);if($('#impIn')!==el||el.files[0]!==file)return;const p=IMP.plan(r.items,impItems(cat),RG.names(cat));const n=p.novos.length+p.mudam.length;
+ const nl=(t,l)=>l.length?`<li><b>${l.length}</b> ${t}<br><small>${h(l.slice(0,12).map(x=>x.name).join(', '))}${l.length>12?` e mais ${l.length-12}`:''}</small></li>`:'';
+ pv.innerHTML=`<ul class="impl">${nl(p.novos.length===1?'novo (entra oculto)':'novos (entram ocultos)',p.novos)}${nl('com texto diferente: será atualizado, com a mesma visibilidade',p.mudam)}${nl('sem mudança',p.iguais)}${nl('já no conteúdo fixo do hub: não será importado de novo',p.noHub)}${r.erros.length?`<li><b>${r.erros.length}</b> com problema, fora da importação<br><small>${r.erros.slice(0,12).map(h).join('<br>')}${r.erros.length>12?`<br>e mais ${r.erros.length-12}`:''}</small></li>`:''}</ul>`;
+ if(n){S.imp={cat,items:r.items,n};go.disabled=false;go.textContent='Importar '+plural(n,'item','itens')}else go.textContent='Nada para importar'}
+/* grava os pacotes do módulo de uma vez só: ou vai tudo, ou não vai nada */
+async function impSave(cat,l){
+ const nx=IMP.pack(cat,l),old=Object.keys(S.gmI).filter(id=>S.gmI[id].type==='pack'&&S.gmI[id].cat===cat);
+ const per={};for(const[id,d]of Object.entries({...Object.fromEntries(Object.entries(S.gmI).filter(([i,x])=>x.type==='pack'&&!old.includes(i))),...nx}))for(const[p,x]of Object.entries(IMP.project(id,d).by))per[p]=(per[p]||0)+IMP.size(x.data);
+ if(Object.values(per).some(z=>z>8e5)){toast('Itens demais liberados só para um jogador. Libere parte deles para todos.');return false}
+ const b=S.db.batch();for(const[id,d]of Object.entries(nx))if(!S.gmI[id]||S.gmI[id].data!==d.data)b.set(S.db.doc('hub_gm/'+id),d);for(const id of old)if(!nx[id])b.delete(S.db.doc('hub_gm/'+id));
+ try{await b.commit()}catch(e){toast(e&&e.code==='permission-denied'?'Sem permissão para salvar isso.':e&&e.code==='resource-exhausted'?'A cota gratuita do dia acabou. Tente amanhã.':'Não foi possível salvar. Nada foi gravado.');return false}
+ for(const id of old)if(!nx[id])delete S.gmI[id];Object.assign(S.gmI,nx);syncReveal();return true}
+async function impGo(btn){const m=S.imp;if(!m||S.impBusy)return;S.impBusy=true;btn.disabled=true;btn.textContent='Gravando…';
+ const p=IMP.plan(m.items,impItems(m.cat),RG.names(m.cat));const ok=await impSave(m.cat,p.lista);S.impBusy=false;
+ if(ok){S.imp=null;close();toast(plural(m.n,'item gravado','itens gravados')+'. Os novos estão ocultos dos jogadores.')}else{btn.disabled=false;btn.textContent='Tentar de novo'}}
+function impGest(cat,k){const l=impItems(cat).slice().sort((a,b)=>a.name.localeCompare(b.name,'pt')),ms=players();
+ open(`<h2>Itens importados: ${h(cat)}</h2><form id="impf" data-v="${h(cat)}" onsubmit="return false"><label class="cb"><input type="checkbox" id="impAll"> Marcar todos</label><div class="impg">${l.map(x=>`<label class="cb"><input type="checkbox" name="ik" value="${h(x.k)}"${x.k===k?' checked':''}><span>${h(x.name)}</span>${impVis(x)}</label>`).join('')}</div>
+ <b>Quem pode ver os marcados</b><div class="row"><label class="cb"><input type="radio" name="rv" value="none" checked> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"> Todos os jogadores</label><label class="cb"><input type="radio" name="rv" value="some"${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
+ ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}</form><div class="row"><button class="p" data-a="impvis">Aplicar aos marcados</button><button data-a="close">Fechar</button><span style="flex:1"></span><button class="s" data-a="impdel">Excluir marcados</button></div>`)}
+async function impEdit(btn,del){const fm=$('#impf'),cat=fm.dataset.v,ks=new Set([...fm.querySelectorAll('input[name=ik]:checked')].map(x=>x.value));if(S.impBusy)return;if(!ks.size){toast('Marque pelo menos um item.');return}
+ let rv=fm.querySelector('input[name=rv]:checked').value;if(!del&&rv==='some'){rv=[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value);if(!rv.length){toast('Escolha pelo menos um jogador.');return}}
+ if(del&&btn.dataset.c!==String(ks.size)){btn.dataset.c=ks.size;btn.textContent='Confirmar: excluir '+plural(ks.size,'item','itens');return}
+ S.impBusy=true;btn.disabled=true;const l=impItems(cat);const ok=await impSave(cat,del?l.filter(x=>!ks.has(x.k)):l.map(x=>ks.has(x.k)?{...x,rv}:x));S.impBusy=false;btn.disabled=false;
+ if(!ok)return;toast(plural(ks.size,'item','itens')+(del?(ks.size===1?' excluído.':' excluídos.'):' com a visibilidade atualizada.'));if(impItems(cat).length)impGest(cat);else close()}
+/* jogador removido da mesa: sai também das listas de quem pode ver */
+function impForget(pid){for(const[id,d]of Object.entries(S.gmI)){if(d.type!=='pack')continue;const l=IMP.read(d);if(!l.some(x=>Array.isArray(x.rv)&&x.rv.includes(pid)))continue;const n={...d,data:JSON.stringify(l.map(x=>{if(!Array.isArray(x.rv))return x;const r=x.rv.filter(q=>q!==pid);return{...x,rv:r.length?r:'none'}}))};S.gmI[id]=n;put('hub_gm/'+id,n)}}
+function impModel(cat){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(IMP.model(cat),null,1)],{type:'application/json'}));a.download='modelo-'+IMP.key(cat)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 window.RGmore=file=>{const f=fl();f.rgpg=f.rgpg||{};f.rgpg[file]=(f.rgpg[file]||1)+1;renderNow()};
 window.RGfilter=(k,v)=>{const f=fl();f['rg_'+k]=v;f.rgpg={};renderNow()};
 /* Página de cada item */
@@ -1960,6 +2002,12 @@ document.addEventListener('click',ev=>{
  else if(a.startsWith('cb'))cbAct(a,el);
  else if(a==='foeadd'){el.previousElementSibling.insertAdjacentHTML('beforeend',foeRow({}))}
  else if(a==='foedel'){const r=el.closest('.foe'),w=r.parentElement;r.remove();if(!w.children.length)w.insertAdjacentHTML('beforeend',foeRow({}))}
+ else if(a==='impopen')impOpen(el.dataset.v);
+ else if(a==='impmodel')impModel(el.dataset.v);
+ else if(a==='impgo')impGo(el);
+ else if(a==='impgest')impGest(el.dataset.v,el.dataset.k);
+ else if(a==='impvis')impEdit(el,false);
+ else if(a==='impdel')impEdit(el,true);
  else if(a==='scenes')sceneEditor(el.dataset.id);
  else if(a==='scadd'){$('#scl').insertAdjacentHTML('beforeend',sceneRow({id:S.form.scenes,...S.gmI[S.form.scenes]},{},0))}
  else if(a==='scdel')el.closest('.scn').remove();
@@ -1997,7 +2045,7 @@ document.addEventListener('click',ev=>{
  else if(a==='kbs'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it||!asGM()){detail(id);return}menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],['+ Encontro nesta sessão',()=>itemForm(null,'encounter',{ses:id})],[it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos',()=>{const n={...S.gmI[id]};n.reveal=n.reveal==='all'?'none':'all';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow()}]])}
  else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
  else if(a==='unseen'){const id=el.dataset.id,p=el.dataset.p,n={...S.gmI[id]};n.reveal=(Array.isArray(n.reveal)?n.reveal:[]).filter(x=>x!==p);if(!n.reveal.length)n.reveal='none';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow();toast('Ocultado deste jogador.')}
- else if(a==='kick'){ev.stopPropagation();if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent=S.access[el.dataset.id]?'Confirmar remoção':'Confirmar';return}const back=el.dataset.back;const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();toast('Jogador removido da mesa.');if(back||S.tab==='jogadores'&&S.did)location.hash='#jogadores';else renderNow()}
+ else if(a==='kick'){ev.stopPropagation();if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent=S.access[el.dataset.id]?'Confirmar remoção':'Confirmar';return}const back=el.dataset.back;const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}impForget(id);for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();toast('Jogador removido da mesa.');if(back||S.tab==='jogadores'&&S.did)location.hash='#jogadores';else renderNow()}
  else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};put('hub_live/state',S.live);toast('Mensagem enviada.');render()}
  else if(a==='msgclr'){S.live={...S.live,msg:''};put('hub_live/state',S.live);render()}
  else if(a==='openenc'){S.openEnc=S.openEnc===el.dataset.id?null:el.dataset.id;render()}
@@ -2053,6 +2101,8 @@ document.addEventListener('change',ev=>{const el=ev.target;if(el.closest&&el.clo
  if(el.id==='lnkAll'){for(const x of document.querySelectorAll('input[name=lnk]'))x.checked=el.checked;return}
  if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
  if(el.dataset.slot){setSlot(el.dataset.slot,el.files[0]);return}
+ if(el.id==='impIn'){impRead(el);return}
+ if(el.id==='impAll'){for(const x of document.querySelectorAll('input[name=ik]'))x.checked=el.checked;return}
  if(el.id==='libimpIn'){libImport(el.files[0]);return}
  if(el.dataset.cbi){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbi);if(!x)return;x.init=+el.value||0;el.blur();const cur=(f.list[f.turn]||{}).id;f.list=cbSort(f.list);cbSave(id,f,f.started?cur:null);return}
  if(el.dataset.cbnote){const id=S.did,f=cbGet(id);if(!f)return;const x=f.list.find(z=>z.id===el.dataset.cbnote);if(!x)return;x.cnote=el.value;const e={...S.gmI[id],fight:f};S.gmI[id]=e;put('hub_gm/'+id,e);return}

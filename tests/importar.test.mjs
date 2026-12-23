@@ -1,0 +1,24 @@
+// Importação de itens da Biblioteca (sem emulador). Execute com: node --test tests/importar.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createContext,runInContext} from 'node:vm';
+const rd=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const ctx=createContext({window:{},TextEncoder,localStorage:{getItem:()=>'pt'}});for(const f of['i18n.js','importar.js'])runInContext(rd(f),ctx);
+const{IMP}=ctx.window,EQ='Equipamentos de Aventura',J=x=>JSON.parse(JSON.stringify(x));
+test('tabela em Markdown: colunas viram campos e as medidas vão para metros',()=>{
+ const r=IMP.parse('# X\n\n| Item | Weight | Cost | Function |\n| --- | --- | --- | --- |\n| Capa | - | 5 GP | Alcance de 20 feet \\| luz. |\n| Meia | 1/2 lb. | 1 GP | Nada. |\n| Curta | 1 |\n',EQ);
+ assert.deepEqual(J(r.items),[{k:'capa',name:'Capa',text:'Alcance de 6 m | luz.',f:[['Custo','5 GP']]},{k:'meia',name:'Meia',text:'Nada.',f:[['Peso','0.227 kg'],['Custo','1 GP']]}]);assert.equal(r.erros.length,1)});
+test('JSON do modelo; erros não derrubam os itens bons',()=>{
+ const r=IMP.parse(JSON.stringify({modulo:EQ,itens:[{nome:'A',texto:'t',campos:{Peso:'1 kg',Extra:3}},{nome:''},{nome:'a'},{nome:'B',campos:{x:{}}}]}),EQ);
+ assert.deepEqual(J(r.items.map(x=>x.k)),['a','b']);assert.equal(r.erros.length,3);
+ assert.match(IMP.parse(JSON.stringify({modulo:'Magias',itens:[{nome:'A'}]}),EQ).erros[0],/módulo "Magias"/);assert.equal(IMP.parse('{x',EQ).items.length,0);
+ assert.equal(IMP.parse(JSON.stringify(IMP.model(EQ)),EQ).items.length,0)});
+test('reimportar atualiza sem duplicar e mantém a visibilidade; o conteúdo fixo não repete',()=>{
+ const it=n=>IMP.parse(JSON.stringify(n.map(([nome,texto])=>({nome,texto}))),EQ).items;
+ let p=IMP.plan(it([['A','1'],['Acid','x'],["Alchemist's Fire",'x']]),[],['Acid','Alchemist’s Fire']);assert.deepEqual([p.novos.length,p.noHub.length],[1,2]);assert.equal(p.lista[0].rv,'none');
+ p.lista[0].rv=['ana'];p=IMP.plan(it([['A','2'],['C','3']]),p.lista,[]);assert.deepEqual([p.novos.length,p.mudam.length,p.lista.length],[1,1,2]);assert.deepEqual(J(p.lista[0].rv),['ana']);assert.equal(p.lista[0].text,'2')});
+test('pacotes: poucos documentos, e o jogador só recebe o que foi liberado',()=>{
+ const l=Array.from({length:1000},(_,i)=>({k:'i'+i,name:'I'+i,text:'é'.repeat(500),f:[],rv:i===0?'all':i===1?['ana']:'none'}));const d=IMP.pack(EQ,l);
+ assert.ok(Object.keys(d).length<8);assert.ok(Object.values(d).every(x=>IMP.size(x.data)<=2e5));assert.equal(IMP.list(d,EQ).length,1000);assert.equal(IMP.list(d,'Magias').length,0);
+ const id=IMP.pre(EQ)+'0',p=IMP.project(id,d[id]);assert.deepEqual(J(JSON.parse(p.all.data)).map(x=>x.k),['i0']);assert.deepEqual(J(JSON.parse(p.by.ana.data)).map(x=>x.k),['i1']);assert.ok(!/"rv"/.test(p.all.data+p.by.ana.data))});

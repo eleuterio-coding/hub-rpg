@@ -75,10 +75,22 @@ A.maldicoes=d=>{const r=d.regras_gerais||{};
 /* texto em inglês nas duas versões (pedido do Rafael, 2026-12-22); a de regras/pt já está em metros */
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
- facts:x=>[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
+ facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
 const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
+/* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
+const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
+const extra=cat=>window.RGextra?window.RGextra(cat):[];
+const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
+const LONG=80;
+function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${p[0]}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+function get(cat,file){
+ if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
+  const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,7);
+  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:true}}}
+ const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
+ return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
 /* tira da lista os itens de Unearthed Arcana e de World of Warcraft (nome, livro, grupo ou a linha de fonte) */
 function noUA(m){if(!m)return m;if(!m.entries)m.entries=[];const bad=x=>NOPE.test([x.name,x.sub,x.kind,x.src,x.group,x.grp,x.type].filter(v=>typeof v==='string').join(' '))||NOPE.test(String(x.md||'').slice(0,300).split(/\n\n/).filter(l=>/fonte|source|livro/i.test(l)).join(' '));
@@ -86,9 +98,9 @@ function noUA(m){if(!m)return m;if(!m.entries)m.entries=[];const bad=x=>NOPE.tes
 
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
-function need(file){if(DATA[file]||ST[file]==='load')return;ST[file]='load';
+function need(file){if(file===IMPF)return;if(DATA[file]||ST[file]==='load')return;ST[file]='load';
  I18N.json(file).then(j=>{DATA[file]=noUA(A[file](j));ST[file]='ok'}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
-const ready=fs=>fs.every(f=>DATA[f]);
+const ready=fs=>fs.every(f=>f===IMPF||DATA[f]);
 
 /* ---------- telas ---------- */
 const HOUSE='Regras da Casa';
@@ -116,21 +128,21 @@ function filtersHtml(file,m,f){const L=m.list||{};if(!L.filters)return'';return 
 function secsHtml(secs){return(secs||[]).filter(s=>s.html).map(s=>`<section class="rgsec">${s.t?`<h3 class="rgst">${esc(s.t)}${s.sub?` <small>${esc(s.sub)}</small>`:''}</h3>`:''}<div class="rgmd">${s.html}</div></section>`).join('')}
 function toc(secs){const t=(secs||[]).filter(s=>s.t&&s.html);return t.length>2?`<div class="rgtoc">${t.map((s,i)=>`<button data-rgjump="${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
 function catView(cat,f){
- const fs=files(cat).map(x=>x[0]);if(!fs.length)return'';fs.forEach(need);
+ const fs=fids(cat);if(!fs.length)return'';fs.forEach(need);
  if(fs.some(x=>ST[x]==='err'))return`<div class="empty">Não consegui abrir as regras desta categoria. Recarregue a página para tentar de novo.</div>`;
  if(!ready(fs))return`<div class="rgload"><span class="rgspin"></span>Carregando regras…</div>`;
- const searchable=fs.some(x=>(DATA[x].entries||[]).length);
+ const searchable=fs.some(x=>(get(cat,x).entries||[]).length);
  let html='';
- if(searchable)html+=`<div class="ntool"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-q="1" placeholder="Buscar em ${esc(cat)}…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar em ${esc(cat)}"></label>${fs.map(x=>filtersHtml(x,DATA[x],f)).join('')}</div>`;
- for(const file of fs){const m=DATA[file];const many=fs.length>1;
+ if(searchable)html+=`<div class="ntool"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-q="1" placeholder="Buscar em ${esc(cat)}…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar em ${esc(cat)}"></label>${fs.map(x=>filtersHtml(x,get(cat,x),f)).join('')}</div>`;
+ for(const file of fs){const m=get(cat,file);const many=fs.length>1;
   let part='';
   if(m.intro&&!f.q)part+=m.introFold?`<section class="rgsec"><h3 class="rgst">${esc(m.introTitle||'Introdução')}</h3><a class="rgcard rgl" href="${href(cat,file,'_intro')}"><h4>${esc(m.introTitle||'Introdução')}</h4><div class="rgsub">Abrir texto completo</div></a></section>`:`<section class="rgsec"><div class="rgmd rgintro">${m.intro}</div></section>`;
   if(!f.q){part+=toc(m.secs)+secsHtml(m.secs)}
   if(m.entries&&m.entries.length)part+=`<section class="rgsec">${many||m.secs?`<h3 class="rgst">${esc((m.list&&m.list.title)||m.title||cat)}</h3>`:''}${listHtml(cat,file,m,f)}</section>`;
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
- if(DATA[fs[0]].note)html+=`<p class="rgnote">${esc(DATA[fs[0]].note)}</p>`;if(DATA[fs[0]].attribution)html+=`<p class="rgnote">${esc(DATA[fs[0]].attribution)}</p>`;
+ const m0=get(cat,fs[0]);if(m0.note)html+=`<p class="rgnote">${esc(m0.note)}</p>`;if(m0.attribution)html+=`<p class="rgnote">${esc(m0.attribution)}</p>`;
  return`<div class="rg">${sovereign(cat)}${html}</div>`}
-function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!files(cat).some(x=>x[0]===file))return null;need(file);const m=DATA[file];if(!m)return{file,id,loading:ST[file]==='load'};
+function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!fids(cat).includes(file))return null;need(file);const m=get(cat,file);if(!m)return{file,id,loading:ST[file]==='load'};
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
 function entryView(cat,key){const e=getEntry(cat,key);
@@ -156,5 +168,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>!!CATS[c],_A:A,_DATA:DATA};
+window.RG={noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
 })();
