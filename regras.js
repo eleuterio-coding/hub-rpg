@@ -84,11 +84,11 @@ const MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
 const extra=cat=>window.RGextra?window.RGextra(cat):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
-function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
-  const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,7);
-  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',tr:true,cols:use,paged:true}}}
+  const use=cols.filter(c=>!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
+  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}return e}).sort((a,b)=>mix&&a.rule-b.rule||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',tr:true,cols:use,paged:true,...(mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
  const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
@@ -158,7 +158,7 @@ function entryView(cat,key){const e=getEntry(cat,key);
  if(m.facts)facts=m.facts(x).map(([k,v])=>[m.list&&m.list.tr?lb(k):k,v]);else if(m.list&&m.list.cols)facts=m.list.cols.map(([k,l])=>[l,Array.isArray(x[k])?x[k].join(', '):x[k]]).filter(a=>a[1]&&a[1]!=='—');
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
- return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}<div class="box rgbody">${body}</div>${nav}</div>`}
+ return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}${x.md===''?'':`<div class="box rgbody">${body}</div>`}${nav}</div>`}
 function count(cat){return files(cat).reduce((a,x)=>a+x[1],0)}
 function countTxt(cat){return files(cat).map(x=>pl(x[1],x[2],x[3])).join(' · ')}
 

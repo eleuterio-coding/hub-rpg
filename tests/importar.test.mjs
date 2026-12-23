@@ -27,3 +27,7 @@ test('páginas em Markdown: uma por arquivo, campos em negrito e sem links',()=>
  const r=IMP.parseAll([['a.md',pg('Um')],['b.md',pg('Dois')],['c.md',pg('Um')],['d.md','nada']],'Antecedentes');
  assert.deepEqual(J(r.items.map(x=>x.name)),['Um','Dois']);assert.equal(r.erros.length,2);assert.equal(r.items[0].text,'Um texto aqui.');
  assert.deepEqual(J(r.items[0].f),[['Categoria','Common'],['Atributos','Força'],['Talento','Magic Initiate (Cleric)']])});
+test('tabelas de itens junto com páginas de regras',()=>{
+ const s='# Armor\n\nIntro a 5 pés.\n\n###### Light, very\n\n| Armor | Strength | Weight |\n| --- | --- | --- |\n| Padded | - | 8 lb. |\n\n# Escudos\n\n**Escudo Torre.** Grande.\n\n**Escudos**\n\n| Escudo | Peso |\n| --- | --- |\n| Torre | 15 lb. |\n';
+ const r=IMP.parse(s,'Armaduras');assert.equal(r.erros.length,0);assert.deepEqual(J(r.items.map(x=>x.name)),['Padded','Escudo Torre','Armor','Escudos']);
+ assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
