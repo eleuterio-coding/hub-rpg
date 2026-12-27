@@ -88,16 +88,20 @@ A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x
 /* despesas do SRD 5.2.1, uma página por assunto */
 A.despesas=d=>({attribution:d.attribution,entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
-A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":"Artisan's Tools",'Other Tools':'Other Tools'};return{attribution:d.attribution,enOnly:true,
- entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,grp:L[x.group],ab:x.ability||'',weight:x.weight||'',cost:x.cost||'',ut:x.utilize||'',md:x.text||[['Utilize',x.utilize],['Craft',x.craft],['Variants',x.variants]].filter(p=>p[1]).map(p=>`**${p[0]}.** ${p[1]}`).join('\n\n'),heads:[...(x.text||'').matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
+A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":EN()?"Artisan's Tools":'Ferramentas de Artesão','Other Tools':EN()?'Other Tools':'Outras Ferramentas'};return{attribution:d.attribution,
+ entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,grp:L[x.group],ab:x.ability||'',weight:x.weight||'',cost:x.cost||'',ut:x.utilize||'',md:x.text||(EN()?[['Utilize',x.utilize],['Craft',x.craft],['Variants',x.variants]]:[['Utilizar',x.utilize],['Fabricar',x.craft],['Variantes',x.variants]]).filter(p=>p[1]).map(p=>`**${p[0]}.** ${p[1]}`).join('\n\n'),heads:[...(x.text||'').matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
  facts:x=>x.ab?[['Tipo',x.grp],['Atributo',x.ab],['Peso',x.weight],['Custo',x.cost]]:[],
  list:{cls:'tool',cards:true,group:x=>x.grp,cols:[['ab','Atributo'],['weight','Peso'],['cost','Custo'],['ut','Utilizar']]}}};
+/* conversões métricas arredondadas a uma casa em tudo o que aparece na tela (pedido do Rafael, 2026-12-27); o que está gravado não muda */
+const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|liters?)(?![\wÀ-ú]))/g;
+function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
+ if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
 const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
-const extra=cat=>window.RGextra?window.RGextra(cat):[];
+const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
@@ -135,7 +139,7 @@ function noUA(m){if(!m)return m;if(!m.entries)m.entries=[];const bad=x=>NOPE.tes
 /* ---------- carregamento ---------- */
 const DATA={},ST={};
 function need(file){if(file===IMPF)return;if(DATA[file]||ST[file]==='load')return;ST[file]='load';
- I18N.json(file).then(j=>{DATA[file]=noUA(A[file](j));ST[file]='ok'}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
+ I18N.json(file).then(j=>{DATA[file]=noUA(A[file](round(j)));ST[file]='ok'}).catch(e=>{console.error('regras',file,e);ST[file]='err'}).then(()=>{if(window.RGrender)window.RGrender()})}
 const ready=fs=>fs.every(f=>f===IMPF||DATA[f]);
 
 /* ---------- telas ---------- */
@@ -205,9 +209,9 @@ function split(name,text){const groups=[],rest=[],ls=String(text||'').split('\n'
 function oneView(cat,fs,f){const q=norm(f.q),rows=[],notes=[];
  for(const file of fs){for(const x of get(cat,file).entries||[]){const s=split(x.name,x.md),link=href(cat,file,x.id);for(const g of s.groups)rows.push({g:g.g,link,rows:g.rows});if(s.rest)notes.push([x.name,s.rest,link])}}
  const az=(a,b)=>a.localeCompare(b,'pt',{numeric:true});const gs=[...new Set(rows.map(r=>r.g))].sort(az).map(g=>{const l=rows.filter(r=>r.g===g);return{g,link:l[0].link,rows:l.flatMap(r=>r.rows.map(c=>Object.assign(c.slice(),{link:r.link}))).sort((a,b)=>az(a[0],b[0]))}});notes.sort((a,b)=>az(a[0],b[0]));
- let n=0;const body=gs.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td><a href="${r.link||g.link}">${inl(r[0])}</a></td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
+ let n=0;const body=gs.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td>${inl(r[0])}</td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
  const tab=n?`<div class="rgtw"><table class="rgt sheet"><thead><tr><th>${esc('Nome')}</th><th>${esc('Custo')}</th><th>${esc('Detalhes')}</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">Nada encontrado com esses filtros.</div>';
- const reg=!q&&notes.length?`<section class="rgsec"><h3 class="rgst">${esc('Regras')}</h3>${notes.map(([t,x,l])=>`<h3 class="rgg"><a href="${l}">${esc(t)}</a></h3><div class="rgmd">${md(x,{skipTitle:t})}</div>`).join('')}</section>`:'';
+ const reg=!q&&notes.length?`<section class="rgsec"><h3 class="rgst">${esc('Regras')}</h3>${notes.map(([t,x,l])=>`<h3 class="rgg">${esc(t)}</h3><div class="rgmd">${md(x,{skipTitle:t})}</div>`).join('')}</section>`:'';
  return`<section class="rgsec">${tab}</section>${reg}`}
 /* quantos itens há dentro das tabelas importadas (Armas e Comércio gravam uma tabela por página) */
 const ROWMODS=['Armas',ONE];

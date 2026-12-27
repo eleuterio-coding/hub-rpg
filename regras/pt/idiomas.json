@@ -6,98 +6,98 @@
    "item": "Abissal",
    "speakers": "Demônios, extraplanares caóticos e maus",
    "alphabet": "Infernal",
-   "desc": "Os demônios do Abyss falam esta língua áspera e gutural, comum também entre seus cultistas."
+   "desc": "Nascida no caos dos planos inferiores, é uma língua áspera e gutural que os demônios do Abyss rosnam e cospem há eras. Dizem os sábios que ela corrompe o próprio pergaminho onde é escrita. Cultistas a aprendem em segredo para invocar e barganhar com senhores demoníacos."
   },
   {
    "id": "dwarven",
    "item": "Anão",
    "speakers": "Anões",
    "alphabet": "Anão",
-   "desc": "Fala firme e cheia de consoantes, ligada a clãs, forjas e registros gravados em pedra."
+   "desc": "Forjada nos grandes salões sob as montanhas, é uma fala firme, cheia de consoantes duras que ecoam como martelo na bigorna. Os anões a usam para recitar linhagens, juramentos e rancores que atravessam gerações. Suas runas, talhadas em pedra, guardam a memória de reinos há muito perdidos."
   },
   {
    "id": "celestial",
    "item": "Celestial",
    "speakers": "Extraplanares bons",
    "alphabet": "Celestial",
-   "desc": "Língua melodiosa dos anjos e de outros seres dos planos bons, muito usada em textos sagrados."
+   "desc": "Língua melodiosa dos anjos e de outros seres dos planos superiores, que muitos descrevem como um canto. Aparece em juramentos sagrados, relíquias e inscrições de templos antigos. Clérigos e paladinos a estudam para interpretar presságios e conversar com mensageiros divinos."
   },
   {
    "id": "common",
    "item": "Comum",
    "speakers": "Humanos, halflings, meio-elfos, meio-orcs",
    "alphabet": "Comum",
-   "desc": "A língua franca do comércio e das viagens, entendida na maioria das cidades e estradas."
+   "desc": "Nascida das rotas de comércio entre povos humanos, é a língua franca de mercados, portos e tavernas. Tomou palavras emprestadas de anões, elfos e halflings ao longo dos séculos. Quase todo viajante a fala, ainda que cada região tenha seu próprio sotaque."
   },
   {
    "id": "draconic",
    "item": "Dracônico",
    "speakers": "Kobolds, trogloditas, povo-lagarto, dragões",
    "alphabet": "Dracônico",
-   "desc": "Idioma antigo dos dragões, sibilante e preciso, muito presente em tratados arcanos."
+   "desc": "Considerada por muitos uma das línguas mais antigas, é sibilante, solene e de precisão implacável. Impérios de dragões gravaram nela pactos e profecias que ainda hoje despertam a cobiça dos estudiosos. Por isso tantos tratados arcanos e fórmulas mágicas são escritos em Dracônico."
   },
   {
    "id": "druidic",
    "item": "Druídico",
    "speakers": "Druidas (somente)",
    "alphabet": "Druídico",
-   "desc": "Língua secreta dos druidas, usada em sinais discretos e mensagens ocultas na natureza."
+   "desc": "Língua secreta dos druidas, passada de mestre a aprendiz e proibida aos de fora. Além da fala, vive em sinais discretos: um galho dobrado, um arranjo de pedras, marcas na casca de uma árvore. Ensiná-la a um estranho é considerado uma das maiores traições a um círculo."
   },
   {
    "id": "elven",
    "item": "Élfico",
    "speakers": "Elfos",
    "alphabet": "Élfico",
-   "desc": "Idioma fluido e sutil dos elfos, conhecido pela riqueza na poesia e nas canções."
+   "desc": "Fluida e cheia de nuances, carrega milênios de poesia, canções e memórias de um povo de vida longa. Uma única palavra pode mudar de sentido conforme a entonação ou a estação em que é dita. Sua escrita elegante foi adotada por outros povos que desejavam registrar coisas belas."
   },
   {
    "id": "giant",
    "item": "Gigante",
    "speakers": "Ogros, gigantes",
    "alphabet": "Anão",
-   "desc": "Língua grave e ressonante dos gigantes e ogros, com forte tradição de sagas orais."
+   "desc": "Profunda e ressonante, ecoou entre as antigas fortalezas do império dos gigantes. Sobrevive sobretudo nas sagas faladas, que contam a glória perdida e as guerras contra os dragões. Ruínas colossais ainda exibem suas inscrições, em letras maiores que um homem."
   },
   {
    "id": "gnoll",
    "item": "Gnoll",
    "speakers": "Gnolls",
    "alphabet": "Comum",
-   "desc": "Mistura de latidos, rosnados e risadas curtas, usada pelos bandos de gnolls."
+   "desc": "Mistura de latidos, rosnados e risos curtos e estridentes, mais instinto que gramática. É a língua das matilhas que vagam pelas fronteiras em busca de presas. Quem a ouve à noite, ao redor do acampamento, sabe que está sendo caçado."
   },
   {
    "id": "gnome",
    "item": "Gnômico",
    "speakers": "Gnomos",
    "alphabet": "Anão",
-   "desc": "Idioma ágil e detalhista dos gnomos, cheio de termos técnicos e nomes longos."
+   "desc": "Rápida, detalhada e cheia de invenções, ganha palavras novas a cada engenhoca criada. Os nomes são longos e acumulam apelidos, feitos e piadas de família. Tratados gnômicos sobre ofícios e ciências são famosos pela minúcia e pelas anotações nas margens."
   },
   {
    "id": "goblin",
    "item": "Goblin",
    "speakers": "Goblins, hobgoblins, bugbears",
    "alphabet": "Anão",
-   "desc": "Fala rápida e direta, compartilhada por goblins, hobgoblins e bugbears."
+   "desc": "Fala ligeira e direta, compartilhada por goblins, hobgoblins e bugbears. Entre as legiões hobgoblins tornou-se uma língua de ordens curtas e disciplina militar; nas tocas goblins, de gírias que mudam toda semana. Seus sinais riscados em paredes avisam de armadilhas e saques."
   },
   {
    "id": "halfling",
    "item": "Halfling",
    "speakers": "Halflings",
    "alphabet": "Comum",
-   "desc": "Língua calorosa e informal, falada sobretudo em família e entre vizinhos."
+   "desc": "Calorosa e informal, é falada à beira do fogo, nas cozinhas e entre vizinhos. Os halflings guardam nela receitas, cantigas e histórias de família, quase sempre transmitidas de boca em boca. Ensiná-la a alguém é um gesto de grande confiança."
   },
   {
    "id": "infernal",
    "item": "Infernal",
    "speakers": "Diabos, extraplanares leais e maus",
    "alphabet": "Infernal",
-   "desc": "Idioma formal e exato dos diabos, próprio para contratos sem brechas aparentes."
+   "desc": "Formal, exata e traiçoeira, é a língua das hierarquias dos Nine Hells. Cada palavra tem peso jurídico, e por isso os diabos a preferem para redigir contratos sem brechas visíveis. Muitas almas foram perdidas por causa de uma vírgula mal compreendida."
   },
   {
    "id": "orc",
    "item": "Orc",
    "speakers": "Orcs",
    "alphabet": "Anão",
-   "desc": "Língua ríspida e enérgica, usada em ordens, desafios e relatos de batalha."
+   "desc": "Rude e vigorosa, feita para ser gritada sobre o barulho da batalha. É a língua dos desafios, dos juramentos de guerra e das histórias contadas ao redor das fogueiras sobre heróis do clã. Cada tribo tem seus próprios brados, reconhecidos à distância."
   },
   {
    "id": "primordial",
@@ -105,21 +105,21 @@
    "speakers": "Elementais (criaturas baseadas em água, ar, fogo e terra)",
    "alphabet": "Anão",
    "text": "Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com as que conhecem um diferente.",
-   "desc": "A língua dos elementais, que soa como ondas, vento, chamas ou pedra conforme o dialeto."
+   "desc": "Falada pelos elementais desde antes de os mundos tomarem forma, soa como ondas, vento, chama ou pedra conforme o dialeto. Aquan, Auran, Ignan e Terran são suas quatro vozes, e quem domina uma compreende as outras. Antigos conjuradores a usavam para prender gênios e acalmar tempestades."
   },
   {
    "id": "sylvan",
    "item": "Silvestre",
    "speakers": "Dríades, brownies, leprechauns",
    "alphabet": "Élfico",
-   "desc": "Idioma musical das fadas e dos espíritos da floresta, repleto de jogos de palavras."
+   "desc": "Musical e brincalhona, é a língua dos seres feéricos e dos espíritos das florestas, vinda de Feywild. É cheia de trocadilhos, enigmas e duplos sentidos, e uma promessa feita nela raramente significa apenas o que parece. Viajantes prudentes pesam cada palavra antes de responder."
   },
   {
    "id": "undercommon",
    "item": "Subcomum",
    "speakers": "Drow",
    "alphabet": "Élfico",
-   "desc": "Língua de comércio das profundezas, misturando termos de vários povos subterrâneos."
+   "desc": "A língua de comércio das profundezas, nascida da mistura de vozes de muitos povos subterrâneos. Drow, duergar e mercadores de cavernas a usam para negociar, ameaçar e trair no Underdark. Saber falar Subcomum pode valer mais que uma espada quando se está longe da luz do sol."
   }
  ]
 }

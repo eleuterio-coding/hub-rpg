@@ -1,237 +1,264 @@
 {
- "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Measurements were converted to the metric system.",
+ "attribution": "Esta obra inclui material do System Reference Document 5.2.1 (“SRD 5.2.1”) da Wizards of the Coast LLC, disponível em https://www.dndbeyond.com/srd. O SRD 5.2.1 é licenciado sob a Licença Creative Commons Atribuição 4.0 Internacional, disponível em https://creativecommons.org/licenses/by/4.0/legalcode. As medidas foram convertidas para o sistema métrico. Tradução para o português.",
  "items": [
   {
-   "item": "Tools",
+   "item": "Ferramentas",
    "group": "Rules",
-   "text": "A tool helps you make specialized ability checks, craft certain items, or both. A tool's description includes the tool's cost and weight, as well as the following entries:\n\n\n**Ability.** This entry lists the ability to use when making an ability check with the tool.\n\n**Utilize.** This entry lists things you can do with the tool when you take the Utilize action. You can do one of those things each time you take the action. This entry also provides the DC for the action.\n\n**Craft.** This entry lists what, if anything, you can craft with the tool. For crafting rules, see \"Crafting Nonmagical Items,\" \"Brewing Potions of Healing,\" and \"Scribing Spell Scrolls\" later in \"Equipment.\"\n\n**Variants.** This entry appears if the tool has variants, which are listed. Each requires a separate proficiency.\n\n### Artisan's Tools\n\nArtisan's Tools are each focused on crafting items and pursuing a trade. Each of these tools requires a separate proficiency."
+   "text": "Uma ferramenta ajuda você a realizar testes de atributo especializados, a fabricar determinados itens ou ambos. A descrição de uma ferramenta inclui o custo e o peso dela, além das seguintes entradas:\n\n\n**Atributo.** Esta entrada lista o atributo a usar ao realizar um teste de atributo com a ferramenta.\n\n**Utilizar.** Esta entrada lista coisas que você pode fazer com a ferramenta quando realiza a ação Utilizar. Você pode fazer uma dessas coisas cada vez que realizar a ação. Esta entrada também informa a CD da ação.\n\n**Fabricar.** Esta entrada lista o que você pode fabricar com a ferramenta, se houver. Para as regras de fabricação, consulte “Fabricando Itens Não Mágicos”, “Preparando Poções de Cura” e “Escrevendo Pergaminhos de Magia” mais adiante em “Equipamento”.\n\n**Variantes.** Esta entrada aparece se a ferramenta tem variantes, que são listadas. Cada uma exige uma proficiência separada.\n\n### Ferramentas de Artesão\n\nCada Ferramenta de Artesão é voltada para a fabricação de itens e o exercício de um ofício. Cada uma dessas ferramentas exige uma proficiência separada.",
+   "id": "tools"
   },
   {
-   "item": "Tool Proficiency",
+   "item": "Proficiência com Ferramentas",
    "group": "Rules",
-   "text": "If you have proficiency with a tool, add your Proficiency Bonus to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have Advantage on the check too.\n\nYour features might give you proficiency with a tool. A monster has proficiency with any tool in its stat block."
+   "text": "Se você tem proficiência com uma ferramenta, adicione seu Bônus de Proficiência a qualquer teste de atributo que realizar usando a ferramenta. Se você tem proficiência em uma perícia usada nesse teste, você também tem Vantagem no teste.\n\nSuas características podem lhe dar proficiência com uma ferramenta. Um monstro tem proficiência com qualquer ferramenta no bloco de estatísticas dele.",
+   "id": "tool-proficiency"
   },
   {
-   "item": "Alchemist's Supplies",
+   "item": "Ferramentas de Carpinteiro",
    "group": "Artisan's Tools",
-   "ability": "Intelligence",
-   "weight": "3.629 kg",
-   "cost": "50 GP",
-   "utilize": "Identify a substance (DC 15), or start a fire (DC 15)",
-   "craft": "Acid, Alchemist's Fire, Component Pouch, Oil, Paper, Perfume"
+   "ability": "Força",
+   "weight": "2,722 kg",
+   "cost": "8 PO",
+   "utilize": "Selar ou forçar uma porta ou um recipiente (CD 20)",
+   "craft": "Clava, Clava Grande, Bordão, Barril, Baú, Escada de Mão, Vara, Aríete Portátil, Tocha",
+   "id": "carpenter-s-tools"
   },
   {
-   "item": "Brewer's Supplies",
+   "item": "Ferramentas de Cartógrafo",
    "group": "Artisan's Tools",
-   "ability": "Intelligence",
-   "weight": "4.082 kg",
-   "cost": "20 GP",
-   "utilize": "Detect poisoned drink (DC 15), or identify alcohol (DC 10)",
-   "craft": "Antitoxin"
+   "ability": "Sabedoria",
+   "weight": "2,722 kg",
+   "cost": "15 PO",
+   "utilize": "Desenhar o mapa de uma área pequena (CD 15)",
+   "craft": "Mapa",
+   "id": "cartographer-s-tools"
   },
   {
-   "item": "Calligrapher's Supplies",
+   "item": "Ferramentas de Coureiro",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "10 GP",
-   "utilize": "Write text with impressive flourishes that guard against forgery (DC 15)",
-   "craft": "Ink, Spell Scroll"
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "5 PO",
+   "utilize": "Adicionar um desenho a um item de couro (CD 10)",
+   "craft": "Funda, Chicote, Gibão de Peles, Armadura de Couro, Armadura de Couro Batido, Mochila, Estojo de Virotes, Estojo de Mapas ou Pergaminhos, Pergaminho (folha), Bolsa, Aljava, Odre",
+   "id": "leatherworker-s-tools"
   },
   {
-   "item": "Carpenter's Tools",
+   "item": "Ferramentas de Entalhador",
    "group": "Artisan's Tools",
-   "ability": "Strength",
-   "weight": "2.722 kg",
-   "cost": "8 GP",
-   "utilize": "Seal or pry open a door or container (DC 20)",
-   "craft": "Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch"
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "1 PO",
+   "utilize": "Entalhar um padrão na madeira (CD 10)",
+   "craft": "Clava, Clava Grande, Bordão, armas à Distância (exceto Pistola, Mosquete e Funda), Foco Arcano, Flechas, Virotes, Foco Druídico, Caneta-tinteiro, Agulhas",
+   "id": "woodcarver-s-tools"
   },
   {
-   "item": "Cartographer's Tools",
+   "item": "Ferramentas de Ferreiro",
    "group": "Artisan's Tools",
-   "ability": "Wisdom",
-   "weight": "2.722 kg",
-   "cost": "15 GP",
-   "utilize": "Draft a map of a small area (DC 15)",
-   "craft": "Map"
+   "ability": "Força",
+   "weight": "3,629 kg",
+   "cost": "20 PO",
+   "utilize": "Forçar uma porta ou um recipiente (CD 20)",
+   "craft": "Qualquer arma Corpo a Corpo (exceto Clava, Clava Grande, Bordão e Chicote), Armadura Média (exceto Gibão de Peles), Armadura Pesada, Esferas de Metal, Balde, Estrepes, Corrente, Pé de Cabra, Balas de Arma de Fogo, Gancho de Escalada, Panela de Ferro, Cravos de Ferro, Balas de Funda",
+   "id": "smith-s-tools"
   },
   {
-   "item": "Cobbler's Tools",
+   "item": "Ferramentas de Funileiro",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "5 GP",
-   "utilize": "Modify footwear to give Advantage on the wearer's next Dexterity (Acrobatics) check (DC 10)",
-   "craft": "Climber's Kit"
+   "ability": "Destreza",
+   "weight": "4,536 kg",
+   "cost": "50 PO",
+   "utilize": "Montar um item Miúdo feito de sucata, que se desfaz em 1 minuto (CD 20)",
+   "craft": "Mosquete, Pistola, Sino, Lanterna Olho de Boi, Cantil, Lanterna Coberta, Armadilha de Caça, Fechadura, Algemas, Espelho, Pá, Apito de Sinalização, Caixa de Fogo",
+   "id": "tinker-s-tools"
   },
   {
-   "item": "Cook's Utensils",
+   "item": "Ferramentas de Joalheiro",
    "group": "Artisan's Tools",
-   "ability": "Wisdom",
-   "weight": "3.629 kg",
-   "cost": "1 GP",
-   "utilize": "Improve food's flavor (DC 10), or detect spoiled or poisoned food (DC 15)",
-   "craft": "Rations"
+   "ability": "Inteligência",
+   "weight": "0,907 kg",
+   "cost": "25 PO",
+   "utilize": "Discernir o valor de uma gema (CD 15)",
+   "craft": "Foco Arcano, Símbolo Sagrado",
+   "id": "jeweler-s-tools"
   },
   {
-   "item": "Glassblower's Tools",
+   "item": "Ferramentas de Oleiro",
    "group": "Artisan's Tools",
-   "ability": "Intelligence",
-   "weight": "2.268 kg",
-   "cost": "30 GP",
-   "utilize": "Discern what a glass object held in the past 24 hours (DC 15)",
-   "craft": "Glass Bottle, Magnifying Glass, Spyglass, Vial"
+   "ability": "Inteligência",
+   "weight": "1,361 kg",
+   "cost": "10 PO",
+   "utilize": "Discernir o que um objeto de cerâmica conteve nas últimas 24 horas (CD 15)",
+   "craft": "Jarro, Lâmpada",
+   "id": "potter-s-tools"
   },
   {
-   "item": "Jeweler's Tools",
+   "item": "Ferramentas de Pedreiro",
    "group": "Artisan's Tools",
-   "ability": "Intelligence",
-   "weight": "0.907 kg",
-   "cost": "25 GP",
-   "utilize": "Discern a gem's value (DC 15)",
-   "craft": "Arcane Focus, Holy Symbol"
+   "ability": "Força",
+   "weight": "3,629 kg",
+   "cost": "10 PO",
+   "utilize": "Cinzelar um símbolo ou um buraco na pedra (CD 10)",
+   "craft": "Talha e Roldanas",
+   "id": "mason-s-tools"
   },
   {
-   "item": "Leatherworker's Tools",
+   "item": "Ferramentas de Sapateiro",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "5 GP",
-   "utilize": "Add a design to a leather item (DC 10)",
-   "craft": "Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "5 PO",
+   "utilize": "Modificar um calçado para dar Vantagem no próximo teste de Destreza (Acrobacia) de quem o usa (CD 10)",
+   "craft": "Kit de Escalada",
+   "id": "cobbler-s-tools"
   },
   {
-   "item": "Mason's Tools",
+   "item": "Ferramentas de Tecelão",
    "group": "Artisan's Tools",
-   "ability": "Strength",
-   "weight": "3.629 kg",
-   "cost": "10 GP",
-   "utilize": "Chisel a symbol or hole in stone (DC 10)",
-   "craft": "Block and Tackle"
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "1 PO",
+   "utilize": "Remendar um rasgo em uma roupa (CD 10) ou costurar um desenho Miúdo (CD 10)",
+   "craft": "Armadura Acolchoada, Cesto, Saco de Dormir, Cobertor, Roupas Finas, Rede, Manto, Corda, Saco, Barbante, Tenda, Roupas de Viajante",
+   "id": "weaver-s-tools"
   },
   {
-   "item": "Painter's Supplies",
+   "item": "Ferramentas de Vidreiro",
    "group": "Artisan's Tools",
-   "ability": "Wisdom",
-   "weight": "2.268 kg",
-   "cost": "10 GP",
-   "utilize": "Paint a recognizable image of something you've seen (DC 10)",
-   "craft": "Druidic Focus, Holy Symbol"
+   "ability": "Inteligência",
+   "weight": "2,268 kg",
+   "cost": "30 PO",
+   "utilize": "Discernir o que um objeto de vidro conteve nas últimas 24 horas (CD 15)",
+   "craft": "Garrafa de Vidro, Lupa, Luneta, Frasco",
+   "id": "glassblower-s-tools"
   },
   {
-   "item": "Potter's Tools",
+   "item": "Suprimentos de Alquimista",
    "group": "Artisan's Tools",
-   "ability": "Intelligence",
-   "weight": "1.361 kg",
-   "cost": "10 GP",
-   "utilize": "Discern what a ceramic object held in the past 24 hours (DC 15)",
-   "craft": "Jug, Lamp"
+   "ability": "Inteligência",
+   "weight": "3,629 kg",
+   "cost": "50 PO",
+   "utilize": "Identificar uma substância (CD 15) ou acender um fogo (CD 15)",
+   "craft": "Ácido, Fogo Alquímico, Bolsa de Componentes, Óleo, Papel, Perfume",
+   "id": "alchemist-s-supplies"
   },
   {
-   "item": "Smith's Tools",
+   "item": "Suprimentos de Calígrafo",
    "group": "Artisan's Tools",
-   "ability": "Strength",
-   "weight": "3.629 kg",
-   "cost": "20 GP",
-   "utilize": "Pry open a door or container (DC 20)",
-   "craft": "Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "10 PO",
+   "utilize": "Escrever um texto com floreios impressionantes que protegem contra falsificação (CD 15)",
+   "craft": "Tinta, Pergaminho de Magia",
+   "id": "calligrapher-s-supplies"
   },
   {
-   "item": "Tinker's Tools",
+   "item": "Suprimentos de Cervejeiro",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "4.536 kg",
-   "cost": "50 GP",
-   "utilize": "Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)",
-   "craft": "Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
+   "ability": "Inteligência",
+   "weight": "4,082 kg",
+   "cost": "20 PO",
+   "utilize": "Detectar uma bebida envenenada (CD 15) ou identificar álcool (CD 10)",
+   "craft": "Antitoxina",
+   "id": "brewer-s-supplies"
   },
   {
-   "item": "Weaver's Tools",
+   "item": "Suprimentos de Pintor",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "1 GP",
-   "utilize": "Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10)",
-   "craft": "Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler's Clothes"
+   "ability": "Sabedoria",
+   "weight": "2,268 kg",
+   "cost": "10 PO",
+   "utilize": "Pintar uma imagem reconhecível de algo que você viu (CD 10)",
+   "craft": "Foco Druídico, Símbolo Sagrado",
+   "id": "painter-s-supplies"
   },
   {
-   "item": "Woodcarver's Tools",
+   "item": "Utensílios de Cozinheiro",
    "group": "Artisan's Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "1 GP",
-   "utilize": "Carve a pattern in wood (DC 10)",
-   "craft": "Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
+   "ability": "Sabedoria",
+   "weight": "3,629 kg",
+   "cost": "1 PO",
+   "utilize": "Melhorar o sabor da comida (CD 10) ou detectar comida estragada ou envenenada (CD 15)",
+   "craft": "Rações",
+   "id": "cook-s-utensils"
   },
   {
-   "item": "Disguise Kit",
+   "item": "Ferramentas de Ladrão",
    "group": "Other Tools",
-   "ability": "Charisma",
-   "weight": "1.361 kg",
-   "cost": "25 GP",
-   "utilize": "Apply makeup (DC 10)",
-   "craft": "Costume"
+   "ability": "Destreza",
+   "weight": "0,454 kg",
+   "cost": "25 PO",
+   "utilize": "Abrir uma fechadura (CD 15) ou desarmar uma armadilha (CD 15)",
+   "id": "thieves-tools"
   },
   {
-   "item": "Forgery Kit",
+   "item": "Ferramentas de Navegador",
    "group": "Other Tools",
-   "ability": "Dexterity",
-   "weight": "2.268 kg",
-   "cost": "15 GP",
-   "utilize": "Mimic 10 or fewer words of someone else's handwriting (DC 15), or duplicate a wax seal (DC 20)"
+   "ability": "Sabedoria",
+   "weight": "0,907 kg",
+   "cost": "25 PO",
+   "utilize": "Traçar uma rota (CD 10) ou determinar a posição observando as estrelas (CD 15)",
+   "id": "navigator-s-tools"
   },
   {
-   "item": "Gaming Set",
+   "item": "Instrumento Musical",
    "group": "Other Tools",
-   "ability": "Wisdom",
+   "ability": "Carisma",
+   "weight": "Varia",
+   "cost": "Varia",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "variants": "Gaita de foles (30 PO, 2,722 kg), tambor (6 PO, 1,361 kg), saltério (25 PO, 4,536 kg), flauta (2 PO, 0,454 kg), trompa (3 PO, 0,907 kg), alaúde (35 PO, 0,907 kg), lira (30 PO, 0,907 kg), flauta de Pã (12 PO, 0,907 kg), charamela (2 PO, 0,454 kg), viola (30 PO, 0,454 kg)",
+   "id": "musical-instrument"
+  },
+  {
+   "item": "Kit de Disfarce",
+   "group": "Other Tools",
+   "ability": "Carisma",
+   "weight": "1,361 kg",
+   "cost": "25 PO",
+   "utilize": "Aplicar maquiagem (CD 10)",
+   "craft": "Fantasia",
+   "id": "disguise-kit"
+  },
+  {
+   "item": "Kit de Envenenador",
+   "group": "Other Tools",
+   "ability": "Inteligência",
+   "weight": "0,907 kg",
+   "cost": "50 PO",
+   "utilize": "Detectar um objeto envenenado (CD 10)",
+   "craft": "Veneno Básico",
+   "id": "poisoner-s-kit"
+  },
+  {
+   "item": "Kit de Falsificação",
+   "group": "Other Tools",
+   "ability": "Destreza",
+   "weight": "2,268 kg",
+   "cost": "15 PO",
+   "utilize": "Imitar 10 palavras ou menos da caligrafia de outra pessoa (CD 15) ou duplicar um selo de cera (CD 20)",
+   "id": "forgery-kit"
+  },
+  {
+   "item": "Kit de Herbalismo",
+   "group": "Other Tools",
+   "ability": "Inteligência",
+   "weight": "1,361 kg",
+   "cost": "5 PO",
+   "utilize": "Identificar uma planta (CD 10)",
+   "craft": "Antitoxina, Vela, Kit de Curandeiro, Poção de Cura",
+   "id": "herbalism-kit"
+  },
+  {
+   "item": "Kit de Jogos",
+   "group": "Other Tools",
+   "ability": "Sabedoria",
    "weight": "—",
-   "cost": "Varies",
-   "utilize": "Discern whether someone is cheating (DC 10), or win the game (DC 20)",
-   "variants": "Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
-  },
-  {
-   "item": "Herbalism Kit",
-   "group": "Other Tools",
-   "ability": "Intelligence",
-   "weight": "1.361 kg",
-   "cost": "5 GP",
-   "utilize": "Identify a plant (DC 10)",
-   "craft": "Antitoxin, Candle, Healer's Kit, Potion of Healing"
-  },
-  {
-   "item": "Musical Instrument",
-   "group": "Other Tools",
-   "ability": "Charisma",
-   "weight": "Varies",
-   "cost": "Varies",
-   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)",
-   "variants": "Bagpipes (30 GP, 2.722 kg), drum (6 GP, 1.361 kg), dulcimer (25 GP, 4.536 kg), flute (2 GP, 0.454 kg), horn (3 GP, 0.907 kg), lute (35 GP, 0.907 kg), lyre (30 GP, 0.907 kg), pan flute (12 GP, 0.907 kg), shawm (2 GP, 0.454 kg), viol (30 GP, 0.454 kg)"
-  },
-  {
-   "item": "Navigator's Tools",
-   "group": "Other Tools",
-   "ability": "Wisdom",
-   "weight": "0.907 kg",
-   "cost": "25 GP",
-   "utilize": "Plot a course (DC 10), or determine position by stargazing (DC 15)"
-  },
-  {
-   "item": "Poisoner's Kit",
-   "group": "Other Tools",
-   "ability": "Intelligence",
-   "weight": "0.907 kg",
-   "cost": "50 GP",
-   "utilize": "Detect a poisoned object (DC 10)",
-   "craft": "Basic Poison"
-  },
-  {
-   "item": "Thieves' Tools",
-   "group": "Other Tools",
-   "ability": "Dexterity",
-   "weight": "0.454 kg",
-   "cost": "25 GP",
-   "utilize": "Pick a lock (DC 15), or disarm a trap (DC 15)"
+   "cost": "Varia",
+   "utilize": "Discernir se alguém está trapaceando (CD 10) ou vencer o jogo (CD 20)",
+   "variants": "Dados (1 PP), xadrez de dragão (1 PO), cartas de baralho (5 PP), ante dos três dragões (1 PO)",
+   "id": "gaming-set"
   }
  ]
 }

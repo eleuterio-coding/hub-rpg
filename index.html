@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=f238b8331c"></script>
-<script src="i18n.js?v=f238b8331c"></script>
-<script src="qrcode.js?v=f238b8331c"></script>
-<script src="regras.js?v=f238b8331c"></script>
-<script src="importar.js?v=f238b8331c"></script>
-<script src="criacao-dados.js?v=f238b8331c"></script>
-<script src="criacao.js?v=f238b8331c"></script>
-<script src="criacao-ui.js?v=f238b8331c"></script>
-<script src="criacao-ficha.js?v=f238b8331c"></script>
+<script src="i18n-en.js?v=d94d6c5cf8"></script>
+<script src="i18n.js?v=d94d6c5cf8"></script>
+<script src="qrcode.js?v=d94d6c5cf8"></script>
+<script src="regras.js?v=d94d6c5cf8"></script>
+<script src="importar.js?v=d94d6c5cf8"></script>
+<script src="criacao-dados.js?v=d94d6c5cf8"></script>
+<script src="criacao.js?v=d94d6c5cf8"></script>
+<script src="criacao-ui.js?v=d94d6c5cf8"></script>
+<script src="criacao-ficha.js?v=d94d6c5cf8"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=f238b8331c"></script>
-<script src="config.js?v=f238b8331c"></script>
+<script src="forja-encontros.js?v=d94d6c5cf8"></script>
+<script src="config.js?v=d94d6c5cf8"></script>
 </head>
 <body>
 <div class="app">
@@ -1259,13 +1259,6 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
-  /* temporário */
-  if(ek==='_ver'&&asGM()){const C=Object.keys(IMP.CAMPOS),all=Object.fromEntries(C.map(c=>[c,impItems(c)]));const sb=all['Subclasses'];
-   const o={n:Object.fromEntries(C.map(c=>[c,all[c].length])),sub:{comTexto:sb.filter(x=>x.text).length,comEn:sb.filter(x=>x.en&&x.en.text).length,exc:sb.filter(x=>x.text||(x.en&&x.en.text)).slice(0,3).map(x=>({n:x.name,t:x.text.slice(0,300),e:((x.en&&x.en.text)||'').slice(0,300)}))},
-   ven:all['Venenos'].map(x=>({k:x.k,name:x.name,f:x.f,len:x.text.length,head:x.text.slice(0,200),en:x.en&&x.en.name,enf:x.en&&x.en.f,rv:x.rv})),regras:all['Regras'].map(x=>[x.name,x.f,x.text.length]),mast:all['Maestrias de Arma'].map(x=>[x.name,x.text.slice(0,200),x.en&&x.en.text.slice(0,200)]),
-   side:C.flatMap(c=>all[c].filter(x=>/sidekick|ajudante/i.test(x.name+x.text+((x.en&&x.en.text)||''))).map(x=>{const t=x.name+' '+((x.en&&x.en.text)||x.text),i=t.search(/sidekick|ajudante/i);return[c,x.name,t.slice(Math.max(0,i-200),i+250)]})),
-   dec:Object.fromEntries(C.map(c=>{const t=all[c].map(x=>x.text+' '+(x.f||[]).map(p=>p[1]).join(' ')).join(' ');const m=t.match(/\d+[.,]\d{2,}\s*(kg|g|m|km|cm|l)\b[^\s]*/g)||[];return[c,{n:m.length,ex:m.slice(0,6)}]}).filter(a=>a[1].n))};
-   return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(JSON.stringify(o))}</pre></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
