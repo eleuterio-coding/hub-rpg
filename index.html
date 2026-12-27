@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=2fe27a3236"></script>
-<script src="i18n.js?v=2fe27a3236"></script>
-<script src="qrcode.js?v=2fe27a3236"></script>
-<script src="regras.js?v=2fe27a3236"></script>
-<script src="importar.js?v=2fe27a3236"></script>
-<script src="criacao-dados.js?v=2fe27a3236"></script>
-<script src="criacao.js?v=2fe27a3236"></script>
-<script src="criacao-ui.js?v=2fe27a3236"></script>
-<script src="criacao-ficha.js?v=2fe27a3236"></script>
+<script src="i18n-en.js?v=88ada588f1"></script>
+<script src="i18n.js?v=88ada588f1"></script>
+<script src="qrcode.js?v=88ada588f1"></script>
+<script src="regras.js?v=88ada588f1"></script>
+<script src="importar.js?v=88ada588f1"></script>
+<script src="criacao-dados.js?v=88ada588f1"></script>
+<script src="criacao.js?v=88ada588f1"></script>
+<script src="criacao-ui.js?v=88ada588f1"></script>
+<script src="criacao-ficha.js?v=88ada588f1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=2fe27a3236"></script>
-<script src="config.js?v=2fe27a3236"></script>
+<script src="forja-encontros.js?v=88ada588f1"></script>
+<script src="config.js?v=88ada588f1"></script>
 </head>
 <body>
 <div class="app">
@@ -1268,7 +1268,10 @@ function nBiblioteca(){
   return`<div class="vstack npg">${nHead(h(catN(c[0])),sub)}${I18N.switchHtml()}${impBar(c[0])}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
  const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0)+(R?R.rows(k,impItems(k)):impItems(k).length);
  return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}${I18N.switchHtml()}
- <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(catN(k))}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
+ <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(catN(k))}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div>${credits()}</div>`}
+/* crédito exigido pela licença CC BY 4.0 do SRD: uma vez só, recolhido no rodapé da Biblioteca */
+function credits(){const u='<a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">SRD 5.2.1</a>',c='<a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">CC BY 4.0</a>';
+ return`<details class="rgnote" data-noi18n style="margin-top:18px">${I18N.en?`<summary>Credits</summary><p>Includes material from the System Reference Document 5.2.1 (${u}) by Wizards of the Coast LLC, licensed under ${c}. Measurements converted to metric.</p>`:`<summary>Créditos</summary><p>Inclui material do System Reference Document 5.2.1 (${u}) da Wizards of the Coast LLC, sob a licença ${c}. Medidas convertidas para o sistema métrico e texto traduzido para o português.</p>`}</details>`}
 window.RGrender=()=>render();
 /* ----- Importar itens (só o mestre) ----- */
 const impItems=cat=>IMP.list(items(),cat);

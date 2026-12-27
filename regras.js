@@ -77,11 +77,31 @@ A.maldicoes=d=>{const r=d.regras_gerais||{};
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
  facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
-/* regras do SRD 5.2.1 (CC BY 4.0): capítulos na ordem do livro e glossário em ordem alfabética; texto em inglês nas duas versões */
-A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
- entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(x.chapter==='Rules Glossary'?'-glossary':''),name:x.item,cap:x.chapter,tag:x.tag||'',md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
- facts:x=>[['Capítulo',x.cap],['Tipo',x.tag]].filter(p=>p[1]),
- list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
+/* regras do SRD 5.2.1 (CC BY 4.0) e as importadas, numa tabela só, agrupadas por assunto (pedido do Rafael, 2026-12-27) */
+const RGROUPS=[
+ ['base','Fundamentos do Jogo','Game Basics','rhythm-of-play the-six-abilities d20-tests proficiency glossary-conventions ability-check ability-score-and-modifier advantage adventure campaign d20-test difficulty-class disadvantage expertise heroic-inspiration passive-perception per-day round-down save saving-throw skill simultaneous-effects'],
+ ['pers','Criação e Evolução de Personagem','Character Creation and Advancement','choose-a-character-sheet create-your-character level-advancement starting-at-higher-levels multiclassing creating-a-background character-sheet experience-points player-character alignment'],
+ ['acoes','Ações','Actions','actions action bonus-action opportunity-attacks reaction'],
+ ['comb','Combate','Combat','combat attack-roll armor-class cover critical-hit initiative surprise reach grappling unarmed-strike weapon weapon-attack knocking-out-a-creature breaking-objects damage-threshold object target combat-encounters encounter enemy ally'],
+ ['dano','Dano, Cura e Morte','Damage, Healing and Death','damage-and-healing damage damage-roll damage-types resistance vulnerability immunity healing hit-points hit-point-dice temporary-hit-points death-saving-throw dead stable bloodied long-rest short-rest'],
+ ['cond','Condições','Conditions','condition'],
+ ['mov','Movimento e Viagem','Movement and Travel','exploration travel-pace speed burrow-speed climb-speed climbing crawling fly-speed flying hover jumping high-jump long-jump swim-speed swimming difficult-terrain occupied-space unoccupied-space teleportation carrying-capacity large-vehicles'],
+ ['amb','Visão e Ambiente','Vision and Environment','environmental-effects bright-light darkness dim-light lightly-obscured heavily-obscured darkvision blindsight tremorsense truesight'],
+ ['magia','Magia','Magic','gaining-spells casting-spells cantrip concentration ritual spell spell-attack spellcasting-focus illusions area-of-effect magical-effect shape-shifting possession telepathy curses curses-and-magical-contagions attunement'],
+ ['perigo','Perigos, Armadilhas e Venenos','Hazards, Traps and Poisons','traps hazard fear-and-mental-stress poison poisons harvesting-poison sample-poisons'],
+ ['social','Criaturas e Interação Social','Creatures and Social Interaction','social-interaction attitude creature creature-type monster nonplayer-character stat-block size challenge-rating telepathy'],
+ ['equip','Equipamento, Armas e Comércio','Equipment, Weapons and Trade','armor-training armor-and-shield-training one-at-a-time weapons weapon-properties improvised-weapons finesse heavy light loading range reach thrown two-handed versatile ammunition purchasing-poison lifestyle-expenses food-drink-and-lodging hirelings spellcasting coins tools tool-proficiency']];
+const TAGPT={Action:'Ação','Area of Effect':'Área de Efeito',Attitude:'Atitude',Condition:'Condição',Hazard:'Perigo'};
+const TAGG={Action:'acoes','Area of Effect':'magia',Attitude:'social',Condition:'cond',Hazard:'perigo'};
+/* id sem o sufixo do glossário → grupo; "reach" e "spellcasting" importados são de equipamento, não os do glossário */
+function rgroup(id,tag,imp){const k=id.replace(/-glossary$/,'');if(tag&&TAGG[tag])return TAGG[tag];
+ const l=RGROUPS.filter(g=>g[3].split(' ').includes(k));const g=imp?l[l.length-1]:l[0];return g?g[0]:'base'}
+const gname=k=>{const g=RGROUPS.find(q=>q[0]===k);return EN()?g[2]:g[1]};
+const gsort=(a,b)=>RGROUPS.findIndex(g=>g[0]===a.gk)-RGROUPS.findIndex(g=>g[0]===b.gk)||a.name.localeCompare(b.name,EN()?'en':'pt');
+const rglist=entries=>{entries.sort(gsort);return{cols:[['tp','Tipo']],group:x=>x.grupo,cards:true,filters:[['grupo','Grupo',[...new Set(entries.map(x=>x.grupo))]]]}};
+A['regras-srd']=d=>{const entries=d.items.map(x=>{const id=x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(x.chapter==='Rules Glossary'?'-glossary':''),gk=rgroup(id,x.tag),tp=x.tag?(EN()?x.tag:TAGPT[x.tag]||x.tag):(EN()?'Rule':'Regra');
+  return{id,name:x.item,gk,grupo:gname(gk),tp,tag:x.tag||'',md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}});
+ return{attribution:d.attribution,entries,facts:x=>[['Grupo',x.grupo],['Tipo',x.tp]],list:rglist(entries)}};
 /* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
 A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,desc:x.desc||'',short:x.short||'',md:[x.desc,x.text].filter(Boolean).join('\n\n')})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['short','Descrição'],['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* despesas do SRD 5.2.1, uma página por assunto */
@@ -99,9 +119,9 @@ function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.
 const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',25,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
-const MAST='Maestrias de Arma',MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
+const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';
 const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
-const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.includes(MERGE))l.push(IMPF);return l};
+const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f=>MERGE.includes(f)))l.push(IMPF);return l};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 function get(cat,file){
@@ -128,7 +148,8 @@ function get(cat,file){
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cat==='Magias'?{groupSpells:true}:{}),...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
- const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
+ const m=DATA[file];if(!MERGE.includes(file)||!m)return m;const ex=extra(cat);if(!ex.length)return m;
+ if(file==='regras-srd'){const entries=m.entries.concat(ex.map(x=>{const e=impEntry(x),gk=rgroup(x.k,'',true);return{...e,rule:false,gk,grupo:gname(gk),tp:EN()?'Rule':'Regra'}}));return{...m,entries,list:rglist(entries)}}
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
 /* tira da lista os itens de Unearthed Arcana e de World of Warcraft (nome, livro, grupo ou a linha de fonte) */
@@ -238,7 +259,7 @@ function catView(cat,f){
   if(!f.q){part+=toc(m.secs)+secsHtml(m.secs)}
   if(m.entries&&m.entries.length)part+=`<section class="rgsec">${many||m.secs?`<h3 class="rgst">${esc((m.list&&m.list.title)||m.title||cat)}</h3>`:''}${listHtml(cat,file,m,f)}</section>`;
   html+=many&&m.title&&!(m.entries&&m.entries.length)?`<h2 class="rgmod">${esc(m.title)}</h2>${part}`:part}
- const m0=get(cat,fs[0]);if(m0.note)html+=`<p class="rgnote">${esc(m0.note)}</p>`;if(m0.attribution)html+=`<p class="rgnote">${esc(m0.attribution)}</p>`;
+ const m0=get(cat,fs[0]);if(m0.note)html+=`<p class="rgnote">${esc(m0.note)}</p>`;
  const eo=m0.enOnly&&!(window.I18N&&window.I18N.en)?'<p class="rgnote">O texto deste módulo só existe em inglês, por isso é igual nas duas versões.</p>':'';
  return`<div class="rg">${sovereign(cat)}${eo}${html}</div>`}
 function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!fids(cat).includes(file))return null;need(file);const m=get(cat,file);if(!m)return{file,id,loading:ST[file]==='load'};
