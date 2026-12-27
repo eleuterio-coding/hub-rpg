@@ -5,104 +5,121 @@
    "item": "Abyssal",
    "speakers": "Demons, chaotic evil outsiders",
    "alphabet": "Infernal",
-   "desc": "Born in the chaos of the lower planes, this harsh, guttural tongue has been snarled and spat by the demons of the Abyss for ages. Sages say it corrupts the very parchment it is written on. Cultists learn it in secret to summon and bargain with demon lords."
+   "desc": "Born in the chaos of the lower planes, this harsh, guttural tongue has been snarled and spat by the demons of the Abyss for ages. Sages say it corrupts the very parchment it is written on. Cultists learn it in secret to summon and bargain with demon lords.",
+   "short": "Tongue of demons."
   },
   {
    "item": "Celestial",
    "speakers": "Good outsiders",
    "alphabet": "Celestial",
-   "desc": "Forged in the great halls beneath the mountains, it is a firm speech full of hard consonants that ring like hammer on anvil. Dwarves use it to recite lineages, oaths and grudges that span generations. Its runes, carved in stone, keep the memory of long-lost kingdoms."
+   "desc": "Forged in the great halls beneath the mountains, it is a firm speech full of hard consonants that ring like hammer on anvil. Dwarves use it to recite lineages, oaths and grudges that span generations. Its runes, carved in stone, keep the memory of long-lost kingdoms.",
+   "short": "Tongue of angels."
   },
   {
    "item": "Common",
    "speakers": "Humans, halflings, half-elves, half-orcs",
    "alphabet": "Common",
-   "desc": "The melodious tongue of angels and other beings of the upper planes, which many describe as song. It appears in sacred vows, relics and the inscriptions of ancient temples. Clerics and paladins study it to read omens and speak with divine messengers."
+   "desc": "The melodious tongue of angels and other beings of the upper planes, which many describe as song. It appears in sacred vows, relics and the inscriptions of ancient temples. Clerics and paladins study it to read omens and speak with divine messengers.",
+   "short": "Trade tongue."
   },
   {
    "item": "Draconic",
    "speakers": "Kobolds, troglodytes, lizardfolk, dragons",
    "alphabet": "Draconic",
-   "desc": "Born on the trade roads between human peoples, it is the shared tongue of markets, ports and taverns. Over the centuries it has borrowed words from dwarves, elves and halflings. Nearly every traveler speaks it, though each region has its own accent."
+   "desc": "Born on the trade roads between human peoples, it is the shared tongue of markets, ports and taverns. Over the centuries it has borrowed words from dwarves, elves and halflings. Nearly every traveler speaks it, though each region has its own accent.",
+   "short": "Tongue of dragons."
   },
   {
    "item": "Druidic",
    "speakers": "Druids (only)",
    "alphabet": "Druidic",
-   "desc": "Held by many to be one of the oldest languages, it is sibilant, solemn and relentlessly precise. Dragon empires carved into it pacts and prophecies that still stir the greed of scholars. That is why so many arcane treatises and magical formulas are written in Draconic."
+   "desc": "Held by many to be one of the oldest languages, it is sibilant, solemn and relentlessly precise. Dragon empires carved into it pacts and prophecies that still stir the greed of scholars. That is why so many arcane treatises and magical formulas are written in Draconic.",
+   "short": "Secret druid tongue."
   },
   {
    "item": "Dwarven",
    "speakers": "Dwarves",
    "alphabet": "Dwarven",
-   "desc": "The secret language of druids, passed from master to apprentice and forbidden to outsiders. Beyond speech, it lives in subtle signs: a bent twig, an arrangement of stones, marks on the bark of a tree. Teaching it to a stranger is counted among the gravest betrayals of a circle."
+   "desc": "The secret language of druids, passed from master to apprentice and forbidden to outsiders. Beyond speech, it lives in subtle signs: a bent twig, an arrangement of stones, marks on the bark of a tree. Teaching it to a stranger is counted among the gravest betrayals of a circle.",
+   "short": "Tongue of dwarves."
   },
   {
    "item": "Elven",
    "speakers": "Elves",
    "alphabet": "Elven",
-   "desc": "Fluid and full of nuance, it carries millennia of poetry, song and memory from a long-lived people. A single word can change meaning with its tone or the season in which it is spoken. Its elegant script was adopted by other peoples who wished to record beautiful things."
+   "desc": "Fluid and full of nuance, it carries millennia of poetry, song and memory from a long-lived people. A single word can change meaning with its tone or the season in which it is spoken. Its elegant script was adopted by other peoples who wished to record beautiful things.",
+   "short": "Tongue of elves."
   },
   {
    "item": "Giant",
    "speakers": "Ogres, giants",
    "alphabet": "Dwarven",
-   "desc": "Deep and resonant, it once echoed through the ancient strongholds of the giants' empire. It survives chiefly in spoken sagas that tell of lost glory and wars against dragons. Colossal ruins still bear its inscriptions in letters taller than a man."
+   "desc": "Deep and resonant, it once echoed through the ancient strongholds of the giants' empire. It survives chiefly in spoken sagas that tell of lost glory and wars against dragons. Colossal ruins still bear its inscriptions in letters taller than a man.",
+   "short": "Tongue of giants."
   },
   {
    "item": "Gnoll",
    "speakers": "Gnolls",
    "alphabet": "Common",
-   "desc": "A mix of barks, growls and short shrill laughs, more instinct than grammar. It is the tongue of the packs that roam the borderlands in search of prey. Whoever hears it at night around the camp knows they are being hunted."
+   "desc": "A mix of barks, growls and short shrill laughs, more instinct than grammar. It is the tongue of the packs that roam the borderlands in search of prey. Whoever hears it at night around the camp knows they are being hunted.",
+   "short": "Tongue of gnolls."
   },
   {
    "item": "Gnome",
    "speakers": "Gnomes",
    "alphabet": "Dwarven",
-   "desc": "Quick, detailed and inventive, it gains new words with every contraption built. Names are long and gather nicknames, deeds and family jokes. Gnomish treatises on crafts and sciences are famous for their detail and their crowded margins."
+   "desc": "Quick, detailed and inventive, it gains new words with every contraption built. Names are long and gather nicknames, deeds and family jokes. Gnomish treatises on crafts and sciences are famous for their detail and their crowded margins.",
+   "short": "Tongue of gnomes."
   },
   {
    "item": "Goblin",
    "speakers": "Goblins, hobgoblins, bugbears",
    "alphabet": "Dwarven",
-   "desc": "A fast, blunt speech shared by goblins, hobgoblins and bugbears. In hobgoblin legions it became a language of clipped orders and military discipline; in goblin warrens, of slang that changes weekly. Signs scratched on walls warn of traps and loot."
+   "desc": "A fast, blunt speech shared by goblins, hobgoblins and bugbears. In hobgoblin legions it became a language of clipped orders and military discipline; in goblin warrens, of slang that changes weekly. Signs scratched on walls warn of traps and loot.",
+   "short": "Tongue of goblinoids."
   },
   {
    "item": "Halfling",
    "speakers": "Halflings",
    "alphabet": "Common",
-   "desc": "Warm and informal, it is spoken by the fireside, in kitchens and among neighbors. Halflings keep in it recipes, songs and family stories, mostly passed by word of mouth. Teaching it to someone is a gesture of deep trust."
+   "desc": "Warm and informal, it is spoken by the fireside, in kitchens and among neighbors. Halflings keep in it recipes, songs and family stories, mostly passed by word of mouth. Teaching it to someone is a gesture of deep trust.",
+   "short": "Tongue of halflings."
   },
   {
    "item": "Infernal",
    "speakers": "Devils, lawful evil outsiders",
    "alphabet": "Infernal",
-   "desc": "Formal, exact and treacherous, it is the tongue of the hierarchies of the Nine Hells. Every word carries legal weight, so devils prefer it for contracts with no visible loopholes. Many a soul has been lost over a misread comma."
+   "desc": "Formal, exact and treacherous, it is the tongue of the hierarchies of the Nine Hells. Every word carries legal weight, so devils prefer it for contracts with no visible loopholes. Many a soul has been lost over a misread comma.",
+   "short": "Tongue of devils."
   },
   {
    "item": "Orc",
    "speakers": "Orcs",
    "alphabet": "Dwarven",
-   "desc": "Rough and vigorous, made to be shouted over the din of battle. It is the language of challenges, war oaths and tales of clan heroes told around the fire. Each tribe has its own war cries, recognized from afar."
+   "desc": "Rough and vigorous, made to be shouted over the din of battle. It is the language of challenges, war oaths and tales of clan heroes told around the fire. Each tribe has its own war cries, recognized from afar.",
+   "short": "Tongue of orcs."
   },
   {
    "item": "Primordial",
    "speakers": "Elementals (water-, air-, fire-, and earth-based creatures)",
    "alphabet": "Dwarven",
    "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one.",
-   "desc": "Spoken by elementals since before the worlds took shape, it sounds like waves, wind, flame or stone depending on the dialect. Aquan, Auran, Ignan and Terran are its four voices, and whoever masters one understands the others. Ancient spellcasters used it to bind genies and calm storms."
+   "desc": "Spoken by elementals since before the worlds took shape, it sounds like waves, wind, flame or stone depending on the dialect. Aquan, Auran, Ignan and Terran are its four voices, and whoever masters one understands the others. Ancient spellcasters used it to bind genies and calm storms.",
+   "short": "Tongue of elementals."
   },
   {
    "item": "Sylvan",
    "speakers": "Dryads, brownies, leprechauns",
    "alphabet": "Elven",
-   "desc": "Musical and playful, it is the tongue of fey and woodland spirits, come from the Feywild. It brims with puns, riddles and double meanings, and a promise made in it rarely means only what it seems. Prudent travelers weigh every word before answering."
+   "desc": "Musical and playful, it is the tongue of fey and woodland spirits, come from the Feywild. It brims with puns, riddles and double meanings, and a promise made in it rarely means only what it seems. Prudent travelers weigh every word before answering.",
+   "short": "Tongue of the fey."
   },
   {
    "item": "Undercommon",
    "speakers": "Drow",
    "alphabet": "Elven",
-   "desc": "The trade tongue of the depths, born of the mingled voices of many underground peoples. Drow, duergar and cavern merchants use it to bargain, threaten and betray in the Underdark. Knowing Undercommon can be worth more than a sword far from the sunlight."
+   "desc": "The trade tongue of the depths, born of the mingled voices of many underground peoples. Drow, duergar and cavern merchants use it to bargain, threaten and betray in the Underdark. Knowing Undercommon can be worth more than a sword far from the sunlight.",
+   "short": "Underdark trade tongue."
   }
  ]
 }

@@ -74,17 +74,16 @@ A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=
 A.maldicoes=d=>{const r=d.regras_gerais||{};
  return{intro:md((d.introducao_integral&&d.introducao_integral.texto_reconstituido_por_inspecao_visual)||'')+(r.processo_remocao_na_fonte?`<p><b>${EN()?'Removal':'Remoção'}.</b> ${inl(r.processo_remocao_na_fonte)}</p>`:''),
   secs:[{t:`${EN()?'Curse table':'Tabela de maldições'} (${r.rolagem_para_escolha||'1d20'})`,html:T(['d20','Maldição','Descrição','Efeito','Ritual de quebra'],d.maldicoes.map(m=>[String(m.numero_d20),cap(m.nome_original),m.descricao_narrativa_integral||'',m.efeito_mecanico_integral||'',m.ritual_de_quebra_integral||'']),'rgdice rgwide')}]}};
-/* texto em inglês nas duas versões (pedido do Rafael, 2026-12-22); a de regras/pt já está em metros */
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
- entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
- facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],enOnly:true,list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
+ entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
+ facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
 /* regras do SRD 5.2.1 (CC BY 4.0): capítulos na ordem do livro e glossário em ordem alfabética; texto em inglês nas duas versões */
 A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
  entries:d.items.map(x=>({id:norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(x.chapter==='Rules Glossary'?'-glossary':''),name:x.item,cap:x.chapter,tag:x.tag||'',md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
  facts:x=>[['Capítulo',x.cap],['Tipo',x.tag]].filter(p=>p[1]),
  list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
 /* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
-A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,desc:x.desc||'',md:[x.desc,x.text].filter(Boolean).join('\n\n')})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['desc','Descrição'],['sp','Falantes típicos'],['al','Alfabeto']]}});
+A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,desc:x.desc||'',short:x.short||'',md:[x.desc,x.text].filter(Boolean).join('\n\n')})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['short','Descrição'],['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* despesas do SRD 5.2.1, uma página por assunto */
 A.despesas=d=>({attribution:d.attribution,entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
@@ -97,7 +96,7 @@ const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|lite
 function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
  if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',25,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';

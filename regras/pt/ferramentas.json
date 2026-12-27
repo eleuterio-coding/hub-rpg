@@ -2,18 +2,6 @@
  "attribution": "Esta obra inclui material do System Reference Document 5.2.1 (“SRD 5.2.1”) da Wizards of the Coast LLC, disponível em https://www.dndbeyond.com/srd. O SRD 5.2.1 é licenciado sob a Licença Creative Commons Atribuição 4.0 Internacional, disponível em https://creativecommons.org/licenses/by/4.0/legalcode. As medidas foram convertidas para o sistema métrico. Tradução para o português.",
  "items": [
   {
-   "item": "Ferramentas",
-   "group": "Rules",
-   "text": "Uma ferramenta ajuda você a realizar testes de atributo especializados, a fabricar determinados itens ou ambos. A descrição de uma ferramenta inclui o custo e o peso dela, além das seguintes entradas:\n\n\n**Atributo.** Esta entrada lista o atributo a usar ao realizar um teste de atributo com a ferramenta.\n\n**Utilizar.** Esta entrada lista coisas que você pode fazer com a ferramenta quando realiza a ação Utilizar. Você pode fazer uma dessas coisas cada vez que realizar a ação. Esta entrada também informa a CD da ação.\n\n**Fabricar.** Esta entrada lista o que você pode fabricar com a ferramenta, se houver. Para as regras de fabricação, consulte “Fabricando Itens Não Mágicos”, “Preparando Poções de Cura” e “Escrevendo Pergaminhos de Magia” mais adiante em “Equipamento”.\n\n**Variantes.** Esta entrada aparece se a ferramenta tem variantes, que são listadas. Cada uma exige uma proficiência separada.\n\n### Ferramentas de Artesão\n\nCada Ferramenta de Artesão é voltada para a fabricação de itens e o exercício de um ofício. Cada uma dessas ferramentas exige uma proficiência separada.",
-   "id": "tools"
-  },
-  {
-   "item": "Proficiência com Ferramentas",
-   "group": "Rules",
-   "text": "Se você tem proficiência com uma ferramenta, adicione seu Bônus de Proficiência a qualquer teste de atributo que realizar usando a ferramenta. Se você tem proficiência em uma perícia usada nesse teste, você também tem Vantagem no teste.\n\nSuas características podem lhe dar proficiência com uma ferramenta. Um monstro tem proficiência com qualquer ferramenta no bloco de estatísticas dele.",
-   "id": "tool-proficiency"
-  },
-  {
    "item": "Ferramentas de Carpinteiro",
    "group": "Artisan's Tools",
    "ability": "Força",
