@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=80a35ecd4b"></script>
-<script src="i18n.js?v=80a35ecd4b"></script>
-<script src="qrcode.js?v=80a35ecd4b"></script>
-<script src="regras.js?v=80a35ecd4b"></script>
-<script src="importar.js?v=80a35ecd4b"></script>
-<script src="criacao-dados.js?v=80a35ecd4b"></script>
-<script src="criacao.js?v=80a35ecd4b"></script>
-<script src="criacao-ui.js?v=80a35ecd4b"></script>
-<script src="criacao-ficha.js?v=80a35ecd4b"></script>
+<script src="i18n-en.js?v=b2d24f9b75"></script>
+<script src="i18n.js?v=b2d24f9b75"></script>
+<script src="qrcode.js?v=b2d24f9b75"></script>
+<script src="regras.js?v=b2d24f9b75"></script>
+<script src="importar.js?v=b2d24f9b75"></script>
+<script src="criacao-dados.js?v=b2d24f9b75"></script>
+<script src="criacao.js?v=b2d24f9b75"></script>
+<script src="criacao-ui.js?v=b2d24f9b75"></script>
+<script src="criacao-ficha.js?v=b2d24f9b75"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=80a35ecd4b"></script>
-<script src="config.js?v=80a35ecd4b"></script>
+<script src="forja-encontros.js?v=b2d24f9b75"></script>
+<script src="config.js?v=b2d24f9b75"></script>
 </head>
 <body>
 <div class="app">
@@ -1260,8 +1260,9 @@ function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   /* temporário */
-  if(ek==='_ver'&&asGM()){const mg=impItems('Magias');const sem=mg.filter(x=>!/^\*[^*\n]*\([^)]*\)\*/m.test(x.text));const g=[];for(const c of['Magias','Classes','Subclasses','Talentos','Raças','Antecedentes','Itens Mágicos'])for(const x of impItems(c)){const t=x.name+'\n'+x.text+'\n'+(x.f||[]).map(p=>p.join(': ')).join('\n');for(const m of t.matchAll(/Guardi[ãa]o\w*/g))g.push(t.slice(Math.max(0,m.index-40),m.index+30).replace(/\n/g,' '))}const cont={};for(const s of g){const k=/\((?:[^()]*, )?Guardi/.test(s)?'linha de classes':'outro';(cont[k]=cont[k]||[]).push(s)}
-   return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(JSON.stringify({sem:sem.length,semTexto:sem.filter(x=>!x.text.trim()).length,ex:sem.slice(0,3),outros:cont.outro,linhas:(cont['linha de classes']||[]).length,f:sem.reduce((a,x)=>{for(const[k,v]of x.f||[])a[k+'='+v]=(a[k+'='+v]||0)+1;return a},{}),tx:[...new Set(sem.map(x=>x.text))].slice(0,12)}))}</pre></div>`}
+  if(ek==='_fix'&&asGM()){let n=0,l=0;const nm=impItems('Magias').map(x=>{const t=x.text.replace(/^\*[^*\n]*\([^)]*\)\*/m,m=>m.replace(/Guardião/g,()=>{n++;return'Patrulheiro'}));return t===x.text?x:(l++,{...x,text:t})});
+   window.__fix=async b=>{b.disabled=true;b.textContent=(await impSaveAll({Magias:nm}))?'Gravado':'Falhou'};
+   return`<div class="vstack npg"><button onclick="__fix(this)">Gravar correções</button><p>magias a mudar: ${l} | trocas: ${n}</p></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
