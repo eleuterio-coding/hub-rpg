@@ -8,7 +8,7 @@ const ctx=createContext({window:{},TextEncoder,localStorage:{getItem:()=>'pt'}})
 const{IMP}=ctx.window,EQ='Equipamentos de Aventura',J=x=>JSON.parse(JSON.stringify(x));
 test('tabela em Markdown: colunas viram campos e as medidas vão para metros',()=>{
  const r=IMP.parse('# X\n\n| Item | Weight | Cost | Function |\n| --- | --- | --- | --- |\n| Capa | - | 5 GP | Alcance de 20 feet \\| luz. |\n| Meia | 1/2 lb. | 1 GP | Nada. |\n| Curta | 1 |\n',EQ);
- assert.deepEqual(J(r.items),[{k:'capa',name:'Capa',text:'Alcance de 6 m | luz.',f:[['Custo','5 GP']]},{k:'meia',name:'Meia',text:'Nada.',f:[['Peso','0.227 kg'],['Custo','1 GP']]}]);assert.equal(r.erros.length,1)});
+ assert.deepEqual(J(r.items),[{k:'capa',name:'Capa',text:'Alcance de 6 m | luz.',f:[['Custo','5 GP']]},{k:'meia',name:'Meia',text:'Nada.',f:[['Peso','0.2 kg'],['Custo','1 GP']]}]);assert.equal(r.erros.length,1)});
 test('JSON do modelo; erros não derrubam os itens bons',()=>{
  const r=IMP.parse(JSON.stringify({modulo:EQ,itens:[{nome:'A',texto:'t',campos:{Peso:'1 kg',Extra:3}},{nome:''},{nome:'a'},{nome:'B',campos:{x:{}}}]}),EQ);
  assert.deepEqual(J(r.items.map(x=>x.k)),['a','b']);assert.equal(r.erros.length,3);
@@ -30,7 +30,7 @@ test('páginas em Markdown: uma por arquivo, campos em negrito e sem links',()=>
 test('tabelas de itens junto com páginas de regras',()=>{
  const s='# Armor\n\nIntro a 5 pés.\n\n###### Light, very\n\n| Armor | Strength | Weight |\n| --- | --- | --- |\n| Padded | - | 8 lb. |\n\n# Escudos\n\n**Escudo Torre.** Grande.\n\n**Escudos**\n\n| Escudo | Peso |\n| --- | --- |\n| Torre | 15 lb. |\n';
  const r=IMP.parse(s,'Armaduras');assert.equal(r.erros.length,0);assert.deepEqual(J(r.items.map(x=>x.name)),['Padded','Escudo Torre','Armor','Escudos']);
- assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.629 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
+ assert.deepEqual(J(r.items[0].f),[['Tipo','Light, very'],['Peso','3.6 kg']]);assert.equal(r.items[1].text,'Grande.');assert.match(r.items[2].text,/^Intro a 1,5 m\./);assert.equal(r.items[2].f.length,0)});
 test('versão English sem termos em português (só títulos de coluna)',()=>{
  const PT=/[ãõç]|\b(você|não|uma|dos|das|pela|pelo|escudos?|armaduras?|vantagem|salvaguarda|teste|magia|nível|dano)\b/i;
  for(const f of['adventuring-gear','house-rules','srd-rules','languages','expenses','tools']){const w=(o,p)=>{if(typeof o==='string'){if(!/^(regras\/pt)/.test(o)&&!p.includes('colunas')&&!p.includes('nota'))assert.ok(!PT.test(o),f+' '+p.join('.')+': '+o.slice(0,80))}else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))w(v,[...p,k])};w(JSON.parse(rd('regras/en/'+f+'.json')),[])}});
@@ -42,7 +42,7 @@ test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
  const NU='(?:\\d|½|\\b(?:a|one|two|three|four|five|ten|half|fifth)\\b)',IM=new RegExp(NU+'[ -]?(?:of a |square |cubic )?(?:feet|foot|ft|pounds?|lbs?|miles?|inch(?:es)?|gallons?|pints?|quarts?|ounces?|oz|yards?|p[eé]s|libras?|milhas?|polegadas?|galões|onças?)(?![\\p{L}])','iu');
  for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/house-rules',1],['pt/regras-srd'],['en/srd-rules',1],['pt/despesas'],['en/expenses',1],['pt/ferramentas'],['en/tools',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
  const x=IMP.loc({k:'a',name:'A',text:'One pound of fungus; a 4-ounce vial; 1½ pints; half a cubic foot; 5 pés; 3 ounces of gold.',f:[['Peso','1/2 lb.']],rv:'none'});
- assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
+ assert.equal(x.text,'0.5 kg of fungus; a 118-milliliter vial; 0.7 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.2 kg');assert.equal(IMP.loc(x).text,x.text)});
 test('Regras do SRD: 180 textos em cada língua, com os mesmos ids',()=>{
  const src=createContext({window:{I18N:{en:false}},document:{addEventListener(){}},console,location:{hash:''}});src.I18N=src.window.I18N;runInContext(rd('regras.js'),src);const RG=src.window.RG;
  const pt=rd('regras/pt/regras-srd.json'),en=ctx.window.I18N.metric(rd('regras/en/srd-rules.json'));
@@ -57,9 +57,9 @@ test('Despesas do SRD: quatro páginas e preços conferidos nas duas línguas',(
  /* mesmos números, na mesma ordem (o separador de milhar e o decimal mudam de vírgula para ponto e vice-versa) */
  const nums=s=>(s.match(/\d[\d.,]*\d|\d/g)||[]).map(x=>x.replace(/[.,]/g,''));i.forEach((x,k)=>assert.deepEqual(nums(p[k].text),nums(x.text),x.item))});
 test('Ferramentas do SRD em português e libras fracionadas',()=>{
- const i=JSON.parse(rd('regras/pt/ferramentas.json')).items,e=JSON.parse(rd('regras/en/tools.json')).items;assert.equal(i.length,25);assert.equal(e.length,25);const t=i.find(x=>x.item==='Ferramentas de Ladrão');assert.equal(t.weight,'0,454 kg');assert.equal(t.cost,'25 PO');
+ const i=JSON.parse(rd('regras/pt/ferramentas.json')).items,e=JSON.parse(rd('regras/en/tools.json')).items;assert.equal(i.length,25);assert.equal(e.length,25);const t=i.find(x=>x.item==='Ferramentas de Ladrão');assert.equal(t.weight,'0,5 kg');assert.equal(t.cost,'25 PO');
  for(const g of["Artisan's Tools",'Other Tools']){const n=i.filter(x=>x.group===g).map(x=>x.item);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.equal(n.length,e.filter(x=>x.group===g).length)}
- assert.equal(ctx.window.I18N.metric('1 1/2 lb.'),'0.68 kg');assert.equal(IMP.loc({k:'a',name:'A',text:'| 1 0.227 kg |',f:[['Peso','1 1/2 lb.']]}).text,'| 0.68 kg |')});
+ assert.equal(ctx.window.I18N.metric('1 1/2 lb.'),'0.7 kg');assert.equal(IMP.loc({k:'a',name:'A',text:'| 1 0.227 kg |',f:[['Peso','1 1/2 lb.']]}).text,'| 0.7 kg |')});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
  const{versao,RX}=await import('./versao.mjs');const l=[...rd('index.html').matchAll(RX)];assert.ok(l.length>8);for(const m of l)assert.ok(m[0].includes('?v='+versao()+'"'),m[0])});
 test('Classes: junta os pedaços, separa as subclasses e não perde texto',()=>{
@@ -89,3 +89,11 @@ test('pasta: só arquivos legíveis, com ou sem subpastas',()=>{
  const f=p=>({name:p.split('/').pop(),webkitRelativePath:p});const l=['P/b.md','P/a10.md','P/a2.md','P/img.png','P/.DS_Store','P/Sub/c.json','P/Sub/x.pdf','P/.git/z.md'].map(f);
  const r=IMP.daPasta(l,true);assert.deepEqual(J(r.lista.map(x=>x.name)),['a2.md','a10.md','b.md','c.json']);assert.deepEqual([r.subs,r.fora],[1,4]);
  const q=IMP.daPasta(l,false);assert.deepEqual(J(q.lista.map(x=>x.name)),['a2.md','a10.md','b.md']);assert.deepEqual([q.subs,q.fora],[1,2])});
+
+test('medidas métricas do repositório já vêm arredondadas', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  for (const d of ['regras/pt', 'regras/en']) for (const f of readdirSync(d).filter(f => f.endsWith('.json'))) {
+    const bad = readFileSync(`${d}/${f}`, 'utf8').match(/(?<![\d.,])\d+[.,](\d{2}|\d{3})\s?(kg|L)(?![a-z])/g);
+    assert.equal(bad, null, `${d}/${f}: ${bad}`);
+  }
+});

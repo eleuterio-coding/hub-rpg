@@ -21,7 +21,8 @@ I.ruleUrl=f=>I.en&&FILES[f]?'regras/en/'+FILES[f]+'.json':'regras/pt/'+f+'.json'
 /* ---------- sistema métrico (mesmas contas dos arquivos em português: 1,5 m a cada 5 pés) ---------- */
 const WORDS={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,hundred:100};
 const num=s=>{s=String(s).toLowerCase();return s in WORDS?WORDS[s]:parseFloat(s.replace(/,/g,''))};
-const fmt=v=>{const r=Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
+/* métrico arredondado: uma casa, inteiro a partir de 100 (pedido do Rafael) */
+const fmt=v=>{const r=v>=100?Math.round(v):v>=0.1?Math.round(v*10+1e-9)/10:Math.round(v*1000)/1000;return r.toLocaleString('en-GB',{maximumFractionDigits:3})};
 const N="(\\d[\\d,]*(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
 const RX=[
  [/\b(\d+) (\d)\/(\d)(?=[ -]?(?:lbs?|pounds?|gallons?|pints?|quarts?|ounces?|miles?|inch|feet|foot|ft))/gi,(m,n,a,b)=>String(+n+a/b)],
