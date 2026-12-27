@@ -149,6 +149,10 @@ function get(cat,file){
   if(cat==='Itens Mágicos'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'',RAR=[['Comum','Common',/(^|[^a-z])comum\b|(^|[^a-z])common\b/i],['Incomum','Uncommon',/incomum|uncommon/i],['Raro','Rare',/(?<!muito )(?<!very )\b(raro|rare)\b/i],['Muito Raro','Very Rare',/muito raro|very rare/i],['Lendário','Legendary',/lend[aá]rio|legendary/i],['Artefato','Artifact',/artefato|artifact/i],['Varia','Varies',/varia|varies/i]],rn=r=>r[EN()?1:0];
    const entries=ex.map(x=>{const r=g(x,'Raridade');return{...impEntry(x),rule:false,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:x.f}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
    return{entries,facts:x=>x.facts,list:{title:'Itens importados',cols:[['tipo','Tipo'],['raridade','Raridade']],filters:[['rar','Raridade',RAR.map(rn).filter(n=>entries.some(e=>e.rar.includes(n)))],['tipo','Tipo',[...new Set(entries.map(e=>e.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}}}
+  /* Monstros: tabela com tipo, ND, CA e PV; filtros por tipo e por ND (pedido do Rafael, 2026-12-27) */
+  if(cat==='Monstros'){const g=(x,a,b)=>(x.f.find(p=>p[0]===a||p[0]===b)||[])[1]||'',cr=v=>v.includes('/')?1/(+v.split('/')[1]||1):+v,uniq=a=>[...new Set(a.filter(Boolean))];
+   const entries=ex.map(x=>({...impEntry(x),rule:false,tipo:g(x,'Tipo','Type'),tipoF:g(x,'Tipo','Type').replace(/ \(.*/,''),nd:g(x,'ND','CR'),ca:g(x,'CA','AC').replace(/ \(.*/,''),pv:g(x,'PV','HP').replace(/ \(.*/,''),facts:x.f})).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+   return{entries,facts:x=>x.facts,list:{title:'Itens importados',cols:[['tipo','Tipo'],['nd','ND'],['ca','CA'],['pv','PV']].map(([k,l])=>[k,lb(l)]),filters:[['tipoF','Tipo',uniq(entries.map(e=>e.tipoF)).sort((a,b)=>a.localeCompare(b,'pt'))],['nd','ND',uniq(entries.map(e=>e.nd)).sort((a,b)=>cr(a)-cr(b))]]}}}
   /* Talentos: filtro por categoria (pedido do Rafael, 2026-12-27) */
   const fc=cat==='Talentos'&&use.find(c=>norm(c[1])==='categoria');
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
