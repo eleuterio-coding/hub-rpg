@@ -234,7 +234,7 @@ function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const fil
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
 /* Classes: lista de magias montada na hora, a partir da linha de classes de cada magia (pedido do Rafael, 2026-12-27) */
 function spellList(x){const en=window.I18N&&window.I18N.en,all=window.RGextra?window.RGextra('Magias'):[];
- const rows=all.map(s=>{const c=s.text.match(/^\*[^*\n]*\(([^)]*)\)\*/m),l=s.text.split('\n')[0].match(/\d/);return{s,lv:l?+l[0]:0,cls:c?c[1].split(/,\s*/):null}}).sort((a,b)=>a.s.name.localeCompare(b.s.name,en?'en':'pt'));
+ const rows=all.map(s=>{const c=s.text.match(/^\*[^*\n]*\(([^)]*)\)\*/m)||s.text.match(/^(?:Level \d+ \w+|\w+ Cantrip) \(([^)]*)\)\s*$/m),l=s.text.split('\n')[0].match(/\d/);return{s,lv:l?+l[0]:0,cls:c?c[1].split(/,\s*/):null}}).sort((a,b)=>a.s.name.localeCompare(b.s.name,en?'en':'pt'));
  const mine=rows.filter(r=>r.cls&&r.cls.includes(x.name)),none=rows.filter(r=>!r.cls);if(!mine.length)return'';
  const groups=l=>[0,1,2,3,4,5,6,7,8,9].map(n=>{const g=l.filter(r=>r.lv===n);return g.length?`<h4>${n?(en?`Level ${n}`:`${n}º círculo`):(en?'Cantrips':'Truques')} (${g.length})</h4><p>${g.map(r=>`<a href="${href('Magias',IMPF,IID+r.s.k)}">${esc(r.s.name)}</a>`).join(' · ')}</p>`:''}).join('');
  return`<div class="box rgbody rgspells" data-noi18n><div class="rgmd"><h3>${en?`${esc(x.name)} Spell List`:`Lista de magias de ${esc(x.name)}`} (${mine.length})</h3>${groups(mine)}${none.length?`<details><summary>${en?'No description yet, class not defined':'Ainda sem descrição, classe não definida'} (${none.length})</summary>${groups(none)}</details>`:''}</div></div>`}
