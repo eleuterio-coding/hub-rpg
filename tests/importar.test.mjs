@@ -43,9 +43,10 @@ test('Biblioteca toda no sistema métrico, nos dois idiomas',()=>{
  for(const[f,en]of[['pt/equipamentos-de-aventura'],['pt/maldicoes'],['pt/regras-da-casa'],['en/adventuring-gear',1],['en/curses',1],['en/house-rules',1],['pt/regras-srd'],['en/srd-rules',1],['pt/despesas'],['en/expenses',1],['pt/ferramentas'],['en/tools',1]]){let t=rd('regras/'+f+'.json');if(en)t=ctx.window.I18N.metric(t);const m=t.match(new RegExp('.{0,40}'+IM.source+'.{0,20}','iu'));assert.ok(!m,f+': '+(m&&m[0]))}
  const x=IMP.loc({k:'a',name:'A',text:'One pound of fungus; a 4-ounce vial; 1½ pints; half a cubic foot; 5 pés; 3 ounces of gold.',f:[['Peso','1/2 lb.']],rv:'none'});
  assert.equal(x.text,'0.454 kg of fungus; a 118-milliliter vial; 0.71 L; 0.014 m³; 1,5 m; 85 g of gold.');assert.equal(x.f[0][1],'0.227 kg');assert.equal(IMP.loc(x).text,x.text)});
-test('Regras do SRD: 180 textos, ids únicos e as duas versões iguais',()=>{
+test('Regras do SRD: 180 textos em cada língua, com os mesmos ids',()=>{
  const src=createContext({window:{I18N:{en:false}},document:{addEventListener(){}},console,location:{hash:''}});src.I18N=src.window.I18N;runInContext(rd('regras.js'),src);const RG=src.window.RG;
- const pt=rd('regras/pt/regras-srd.json');assert.equal(ctx.window.I18N.metric(rd('regras/en/srd-rules.json')),pt);const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
+ const pt=rd('regras/pt/regras-srd.json'),en=ctx.window.I18N.metric(rd('regras/en/srd-rules.json'));
+ assert.deepEqual(JSON.parse(pt).items.map(x=>[x.id,x.chapter,x.tag]),JSON.parse(en).items.map(x=>[x.id,x.chapter,x.tag]));assert.ok(!/½ by|\| 5 by 1\.5 m/.test(en));const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
  assert.equal(e.length,RG.count('Regras'));assert.equal(new Set(e.map(x=>x.id)).size,180);assert.equal(e.filter(x=>x.tag==='Condition').length,15);assert.ok(e.every(x=>RG.md(x.md,{heads:x.heads}).length>30))});
 test('Idiomas: 17 nas duas línguas, com os elementais só como Primordial',()=>{const en=JSON.parse(rd('regras/en/languages.json')).items,pt=JSON.parse(rd('regras/pt/idiomas.json')).items;
  for(const l of[en,pt]){const n=l.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))}

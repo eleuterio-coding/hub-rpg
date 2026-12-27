@@ -49,6 +49,8 @@ const RX=[
  [/\b(\d[\d,]*) (to|or) (\d[\d,]*)\s?(?:feet|foot|ft\.?)(?![a-z])/gi,(m,a,w,b)=>fmt(num(a)*0.3)+' '+w+' '+fmt(num(b)*0.3)+' m'],
  [/\b5 to 6 m in diameter\b/g,'1.5 to 6 m in diameter'],
  [/\bin feet equal to (\d+) times\b/gi,(m,a)=>'in meters equal to '+fmt(num(a)*0.3)+' times'],
+ // "5 by 5 feet": converte os dois lados
+ [new RegExp('\\b'+N+' by '+N+' (?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,b)=>fmt(num(a)*0.3)+' by '+fmt(num(b)*0.3)+' m'],
  // 20/60 ft. (alcances de arma e de arremesso)
  [new RegExp('\\b(\\d[\\d,]*)\\s*/\\s*(\\d[\\d,]*)\\s*(?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a,b)=>fmt(num(a)*0.3)+'/'+fmt(num(b)*0.3)+' m'],
  [new RegExp('\\b'+N+'[ -]square[ -](?:feet|foot|ft\\.?)(?![a-z])','gi'),(m,a)=>fmt(num(a)*0.09)+' m²'],
