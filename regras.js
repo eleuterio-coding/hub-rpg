@@ -124,7 +124,7 @@ const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 /* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
-const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),f=(p.match(/^.*?[.!?](?=\s|$)/)||[p])[0];return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
+const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),fs=p.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]?/g)||[p];let f=fs[0].trim();for(let i=1;i<fs.length&&(f.length<45||/(cargas|charges)\.$/.test(f));i++)f=(/(cargas|charges)\.$/.test(f)?'':f+' ')+fs[i].trim();return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
 function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
   /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; o "00" vem primeiro (pedido do Rafael) */
