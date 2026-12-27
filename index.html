@@ -1260,16 +1260,12 @@ function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   /* só o mestre: conferência temporária */
-  if(ek==='_conf'&&asGM()){const M=impItems('Magias'),C=impItems('Classes'),R=impItems('Raças'),O=[],esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-   const pt=new Set(M.map(x=>x.name.toLowerCase()));
-   O.push('## MAGIAS SEM TEXTO ('+M.filter(x=>x.text.trim().length<60).length+')',M.filter(x=>x.text.trim().length<60).map(x=>x.name+(x.en&&x.en.name!==x.name?' ['+x.en.name+']':'')+' {'+x.text.trim()+'}').join('; '));
-   const hd=t=>[...String(t).matchAll(/^#{1,6}[ \t]+(?:Level|Nível) (\d+): (.+)$/gm)].map(a=>[a[1],a[2].trim()]),F={};
-   for(const c of C){const a=hd(c.en?c.en.text:''),b=hd(c.text);if(a.length!==b.length)O.push('!! '+c.name+' características EN '+a.length+' PT '+b.length);else a.forEach((x,i)=>{((F[x[1]]=F[x[1]]||{})[b[i][1]]=F[x[1]][b[i][1]]||[]).push(c.name)})}
-   O.push('## MESMA CARACTERÍSTICA COM NOMES DIFERENTES',...Object.entries(F).filter(([k,v])=>Object.keys(v).length>1).map(([k,v])=>k+' => '+Object.entries(v).map(([n,l])=>n+' ('+l.join(',')+')').join(' | ')));
-   for(const[tit,L]of[['CLASSES',C],['RAÇAS',R],['TALENTOS',impItems('Talentos')],['ANTECEDENTES',impItems('Antecedentes')]]){O.push('## '+tit+': magia citada em inglês');for(const x of L){const f=M.filter(s=>s.en&&s.en.name!==s.name&&new RegExp('(^|[^A-Za-zÀ-ú])'+esc2(s.en.name)+'(?![A-Za-zÀ-ú])').test(x.text));if(f.length)O.push(x.name+': '+f.map(s=>s.en.name+' → '+s.name).join('; '))}
-    O.push('## '+tit+': nome após "magia" que não está em Magias');for(const x of L){const f=new Set();for(const a of x.text.matchAll(/(?:[Mm]agias?|[Tt]ruques?) [_*]*([A-ZÀ-Ú][A-Za-zÀ-ú'’-]+(?: (?:d[aeo]s? |de |e |à |com |contra |em |para )?[A-ZÀ-Ú][A-Za-zÀ-ú'’-]+)*)/g))if(!pt.has(a[1].toLowerCase()))f.add(a[1]);if(f.size)O.push(x.name+': '+[...f].join('; '))}}
-   O.push('## RAÇAS: nomes (EN = PT)',...R.map(x=>{const h2=t=>[...String(t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(a=>a[1].trim()),a=h2(x.en?x.en.text:''),b=h2(x.text);return(x.en?x.en.name:'?')+' = '+x.name+' | '+(a.length===b.length?a.map((n,i)=>n+' = '+b[i]).join('; '):'EN: '+a.join(', ')+' / PT: '+b.join(', '))}));
-   O.push('## CLASSES: listas/opções citadas',...C.map(c=>c.name+': '+[...new Set([...c.text.matchAll(/[^.\n]*(?:lista de magias|[Oo]pções de (?:Metamagia|Invocaç)|lista de (?:Invocaç|Metamagia|Planos|infus))[^.\n]*\./gi)].map(a=>a[0].trim()))].slice(0,4).join(' / ')));
+  if(ek==='_conf'&&asGM()){const M=impItems('Magias'),C=impItems('Classes'),O=[],esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),w=n=>new RegExp('(^|[^A-Za-zÀ-ú])'+esc2(n)+'(?![A-Za-zÀ-ú])');
+   O.push('## magia citada no EN cujo nome PT não aparece no PT');for(const c of C){const f=M.filter(s=>s.en&&c.en&&w(s.en.name).test(c.en.text)&&!c.text.toLowerCase().includes(s.name.toLowerCase()));if(f.length)O.push(c.name+': '+f.map(s=>s.en.name+' → '+s.name).join('; '))}
+   O.push('## trechos');for(const c of C){for(const re of[/Reparar/,/Contato Extraplanar/,/Palavra de Poder/]){const l=c.text.split('\n').find(l=>re.test(l));if(l){const k=l.search(re);O.push(c.name+': '+l.slice(Math.max(0,k-80),k+90))}}}
+   O.push('## nomes PT',['Mending','Contact Other Plane','Power Word Heal','Power Word Kill'].map(n=>n+' = '+(M.find(s=>s.en&&s.en.name===n)||{}).name).join('; '));
+   O.push('## títulos de listas',...C.map(c=>c.name+': '+[...c.text.matchAll(/^#{1,6}.*(Lista de Magias|Metamagia|Invoca|Planos).*$/gmi)].map(a=>a[0]+' ['+c.text.slice(a.index+a[0].length).trim().slice(0,60).replace(/\n/g,' ')+']').join(' / ')));
+   O.push('## venenos',impItems('Venenos').map(x=>(x.en?x.en.name:'?')+' = '+x.name).join('; '));
    return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(O.join('\n'))}</pre></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
