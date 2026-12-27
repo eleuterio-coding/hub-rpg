@@ -1260,8 +1260,10 @@ function nEncontros(){
  ${feat}${grpL}${all.length?'':`<div class="empty">${allOf('encounter').length?'Nenhum encontro encontrado.':'Nenhum encontro ainda. Todo encontro pertence a uma sessão.'}</div>`}</div>`}
 /* Biblioteca: categorias ainda sem conteúdo */
 function nBiblioteca(){
- const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
- if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+ const all=allOf('lib'),cats=libCats(all).filter(c=>asGM()||c[0]!=='Maldições');const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
+ if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';/* Maldições é só do mestre (regra do Rafael, 2026-12-27) */
+  if(cn==='Maldições'&&!asGM())return`<div class="vstack npg"><div class="empty">Este conteúdo não está liberado para você. <a href="#biblioteca">Voltar</a></div></div>`;
+  const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
