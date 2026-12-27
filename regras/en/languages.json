@@ -4,88 +4,105 @@
   {
    "item": "Abyssal",
    "speakers": "Demons, chaotic evil outsiders",
-   "alphabet": "Infernal"
+   "alphabet": "Infernal",
+   "desc": "The harsh, guttural tongue of the demons of the Abyss, also common among their cultists."
   },
   {
    "item": "Celestial",
    "speakers": "Good outsiders",
-   "alphabet": "Celestial"
+   "alphabet": "Celestial",
+   "desc": "The melodious speech of angels and other beings of the good planes, often found in sacred texts."
   },
   {
    "item": "Common",
    "speakers": "Humans, halflings, half-elves, half-orcs",
-   "alphabet": "Common"
+   "alphabet": "Common",
+   "desc": "The shared language of trade and travel, understood in most towns and along most roads."
   },
   {
    "item": "Draconic",
    "speakers": "Kobolds, troglodytes, lizardfolk, dragons",
-   "alphabet": "Draconic"
+   "alphabet": "Draconic",
+   "desc": "The ancient, sibilant and precise language of dragons, frequent in arcane treatises."
   },
   {
    "item": "Druidic",
    "speakers": "Druids (only)",
-   "alphabet": "Druidic"
+   "alphabet": "Druidic",
+   "desc": "The druids' secret language, used for subtle signs and messages hidden in the wild."
   },
   {
    "item": "Dwarven",
    "speakers": "Dwarves",
-   "alphabet": "Dwarven"
+   "alphabet": "Dwarven",
+   "desc": "A firm, consonant-heavy speech tied to clans, forges and records carved in stone."
   },
   {
    "item": "Elven",
    "speakers": "Elves",
-   "alphabet": "Elven"
+   "alphabet": "Elven",
+   "desc": "The fluid, subtle language of the elves, known for its rich poetry and song."
   },
   {
    "item": "Giant",
    "speakers": "Ogres, giants",
-   "alphabet": "Dwarven"
+   "alphabet": "Dwarven",
+   "desc": "The deep, resonant tongue of giants and ogres, with a strong tradition of spoken sagas."
   },
   {
    "item": "Gnoll",
    "speakers": "Gnolls",
-   "alphabet": "Common"
+   "alphabet": "Common",
+   "desc": "A mix of barks, growls and short laughs used by gnoll packs."
   },
   {
    "item": "Gnome",
    "speakers": "Gnomes",
-   "alphabet": "Dwarven"
+   "alphabet": "Dwarven",
+   "desc": "The quick, detailed language of gnomes, full of technical terms and long names."
   },
   {
    "item": "Goblin",
    "speakers": "Goblins, hobgoblins, bugbears",
-   "alphabet": "Dwarven"
+   "alphabet": "Dwarven",
+   "desc": "A fast, blunt speech shared by goblins, hobgoblins and bugbears."
   },
   {
    "item": "Halfling",
    "speakers": "Halflings",
-   "alphabet": "Common"
+   "alphabet": "Common",
+   "desc": "A warm, informal language spoken mostly at home and among neighbors."
   },
   {
    "item": "Infernal",
    "speakers": "Devils, lawful evil outsiders",
-   "alphabet": "Infernal"
+   "alphabet": "Infernal",
+   "desc": "The formal, exact language of devils, suited to contracts with no obvious loopholes."
   },
   {
    "item": "Orc",
    "speakers": "Orcs",
-   "alphabet": "Dwarven"
+   "alphabet": "Dwarven",
+   "desc": "A rough, forceful language used for orders, challenges and tales of battle."
   },
   {
    "item": "Primordial",
    "speakers": "Elementals (water-, air-, fire-, and earth-based creatures)",
    "alphabet": "Dwarven",
-   "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
+   "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one.",
+   "desc": "The language of elementals, sounding like waves, wind, flame or stone depending on the dialect."
   },
   {
    "item": "Sylvan",
    "speakers": "Dryads, brownies, leprechauns",
-   "alphabet": "Elven"
+   "alphabet": "Elven",
+   "desc": "The musical language of fey and woodland spirits, full of wordplay."
   },
   {
    "item": "Undercommon",
    "speakers": "Drow",
-   "alphabet": "Elven"
+   "alphabet": "Elven",
+   "desc": "The trade language of the depths, blending words from many underground peoples."
   }
  ]
 }

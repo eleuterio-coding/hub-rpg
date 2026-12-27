@@ -5,104 +5,121 @@
    "id": "abyssal",
    "item": "Abissal",
    "speakers": "Demônios, extraplanares caóticos e maus",
-   "alphabet": "Infernal"
+   "alphabet": "Infernal",
+   "desc": "Os demônios do Abyss falam esta língua áspera e gutural, comum também entre seus cultistas."
   },
   {
    "id": "dwarven",
    "item": "Anão",
    "speakers": "Anões",
-   "alphabet": "Anão"
+   "alphabet": "Anão",
+   "desc": "Fala firme e cheia de consoantes, ligada a clãs, forjas e registros gravados em pedra."
   },
   {
    "id": "celestial",
    "item": "Celestial",
    "speakers": "Extraplanares bons",
-   "alphabet": "Celestial"
+   "alphabet": "Celestial",
+   "desc": "Língua melodiosa dos anjos e de outros seres dos planos bons, muito usada em textos sagrados."
   },
   {
    "id": "common",
    "item": "Comum",
    "speakers": "Humanos, halflings, meio-elfos, meio-orcs",
-   "alphabet": "Comum"
+   "alphabet": "Comum",
+   "desc": "A língua franca do comércio e das viagens, entendida na maioria das cidades e estradas."
   },
   {
    "id": "draconic",
    "item": "Dracônico",
    "speakers": "Kobolds, trogloditas, povo-lagarto, dragões",
-   "alphabet": "Dracônico"
+   "alphabet": "Dracônico",
+   "desc": "Idioma antigo dos dragões, sibilante e preciso, muito presente em tratados arcanos."
   },
   {
    "id": "druidic",
    "item": "Druídico",
    "speakers": "Druidas (somente)",
-   "alphabet": "Druídico"
+   "alphabet": "Druídico",
+   "desc": "Língua secreta dos druidas, usada em sinais discretos e mensagens ocultas na natureza."
   },
   {
    "id": "elven",
    "item": "Élfico",
    "speakers": "Elfos",
-   "alphabet": "Élfico"
+   "alphabet": "Élfico",
+   "desc": "Idioma fluido e sutil dos elfos, conhecido pela riqueza na poesia e nas canções."
   },
   {
    "id": "giant",
    "item": "Gigante",
    "speakers": "Ogros, gigantes",
-   "alphabet": "Anão"
+   "alphabet": "Anão",
+   "desc": "Língua grave e ressonante dos gigantes e ogros, com forte tradição de sagas orais."
   },
   {
    "id": "gnoll",
    "item": "Gnoll",
    "speakers": "Gnolls",
-   "alphabet": "Comum"
+   "alphabet": "Comum",
+   "desc": "Mistura de latidos, rosnados e risadas curtas, usada pelos bandos de gnolls."
   },
   {
    "id": "gnome",
    "item": "Gnômico",
    "speakers": "Gnomos",
-   "alphabet": "Anão"
+   "alphabet": "Anão",
+   "desc": "Idioma ágil e detalhista dos gnomos, cheio de termos técnicos e nomes longos."
   },
   {
    "id": "goblin",
    "item": "Goblin",
    "speakers": "Goblins, hobgoblins, bugbears",
-   "alphabet": "Anão"
+   "alphabet": "Anão",
+   "desc": "Fala rápida e direta, compartilhada por goblins, hobgoblins e bugbears."
   },
   {
    "id": "halfling",
    "item": "Halfling",
    "speakers": "Halflings",
-   "alphabet": "Comum"
+   "alphabet": "Comum",
+   "desc": "Língua calorosa e informal, falada sobretudo em família e entre vizinhos."
   },
   {
    "id": "infernal",
    "item": "Infernal",
    "speakers": "Diabos, extraplanares leais e maus",
-   "alphabet": "Infernal"
+   "alphabet": "Infernal",
+   "desc": "Idioma formal e exato dos diabos, próprio para contratos sem brechas aparentes."
   },
   {
    "id": "orc",
    "item": "Orc",
    "speakers": "Orcs",
-   "alphabet": "Anão"
+   "alphabet": "Anão",
+   "desc": "Língua ríspida e enérgica, usada em ordens, desafios e relatos de batalha."
   },
   {
    "id": "primordial",
    "item": "Primordial",
    "speakers": "Elementais (criaturas baseadas em água, ar, fogo e terra)",
    "alphabet": "Anão",
-   "text": "Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com as que conhecem um diferente."
+   "text": "Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com as que conhecem um diferente.",
+   "desc": "A língua dos elementais, que soa como ondas, vento, chamas ou pedra conforme o dialeto."
   },
   {
    "id": "sylvan",
    "item": "Silvestre",
    "speakers": "Dríades, brownies, leprechauns",
-   "alphabet": "Élfico"
+   "alphabet": "Élfico",
+   "desc": "Idioma musical das fadas e dos espíritos da floresta, repleto de jogos de palavras."
   },
   {
    "id": "undercommon",
    "item": "Subcomum",
    "speakers": "Drow",
-   "alphabet": "Élfico"
+   "alphabet": "Élfico",
+   "desc": "Língua de comércio das profundezas, misturando termos de vários povos subterrâneos."
   }
  ]
 }

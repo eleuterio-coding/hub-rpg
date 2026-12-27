@@ -84,7 +84,7 @@ A['regras-srd']=d=>({attribution:d.attribution,enOnly:true,
  facts:x=>[['Capítulo',x.cap],['Tipo',x.tag]].filter(p=>p[1]),
  list:{cols:[['tag','Tipo']],group:x=>x.cap,cards:true,filters:[['cap','Capítulo',[...new Set(d.items.map(x=>x.chapter))]],['tag','Tipo',[...new Set(d.items.map(x=>x.tag).filter(Boolean))].sort()]]}});
 /* idiomas no formato do D&D 3.5; Aquan, Auran, Ignan e Terran ficam só como Primordial (pedido do Rafael, 2026-12-23) */
-A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,md:x.text||''})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['sp','Falantes típicos'],['al','Alfabeto']]}});
+A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x.item,sp:x.speakers,al:x.alphabet,desc:x.desc||'',md:[x.desc,x.text].filter(Boolean).join('\n\n')})),facts:x=>[['Falantes típicos',x.sp],['Alfabeto',x.al]],list:{cols:[['desc','Descrição'],['sp','Falantes típicos'],['al','Alfabeto']]}});
 /* despesas do SRD 5.2.1, uma página por assunto */
 A.despesas=d=>({attribution:d.attribution,entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
@@ -123,7 +123,7 @@ function get(cat,file){
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
-  const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort():[];
+  const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
  const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
@@ -204,7 +204,8 @@ function split(name,text){const groups=[],rest=[],ls=String(text||'').split('\n'
  return{groups,rest:rest.join('\n').replace(/\n{3,}/g,'\n\n').trim()}}
 function oneView(cat,fs,f){const q=norm(f.q),rows=[],notes=[];
  for(const file of fs){for(const x of get(cat,file).entries||[]){const s=split(x.name,x.md),link=href(cat,file,x.id);for(const g of s.groups)rows.push({g:g.g,link,rows:g.rows});if(s.rest)notes.push([x.name,s.rest,link])}}
- let n=0;const body=rows.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td><a href="${g.link}">${inl(r[0])}</a></td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
+ const az=(a,b)=>a.localeCompare(b,'pt',{numeric:true});const gs=[...new Set(rows.map(r=>r.g))].sort(az).map(g=>{const l=rows.filter(r=>r.g===g);return{g,link:l[0].link,rows:l.flatMap(r=>r.rows.map(c=>Object.assign(c.slice(),{link:r.link}))).sort((a,b)=>az(a[0],b[0]))}});notes.sort((a,b)=>az(a[0],b[0]));
+ let n=0;const body=gs.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td><a href="${r.link||g.link}">${inl(r[0])}</a></td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
  const tab=n?`<div class="rgtw"><table class="rgt sheet"><thead><tr><th>${esc('Nome')}</th><th>${esc('Custo')}</th><th>${esc('Detalhes')}</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">Nada encontrado com esses filtros.</div>';
  const reg=!q&&notes.length?`<section class="rgsec"><h3 class="rgst">${esc('Regras')}</h3>${notes.map(([t,x,l])=>`<h3 class="rgg"><a href="${l}">${esc(t)}</a></h3><div class="rgmd">${md(x,{skipTitle:t})}</div>`).join('')}</section>`:'';
  return`<section class="rgsec">${tab}</section>${reg}`}
