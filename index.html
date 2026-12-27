@@ -636,6 +636,12 @@ body.cmp .box{padding:10px 12px}body.cmp .nhd h1{font-size:30px}body.cmp .lob{mi
 a.rgl:hover{border-color:var(--blue2)}.rgsub{font-size:13px;color:var(--mute)}
 .rgclamp{font-size:14px}.rgclamp .rgmd,.rgclamp p{margin:0 0 6px}
 .rgtags{display:flex;flex-wrap:wrap;gap:6px}
+.rghouse{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.rghouse .rgcard{padding:16px 18px;gap:10px}.rghouse .rgcard p{flex:1}
+.rgnum{align-self:flex-start;font:700 13px var(--serif);color:var(--blueXL);border:var(--bd);border-radius:99px;padding:2px 11px;background:color-mix(in srgb,var(--blue) 18%,var(--s2))}
+.rghead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.rghead p{margin:0;flex:1 1 320px;color:var(--ink2)}
+.rgareas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:row dense}@media(max-width:900px){.rgareas{grid-template-columns:minmax(0,1fr)}}
+.rgareas .rgarea{border:var(--bd);border-radius:12px;background:var(--s1);padding:16px 18px;gap:12px;min-width:0}.rgareas .wide{grid-column:1/-1}
+.rg .rgarea .rgst{font-size:17px;border-bottom:var(--bd);padding-bottom:8px}.rgarea .rgmd>:last-child{margin-bottom:0}.rgarea .rgmd li{margin:6px 0}.rgarea .rgtw{background:var(--s2)}
 .rgdl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:4px 0;font-size:14px}.rgdl dt{color:var(--mute)}.rgdl dd{margin:0;color:var(--ink2)}
 .rgtoc{display:flex;flex-wrap:wrap;gap:6px}.rgtoc button{height:30px;padding:0 12px;font-size:13px;border-radius:99px}
 .rgfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.rgfacts div{border:var(--bd);border-radius:10px;background:var(--s1);padding:8px 12px;display:flex;flex-direction:column;gap:2px}
@@ -669,20 +675,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=f019e02a41"></script>
-<script src="i18n.js?v=f019e02a41"></script>
-<script src="qrcode.js?v=f019e02a41"></script>
-<script src="regras.js?v=f019e02a41"></script>
-<script src="importar.js?v=f019e02a41"></script>
-<script src="criacao-dados.js?v=f019e02a41"></script>
-<script src="criacao.js?v=f019e02a41"></script>
-<script src="criacao-ui.js?v=f019e02a41"></script>
-<script src="criacao-ficha.js?v=f019e02a41"></script>
+<script src="i18n-en.js?v=f0aa2aa9d8"></script>
+<script src="i18n.js?v=f0aa2aa9d8"></script>
+<script src="qrcode.js?v=f0aa2aa9d8"></script>
+<script src="regras.js?v=f0aa2aa9d8"></script>
+<script src="importar.js?v=f0aa2aa9d8"></script>
+<script src="criacao-dados.js?v=f0aa2aa9d8"></script>
+<script src="criacao.js?v=f0aa2aa9d8"></script>
+<script src="criacao-ui.js?v=f0aa2aa9d8"></script>
+<script src="criacao-ficha.js?v=f0aa2aa9d8"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=f019e02a41"></script>
-<script src="config.js?v=f019e02a41"></script>
+<script src="forja-encontros.js?v=f0aa2aa9d8"></script>
+<script src="config.js?v=f0aa2aa9d8"></script>
 </head>
 <body>
 <div class="app">

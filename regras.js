@@ -67,9 +67,12 @@ const A={};
 /* REGRA (Rafael, 2026-12-22): na versão English, título de coluna fica em português e todo o conteúdo em inglês */
 const EN=()=>!!(window.I18N&&window.I18N.en);
 A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=>String(r[c]??''))));
- const ent=(c,i,g)=>({id:g[0]+i,name:cap(c.nome_original).replace(/^anexo/i,'Anexo').replace(/^Anexo/,EN()?'Appendix':'Anexo'),num:c.numero||c.id||'',group:g,sub:(c.modulos_hub_relacionados||[]).join(', '),secs:(c.subtopicos&&c.subtopicos.length?c.subtopicos.map(s=>({t:cap(s.titulo).replace(/^Um(\d)/,'A$1'),html:md(s.conteudo_original_integral.replace(new RegExp('^'+String(s.titulo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*'),''))})):[{t:'',html:md(c.texto_original_integral)}]).concat((c.tabelas_estruturadas||[]).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t)})))});
- const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,''));
- return{entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']]}}};
+ /* cada item da regra numa área própria, com a tabela dele junto (pedido do Rafael, 2026-12-27) */
+ const ent=(c,i)=>{const tbs=c.tabelas_estruturadas||[],used=new Set();
+  const secs=(c.subtopicos||[]).map(s=>{const mine=(s.tabelas||[]).map(n=>tbs.find(t=>t.titulo_na_fonte===n)).filter(Boolean);mine.forEach(t=>used.add(t));const body=s.conteudo_original_integral;
+   return{t:cap(s.titulo),html:md(body)+mine.map(t=>(mine.length>1?`<h4 class="rgh">${esc(cap(t.titulo_na_fonte))}</h4>`:'')+tb(t)).join(''),wide:mine.length>0||body.length>430}}).concat(tbs.filter(t=>!used.has(t)).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t),wide:true})));
+  return{id:'C'+i,name:cap(c.nome_original),num:c.numero||'',resumo:c.resumo||'',mods:c.modulos_hub_relacionados||[],secs,cards:true}};
+ return{entries:d.conjuntos_de_regras.map(ent),facts:()=>[],list:{house:true}}};
 A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:x.item,weight:x.weight,cost:x.cost,fn:x.function,md:x.function})),
  facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
@@ -213,7 +216,7 @@ function listHtml(cat,file,m,f){
  if(!total)return`<div class="empty">Nada encontrado com esses filtros.</div>`;
  const one=x=>{if(L.inline)return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}<div class="rgclamp">${md(x.md,{skipTitle:x.name})}</div></div>`;
   return`<a class="rgcard rgl" href="${href(cat,file,x.id)}"><h4>${esc(x.name)}</h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}</a>`};
- const block=a=>{const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
+ const block=a=>{if(L.house)return`<div class="rghouse">${a.map(x=>`<a class="rgcard rgl" href="${href(cat,file,x.id)}"><span class="rgnum">${esc(x.num)}</span><h4>${esc(x.name)}</h4><p>${esc(x.resumo)}</p><div class="rgtags">${x.mods.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div></a>`).join('')}</div>`;const C=(L.cols||[]).filter(c=>a.some(x=>{const v=x[c[0]];return v&&v!=='—'&&!(Array.isArray(v)&&!v.length)}));return L.cols&&C.length?T(['Nome',...C.map(c=>c[1])],a.map(x=>{const r=[x.name,...C.map(c=>String(x[c[0]]??'')||'—')];r._href=href(cat,file,x.id);return r}),'sheet'+(L.cls?' '+L.cls:'')):`<div class="rgcards">${a.map(one).join('')}</div>`};
  let body;
  if(L.group&&!(f.rg_lvlT||q)&&!L.paged||L.group&&L.cards){const g=new Map();for(const x of l){const k=L.group(x);if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
   const notes=a=>L.notes?[...new Set(a.map(x=>x.md).filter(Boolean))].map(t=>`<div class="rgmd">${md(t,{})}</div>`).join(''):'';
@@ -292,12 +295,13 @@ function entryView(cat,key){const e=getEntry(cat,key);
  const{m,x,file}=e;let body='',facts=[];
  if(x.intro)body=`<div class="rgmd">${m.intro}</div>`;
  else if(x.gloss)body=`<div class="rgtoc">${[...new Set(x.gloss.map(g=>norm(g.t)[0].toUpperCase()))].map(L=>`<button data-rgletter="${L}">${L}</button>`).join('')}</div>${x.gloss.map(g=>`<section class="rgsec rggl" data-l="${norm(g.t)[0].toUpperCase()}"><h3 class="rgst">${esc(g.t)}</h3><div class="rgmd">${g.html}</div></section>`).join('')}`;
+ else if(x.cards)body=toc(x.secs)+`<div class="rgareas">${x.secs.map(s=>`<section class="rgsec rgarea${s.wide?' wide':''}"><h3 class="rgst">${esc(s.t)}</h3><div class="rgmd">${s.html}</div></section>`).join('')}</div>`;
  else if(x.secs)body=toc(x.secs)+secsHtml(x.secs);
  else body=`<div class="rgmd">${md(x.md,{skipTitle:x.name,heads:x.heads})}</div>`;
  if(m.facts)facts=m.facts(x);else if(m.list&&m.list.cols)facts=m.list.cols.map(([k,l])=>[l,Array.isArray(x[k])?x[k].join(', '):x[k]]).filter(a=>a[1]&&a[1]!=='—');
  const tags=[x.sub&&!(m.list&&m.list.cols&&m.list.cols.some(c=>c[0]==='sub'))?x.sub:''].filter(Boolean);
  const list=(m.entries||[]);const i=list.indexOf(x);const nav=i>=0&&list.length>1?`<div class="rgnav">${i>0?`<a href="${href(cat,file,list[i-1].id)}">‹ ${esc(list[i-1].name)}</a>`:'<span></span>'}${i<list.length-1?`<a href="${href(cat,file,list[i+1].id)}">${esc(list[i+1].name)} ›</a>`:''}</div>`:'';
- return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}${x.md===''?(x.vazio?'<div class="empty">A descrição desta subclasse ainda não foi importada.</div>':''):`<div class="box rgbody">${body}</div>`}${cat==='Classes'?spellList(x):''}${nav}</div>`}
+ return`<div class="rg rgent">${sovereign(cat)}${facts.length?`<div class="rgfacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${tags.length?`<div class="rgtags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`:''}${x.md===''?(x.vazio?'<div class="empty">A descrição desta subclasse ainda não foi importada.</div>':''):x.cards?`<div class="rgintro rghead"><span class="rgnum">${esc(x.num)}</span><p>${esc(x.resumo)}</p><div class="rgtags">${x.mods.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}</div></div>${body}`:`<div class="box rgbody">${body}</div>`}${cat==='Classes'?spellList(x):''}${nav}</div>`}
 function count(cat){return files(cat).reduce((a,x)=>a+x[1],0)}
 function countTxt(cat){return files(cat).map(x=>pl(x[1],x[2],x[3])).join(' · ')}
 
