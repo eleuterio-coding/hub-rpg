@@ -158,6 +158,9 @@ function get(cat,file){
   /* Talentos: filtro por categoria (pedido do Rafael, 2026-12-27) */
   const fc=cat==='Talentos'&&use.find(c=>norm(c[1])==='categoria');
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
+  /* Maldições: agora no banco do mestre, fora do repositório público (pedido do Rafael, 2026-12-27) */
+  if(cat==='Maldições'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'';
+   return{entries:ex.map(x=>({...impEntry(x),rule:false,dado:g(x,'d20'),desc:x.f.length?x.text:resumo(x.text),ef:g(x,'Efeito'),rit:g(x,'Ritual de quebra'),facts:x.f})).sort((a,b)=>(+a.dado||0)-(+b.dado||0)),facts:x=>x.facts.filter(p=>p[1].length<=LONG),list:{title:'Itens importados',cls:'rgwide',cols:[['dado','d20'],['desc','Descrição'],['ef','Efeito'],['rit','Ritual de quebra']].map(([k,l])=>[k,lb(l)])}}}
   /* Magias: categoria de Concentração Expandida, com filtro (2026-12-27) */
   if(cat==='Magias'){const ce=x=>(x.f.find(p=>p[0]==='Concentração Expandida')||[])[1]||'';
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.ce=ce(x);return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:[...use.filter(c=>norm(c[1])!=='concentracao expandida'),['ce','CE']],paged:true,groupSpells:true,filters:[['ce','CE',['CM','CI','CZ','CL']]]}}}
