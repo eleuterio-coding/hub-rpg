@@ -113,6 +113,15 @@
   },
   "conjuntos_de_regras": [
     {
+      "numero": "00",
+      "nome_original": "Precedência das Regras da Casa",
+      "tipo": "regra_da_casa",
+      "modulos_hub_relacionados": [
+        "Todos os módulos"
+      ],
+      "texto_original_integral": "As Regras da Casa valem acima das demais regras quando adotadas pela mesa."
+    },
+    {
       "numero": "01",
       "nome_original": "Espaços de Itens Mágicos",
       "tipo": "regra_da_casa",

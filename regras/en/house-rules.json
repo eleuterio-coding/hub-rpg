@@ -7,6 +7,14 @@
  },
  "conjuntos_de_regras": [
   {
+   "numero": "00",
+   "nome_original": "House Rules Precedence",
+   "modulos_hub_relacionados": [
+    "All modules"
+   ],
+   "texto_original_integral": "The House Rules take precedence over the other rules when the table adopts them."
+  },
+  {
    "numero": "01",
    "nome_original": "Magic Item Slots",
    "modulos_hub_relacionados": [

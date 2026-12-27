@@ -97,7 +97,7 @@ const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|lite
 function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
  if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',27,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'conjunto ou anexo','conjuntos e anexos']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE='equipamentos-de-aventura',IMPF='_imp',IID='imp-';
@@ -145,7 +145,7 @@ const ready=fs=>fs.every(f=>f===IMPF||DATA[f]);
 /* ---------- telas ---------- */
 const HOUSE='Regras da Casa';
 function sovereign(cat){
- return cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Regras da Casa têm precedência quando ativadas.</div>`:`<div class="rgsov">As <a href="#biblioteca/${encodeURIComponent(HOUSE)}">Regras da Casa</a> valem acima destas regras quando adotadas pela mesa.</div>`;
+ return cat===HOUSE?`<div class="rgsov"><b>Regras soberanas.</b> Regras da Casa têm precedência quando ativadas.</div>`:'';
 }
 const href=(cat,file,id)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent(file+'~'+id)}`;
 const PG=60;
