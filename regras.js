@@ -68,8 +68,8 @@ const A={};
 const EN=()=>!!(window.I18N&&window.I18N.en);
 A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=>String(r[c]??''))));
  const ent=(c,i,g)=>({id:g[0]+i,name:cap(c.nome_original).replace(/^anexo/i,'Anexo').replace(/^Anexo/,EN()?'Appendix':'Anexo'),num:c.numero||c.id||'',group:g,sub:(c.modulos_hub_relacionados||[]).join(', '),secs:(c.subtopicos&&c.subtopicos.length?c.subtopicos.map(s=>({t:cap(s.titulo).replace(/^Um(\d)/,'A$1'),html:md(s.conteudo_original_integral.replace(new RegExp('^'+String(s.titulo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*'),''))})):[{t:'',html:md(c.texto_original_integral)}]).concat((c.tabelas_estruturadas||[]).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t)})))});
- const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,EN()?'Sets':'Conjuntos'));(d.anexos||[]).forEach((c,i)=>e.push(ent(c,i,EN()?'Appendices':'Anexos')));
- return{entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']],group:x=>x.group}}};
+ const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,''));
+ return{entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']]}}};
 A.maldicoes=d=>{const r=d.regras_gerais||{};
  return{intro:md((d.introducao_integral&&d.introducao_integral.texto_reconstituido_por_inspecao_visual)||'')+(r.processo_remocao_na_fonte?`<p><b>${EN()?'Removal':'Remoção'}.</b> ${inl(r.processo_remocao_na_fonte)}</p>`:''),
   secs:[{t:`${EN()?'Curse table':'Tabela de maldições'} (${r.rolagem_para_escolha||'1d20'})`,html:T(['d20','Maldição','Descrição','Efeito','Ritual de quebra'],d.maldicoes.map(m=>[String(m.numero_d20),cap(m.nome_original),m.descricao_narrativa_integral||'',m.efeito_mecanico_integral||'',m.ritual_de_quebra_integral||'']),'rgdice rgwide')}]}};
@@ -115,7 +115,7 @@ const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|lite
 function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
  if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',25,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'conjunto ou anexo','conjuntos e anexos']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Maldições':[['maldicoes',20,'maldição','maldições']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',25,'item','itens']],'Idiomas':[['idiomas',17,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',8,'regra','regras']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';
@@ -158,6 +158,9 @@ function get(cat,file){
   /* Talentos: filtro por categoria (pedido do Rafael, 2026-12-27) */
   const fc=cat==='Talentos'&&use.find(c=>norm(c[1])==='categoria');
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
+  /* Magias: categoria de Concentração Expandida, com filtro (2026-12-27) */
+  if(cat==='Magias'){const ce=x=>(x.f.find(p=>p[0]==='Concentração Expandida')||[])[1]||'';
+   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.ce=ce(x);return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:[...use.filter(c=>norm(c[1])!=='concentracao expandida'),['ce','CE']],paged:true,groupSpells:true,filters:[['ce','CE',['CM','CI','CZ','CL']]]}}}
   const R={entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cat==='Magias'?{groupSpells:true}:{}),...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}};if(fc){R.list.filters=[[fc[0],'Categoria',[...new Set(R.entries.map(x=>x[fc[0]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}return R}
  const m=DATA[file];if(!MERGE.includes(file)||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  if(file==='regras-srd'){const entries=m.entries.concat(ex.map(x=>{const e=impEntry(x),gk=rgroup(x.k,'',true);return{...e,rule:false,gk,grupo:gname(gk),tp:EN()?'Rule':'Regra'}}));return{...m,entries,list:rglist(entries)}}

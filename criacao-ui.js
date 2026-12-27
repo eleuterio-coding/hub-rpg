@@ -150,9 +150,9 @@ PANE.antecedente=d=>{if(!CR.has(B))return none('Antecedente','Ainda não há ant
   ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(CR.skN).join(' e ')} por outra escolha. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar:</p>${chips('bc.rep',skOpts(ALLSK,new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
  h+=box('Ferramenta',bg.tool?`<p>${esc(CR.toolN(bg.tool))}</p>`:bg.toolPick?chips('bc.tools',toolOpts(bg.toolPick[1]),bg.toolPick[0]):'<p>Nenhuma</p>');
  const at=bg.at;const mode=bc.asiMode||'21';
- h+=box('Aumento de atributos (Regra da Casa 08)',`<p class="cw-hint">Os bônus vão só para os três atributos deste antecedente: <b>${at.map(CR.abN).join(', ')}</b>. Nenhum atributo passa de 20 por esta escolha. ${H['08']?`<a href="${H['08'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}</p>
+ h+=box('Aumento de atributos (Regra da Casa 03)',`<p class="cw-hint">Em +2 e +1, quaisquer dois atributos; em +1, +1 e +1, os três deste antecedente: <b>${at.map(CR.abN).join(', ')}</b>. Nenhum atributo passa de 20 por esta escolha. ${H['03']?`<a href="${H['03'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}</p>
   ${one('bc.asiMode',[['21','+2 em um e +1 em outro'],['111','+1 em cada um dos três']])}
-  ${mode==='21'?`<div class="cw-row"><label>+2${sel('bc.asiP.A',at.map(a=>[a,CR.abN(a),(bc.asiP||{}).B===a]),'Escolha')}</label><label>+1${sel('bc.asiP.B',at.map(a=>[a,CR.abN(a),(bc.asiP||{}).A===a]),'Escolha')}</label></div>`:`<p>${at.map(a=>`<span class="pill">${esc(CR.abN(a))} +1</span>`).join(' ')}</p>`}`);
+  ${mode==='21'?`<div class="cw-row"><label>+2${sel('bc.asiP.A',AB.map(a=>[a,CR.abN(a),(bc.asiP||{}).B===a]),'Escolha')}</label><label>+1${sel('bc.asiP.B',AB.map(a=>[a,CR.abN(a),(bc.asiP||{}).A===a]),'Escolha')}</label></div>`:`<p>${at.map(a=>`<span class="pill">${esc(CR.abN(a))} +1</span>`).join(' ')}</p>`}`);
  const sug=bg.feat?CR.featName(bg.feat.id)+(bg.feat.list?` (${CR.listN(bg.feat.list)})`:''):'';
  h+=box('Talento de origem (Regra da Casa 03)',`<p class="cw-hint">Qualquer talento de origem, desde que faça sentido com a história do personagem.${sug?` O antecedente sugere <b>${esc(sug)}</b>.`:''}</p>${featPick('bc.feat',0,{origin:1})}`);
  return h};
@@ -315,7 +315,7 @@ function onField(el,final){const p=el.dataset.f;const b=st.b;if(!b)return;let v=
  if(el.dataset.redraw||final)after();else saveDraft()}
 /* escolhas compostas viram objetos simples (bônus do antecedente, melhorias de atributo) */
 function syncAsi(){const b=st.b;if(!b)return;const bc=b.bc||{};
- const bg=CR.bg(b.bg);if(bg){const mode=bc.asiMode||'21';const f={};if(mode==='21'){const A=(bc.asiP||{}).A,Bb=(bc.asiP||{}).B;if(A&&bg.at.includes(A))f[A]=2;if(Bb&&Bb!==A&&bg.at.includes(Bb))f[Bb]=1}else for(const a of bg.at)f[a]=1;bc.asi=f;b.bc=bc}
+ const bg=CR.bg(b.bg);if(bg){const mode=bc.asiMode||'21';const f={};if(mode==='21'){const A=(bc.asiP||{}).A,Bb=(bc.asiP||{}).B;if(AB.includes(A))f[A]=2;if(Bb&&Bb!==A&&AB.includes(Bb))f[Bb]=1}else for(const a of bg.at)f[a]=1;bc.asi=f;b.bc=bc}
  const two=o=>{const A=o.pA,Bb=o.pB;const f={};if(A&&Bb){if(A===Bb)f[A]=2;else{f[A]=1;f[Bb]=1}}return f};
  for(const l of Object.values(b.lc||{}))if(l.asi&&l.asi.mode!=='feat')l.asi.a=two(l.asi);
  for(const fo of CR.featsOf(b)){const f=CR.feats()[fo.f.id];if(f&&f.asi2)fo.f.aa=two(fo.f)}}

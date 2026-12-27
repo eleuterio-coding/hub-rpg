@@ -83,7 +83,8 @@ function limparTexto(t){const ls=String(t||'').replace(/\r/g,'').split('\n').fil
  const i=ls.findIndex(l=>/^\s*\*?[^*|]{3,60}, [^*|]*(Common|Uncommon|Rare|Legendary|Artifact|Varies|Comum|Incomum|Raro|Lend[aá]rio|Artefato|Varia)[^*|]*\*?\s*$/i.test(l));
  if(i>=0&&ls.slice(0,i).filter(l=>l.trim()).length===0)head=ls.splice(i,1)[0].replace(/^\s*\*|\*\s*$/g,'');
  return{text:ls.join('\n').replace(/\s*\((Requires Attunement|Requer Sintonização)[^()]*(\([^)]*\))?[^()]*\)/gi,'').replace(/\n{3,}/g,'\n\n').trim(),head:head.replace(/\s*\((requires attunement|requer sintonização)[\s\S]*$/i,'').trim()}}
-function limpaMagico(it){const r=limparTexto(it.text);it.text=r.text;
+function limpaMagico(it){const quem=String(it.text).match(/\((?:Requires Attunement|Requer Sintonização) (?:by|por) (?:an? |um |uma )?([^()]*?)\)/i);
+ const r=limparTexto(it.text);it.text=r.text;if(quem&&!it.f.some(q=>flat(q[0])==='restricao'))it.f.push(['Restrição',quem[1].trim()]);
  it.f=it.f.filter(q=>!/^(fonte|source|sintonizacao|attunement|raridade\/aba)$/.test(flat(q[0]))).map(([k,v])=>[k,v.replace(/_/g,' ')]);
  if(it.en&&it.en.text)it.en.text=limparTexto(it.en.text).text;
  const m=r.head.match(/^([^,(]+)(?:\((.*)\))?\s*,\s*(.+)$/);if(!m)return;const ty=m[1].trim(),base=(m[2]||'').trim(),rar=m[3].trim().replace(/_/g,' ');
@@ -139,7 +140,7 @@ function tabelas(t){if(!/^\s*\|/m.test(t))return t;const ls=t.split('\n'),n=l=>l
 const rvNovo=(cat,k)=>!cat||cat==='Monstros'||cat==='Maldições'||(cat==='Venenos'&&(k==='tear-of-lethargy'||k==='lagrima-de-letargia'))?'none':'all';
 function plan(items,cur,fixos,cat){
  const fx=new Set((fixos||[]).map(key)),by=new Map(cur.map(x=>[x.k,x])),r={novos:[],mudam:[],iguais:[],noHub:[],semOrig:[]};
- for(let x of items){if(x.por){const{por,...y}=x,v=campo(y,por),a=v&&cur.find(c=>campo(c,por)===v);if(!a){r.semOrig.push(y);continue}x={...y,k:a.k,de:a.name}}if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(x.de){/* tradução: o inglês vem do item que já está no hub */if(!o){r.semOrig.push(x);continue}const{de,...y}=x;x={...y,en:y.en||o.en||{name:o.name,text:o.text,f:o.f}}}if(o&&campo(o,'Classe')&&!campo(x,'Classe'))x={...x,f:[['Classe',campo(o,'Classe')],...x.f]};if(!o){const n={...x,rv:rvNovo(cat,x.k)};by.set(x.k,n);r.novos.push(n)}else if(o.en&&!x.en&&x.name===o.en.name&&(x={...o,en:{name:x.name,text:x.text,f:x.f}},same(o,x)))r.iguais.push(o);else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
+ for(let x of items){if(x.por){const{por,...y}=x,v=campo(y,por),a=v&&cur.find(c=>campo(c,por)===v);if(!a){r.semOrig.push(y);continue}x={...y,k:a.k,de:a.name}}if(fx.has(x.k)){r.noHub.push(x);continue}const o=by.get(x.k);if(x.de){/* tradução: o inglês vem do item que já está no hub */if(!o){r.semOrig.push(x);continue}const{de,...y}=x;x={...y,en:y.en||o.en||{name:o.name,text:o.text,f:o.f}}}for(const k of ['Classe','Concentração Expandida','Restrição'])if(o&&campo(o,k)&&!campo(x,k))x={...x,f:k==='Classe'?[[k,campo(o,k)],...x.f]:[...x.f,[k,campo(o,k)]]};if(!o){const n={...x,rv:rvNovo(cat,x.k)};by.set(x.k,n);r.novos.push(n)}else if(o.en&&!x.en&&x.name===o.en.name&&(x={...o,en:{name:x.name,text:x.text,f:x.f}},same(o,x)))r.iguais.push(o);else if(same(o,x))r.iguais.push(o);else{const n={...x,rv:o.rv};by.set(x.k,n);r.mudam.push(n)}}
  r.lista=[...by.values()];return r}
 /* passa itens de um módulo para outro, com a mesma visibilidade; repetido idêntico no destino só sai da origem, e texto diferente não é tocado */
 function move(de,para,ks){const by=new Map(para.map(x=>[x.k,x])),r={de:[],para:para.slice(),movidos:0,repetidos:0,conflitos:[]};
