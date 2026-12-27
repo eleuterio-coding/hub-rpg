@@ -188,7 +188,7 @@ function listHtml(cat,file,m,f){
  return body+more}
 /* Magias: agrupar pela lista de classe ou pela escola, lidas da linha em itálico de cada magia (pedido do Rafael, 2026-12-27) */
 const SCHOOLS=/Abjuração|Conjuração|Adivinhação|Encantamento|Evocação|Ilusão|Necromancia|Transmutação|Abjuration|Conjuration|Divination|Enchantment|Evocation|Illusion|Necromancy|Transmutation/;
-function spellInfo(t){const h=(String(t||'').match(/^\*[^*\n]*\([^)]*\)\*/m)||[''])[0],c=h.match(/\(([^)]*)\)/),sc=h.match(SCHOOLS),l=String(t||'').split('\n')[0].match(/\d/);return{lv:l?+l[0]:0,cls:c?c[1].split(/,\s*/):[],school:sc?sc[0]:''}}
+function spellInfo(t){const h=(String(t||'').match(/^\*[^*\n]*\([^)]*\)\*|^(?:Level \d+ \w+|\w+ Cantrip) \([^)]*\)[ \t]*$/m)||[''])[0],c=h.match(/\(([^)]*)\)/),sc=h.match(SCHOOLS),l=String(t||'').split('\n')[0].match(/\d/);return{lv:l?+l[0]:0,cls:c?c[1].split(/,\s*/):[],school:sc?sc[0]:''}}
 function spellGroups(cat,file,l,by){const en=EN(),rows=l.filter(x=>!(x.facts||[]).some(p=>p[0]==='Categoria')).map(x=>({x,...spellInfo(x.md)})),g=new Map(),rest=en?'No description yet':'Ainda sem descrição';
  for(const r of rows)for(const k of (by==='escola'?[r.school]:r.cls.length?r.cls:[''])){const n=k||rest;if(!g.has(n))g.set(n,[]);g.get(n).push(r)}
  const az=(a,b)=>a.localeCompare(b,en?'en':'pt');
