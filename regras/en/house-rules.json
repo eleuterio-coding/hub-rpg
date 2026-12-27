@@ -1,10 +1,5 @@
 {
- "nota": "English translation of regras/pt/regras-da-casa.json.",
- "fonte_unica": {
-  "titulo_na_capa": "HOUSE RULES — Teias de Anansi · Consolidated compendium",
-  "revisao": "28/11/2026",
-  "sistema_declarado": "D&D 5e / 5.5e — the table's custom rules"
- },
+ "nota": "English version of regras/pt/regras-da-casa.json.",
  "conjuntos_de_regras": [
   {
    "numero": "00",
@@ -12,7 +7,7 @@
    "modulos_hub_relacionados": [
     "All modules"
    ],
-   "texto_original_integral": "The House Rules take precedence over the other rules when the table adopts them."
+   "texto_original_integral": "When the table adopts them, the House Rules take precedence over the other rules."
   },
   {
    "numero": "01",
@@ -20,22 +15,23 @@
    "modulos_hub_relacionados": [
     "Magic Items"
    ],
+   "texto_original_integral": "### Slots and examples\n\nSome magic items are made to be worn on a specific part of the body. To gain the properties of such an item, you must wear it in the appropriate slot. The slots and example items are listed in the Slots and Examples table.\n\n### Slot limit\n\nYou gain the benefits of one item per slot, except the Rings slot, which allows two. A humanoid creature can benefit from up to twelve worn magic items at the same time.\n\n### Attunement replacement\n\nMagic Item Slots replace the official Attunement rule and its usual limit of three items. Ignore Attunement requirements and the three-item limit. Worn items follow the slots; items that don't occupy a slot follow their own rules of use.\n\n### Swapping items\n\nWhen you remove an item, its benefits end. Another suitable item can take the slot, and it provides its properties as soon as it can be used normally, with no additional bonding or Attunement procedure. The item's own activation requirements (action, command word, and so on) still apply.\n\n### Paired items\n\nBoots, gloves, gauntlets, bracelets, lenses, and equivalent sets occupy a single slot. Unless otherwise stated, all parts of the pair must be in use.\n\n### Items without a slot\n\nWeapons, shields, wands, staffs, potions, scrolls, and other items that aren't worn don't use slots, unless a specific rule says otherwise. They follow their own rules of use and activation.\n\n### Different anatomies\n\nIf you lack the necessary body part, you don't gain the benefits of the item in that slot. The DM defines the slots available to non-humanoid anatomies. Additional limbs don't automatically grant new slots.\n\n### Bodily transformations\n\nThe following cases determine what happens to worn items in each kind of transformation.\n\n### 1. Shape Change\n\nIf the necessary anatomy disappears, the item's property is suspended. If the new form is compatible and the item remains usable, it keeps working.\n\n### 2. Polymorph\n\nItems that are absorbed, inaccessible, or incompatible with the new anatomy stop working. They work again when the transformation ends and they can be used once more.\n\n### 3. Greater Metamorphosis\n\nEvaluate each item individually. An item works only if the anatomy and the effect of the transformation allow its use.\n\n### 4. Partial body alteration\n\nOnly the items related to the modified body part can be suspended; the others remain active.\n\n### 5. Size change\n\nAn item works if the equipment adjusts to the new size. Otherwise, its properties are suspended until it is compatible again.\n\n### 6. State change\n\nGaseous, liquid, incorporeal, or similar forms suspend items that can't be worn normally. The effects return when you regain a compatible state.\n\n### 7. Material transformation\n\nChanging the substance of the body doesn't suspend items by itself. Only the physical impossibility of using them deactivates them temporarily.\n\n### 8. Illusory alteration\n\nA purely illusory change doesn't alter the anatomy or deactivate worn items.\n\n### 9. Body recreation or replacement\n\nEquipment from the original body doesn't pass to the new body automatically. The new body uses only items that are actually placed on it and compatible with it.\n\n### 10. Body regeneration\n\nLosing a body part suspends the items that depend on it. When the part is restored, the item can work again.\n\n### 11. Possession or body transfer\n\nFor game mechanics, items belong to the body that wears or carries them. A transferred consciousness doesn't take along the properties of the items on the previous body.\n\n### Specific rule\n\nIf an item's description contradicts this rule, the item's description prevails.\n\n**Slots and Examples**\n\n| Slot | Example items |\n| --- | --- |\n| Arms | Bracers, armbands, and bracelets |\n| Body | Armor and robes |\n| Face | Goggles, lenses, masks, eyeglasses, and third eyes |\n| Feet | Boots, sandals, shoes, and slippers |\n| Hands | Gauntlets and gloves |\n| Head | Diadems, crowns, hats, headbands, helms, and phylacteries |\n| Rings | Rings (two slots available) |\n| Shoulders | Capelets, capes, cloaks, and shawls |\n| Throat | Amulets, badges, brooches, chokers, medals, medallions, necklaces, pendants, periapts, scarabs, scarves, and torques |\n| Torso | Shirts, tunics, vests, and vestments |\n| Waist | Belts, girdles, and sashes |",
    "subtopicos": [
     {
      "titulo": "Slots and examples",
-     "conteudo_original_integral": "The slots and their example items are listed in the table at the end of this page."
+     "conteudo_original_integral": "Some magic items are made to be worn on a specific part of the body. To gain the properties of such an item, you must wear it in the appropriate slot. The slots and example items are listed in the Slots and Examples table."
     },
     {
      "titulo": "Slot limit",
-     "conteudo_original_integral": "A creature gains the benefits of one item per slot, except Rings, which allows two. A humanoid creature can benefit from up to twelve worn magic items at the same time."
+     "conteudo_original_integral": "You gain the benefits of one item per slot, except the Rings slot, which allows two. A humanoid creature can benefit from up to twelve worn magic items at the same time."
     },
     {
      "titulo": "Attunement replacement",
-     "conteudo_original_integral": "The official Attunement rule and its usual limit of three items are replaced by Magic Item Slots. Ignore Attunement requirements and the three-item limit; worn items follow the slots, while items that don't occupy a slot follow their own rules of use."
+     "conteudo_original_integral": "Magic Item Slots replace the official Attunement rule and its usual limit of three items. Ignore Attunement requirements and the three-item limit. Worn items follow the slots; items that don't occupy a slot follow their own rules of use."
     },
     {
      "titulo": "Swapping items",
-     "conteudo_original_integral": "Removing an item ends its benefits. Another suitable item takes the slot and begins to provide its properties when it can be used normally, with no additional bonding or Attunement procedure. The item's own activation requirements (action, command, and so on) remain in effect."
+     "conteudo_original_integral": "When you remove an item, its benefits end. Another suitable item can take the slot, and it provides its properties as soon as it can be used normally, with no additional bonding or Attunement procedure. The item's own activation requirements (action, command word, and so on) still apply."
     },
     {
      "titulo": "Paired items",
@@ -43,69 +39,68 @@
     },
     {
      "titulo": "Items without a slot",
-     "conteudo_original_integral": "Weapons, shields, wands, staffs, potions, scrolls, and other items that aren't worn don't use slots, unless a specific rule says otherwise. Their own rules of use and activation apply."
+     "conteudo_original_integral": "Weapons, shields, wands, staffs, potions, scrolls, and other items that aren't worn don't use slots, unless a specific rule says otherwise. They follow their own rules of use and activation."
     },
     {
      "titulo": "Different anatomies",
-     "conteudo_original_integral": "Without the necessary body part, you don't gain the benefits of the item in that slot. The DM defines the slots available to non-humanoid anatomies. Additional limbs don't automatically grant new slots."
+     "conteudo_original_integral": "If you lack the necessary body part, you don't gain the benefits of the item in that slot. The DM defines the slots available to non-humanoid anatomies. Additional limbs don't automatically grant new slots."
     },
     {
-     "titulo": "Interactions with bodily transformations",
-     "conteudo_original_integral": "The cases below explain what happens to worn items in each kind of transformation."
+     "titulo": "Bodily transformations",
+     "conteudo_original_integral": "The following cases determine what happens to worn items in each kind of transformation."
     },
     {
      "titulo": "1. Shape Change",
-     "conteudo_original_integral": "If the necessary anatomy disappears, the property is suspended; if the new form is compatible and the item remains usable, it keeps working."
+     "conteudo_original_integral": "If the necessary anatomy disappears, the item's property is suspended. If the new form is compatible and the item remains usable, it keeps working."
     },
     {
      "titulo": "2. Polymorph",
-     "conteudo_original_integral": "Items that are absorbed, inaccessible, or incompatible with the new anatomy stop working; they work again when the transformation ends and they can be used once more."
+     "conteudo_original_integral": "Items that are absorbed, inaccessible, or incompatible with the new anatomy stop working. They work again when the transformation ends and they can be used once more."
     },
     {
      "titulo": "3. Greater Metamorphosis",
-     "conteudo_original_integral": "Each item is evaluated individually. It works only when the anatomy and the effect of the transformation allow its use."
+     "conteudo_original_integral": "Evaluate each item individually. An item works only if the anatomy and the effect of the transformation allow its use."
     },
     {
-     "titulo": "4. Partial Body Alteration",
+     "titulo": "4. Partial body alteration",
      "conteudo_original_integral": "Only the items related to the modified body part can be suspended; the others remain active."
     },
     {
-     "titulo": "5. Size Change",
-     "conteudo_original_integral": "Items work if the equipment adjusts to the new size; otherwise, their properties are suspended until they are compatible again."
+     "titulo": "5. Size change",
+     "conteudo_original_integral": "An item works if the equipment adjusts to the new size. Otherwise, its properties are suspended until it is compatible again."
     },
     {
-     "titulo": "6. State Change",
-     "conteudo_original_integral": "Gaseous, liquid, incorporeal, or similar forms suspend items that can't be worn normally; the effects return when you regain a compatible state."
+     "titulo": "6. State change",
+     "conteudo_original_integral": "Gaseous, liquid, incorporeal, or similar forms suspend items that can't be worn normally. The effects return when you regain a compatible state."
     },
     {
-     "titulo": "7. Material Transformation",
-     "conteudo_original_integral": "Changing the substance of the body doesn't suspend items by itself; only the physical impossibility of using them deactivates them temporarily."
+     "titulo": "7. Material transformation",
+     "conteudo_original_integral": "Changing the substance of the body doesn't suspend items by itself. Only the physical impossibility of using them deactivates them temporarily."
     },
     {
-     "titulo": "8. Illusory Alteration",
+     "titulo": "8. Illusory alteration",
      "conteudo_original_integral": "A purely illusory change doesn't alter the anatomy or deactivate worn items."
     },
     {
-     "titulo": "9. Body Recreation or Replacement",
-     "conteudo_original_integral": "Equipment from the original body doesn't migrate automatically. The new body uses only items that are actually placed on it and compatible with it."
+     "titulo": "9. Body recreation or replacement",
+     "conteudo_original_integral": "Equipment from the original body doesn't pass to the new body automatically. The new body uses only items that are actually placed on it and compatible with it."
     },
     {
-     "titulo": "10. Body Regeneration",
-     "conteudo_original_integral": "Losing a body part suspends the items that depend on it; when the part is restored, the item can work again."
+     "titulo": "10. Body regeneration",
+     "conteudo_original_integral": "Losing a body part suspends the items that depend on it. When the part is restored, the item can work again."
     },
     {
-     "titulo": "11. Possession or Body Transfer",
-     "conteudo_original_integral": "Items mechanically belong to the body that wears or carries them. A transferred consciousness doesn't take along the properties of the items on the previous body."
+     "titulo": "11. Possession or body transfer",
+     "conteudo_original_integral": "For game mechanics, items belong to the body that wears or carries them. A transferred consciousness doesn't take along the properties of the items on the previous body."
     },
     {
      "titulo": "Specific rule",
      "conteudo_original_integral": "If an item's description contradicts this rule, the item's description prevails."
     }
    ],
-   "texto_original_integral": "**Slots and examples.** The slots and their example items are listed in the table at the end of this page.\n\n**Slot limit.** A creature gains the benefits of one item per slot, except Rings, which allows two. A humanoid creature can benefit from up to twelve worn magic items at the same time.\n\n**Attunement replacement.** The official Attunement rule and its usual limit of three items are replaced by Magic Item Slots. Ignore Attunement requirements and the three-item limit; worn items follow the slots, while items that don't occupy a slot follow their own rules of use.\n\n**Swapping items.** Removing an item ends its benefits. Another suitable item takes the slot and begins to provide its properties when it can be used normally, with no additional bonding or Attunement procedure. The item's own activation requirements (action, command, and so on) remain in effect.\n\n**Paired items.** Boots, gloves, gauntlets, bracelets, lenses, and equivalent sets occupy a single slot. Unless otherwise stated, all parts of the pair must be in use.\n\n**Items without a slot.** Weapons, shields, wands, staffs, potions, scrolls, and other items that aren't worn don't use slots, unless a specific rule says otherwise. Their own rules of use and activation apply.\n\n**Different anatomies.** Without the necessary body part, you don't gain the benefits of the item in that slot. The DM defines the slots available to non-humanoid anatomies. Additional limbs don't automatically grant new slots.\n\n**Interactions with bodily transformations.** The cases below explain what happens to worn items in each kind of transformation.\n\n**1. Shape Change.** If the necessary anatomy disappears, the property is suspended; if the new form is compatible and the item remains usable, it keeps working.\n\n**2. Polymorph.** Items that are absorbed, inaccessible, or incompatible with the new anatomy stop working; they work again when the transformation ends and they can be used once more.\n\n**3. Greater Metamorphosis.** Each item is evaluated individually. It works only when the anatomy and the effect of the transformation allow its use.\n\n**4. Partial Body Alteration.** Only the items related to the modified body part can be suspended; the others remain active.\n\n**5. Size Change.** Items work if the equipment adjusts to the new size; otherwise, their properties are suspended until they are compatible again.\n\n**6. State Change.** Gaseous, liquid, incorporeal, or similar forms suspend items that can't be worn normally; the effects return when you regain a compatible state.\n\n**7. Material Transformation.** Changing the substance of the body doesn't suspend items by itself; only the physical impossibility of using them deactivates them temporarily.\n\n**8. Illusory Alteration.** A purely illusory change doesn't alter the anatomy or deactivate worn items.\n\n**9. Body Recreation or Replacement.** Equipment from the original body doesn't migrate automatically. The new body uses only items that are actually placed on it and compatible with it.\n\n**10. Body Regeneration.** Losing a body part suspends the items that depend on it; when the part is restored, the item can work again.\n\n**11. Possession or Body Transfer.** Items mechanically belong to the body that wears or carries them. A transferred consciousness doesn't take along the properties of the items on the previous body.\n\n**Specific rule.** If an item's description contradicts this rule, the item's description prevails.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "Slots and examples",
+     "titulo_na_fonte": "Slots and Examples",
      "colunas": [
       "Slot",
       "Example items"
@@ -145,7 +140,7 @@
       },
       {
        "Slot": "Throat",
-       "Example items": "Amulets, badges, brooches, chokers, medals, medallions, necklaces, pendants, periapts, scarabs, scarves, and torcs"
+       "Example items": "Amulets, badges, brooches, chokers, medals, medallions, necklaces, pendants, periapts, scarabs, scarves, and torques"
       },
       {
        "Slot": "Torso",
@@ -165,52 +160,52 @@
    "modulos_hub_relacionados": [
     "Spells"
    ],
+   "texto_original_integral": "### Official categories\n\nEvery Concentration spell belongs to one of these categories: Major Concentration (CM), Summoning Concentration (CI), Zone Concentration (CZ), or Light Concentration (CL). Earlier names are not used in this rule.\n\n### Progression and coexistence limits\n\nYou can maintain more than one Concentration spell at a time, within the combinations allowed for your caster level, listed in the Coexistence by Caster Level table.\n\nThe table is exhaustive: combinations not expressly authorized are forbidden. CI and CZ can't coexist at level 20, and two CMs can never coexist.\n\n### One category per spell\n\nEach spell has exactly one category, determined by the official list of this House Rule. How an effect is interpreted never changes its classification by circumstance.\n\n### Caster level\n\nUse the character's effective caster level, considering the contribution of each class or subclass. Partial progressions count proportionally, according to the spell slots of the system in use. Pact Magic or an equivalent progression follows its own progression.\n\n### Damage and the Concentration check\n\nEach instance of damage requires only one Concentration check, even if you are maintaining several spells.\n\n### Consequence of failure\n\nIf you fail, choose one of your Concentration spells and end it. You don't necessarily lose all of them.\n\n### DC increase\n\nThe DC of the check increases by 2 for each Concentration spell maintained beyond the first, subject to any cap in the table's base rules.\n\n### Spell that exceeds the limit\n\nIf a new spell would produce an invalid combination, you must end an incompatible Concentration before maintaining the new one.\n\n### Authority and version of the list\n\nThe category list is normative. For 5.5e/2024 spells, check the mechanics of the 2024 version. Classifications of the 5e/2014 version remain separate and don't transfer automatically.\n\n### New or revised spells\n\nNo spell that requires Concentration receives a category by automatic inference. It must be validated and registered as CM, CI, CZ, or CL. Until then, it remains pending classification and isn't part of the coexistence limits.\n\nThe individual list of categories belongs to the spell catalog, not to this text.\n\n**Coexistence by Caster Level**\n\n| Caster level | Allowed combinations |\n| --- | --- |\n| 1 | One Concentration spell of any category |\n| 5 | One CM, CI, or CZ + one CL |\n| 10 | One CM, CI, or CZ + two CL |\n| 20 | One CM, CI, or CZ + two CL; or one CM + one CI; or one CM + one CZ |",
    "subtopicos": [
     {
      "titulo": "Official categories",
-     "conteudo_original_integral": "CM: Major Concentration; CI: Summoning Concentration; CZ: Zone Concentration; CL: Light Concentration. Earlier names are not used for this rule."
+     "conteudo_original_integral": "Every Concentration spell belongs to one of these categories: Major Concentration (CM), Summoning Concentration (CI), Zone Concentration (CZ), or Light Concentration (CL). Earlier names are not used in this rule."
     },
     {
-     "titulo": "Concentration progression and coexistence limits",
-     "conteudo_original_integral": "The permitted combinations by caster level are listed in the table at the end of this page.\n\nThe table is exhaustive: combinations not expressly authorized are forbidden. CI + CZ can't coexist at level 20; two CMs can never coexist."
+     "titulo": "Progression and coexistence limits",
+     "conteudo_original_integral": "You can maintain more than one Concentration spell at a time, within the combinations allowed for your caster level, listed in the Coexistence by Caster Level table.\n\nThe table is exhaustive: combinations not expressly authorized are forbidden. CI and CZ can't coexist at level 20, and two CMs can never coexist."
     },
     {
      "titulo": "One category per spell",
-     "conteudo_original_integral": "Each spell has exactly one category, determined by the official list of this House Rule. There is no circumstantial classification based on how the effect is interpreted."
+     "conteudo_original_integral": "Each spell has exactly one category, determined by the official list of this House Rule. How an effect is interpreted never changes its classification by circumstance."
     },
     {
      "titulo": "Caster level",
-     "conteudo_original_integral": "Use the character's effective caster level, considering the contribution of each class or subclass. Partial progressions count proportionally according to the spell slots of the system in use; Pact Magic or an equivalent progression follows its own progression."
+     "conteudo_original_integral": "Use the character's effective caster level, considering the contribution of each class or subclass. Partial progressions count proportionally, according to the spell slots of the system in use. Pact Magic or an equivalent progression follows its own progression."
     },
     {
-     "titulo": "Damage and the concentration check",
-     "conteudo_original_integral": "Each instance of damage requires only one concentration check, even if several spells are active."
+     "titulo": "Damage and the Concentration check",
+     "conteudo_original_integral": "Each instance of damage requires only one Concentration check, even if you are maintaining several spells."
     },
     {
      "titulo": "Consequence of failure",
-     "conteudo_original_integral": "On a failure, the character chooses one of their concentration spells and ends it; they don't necessarily lose all of them."
+     "conteudo_original_integral": "If you fail, choose one of your Concentration spells and end it. You don't necessarily lose all of them."
     },
     {
      "titulo": "DC increase",
-     "conteudo_original_integral": "The DC of the check increases by 2 for each concentration spell maintained beyond the first, subject to any cap in the table's base rules."
+     "conteudo_original_integral": "The DC of the check increases by 2 for each Concentration spell maintained beyond the first, subject to any cap in the table's base rules."
     },
     {
-     "titulo": "New spell that exceeds the limit",
-     "conteudo_original_integral": "If a new spell would produce an invalid combination, you must end an incompatible concentration before maintaining the new one."
+     "titulo": "Spell that exceeds the limit",
+     "conteudo_original_integral": "If a new spell would produce an invalid combination, you must end an incompatible Concentration before maintaining the new one."
     },
     {
      "titulo": "Authority and version of the list",
-     "conteudo_original_integral": "The category list is normative. For 5.5e/2024 spells, check the mechanics of the 2024 version; classifications of the 5e/2014 version remain separate and don't transfer automatically."
+     "conteudo_original_integral": "The category list is normative. For 5.5e/2024 spells, check the mechanics of the 2024 version. Classifications of the 5e/2014 version remain separate and don't transfer automatically."
     },
     {
      "titulo": "New or revised spells",
-     "conteudo_original_integral": "No spell that requires concentration receives a category by automatic inference. It must be validated and registered as CM, CI, CZ, or CL. Until then, it remains pending classification and isn't part of the Coexistence Limits.\n\nThe individual list of spell categories belongs to the specific catalog, not to this text entry."
+     "conteudo_original_integral": "No spell that requires Concentration receives a category by automatic inference. It must be validated and registered as CM, CI, CZ, or CL. Until then, it remains pending classification and isn't part of the coexistence limits.\n\nThe individual list of categories belongs to the spell catalog, not to this text."
     }
    ],
-   "texto_original_integral": "**Official categories.** CM: Major Concentration; CI: Summoning Concentration; CZ: Zone Concentration; CL: Light Concentration. Earlier names are not used for this rule.\n\n**Concentration progression and coexistence limits.** The permitted combinations by caster level are listed in the table at the end of this page.\n\nThe table is exhaustive: combinations not expressly authorized are forbidden. CI + CZ can't coexist at level 20; two CMs can never coexist.\n\n**One category per spell.** Each spell has exactly one category, determined by the official list of this House Rule. There is no circumstantial classification based on how the effect is interpreted.\n\n**Caster level.** Use the character's effective caster level, considering the contribution of each class or subclass. Partial progressions count proportionally according to the spell slots of the system in use; Pact Magic or an equivalent progression follows its own progression.\n\n**Damage and the concentration check.** Each instance of damage requires only one concentration check, even if several spells are active.\n\n**Consequence of failure.** On a failure, the character chooses one of their concentration spells and ends it; they don't necessarily lose all of them.\n\n**DC increase.** The DC of the check increases by 2 for each concentration spell maintained beyond the first, subject to any cap in the table's base rules.\n\n**New spell that exceeds the limit.** If a new spell would produce an invalid combination, you must end an incompatible concentration before maintaining the new one.\n\n**Authority and version of the list.** The category list is normative. For 5.5e/2024 spells, check the mechanics of the 2024 version; classifications of the 5e/2014 version remain separate and don't transfer automatically.\n\n**New or revised spells.** No spell that requires concentration receives a category by automatic inference. It must be validated and registered as CM, CI, CZ, or CL. Until then, it remains pending classification and isn't part of the Coexistence Limits.\n\nThe individual list of spell categories belongs to the specific catalog, not to this text entry.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "Concentration progression and coexistence limits",
+     "titulo_na_fonte": "Coexistence by Caster Level",
      "colunas": [
       "Caster level",
       "Allowed combinations"
@@ -218,19 +213,19 @@
      "linhas": [
       {
        "Caster level": "1",
-       "Allowed combinations": "One concentration spell of any category."
+       "Allowed combinations": "One Concentration spell of any category"
       },
       {
        "Caster level": "5",
-       "Allowed combinations": "One CM, CI, or CZ + one CL."
+       "Allowed combinations": "One CM, CI, or CZ + one CL"
       },
       {
        "Caster level": "10",
-       "Allowed combinations": "One CM, CI, or CZ + two CLs."
+       "Allowed combinations": "One CM, CI, or CZ + two CL"
       },
       {
        "Caster level": "20",
-       "Allowed combinations": "One CM, CI, or CZ + two CLs; OR one CM + one CI; OR one CM + one CZ."
+       "Allowed combinations": "One CM, CI, or CZ + two CL; or one CM + one CI; or one CM + one CZ"
       }
      ]
     }
@@ -242,21 +237,21 @@
    "modulos_hub_relacionados": [
     "Backgrounds"
    ],
+   "texto_original_integral": "### Structure of backgrounds\n\nA background defines ability scores, proficiencies, equipment, and an Origin Feat. During character creation, it also defines an Economic Tier for Wealth by Level.\n\n### Ability score bonuses\n\nChoose +2 to one ability score and +1 to a different ability score.\n\n### Free Origin Feat\n\nYou can choose any Origin Feat, as long as the choice is coherent with and justified by your character's story.\n\nThere is another rule, \"Ability Score Increase\" (set 08), which ties the choice to the three ability scores associated with the background. Both versions are kept; see set 08 and Appendix A.",
    "subtopicos": [
     {
      "titulo": "Structure of backgrounds",
-     "conteudo_original_integral": "A background defines ability scores, proficiencies, equipment, and an Origin Feat; during character creation, it also has an Economic Tier for Wealth by Level."
+     "conteudo_original_integral": "A background defines ability scores, proficiencies, equipment, and an Origin Feat. During character creation, it also defines an Economic Tier for Wealth by Level."
     },
     {
      "titulo": "Ability score bonuses",
-     "conteudo_original_integral": "The player chooses +2 to one ability score and +1 to a different ability score."
+     "conteudo_original_integral": "Choose +2 to one ability score and +1 to a different ability score."
     },
     {
      "titulo": "Free Origin Feat",
-     "conteudo_original_integral": "The player can choose any Origin Feat, as long as the choice is coherent with and justified by the character's story.\n\nNote: there is another entry, \"Ability Score Increase (House Rule)\", which presents a choice tied to the three ability scores associated with the background. The divergence is preserved in set 08 and in the appendix."
+     "conteudo_original_integral": "You can choose any Origin Feat, as long as the choice is coherent with and justified by your character's story.\n\nThere is another rule, \"Ability Score Increase\" (set 08), which ties the choice to the three ability scores associated with the background. Both versions are kept; see set 08 and Appendix A."
     }
-   ],
-   "texto_original_integral": "**Structure of backgrounds.** A background defines ability scores, proficiencies, equipment, and an Origin Feat; during character creation, it also has an Economic Tier for Wealth by Level.\n\n**Ability score bonuses.** The player chooses +2 to one ability score and +1 to a different ability score.\n\n**Free Origin Feat.** The player can choose any Origin Feat, as long as the choice is coherent with and justified by the character's story.\n\nNote: there is another entry, \"Ability Score Increase (House Rule)\", which presents a choice tied to the three ability scores associated with the background. The divergence is preserved in set 08 and in the appendix."
+   ]
   },
   {
    "numero": "04",
@@ -264,18 +259,19 @@
    "modulos_hub_relacionados": [
     "Backgrounds"
    ],
+   "texto_original_integral": "### Background narrative\n\nA background can have expanded lore, social ties, and narrative consequences.\n\n### Setting backgrounds\n\nA background can be linked to cities, religions, regions, forests, guilds, military orders, or factions.\n\n### Factions as backgrounds\n\nA faction can become a playable background.\n\n### Playable organizations\n\nThe character's organization remains relevant during the campaign.\n\n### Organization history\n\nA relevant background or organization can include a summary, its founding, its leaders, important locations, and its relationship with the character.\n\n### Degrees of membership\n\nAn organization can have internal ranks, such as Initiate, Member, and Veteran.\n\n### Progression through missions\n\nAdvancing in rank can depend on completed missions, a minimum level, and real involvement.\n\n### Benefits by rank\n\nEach rank can grant contacts, favors, access to places, recognition, minor resources, and other suitable narrative benefits.\n\n### Unique feats\n\nAn organization can have feats with narrative or mechanical effects, defined case by case.\n\n### Integration with the campaign\n\nThe DM and the player together establish connections between the character, the background, organizations, the world, and the campaign.",
    "subtopicos": [
     {
      "titulo": "Background narrative",
-     "conteudo_original_integral": "Backgrounds can have expanded lore, social ties, and narrative consequences."
+     "conteudo_original_integral": "A background can have expanded lore, social ties, and narrative consequences."
     },
     {
      "titulo": "Setting backgrounds",
-     "conteudo_original_integral": "They can be linked to cities, religions, regions, forests, guilds, military orders, or factions."
+     "conteudo_original_integral": "A background can be linked to cities, religions, regions, forests, guilds, military orders, or factions."
     },
     {
      "titulo": "Factions as backgrounds",
-     "conteudo_original_integral": "Factions can become playable backgrounds."
+     "conteudo_original_integral": "A faction can become a playable background."
     },
     {
      "titulo": "Playable organizations",
@@ -286,8 +282,8 @@
      "conteudo_original_integral": "A relevant background or organization can include a summary, its founding, its leaders, important locations, and its relationship with the character."
     },
     {
-     "titulo": "Internal ranks",
-     "conteudo_original_integral": "Organizations can have degrees of membership, such as Initiate, Member, and Veteran."
+     "titulo": "Degrees of membership",
+     "conteudo_original_integral": "An organization can have internal ranks, such as Initiate, Member, and Veteran."
     },
     {
      "titulo": "Progression through missions",
@@ -299,14 +295,13 @@
     },
     {
      "titulo": "Unique feats",
-     "conteudo_original_integral": "Organizations can have feats with narrative or mechanical effects, defined case by case."
+     "conteudo_original_integral": "An organization can have feats with narrative or mechanical effects, defined case by case."
     },
     {
      "titulo": "Integration with the campaign",
      "conteudo_original_integral": "The DM and the player together establish connections between the character, the background, organizations, the world, and the campaign."
     }
-   ],
-   "texto_original_integral": "**Background narrative.** Backgrounds can have expanded lore, social ties, and narrative consequences.\n\n**Setting backgrounds.** They can be linked to cities, religions, regions, forests, guilds, military orders, or factions.\n\n**Factions as backgrounds.** Factions can become playable backgrounds.\n\n**Playable organizations.** The character's organization remains relevant during the campaign.\n\n**Organization history.** A relevant background or organization can include a summary, its founding, its leaders, important locations, and its relationship with the character.\n\n**Internal ranks.** Organizations can have degrees of membership, such as Initiate, Member, and Veteran.\n\n**Progression through missions.** Advancing in rank can depend on completed missions, a minimum level, and real involvement.\n\n**Benefits by rank.** Each rank can grant contacts, favors, access to places, recognition, minor resources, and other suitable narrative benefits.\n\n**Unique feats.** Organizations can have feats with narrative or mechanical effects, defined case by case.\n\n**Integration with the campaign.** The DM and the player together establish connections between the character, the background, organizations, the world, and the campaign."
+   ]
   },
   {
    "numero": "05",
@@ -315,32 +310,36 @@
     "Classes",
     "Feats"
    ],
+   "texto_original_integral": "### Universal progression\n\nFeats and ability score increases follow your total character level, as shown in the Universal Progression table.\n\n### Stacking at level 12\n\nAt total level 12, you gain both benefits: one feat and +1 to one ability score.\n\n### Replacement of class milestones\n\nYou no longer gain the Ability Score Improvement or the standard feat choice from your class at class levels 4, 8, 12, 16, and 19; the universal milestones replace them. The universal +1 at level 20 neither preserves nor transfers the class milestone of level 19.\n\n### Additional class benefits\n\nGenuinely extra class or subclass benefits that grant a feat or an ability score increase beyond the regular progression remain valid. Features other than the standard Ability Score Improvement are not removed.\n\n### Origin Feat\n\nThe Origin Feat received from your background is independent of the universal progression, including the universal feat gained at total level 1.\n\n### Multiclassing\n\nUniversal milestones consider the sum of the levels of all your classes and are received only once. They aren't repeated when different classes individually reach the same level.\n\n**Universal Progression**\n\n| Progression | Total levels | Benefit |\n| --- | --- | --- |\n| Universal feat | 1, 3, 6, 9, 12, 15, 18 | 1 feat at each milestone, subject to prerequisites |\n| Universal increase | 4, 8, 12, 16, 20 | +1 to one ability score of your choice at each milestone, subject to the applicable limit |",
    "subtopicos": [
     {
+     "titulo": "Universal progression",
+     "conteudo_original_integral": "Feats and ability score increases follow your total character level, as shown in the Universal Progression table."
+    },
+    {
      "titulo": "Stacking at level 12",
-     "conteudo_original_integral": "Total level 12 grants both benefits: one Feat and +1 to one ability score."
+     "conteudo_original_integral": "At total level 12, you gain both benefits: one feat and +1 to one ability score."
     },
     {
      "titulo": "Replacement of class milestones",
-     "conteudo_original_integral": "The regular class milestones for Ability Score Improvement or the standard Feat choice at class levels 4, 8, 12, 16, and 19 are no longer gained from the class; they are replaced by the universal milestones. The universal +1 at level 20 neither preserves nor transfers the class milestone of level 19."
+     "conteudo_original_integral": "You no longer gain the Ability Score Improvement or the standard feat choice from your class at class levels 4, 8, 12, 16, and 19; the universal milestones replace them. The universal +1 at level 20 neither preserves nor transfers the class milestone of level 19."
     },
     {
      "titulo": "Additional class benefits",
-     "conteudo_original_integral": "Genuinely extra class or subclass benefits that grant a Feat or an Ability Score Increase beyond the regular progression remain valid. Features other than the standard Ability Score Improvement choice are not removed."
+     "conteudo_original_integral": "Genuinely extra class or subclass benefits that grant a feat or an ability score increase beyond the regular progression remain valid. Features other than the standard Ability Score Improvement are not removed."
     },
     {
      "titulo": "Origin Feat",
-     "conteudo_original_integral": "The Origin Feat received from the background is independent of the universal progression, including the universal Feat gained at total level 1."
+     "conteudo_original_integral": "The Origin Feat received from your background is independent of the universal progression, including the universal feat gained at total level 1."
     },
     {
      "titulo": "Multiclassing",
-     "conteudo_original_integral": "Universal milestones consider the sum of the levels of all classes and are received only once; they aren't repeated when different classes individually reach the same level."
+     "conteudo_original_integral": "Universal milestones consider the sum of the levels of all your classes and are received only once. They aren't repeated when different classes individually reach the same level."
     }
    ],
-   "texto_original_integral": "**Stacking at level 12.** Total level 12 grants both benefits: one Feat and +1 to one ability score.\n\n**Replacement of class milestones.** The regular class milestones for Ability Score Improvement or the standard Feat choice at class levels 4, 8, 12, 16, and 19 are no longer gained from the class; they are replaced by the universal milestones. The universal +1 at level 20 neither preserves nor transfers the class milestone of level 19.\n\n**Additional class benefits.** Genuinely extra class or subclass benefits that grant a Feat or an Ability Score Increase beyond the regular progression remain valid. Features other than the standard Ability Score Improvement choice are not removed.\n\n**Origin Feat.** The Origin Feat received from the background is independent of the universal progression, including the universal Feat gained at total level 1.\n\n**Multiclassing.** Universal milestones consider the sum of the levels of all classes and are received only once; they aren't repeated when different classes individually reach the same level.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "Universal Feat and Ability Score Progression",
+     "titulo_na_fonte": "Universal Progression",
      "colunas": [
       "Progression",
       "Total levels",
@@ -348,14 +347,14 @@
      ],
      "linhas": [
       {
-       "Progression": "Universal Feat",
+       "Progression": "Universal feat",
        "Total levels": "1, 3, 6, 9, 12, 15, 18",
-       "Benefit": "1 Feat at each milestone, subject to prerequisites."
+       "Benefit": "1 feat at each milestone, subject to prerequisites"
       },
       {
        "Progression": "Universal increase",
        "Total levels": "4, 8, 12, 16, 20",
-       "Benefit": "+1 to one ability score of your choice at each milestone, subject to the applicable limit."
+       "Benefit": "+1 to one ability score of your choice at each milestone, subject to the applicable limit"
       }
      ]
     }
@@ -368,18 +367,19 @@
     "Classes",
     "Backgrounds"
    ],
+   "texto_original_integral": "### Base budget\n\nThe normal reference for each ability score is 10, and the total base budget is 72 points for the six ability scores.\n\n### Maximum starting value\n\nNo ability score can start with a base value higher than 18. Bonuses from other sources are applied afterward.\n\n### Reduced base values\n\nThe permitted configurations and the resulting budgets are listed in the Reduced Base Values table.\n\n### Combination restrictions\n\nYou can't combine an ability score of 8 with an ability score of 9, have more than one ability score of 8, or have more than two ability scores of 9.\n\n### Later bonuses\n\nBonuses from background, race, progression, feats, class, and other sources are applied separately and don't consume the budget of the base distribution.\n\n**Reduced Base Values**\n\n| Allowed configuration | Resulting budget |\n| --- | --- |\n| No ability score below 10 | 72 points |\n| Exactly one ability score of 9 | 73 points |\n| Two ability scores of 9 | 74 points |\n| Exactly one ability score of 8 | 74 points |",
    "subtopicos": [
     {
      "titulo": "Base budget",
      "conteudo_original_integral": "The normal reference for each ability score is 10, and the total base budget is 72 points for the six ability scores."
     },
     {
-     "titulo": "Maximum base value",
-     "conteudo_original_integral": "No ability score can start with a base value higher than 18; bonuses from other sources are applied afterward."
+     "titulo": "Maximum starting value",
+     "conteudo_original_integral": "No ability score can start with a base value higher than 18. Bonuses from other sources are applied afterward."
     },
     {
-     "titulo": "Exceptions for reduced base values",
-     "conteudo_original_integral": "The permitted configurations and the resulting budgets are listed in the table at the end of this page."
+     "titulo": "Reduced base values",
+     "conteudo_original_integral": "The permitted configurations and the resulting budgets are listed in the Reduced Base Values table."
     },
     {
      "titulo": "Combination restrictions",
@@ -390,29 +390,28 @@
      "conteudo_original_integral": "Bonuses from background, race, progression, feats, class, and other sources are applied separately and don't consume the budget of the base distribution."
     }
    ],
-   "texto_original_integral": "**Base budget.** The normal reference for each ability score is 10, and the total base budget is 72 points for the six ability scores.\n\n**Maximum base value.** No ability score can start with a base value higher than 18; bonuses from other sources are applied afterward.\n\n**Exceptions for reduced base values.** The permitted configurations and the resulting budgets are listed in the table at the end of this page.\n\n**Combination restrictions.** You can't combine an ability score of 8 with an ability score of 9, have more than one ability score of 8, or have more than two ability scores of 9.\n\n**Later bonuses.** Bonuses from background, race, progression, feats, class, and other sources are applied separately and don't consume the budget of the base distribution.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "Exceptions for reduced base values",
+     "titulo_na_fonte": "Reduced Base Values",
      "colunas": [
       "Allowed configuration",
       "Resulting budget"
      ],
      "linhas": [
       {
-       "Allowed configuration": "No ability score reduced below 10",
+       "Allowed configuration": "No ability score below 10",
        "Resulting budget": "72 points"
       },
       {
-       "Allowed configuration": "Exactly one ability score at 9",
+       "Allowed configuration": "Exactly one ability score of 9",
        "Resulting budget": "73 points"
       },
       {
-       "Allowed configuration": "Two ability scores at 9",
+       "Allowed configuration": "Two ability scores of 9",
        "Resulting budget": "74 points"
       },
       {
-       "Allowed configuration": "Exactly one ability score at 8",
+       "Allowed configuration": "Exactly one ability score of 8",
        "Resulting budget": "74 points"
       }
      ]
@@ -427,49 +426,49 @@
     "Backgrounds",
     "Languages"
    ],
+   "texto_original_integral": "### Application\n\nAdditional wealth is granted only when directly creating characters of level 2 or higher. Leveling up during a campaign doesn't automatically grant this GP.\n\n### Level 1 and starting packages\n\nAt level 1, additional wealth is zero. At any creation level, you keep the starting packages of class and background, including the items and leftover GP they provide. Items received are not converted into GP for this calculation.\n\n### Coin options\n\nThe standard background package B offers 50 GP. The coin alternatives of classes keep their specific values; classes with options A, B, and C keep all three, as applicable.\n\n### Official Hub formula\n\nStarting GP for purchases and balance = GP from the class option + GP from the background option + (Base Wealth of the Level × Economic Multiplier of the Background).\n\nRound only the additional portion of Wealth by Level to the nearest whole GP before adding it to the GP from the packages.\n\n### Economic Tiers\n\nThe multipliers are listed in the Economic Tiers table. The Economic Tier affects only additional wealth, not the GP or items of the class and background packages. Custom backgrounds can have their own tier; if they don't, use Regular (×1.00).\n\n### Standard classification of backgrounds\n\nThe tier of each background is listed in the Classification of Backgrounds table.\n\n### Class and wealth\n\nClass doesn't change the multiplier. Its economic advantages are already represented by starting items and coins; the high cost of weapons or armor doesn't mean a higher Economic Tier.\n\n### Purchases and inventory\n\nPurchases during creation reduce the available GP. Weapons, armor, adventuring gear, tools, mounts, vehicles, and magic items acquired go into the inventory, and the balance must be updated.\n\n### Racial native languages\n\nA race's native languages are automatic and don't use up the two language choices of character creation. Common is automatic only if it is listed as a native language of that race; otherwise, it isn't granted by this rule. This applies regardless of level, Economic Tier, or Wealth by Level.\n\n### Base wealth by level\n\nThe base wealth of each level is listed in the Base Wealth by Level table.\n\n**Economic Tiers**\n\n| Tier | Multiplier |\n| --- | --- |\n| Precarious | ×0.90 |\n| Modest | ×0.95 |\n| Regular | ×1.00 |\n| Stable | ×1.05 |\n| Prosperous | ×1.10 |\n| Privileged | ×1.15 |\n\n**Classification of Backgrounds**\n\n| Economic Tier | Backgrounds |\n| --- | --- |\n| Precarious | Hermit, Urchin, Wayfarer |\n| Modest | Acolyte, Criminal, Farmer, Guide, Outlander, Sage |\n| Regular | Charlatan, Entertainer, Guard, Sailor, Soldier |\n| Stable | Artisan, Scribe |\n| Prosperous | Merchant |\n| Privileged | Noble |\n\n**Base Wealth by Level**\n\n| Level | Base wealth (GP) | Level  | Base wealth (GP)  |\n| --- | --- | --- | --- |\n| 1 | — | 11 | 6,500 |\n| 2 | 25 | 12 | 8,500 |\n| 3 | 75 | 13 | 11,000 |\n| 4 | 150 | 14 | 13,500 |\n| 5 | 650 | 15 | 16,000 |\n| 6 | 1,250 | 16 | 18,750 |\n| 7 | 2,000 | 17 | 21,500 |\n| 8 | 3,000 | 18 | 24,000 |\n| 9 | 4,000 | 19 | 27,000 |\n| 10 | 5,000 | 20 | 30,000 |",
    "subtopicos": [
     {
      "titulo": "Application",
-     "conteudo_original_integral": "Additional wealth is granted only when directly creating characters of Level 2 or higher. Leveling up during a campaign doesn't automatically grant this GP."
+     "conteudo_original_integral": "Additional wealth is granted only when directly creating characters of level 2 or higher. Leveling up during a campaign doesn't automatically grant this GP."
     },
     {
      "titulo": "Level 1 and starting packages",
-     "conteudo_original_integral": "At Level 1, additional wealth is zero. At any creation Level, the starting packages of Class and Background are preserved, including the items and leftover GP they provide. Items received are not converted into GP for this calculation."
+     "conteudo_original_integral": "At level 1, additional wealth is zero. At any creation level, you keep the starting packages of class and background, including the items and leftover GP they provide. Items received are not converted into GP for this calculation."
     },
     {
      "titulo": "Coin options",
-     "conteudo_original_integral": "The standard Background Package B offers 50 GP. The coin alternatives of Classes keep their specific values; classes with A, B, and C keep all three options, as applicable."
+     "conteudo_original_integral": "The standard background package B offers 50 GP. The coin alternatives of classes keep their specific values; classes with options A, B, and C keep all three, as applicable."
     },
     {
      "titulo": "Official Hub formula",
-     "conteudo_original_integral": "Starting GP for purchases and balance = GP from the Class option + GP from the Background option + (Base Wealth of the Level × Economic Multiplier of the Background).\n\nRound only the additional portion of Wealth by Level to the nearest whole GP before adding it to the GP from the packages."
+     "conteudo_original_integral": "Starting GP for purchases and balance = GP from the class option + GP from the background option + (Base Wealth of the Level × Economic Multiplier of the Background).\n\nRound only the additional portion of Wealth by Level to the nearest whole GP before adding it to the GP from the packages."
     },
     {
      "titulo": "Economic Tiers",
-     "conteudo_original_integral": "The multipliers are listed in the table at the end of this page. The Economic Tier affects only additional wealth, not the GP or items in the Class/Background package. Custom backgrounds can have their own tier; if absent, use Regular (×1.00)."
+     "conteudo_original_integral": "The multipliers are listed in the Economic Tiers table. The Economic Tier affects only additional wealth, not the GP or items of the class and background packages. Custom backgrounds can have their own tier; if they don't, use Regular (×1.00)."
     },
     {
      "titulo": "Standard classification of backgrounds",
-     "conteudo_original_integral": "The tier of each background is listed in the table at the end of this page."
+     "conteudo_original_integral": "The tier of each background is listed in the Classification of Backgrounds table."
     },
     {
      "titulo": "Class and wealth",
-     "conteudo_original_integral": "Class doesn't change the multiplier. Its economic advantages are already represented by its starting items and coins; the high cost of weapons or armor doesn't mean a higher Economic Tier."
+     "conteudo_original_integral": "Class doesn't change the multiplier. Its economic advantages are already represented by starting items and coins; the high cost of weapons or armor doesn't mean a higher Economic Tier."
     },
     {
      "titulo": "Purchases and inventory",
-     "conteudo_original_integral": "Purchases during creation reduce the available GP. Weapons, armor, adventuring gear, tools, mounts, vehicles, and magic items acquired go into the inventory; the balance must be updated."
+     "conteudo_original_integral": "Purchases during creation reduce the available GP. Weapons, armor, adventuring gear, tools, mounts, vehicles, and magic items acquired go into the inventory, and the balance must be updated."
     },
     {
-     "titulo": "Racial native languages (rule included in the wealth entry)",
-     "conteudo_original_integral": "A Race's native languages are automatic and don't use up the two language choices of character creation. Common is automatic only if it is listed as a native language of that Race; otherwise, it isn't granted by this rule. This applies regardless of Level, Economic Tier, or Wealth by Level."
+     "titulo": "Racial native languages",
+     "conteudo_original_integral": "A race's native languages are automatic and don't use up the two language choices of character creation. Common is automatic only if it is listed as a native language of that race; otherwise, it isn't granted by this rule. This applies regardless of level, Economic Tier, or Wealth by Level."
     },
     {
-     "titulo": "Base wealth by Level",
-     "conteudo_original_integral": "The base wealth of each Level is listed in the table at the end of this page."
+     "titulo": "Base wealth by level",
+     "conteudo_original_integral": "The base wealth of each level is listed in the Base Wealth by Level table."
     }
    ],
-   "texto_original_integral": "**Application.** Additional wealth is granted only when directly creating characters of Level 2 or higher. Leveling up during a campaign doesn't automatically grant this GP.\n\n**Level 1 and starting packages.** At Level 1, additional wealth is zero. At any creation Level, the starting packages of Class and Background are preserved, including the items and leftover GP they provide. Items received are not converted into GP for this calculation.\n\n**Coin options.** The standard Background Package B offers 50 GP. The coin alternatives of Classes keep their specific values; classes with A, B, and C keep all three options, as applicable.\n\n**Official Hub formula.** Starting GP for purchases and balance = GP from the Class option + GP from the Background option + (Base Wealth of the Level × Economic Multiplier of the Background).\n\nRound only the additional portion of Wealth by Level to the nearest whole GP before adding it to the GP from the packages.\n\n**Economic Tiers.** The multipliers are listed in the table at the end of this page. The Economic Tier affects only additional wealth, not the GP or items in the Class/Background package. Custom backgrounds can have their own tier; if absent, use Regular (×1.00).\n\n**Standard classification of backgrounds.** The tier of each background is listed in the table at the end of this page.\n\n**Class and wealth.** Class doesn't change the multiplier. Its economic advantages are already represented by its starting items and coins; the high cost of weapons or armor doesn't mean a higher Economic Tier.\n\n**Purchases and inventory.** Purchases during creation reduce the available GP. Weapons, armor, adventuring gear, tools, mounts, vehicles, and magic items acquired go into the inventory; the balance must be updated.\n\n**Racial native languages (rule included in the wealth entry).** A Race's native languages are automatic and don't use up the two language choices of character creation. Common is automatic only if it is listed as a native language of that Race; otherwise, it isn't granted by this rule. This applies regardless of Level, Economic Tier, or Wealth by Level.\n\n**Base wealth by Level.** The base wealth of each Level is listed in the table at the end of this page.",
    "tabelas_estruturadas": [
     {
      "titulo_na_fonte": "Economic Tiers",
@@ -505,40 +504,40 @@
      ]
     },
     {
-     "titulo_na_fonte": "Standard classification of backgrounds",
+     "titulo_na_fonte": "Classification of Backgrounds",
      "colunas": [
-      "Economic tier",
+      "Economic Tier",
       "Backgrounds"
      ],
      "linhas": [
       {
-       "Economic tier": "Precarious",
+       "Economic Tier": "Precarious",
        "Backgrounds": "Hermit, Urchin, Wayfarer"
       },
       {
-       "Economic tier": "Modest",
+       "Economic Tier": "Modest",
        "Backgrounds": "Acolyte, Criminal, Farmer, Guide, Outlander, Sage"
       },
       {
-       "Economic tier": "Regular",
+       "Economic Tier": "Regular",
        "Backgrounds": "Charlatan, Entertainer, Guard, Sailor, Soldier"
       },
       {
-       "Economic tier": "Stable",
+       "Economic Tier": "Stable",
        "Backgrounds": "Artisan, Scribe"
       },
       {
-       "Economic tier": "Prosperous",
+       "Economic Tier": "Prosperous",
        "Backgrounds": "Merchant"
       },
       {
-       "Economic tier": "Privileged",
+       "Economic Tier": "Privileged",
        "Backgrounds": "Noble"
       }
      ]
     },
     {
-     "titulo_na_fonte": "Base wealth by Level",
+     "titulo_na_fonte": "Base Wealth by Level",
      "colunas": [
       "Level",
       "Base wealth (GP)",
@@ -616,21 +615,21 @@
    "modulos_hub_relacionados": [
     "Backgrounds"
    ],
+   "texto_original_integral": "### +2 and +1 option\n\nChoose two different ability scores associated with the background. One gains +2 and the other gains +1.\n\n### +1, +1, and +1 option\n\nEach of the three ability scores associated with the background gains +1.\n\n### Limit\n\nNo ability score can exceed 20 through this choice.\n\nThis rule wasn't merged into set 03 because the two versions are not equivalent.",
    "subtopicos": [
     {
      "titulo": "+2 and +1 option",
-     "conteudo_original_integral": "Choose two different ability scores associated with the Background. One gains +2 and the other gains +1."
+     "conteudo_original_integral": "Choose two different ability scores associated with the background. One gains +2 and the other gains +1."
     },
     {
      "titulo": "+1, +1, and +1 option",
-     "conteudo_original_integral": "Each of the three ability scores associated with the Background gains +1."
+     "conteudo_original_integral": "Each of the three ability scores associated with the background gains +1."
     },
     {
      "titulo": "Limit",
-     "conteudo_original_integral": "No ability score can exceed 20 through this choice.\n\nThis entry wasn't merged into set 03 because the two versions are not equivalent."
+     "conteudo_original_integral": "No ability score can exceed 20 through this choice.\n\nThis rule wasn't merged into set 03 because the two versions are not equivalent."
     }
-   ],
-   "texto_original_integral": "**+2 and +1 option.** Choose two different ability scores associated with the Background. One gains +2 and the other gains +1.\n\n**+1, +1, and +1 option.** Each of the three ability scores associated with the Background gains +1.\n\n**Limit.** No ability score can exceed 20 through this choice.\n\nThis entry wasn't merged into set 03 because the two versions are not equivalent."
+   ]
   },
   {
    "numero": "09",
@@ -640,50 +639,51 @@
     "Mounts and Vehicles",
     "Tools"
    ],
+   "texto_original_integral": "### 09.1 Scope and preparation\n\nApply these rules to journeys with significant risk or decisions. Everyday, urban, or entirely safe travel can be resolved narratively, without Fatigue tests. A Company is the group of characters and companions who travel together. The DM defines the route, the season, the terrain, the regions, and the perilous areas; the players choose the path, the pace, and the roles.\n\nEach hexagon represents about 32 km. Count the hexagons entered, including the destination and excluding the origin. Divide routes longer than 20 hexagons into legs of up to 20; each leg has its own Fatigue DC but doesn't automatically grant rest or recovery.\n\n### 09.2 Double classification of the map\n\nThe physical terrain sets the event DC, and the region sets how the event is selected. See the Physical Terrain and Region tables.\n\nThe region defines only the roll that selects the event, not the DC of the character's check.\n\n### 09.3 Mandatory roles\n\nThe four roles, their responsibilities, and their default checks are listed in the Mandatory Roles table.\n\nThe regional categories are generic so they can be used in any campaign setting.\n\n### 09.4 Role assignment and role checks\n\nFill the four roles before departing. There is exactly one Guide; the other roles can have several occupants. A character who holds two or more roles takes −5 on all their role checks and on Passive Perception while holding multiple roles. The penalty isn't multiplied by the number of roles.\n\nWhen a role has more than one occupant, choose one of them to lead the event before rolling. A second able occupant can help, granting Advantage, if there is a plausible contribution. Characters with multiple roles can't provide this help. The helper also suffers the personal consequences of the event that affect the character responsible; collective effects are not duplicated.\n\nThe Guide can use Intelligence (Cartographer's Tools) if they have a suitable map, or Wisdom (Navigator's Tools) on a water route. For the Scout, the DM can allow Intelligence (Investigation), Strength (Athletics), or an appropriate tool when the nature of the obstacle justifies it. Define the ability and proficiency before the roll; don't combine two proficiencies in the same check. Feats and features apply according to their descriptions.\n\nQuartermaster, Healer, Naturalist, Chronicler, Guardian, and Emissary can be optional narrative responsibilities. They aren't new mandatory roles, don't give automatic Advantage, and aren't part of the event draw.\n\n### 09.5 Navigation and event frequency\n\nThe Guide makes a DC 15 Navigation check at the start of the leg and after each event. Compare the total result (d20 + applicable modifiers) with the Progress Until the Next Event table.\n\nExcept when interrupted by a Perilous Area (09.11), if the advance reaches or exceeds the remaining distance, the Company arrives without generating a new event at that destination. Otherwise, advance the indicated distance, resolve an event in the hexagon reached, and repeat the check. A failed Navigation check reduces the interval between events; it doesn't by itself mean that the group is lost.\n\n### 09.6 Event draw and resolution\n\nFor each event, roll 1d6 to determine the role (1–2 Scout; 3–4 Look-out; 5–6 Hunter). Then roll the d20 according to the hexagon's region. The DM describes the situation, and the character responsible makes the role check against the terrain's DC. Apply Advantage from valid help and other modifiers normally.\n\nIn autumn and winter, the checks and saving throws directly required by events have Disadvantage. Spring and summer don't impose this modifier. It doesn't change the roll that selects the event, the Navigation check, or the final saving throw. Advantage and Disadvantage cancel each other out as in the base rule.\n\n### 09.7 Travel events\n\nThe Fatigue DC starts at 10 on each leg. Add the indicated increase whenever the event occurs, even when the check succeeds, unless the table sets different values. Secondary saving throws for events use the terrain's DC. See the Travel Events table.\n\n### Travel Distress (replaces Shadow)\n\nThe distressed character has Disadvantage on their next role or Navigation check on this leg. If they make that check, the Distress ends after the roll; it also ends when they complete the leg or a Long Rest, whichever comes first. It doesn't stack, doesn't impose the Frightened condition, and isn't a level of Exhaustion. If a helper in an event suffers a personal consequence, they make their own secondary saving throw.\n\n### Narration and specific effects\n\nThe DM can represent the event through a scene, negotiation, obstacle, or encounter, keeping the effects of the table. If a scene is played out in detail, don't apply the same HP loss or consequence twice for the same occurrence. No combat encounter is mandatory merely because of a table result.\n\nAdaptation decision: Distress is a new rule of this table, in place of Shadow points. Terrible Misfortune keeps the severe risk of the reference analysis; it is recommended to signal this risk before the expedition.\n\n### 09.8 Duration, pace, and mounts\n\nCalculate the time for each hexagon according to the effective Speed of the slowest member, including mounts, load, and conditions. The Speed is the combat value; it isn't the daily distance. Add up the fractions of a day and round up at the end, with a minimum of one day per leg. Apply delays and short cuts from events before rounding. See the Travel Pace table.\n\nThe time for one hexagon is 1 divided by the pace in the table. In difficult terrain, don't count the Speed of a mount that can't be used there; its rider travels on foot. Creatures with a Speed of zero don't progress by their own means; the DM must define viable transport before proceeding.\n\nMount: if the character travels mounted for at least half the days of the leg (round up), add the mount's Constitution modifier to their final Fatigue saving throw. If they use different mounts, choose the one used for the most days; in a tie, use the lowest modifier. The individual benefit doesn't depend on an increase in the collective pace.\n\n### Forced march and stealthy travel\n\nDeclare the pace before each leg. A forced march doubles the daily pace in the table. At the end of each day that includes forced-march travel, each character makes a DC 15 Constitution saving throw; a failure gives 1 level of Exhaustion. This saving throw is separate from the final Fatigue and doesn't receive the mount bonus. If Exhaustion changes the Speed, recalculate the remaining pace.\n\nThe Company can travel stealthily at half the normal daily pace, without a simultaneous forced march. In terrain that allows hiding, use Stealth and Passive Perception according to the base rules to avoid or surprise creatures. The DM can call for specific checks; stealth doesn't cancel events generated by the Guide.\n\n### 09.9 Supplies, load, and rests\n\nRecord the actual days, rations, water, feed for mounts, and carrying capacity. Use the hunger, thirst, foraging, and carrying rules of the edition in use. The Hunter role doesn't create rations automatically: obtaining supplies depends on foraging actions and checks or on the benefit narrated in an event. Spells and items can meet needs according to their descriptions.\n\nIf the table uses tiered encumbrance (5e/2014), apply its penalties to Speed and checks; encumbered characters also have Disadvantage on the final Fatigue. In 5.5e, use the current carrying capacity, without automatically importing the 2014 variant. Anyone who exceeds the limit must reduce the load or arrange transport.\n\n### 09.10 Fatigue, Exhaustion, and recovery\n\nAt the end of each travel leg, each character makes an individual Constitution saving throw against the accumulated DC. Fatigue is only a recorded collective difficulty; it isn't a condition and gives no penalties before the saving throw. Apply the Constitution modifier, proficiency when applicable, current Exhaustion, and the mount bonus, if eligible.\n\nFinal Fatigue DC = 10 + the sum of the increases from events. The results are in the Save Result table.\n\nIn 5.5e/2024, each level of Exhaustion reduces D20 Tests by 2 and Speed by 1.5 m; death occurs at 6 levels. In 5e/2014, apply that edition's Exhaustion table. Don't mix the tables. Levels received stack with previous levels and with Exhaustion from other causes.\n\nDuring an expedition, a Short Rest requires 8 hours. After interrupting the journey for at least 24 hours, it goes back to requiring 1 hour. A Long Rest requires a safe, protected, and suitable refuge, defined by the DM, in addition to the normal requirements of the edition in use. Camping in the open doesn't automatically grant its benefits. Recovery from Exhaustion follows the base rule; specific features and effects that remove Exhaustion remain valid.\n\n### 09.11 Perilous Areas\n\nThe DM can assign an area a Peril Rating, a positive whole number. When entering it, interrupt the Navigation cycle and resolve exactly as many events as the Peril Rating, without generating additional normal events during the crossing. Define the location of each event within the area and its terrain and region classification; count the time of the hexagons actually crossed.\n\nIf the destination is inside the area, resolve the events planned for the crossing before completing the leg. If you leave it, resume the checks from the first hexagon outside the area; that hexagon counts toward distance and time but doesn't generate an additional entry event. A specific regional table can replace the common table, as long as its Fatigue effects are defined.\n\n### 09.12 Exploration experience\n\nGrant XP only if the expedition involves relevant risk, adversity, or a time constraint. Add up the XP of all hexagons entered and divide it by the number of player characters. For a Perilous Area, replace the actual count of its hexagons with the Peril Rating, using the predominant classification declared by the DM before entry. Don't count the same area twice. The values are in the XP per Hexagon table.\n\nIn milestone campaigns, the journey can contribute to a progression milestone without generating numerical XP. The universal progression of set 05 is not changed.\n\n### 09.13 Example of application\n\nFour characters cross 10 hexagons in summer: 4 of border road, 4 open and wild, and 2 difficult and dark. All travel on foot at a normal pace, with an effective Speed above 4.5 m and below 15 m. The base time is 4 + 4 + 2 × 2 = 12 days. The initial Fatigue DC is 10. The events are in the Example of Application table.\n\nThe leg ends in 12 days. Individual results on the Constitution saving throw: 19 and 16 cause no Exhaustion; 11 causes 1 level; 8 causes 2 levels. If eligible, total XP = 4 × 0 + 4 × 25 + 2 × 100 = 300 XP, or 75 XP per character.\n\n### 09.14 Quick procedure for the DM\n\nFollow the six steps of the Quick Procedure table.\n\n### 09.15 Integration, precedence, and adaptation decisions\n\nThese rules replace the generic overland travel procedure in the expeditions covered by 09.1. The specific rules for items, spells, features, rest, and conditions remain valid, except for the changes expressly made here. For travel by water and air, the DM determines the pace according to the vehicle, mount, and conditions, without automatically applying the overland table.\n\nChoices in this version: four mandatory roles and standard skills; Distress in place of Shadow; an upper tier of 24 m and difficult terrain at half pace; forced march with 1 level per failure; Exhaustion from the edition in use; recovery restricted to refuges; exploration XP and the edition's logistics. These are adaptation decisions, not a literal reproduction of the Free League rules. There has been no balance testing in a campaign.\n\nReference: Free League, The Lord of the Rings Roleplaying (2023), Chapter 5, Journey, according to a previous analysis of the 5e edition. The full licensed text was not revalidated in this revision.\n\n**Physical Terrain**\n\n| Physical terrain | Event DC | Examples |\n| --- | --- | --- |\n| Road | 10 | Roads and well-kept trails |\n| Open | 15 | Plains, fields, and passable terrain |\n| Difficult | 20 | Swamps, mountains, and dense forest |\n\n**Region**\n\n| Region | Event selection | Trait |\n| --- | --- | --- |\n| Border / safe | 2d20, higher | Presence of communities or protection |\n| Wild | 1d20 | Poorly controlled territory |\n| Dark / hostile | 2d20, lower | Threat, corruption, or enemy dominion |\n\n**Mandatory Roles**\n\n| Role | Responsibility | Default check |\n| --- | --- | --- |\n| Guide | Navigation and planning | Wisdom (Survival) |\n| Scout | Routes, obstacles, and camp | Wisdom (Survival) |\n| Look-out | Detecting dangers | Wisdom (Perception) |\n| Hunter | Finding food and water | Wisdom (Survival) |\n\n**Progress Until the Next Event**\n\n| Total result | Progress until the next event |\n| --- | --- |\n| 10 or lower | 1 hexagon |\n| 11–14 | 2 hexagons |\n| 15–19 | 3 hexagons |\n| 20 or higher | 4 hexagons |\n\n**Travel Events**\n\n| d20 / Event | DC increase | Role check result |\n| --- | --- | --- |\n| 1–2 • Terrible Misfortune | +3 | Success: the accident is avoided. Failure: the character responsible makes a Dexterity saving throw. On a failure, their current HP drops to 0; on a success, they lose half their maximum HP (round down), to a minimum of 0. |\n| 3–4 • Despair | +2 | Success: the distress is avoided. Failure: everyone makes a Charisma saving throw; anyone who fails gains Travel Distress. |\n| 5–6 • Ill Choices | +2 | Success: the distress is avoided. Failure: the character responsible makes a Wisdom saving throw; on a failure, they gain Travel Distress. |\n| 7–14 • Mishap | +1 / +2 | Success: +1. Failure: +2 and add one day to the duration. |\n| 15–17 • Short Cut | +1 | Success: reduce the duration by one day, to a minimum of one day per leg. Failure: no reduction. |\n| 18–19 • Chance Meeting | +0 / +1 | Success: +0 and a beneficial encounter defined by the DM. Failure: +1, with no automatic benefit. |\n| 20 • Joyful Sight | +0 | Success: everyone gains Heroic Inspiration (Inspiration in 2014). Failure: no benefit. |\n\n**Travel Pace**\n\n| Group's lowest effective Speed | Road / open (hex/day) | Difficult (hex/day) |\n| --- | --- | --- |\n| Up to 4.5 m | 0.5 | 0.25 |\n| Above 4.5 m and below 15 m | 1 | 0.5 |\n| 15 m to 23.9 m | 2 | 1 |\n| 24 m or more | 3 | 1.5 |\n\n**Save Result**\n\n| Save result | Exhaustion gained |\n| --- | --- |\n| Result ≥ DC | No additional level |\n| Failure by 1–4 | 1 level |\n| Failure by 5–9 | 2 levels |\n| Failure by 10 or more | 3 levels |\n\n**XP per Hexagon**\n\n| Terrain | Border | Wild | Dark |\n| --- | --- | --- | --- |\n| Road | 0 | 10 | 25 |\n| Open | 10 | 25 | 50 |\n| Difficult | 25 | 50 | 100 |\n\n**Example of Application**\n\n| Navigation | Position | Event and consequence | Fatigue DC |\n| --- | --- | --- | --- |\n| 17 → 3 hexes | 3 | Mishap; the Hunter succeeds (+1 DC). | 11 |\n| 16 → 3 hexes | 6 | Short Cut; the Scout succeeds (+1 DC; −1 day). | 12 |\n| 9 → 1 hex | 7 | Mishap; the Look-out fails (+2 DC; +1 day). | 14 |\n| 20 → 4 hexes | 10 | Arrival; 3 hexagons remained. | 14 |\n\n**Quick Procedure**\n\n| Step | Record / action |\n| --- | --- |\n| 1. Prepare | Origin, destination, hexagons, terrain, region, season, pace, load, and supplies. |\n| 2. Assign | Guide, Scout, Look-out, and Hunter; identify who holds multiple roles. |\n| 3. Navigate | DC 15 check; advance 1 to 4 hexagons. |\n| 4. Resolve | If you haven't arrived yet, draw the role and event; apply the terrain's DC, the effects, and the Fatigue increase. If entering a perilous area, apply 09.11. |\n| 5. Repeat | Resume Navigation until the destination; update duration, resources, and conditions. |\n| 6. Close | Individual Constitution saving throws; record Exhaustion, XP, and the state of resources. |",
    "subtopicos": [
     {
      "titulo": "09.1 Scope and preparation",
-     "conteudo_original_integral": "Apply this module to journeys with significant risk or decisions. Everyday, urban, or entirely safe travel can be resolved narratively, without Fatigue tests. A Company is the group of characters and companions who travel together. The DM defines the route, the season, the terrain, the regions, and the perilous areas; the players choose the path, the pace, and the roles.\n\nEach hexagon represents about 32 km. Count the hexagons entered, including the destination and excluding the origin. Divide routes longer than 20 hexagons into legs of up to 20; each leg has its own Fatigue DC but doesn't automatically grant rest or recovery."
+     "conteudo_original_integral": "Apply these rules to journeys with significant risk or decisions. Everyday, urban, or entirely safe travel can be resolved narratively, without Fatigue tests. A Company is the group of characters and companions who travel together. The DM defines the route, the season, the terrain, the regions, and the perilous areas; the players choose the path, the pace, and the roles.\n\nEach hexagon represents about 32 km. Count the hexagons entered, including the destination and excluding the origin. Divide routes longer than 20 hexagons into legs of up to 20; each leg has its own Fatigue DC but doesn't automatically grant rest or recovery."
     },
     {
      "titulo": "09.2 Double classification of the map",
-     "conteudo_original_integral": "The physical terrain sets the event DC, and the region sets how the event is selected. Both tables are at the end of this page.\n\nThe region defines only the roll that selects the event, not the DC of the character's check."
+     "conteudo_original_integral": "The physical terrain sets the event DC, and the region sets how the event is selected. See the Physical Terrain and Region tables.\n\nThe region defines only the roll that selects the event, not the DC of the character's check."
     },
     {
      "titulo": "09.3 Mandatory roles",
-     "conteudo_original_integral": "The four roles, their responsibilities, and their standard checks are listed in the table at the end of this page.\n\nThe regional categories are generic so they can be used in any campaign setting."
+     "conteudo_original_integral": "The four roles, their responsibilities, and their default checks are listed in the Mandatory Roles table.\n\nThe regional categories are generic so they can be used in any campaign setting."
     },
     {
      "titulo": "09.4 Role assignment and role checks",
-     "conteudo_original_integral": "Fill the four roles before departing. There is exactly one Guide; the other roles can have several occupants. A character who holds two or more roles takes −5 on all their role checks and on Passive Perception while holding multiple roles. The penalty isn't multiplied by the number of roles.\n\nWhen a role has more than one occupant, choose one of them to lead the event before rolling. A second able occupant can help, granting Advantage, if there is a plausible contribution. Characters with multiple roles can't provide this help. The helper also suffers the personal consequences of the event that affects the character responsible; collective effects are not duplicated.\n\nThe Guide can use Intelligence (Cartographer's Tools) if they have a suitable map, or Wisdom (Navigator's Tools) on a water route. For the Scout, the DM can allow Intelligence (Investigation), Strength (Athletics), or an appropriate tool when the nature of the obstacle justifies it. Define the ability and proficiency before the roll; don't combine two proficiencies in the same check. Feats and features apply according to their descriptions.\n\nQuartermaster, Healer, Naturalist, Chronicler, Guardian, and Emissary can be optional narrative responsibilities. They aren't new mandatory roles, don't give automatic Advantage, and aren't part of the event draw."
+     "conteudo_original_integral": "Fill the four roles before departing. There is exactly one Guide; the other roles can have several occupants. A character who holds two or more roles takes −5 on all their role checks and on Passive Perception while holding multiple roles. The penalty isn't multiplied by the number of roles.\n\nWhen a role has more than one occupant, choose one of them to lead the event before rolling. A second able occupant can help, granting Advantage, if there is a plausible contribution. Characters with multiple roles can't provide this help. The helper also suffers the personal consequences of the event that affect the character responsible; collective effects are not duplicated.\n\nThe Guide can use Intelligence (Cartographer's Tools) if they have a suitable map, or Wisdom (Navigator's Tools) on a water route. For the Scout, the DM can allow Intelligence (Investigation), Strength (Athletics), or an appropriate tool when the nature of the obstacle justifies it. Define the ability and proficiency before the roll; don't combine two proficiencies in the same check. Feats and features apply according to their descriptions.\n\nQuartermaster, Healer, Naturalist, Chronicler, Guardian, and Emissary can be optional narrative responsibilities. They aren't new mandatory roles, don't give automatic Advantage, and aren't part of the event draw."
     },
     {
      "titulo": "09.5 Navigation and event frequency",
-     "conteudo_original_integral": "The Guide makes a DC 15 Navigation check at the start of the leg and after each event. Compare the total result (d20 + applicable modifiers) with the table at the end of this page.\n\nExcept when interrupted by a Perilous Area (09.11), if the advance reaches or exceeds the remaining distance, the Company arrives without generating a new event at that destination. Otherwise, advance the indicated distance, resolve an event in the hexagon reached, and repeat the check. A failed Navigation check reduces the interval between events; it doesn't by itself mean that the group is lost."
+     "conteudo_original_integral": "The Guide makes a DC 15 Navigation check at the start of the leg and after each event. Compare the total result (d20 + applicable modifiers) with the Progress Until the Next Event table.\n\nExcept when interrupted by a Perilous Area (09.11), if the advance reaches or exceeds the remaining distance, the Company arrives without generating a new event at that destination. Otherwise, advance the indicated distance, resolve an event in the hexagon reached, and repeat the check. A failed Navigation check reduces the interval between events; it doesn't by itself mean that the group is lost."
     },
     {
      "titulo": "09.6 Event draw and resolution",
      "conteudo_original_integral": "For each event, roll 1d6 to determine the role (1–2 Scout; 3–4 Look-out; 5–6 Hunter). Then roll the d20 according to the hexagon's region. The DM describes the situation, and the character responsible makes the role check against the terrain's DC. Apply Advantage from valid help and other modifiers normally.\n\nIn autumn and winter, the checks and saving throws directly required by events have Disadvantage. Spring and summer don't impose this modifier. It doesn't change the roll that selects the event, the Navigation check, or the final saving throw. Advantage and Disadvantage cancel each other out as in the base rule."
     },
     {
-     "titulo": "09.7 Travel event table",
-     "conteudo_original_integral": "The Fatigue DC starts at 10 on each leg. Add the indicated increase whenever the event occurs, even when the check succeeds, unless the table sets different values. Secondary saving throws for events use the terrain's DC. The table is at the end of this page."
+     "titulo": "09.7 Travel events",
+     "conteudo_original_integral": "The Fatigue DC starts at 10 on each leg. Add the indicated increase whenever the event occurs, even when the check succeeds, unless the table sets different values. Secondary saving throws for events use the terrain's DC. See the Travel Events table."
     },
     {
-     "titulo": "Travel Distress: replacement for Shadow",
-     "conteudo_original_integral": "The distressed character has Disadvantage on their next role or Navigation check on this leg. If they make that check, the Distress ends after the roll; it also ends when they complete the leg or a Long Rest, whichever comes first. It doesn't stack, doesn't impose the Frightened condition, and isn't a level of Exhaustion. If the character is a helper in an event with a personal consequence, they make their own secondary saving throw."
+     "titulo": "Travel Distress (replaces Shadow)",
+     "conteudo_original_integral": "The distressed character has Disadvantage on their next role or Navigation check on this leg. If they make that check, the Distress ends after the roll; it also ends when they complete the leg or a Long Rest, whichever comes first. It doesn't stack, doesn't impose the Frightened condition, and isn't a level of Exhaustion. If a helper in an event suffers a personal consequence, they make their own secondary saving throw."
     },
     {
      "titulo": "Narration and specific effects",
-     "conteudo_original_integral": "The DM can represent the event through a scene, negotiation, obstacle, or encounter, keeping the effects of the table. If you play out a scene in detail, don't apply the same HP loss or consequence twice for the same occurrence. No combat encounter is mandatory merely because of a table result.\n\nAdaptation decision: Distress is a new rule of this table, in place of Shadow points. Terrible Misfortune keeps the severe risk of the reference analysis; it is recommended to signal this risk before the expedition."
+     "conteudo_original_integral": "The DM can represent the event through a scene, negotiation, obstacle, or encounter, keeping the effects of the table. If a scene is played out in detail, don't apply the same HP loss or consequence twice for the same occurrence. No combat encounter is mandatory merely because of a table result.\n\nAdaptation decision: Distress is a new rule of this table, in place of Shadow points. Terrible Misfortune keeps the severe risk of the reference analysis; it is recommended to signal this risk before the expedition."
     },
     {
      "titulo": "09.8 Duration, pace, and mounts",
-     "conteudo_original_integral": "Calculate the time for each hexagon according to the effective Speed of the slowest member, including mounts, load, and conditions. The Speed is the combat value; it isn't the daily distance. Add up the fractions of a day and round up at the end, with a minimum of one day per leg. Apply delays and short cuts from events before rounding. The pace table is at the end of this page.\n\nThe time for one hexagon is 1 divided by the pace in the table. In difficult terrain, don't count the Speed of a mount that can't be used there; its rider travels on foot. Creatures with a Speed of zero don't progress by their own means; the DM must define viable transport before proceeding.\n\nMount: if the character travels mounted for at least half the days of the leg (rounding up), add the mount's Constitution modifier to their final Fatigue saving throw. If they use different mounts, choose the one used for the most days; in a tie, use the lowest modifier. The individual benefit doesn't depend on an increase in the collective pace."
+     "conteudo_original_integral": "Calculate the time for each hexagon according to the effective Speed of the slowest member, including mounts, load, and conditions. The Speed is the combat value; it isn't the daily distance. Add up the fractions of a day and round up at the end, with a minimum of one day per leg. Apply delays and short cuts from events before rounding. See the Travel Pace table.\n\nThe time for one hexagon is 1 divided by the pace in the table. In difficult terrain, don't count the Speed of a mount that can't be used there; its rider travels on foot. Creatures with a Speed of zero don't progress by their own means; the DM must define viable transport before proceeding.\n\nMount: if the character travels mounted for at least half the days of the leg (round up), add the mount's Constitution modifier to their final Fatigue saving throw. If they use different mounts, choose the one used for the most days; in a tie, use the lowest modifier. The individual benefit doesn't depend on an increase in the collective pace."
     },
     {
      "titulo": "Forced march and stealthy travel",
-     "conteudo_original_integral": "Declare the pace before each leg. A forced march doubles the daily pace in the table. At the end of each day that includes forced-march travel, each character makes a DC 15 Constitution saving throw; a failure gives 1 level of Exhaustion. This saving throw is separate from the final Fatigue and doesn't receive a mount bonus. If Exhaustion changes the Speed, recalculate the remaining pace.\n\nThe Company can travel stealthily at half the normal daily pace, without a simultaneous forced march. In terrain that allows hiding, use Stealth and Passive Perception according to the base rules to avoid or surprise creatures. The DM can call for specific checks; stealth doesn't cancel events generated by the Guide."
+     "conteudo_original_integral": "Declare the pace before each leg. A forced march doubles the daily pace in the table. At the end of each day that includes forced-march travel, each character makes a DC 15 Constitution saving throw; a failure gives 1 level of Exhaustion. This saving throw is separate from the final Fatigue and doesn't receive the mount bonus. If Exhaustion changes the Speed, recalculate the remaining pace.\n\nThe Company can travel stealthily at half the normal daily pace, without a simultaneous forced march. In terrain that allows hiding, use Stealth and Passive Perception according to the base rules to avoid or surprise creatures. The DM can call for specific checks; stealth doesn't cancel events generated by the Guide."
     },
     {
      "titulo": "09.9 Supplies, load, and rests",
@@ -691,7 +691,7 @@
     },
     {
      "titulo": "09.10 Fatigue, Exhaustion, and recovery",
-     "conteudo_original_integral": "At the end of each travel leg, each character makes an individual Constitution saving throw against the accumulated DC. Fatigue is only a recorded collective difficulty; it isn't a condition and gives no penalties before the saving throw. Apply the Constitution modifiers, proficiency when applicable, current Exhaustion, and the mount bonus, if eligible.\n\nFinal Fatigue DC = 10 + the sum of the increases from events. The results are in the table at the end of this page.\n\nIn 5.5e/2024, each level of Exhaustion reduces d20 tests by 2 and Speed by 1.5 m; death occurs at 6 levels. In 5e/2014, apply that edition's Exhaustion table. Don't mix the tables. Levels received stack with previous levels and with Exhaustion from other causes.\n\nDuring an expedition, a Short Rest requires 8 hours. After interrupting the journey for at least 24 hours, it goes back to requiring 1 hour. A Long Rest requires a safe, protected, and suitable refuge, defined by the DM, in addition to the normal requirements of the edition in use. Camping in the open doesn't automatically grant its benefits. Recovery from Exhaustion follows the base rule; specific features and effects that remove Exhaustion remain valid."
+     "conteudo_original_integral": "At the end of each travel leg, each character makes an individual Constitution saving throw against the accumulated DC. Fatigue is only a recorded collective difficulty; it isn't a condition and gives no penalties before the saving throw. Apply the Constitution modifier, proficiency when applicable, current Exhaustion, and the mount bonus, if eligible.\n\nFinal Fatigue DC = 10 + the sum of the increases from events. The results are in the Save Result table.\n\nIn 5.5e/2024, each level of Exhaustion reduces D20 Tests by 2 and Speed by 1.5 m; death occurs at 6 levels. In 5e/2014, apply that edition's Exhaustion table. Don't mix the tables. Levels received stack with previous levels and with Exhaustion from other causes.\n\nDuring an expedition, a Short Rest requires 8 hours. After interrupting the journey for at least 24 hours, it goes back to requiring 1 hour. A Long Rest requires a safe, protected, and suitable refuge, defined by the DM, in addition to the normal requirements of the edition in use. Camping in the open doesn't automatically grant its benefits. Recovery from Exhaustion follows the base rule; specific features and effects that remove Exhaustion remain valid."
     },
     {
      "titulo": "09.11 Perilous Areas",
@@ -699,25 +699,24 @@
     },
     {
      "titulo": "09.12 Exploration experience",
-     "conteudo_original_integral": "Grant XP only if the expedition involves relevant risk, adversity, or a time constraint. Add up the XP of all hexagons entered and divide it by the number of player characters. For a Perilous Area, replace the actual count of its hexagons with the Peril Rating, using the predominant classification declared by the DM before entry. Don't count the same area twice. The values are in the table at the end of this page.\n\nIn milestone campaigns, the journey can contribute to a progression milestone without generating numerical XP. The universal progression of set 05 is not changed."
+     "conteudo_original_integral": "Grant XP only if the expedition involves relevant risk, adversity, or a time constraint. Add up the XP of all hexagons entered and divide it by the number of player characters. For a Perilous Area, replace the actual count of its hexagons with the Peril Rating, using the predominant classification declared by the DM before entry. Don't count the same area twice. The values are in the XP per Hexagon table.\n\nIn milestone campaigns, the journey can contribute to a progression milestone without generating numerical XP. The universal progression of set 05 is not changed."
     },
     {
      "titulo": "09.13 Example of application",
-     "conteudo_original_integral": "Four characters cross 10 hexagons in summer: 4 of border road, 4 open and wild, and 2 difficult and dark. All travel on foot at a normal pace, with an effective Speed above 4.5 m and below 15 m. The base time is 4 + 4 + 2 × 2 = 12 days. The initial Fatigue DC is 10. The events are in the table at the end of this page.\n\nThe leg ends in 12 days. Individual results on the Constitution saving throw: 19 and 16 cause no Exhaustion; 11 causes 1 level; 8 causes 2 levels. If eligible, total XP = 4 × 0 + 4 × 25 + 2 × 100 = 300 XP, or 75 XP per character."
+     "conteudo_original_integral": "Four characters cross 10 hexagons in summer: 4 of border road, 4 open and wild, and 2 difficult and dark. All travel on foot at a normal pace, with an effective Speed above 4.5 m and below 15 m. The base time is 4 + 4 + 2 × 2 = 12 days. The initial Fatigue DC is 10. The events are in the Example of Application table.\n\nThe leg ends in 12 days. Individual results on the Constitution saving throw: 19 and 16 cause no Exhaustion; 11 causes 1 level; 8 causes 2 levels. If eligible, total XP = 4 × 0 + 4 × 25 + 2 × 100 = 300 XP, or 75 XP per character."
     },
     {
      "titulo": "09.14 Quick procedure for the DM",
-     "conteudo_original_integral": "The six steps are listed in the table at the end of this page."
+     "conteudo_original_integral": "Follow the six steps of the Quick Procedure table."
     },
     {
      "titulo": "09.15 Integration, precedence, and adaptation decisions",
-     "conteudo_original_integral": "This module replaces the generic overland travel procedure in the expeditions covered by 09.1; the specific rules for items, spells, features, rest, and conditions remain valid, except for the changes expressly made in this chapter. Travel by water and air requires the DM to determine the pace according to the vehicle, mount, and conditions, without automatically applying the overland table.\n\nChoices in this version: four mandatory roles and standard skills; Distress in place of Shadow; an upper tier of 24 m and difficult terrain at half pace; forced march with 1 level per failure; Exhaustion from the edition in use; recovery restricted to refuges; exploration XP and the edition's logistics. These are adaptation decisions, not a literal reproduction of the Free League rules. There has been no balance testing in a campaign.\n\nReference: Free League, The Lord of the Rings Roleplaying (2023), Chapter 5, Journey, according to a previous analysis of the 5e edition. The full licensed text was not revalidated in this revision."
+     "conteudo_original_integral": "These rules replace the generic overland travel procedure in the expeditions covered by 09.1. The specific rules for items, spells, features, rest, and conditions remain valid, except for the changes expressly made here. For travel by water and air, the DM determines the pace according to the vehicle, mount, and conditions, without automatically applying the overland table.\n\nChoices in this version: four mandatory roles and standard skills; Distress in place of Shadow; an upper tier of 24 m and difficult terrain at half pace; forced march with 1 level per failure; Exhaustion from the edition in use; recovery restricted to refuges; exploration XP and the edition's logistics. These are adaptation decisions, not a literal reproduction of the Free League rules. There has been no balance testing in a campaign.\n\nReference: Free League, The Lord of the Rings Roleplaying (2023), Chapter 5, Journey, according to a previous analysis of the 5e edition. The full licensed text was not revalidated in this revision."
     }
    ],
-   "texto_original_integral": "**09.1 Scope and preparation.** Apply this module to journeys with significant risk or decisions. Everyday, urban, or entirely safe travel can be resolved narratively, without Fatigue tests. A Company is the group of characters and companions who travel together. The DM defines the route, the season, the terrain, the regions, and the perilous areas; the players choose the path, the pace, and the roles.\n\nEach hexagon represents about 32 km. Count the hexagons entered, including the destination and excluding the origin. Divide routes longer than 20 hexagons into legs of up to 20; each leg has its own Fatigue DC but doesn't automatically grant rest or recovery.\n\n**09.2 Double classification of the map.** The physical terrain sets the event DC, and the region sets how the event is selected. Both tables are at the end of this page.\n\nThe region defines only the roll that selects the event, not the DC of the character's check.\n\n**09.3 Mandatory roles.** The four roles, their responsibilities, and their standard checks are listed in the table at the end of this page.\n\nThe regional categories are generic so they can be used in any campaign setting.\n\n**09.4 Role assignment and role checks.** Fill the four roles before departing. There is exactly one Guide; the other roles can have several occupants. A character who holds two or more roles takes −5 on all their role checks and on Passive Perception while holding multiple roles. The penalty isn't multiplied by the number of roles.\n\nWhen a role has more than one occupant, choose one of them to lead the event before rolling. A second able occupant can help, granting Advantage, if there is a plausible contribution. Characters with multiple roles can't provide this help. The helper also suffers the personal consequences of the event that affects the character responsible; collective effects are not duplicated.\n\nThe Guide can use Intelligence (Cartographer's Tools) if they have a suitable map, or Wisdom (Navigator's Tools) on a water route. For the Scout, the DM can allow Intelligence (Investigation), Strength (Athletics), or an appropriate tool when the nature of the obstacle justifies it. Define the ability and proficiency before the roll; don't combine two proficiencies in the same check. Feats and features apply according to their descriptions.\n\nQuartermaster, Healer, Naturalist, Chronicler, Guardian, and Emissary can be optional narrative responsibilities. They aren't new mandatory roles, don't give automatic Advantage, and aren't part of the event draw.\n\n**09.5 Navigation and event frequency.** The Guide makes a DC 15 Navigation check at the start of the leg and after each event. Compare the total result (d20 + applicable modifiers) with the table at the end of this page.\n\nExcept when interrupted by a Perilous Area (09.11), if the advance reaches or exceeds the remaining distance, the Company arrives without generating a new event at that destination. Otherwise, advance the indicated distance, resolve an event in the hexagon reached, and repeat the check. A failed Navigation check reduces the interval between events; it doesn't by itself mean that the group is lost.\n\n**09.6 Event draw and resolution.** For each event, roll 1d6 to determine the role (1–2 Scout; 3–4 Look-out; 5–6 Hunter). Then roll the d20 according to the hexagon's region. The DM describes the situation, and the character responsible makes the role check against the terrain's DC. Apply Advantage from valid help and other modifiers normally.\n\nIn autumn and winter, the checks and saving throws directly required by events have Disadvantage. Spring and summer don't impose this modifier. It doesn't change the roll that selects the event, the Navigation check, or the final saving throw. Advantage and Disadvantage cancel each other out as in the base rule.\n\n**09.7 Travel event table.** The Fatigue DC starts at 10 on each leg. Add the indicated increase whenever the event occurs, even when the check succeeds, unless the table sets different values. Secondary saving throws for events use the terrain's DC. The table is at the end of this page.\n\n**Travel Distress: replacement for Shadow.** The distressed character has Disadvantage on their next role or Navigation check on this leg. If they make that check, the Distress ends after the roll; it also ends when they complete the leg or a Long Rest, whichever comes first. It doesn't stack, doesn't impose the Frightened condition, and isn't a level of Exhaustion. If the character is a helper in an event with a personal consequence, they make their own secondary saving throw.\n\n**Narration and specific effects.** The DM can represent the event through a scene, negotiation, obstacle, or encounter, keeping the effects of the table. If you play out a scene in detail, don't apply the same HP loss or consequence twice for the same occurrence. No combat encounter is mandatory merely because of a table result.\n\nAdaptation decision: Distress is a new rule of this table, in place of Shadow points. Terrible Misfortune keeps the severe risk of the reference analysis; it is recommended to signal this risk before the expedition.\n\n**09.8 Duration, pace, and mounts.** Calculate the time for each hexagon according to the effective Speed of the slowest member, including mounts, load, and conditions. The Speed is the combat value; it isn't the daily distance. Add up the fractions of a day and round up at the end, with a minimum of one day per leg. Apply delays and short cuts from events before rounding. The pace table is at the end of this page.\n\nThe time for one hexagon is 1 divided by the pace in the table. In difficult terrain, don't count the Speed of a mount that can't be used there; its rider travels on foot. Creatures with a Speed of zero don't progress by their own means; the DM must define viable transport before proceeding.\n\nMount: if the character travels mounted for at least half the days of the leg (rounding up), add the mount's Constitution modifier to their final Fatigue saving throw. If they use different mounts, choose the one used for the most days; in a tie, use the lowest modifier. The individual benefit doesn't depend on an increase in the collective pace.\n\n**Forced march and stealthy travel.** Declare the pace before each leg. A forced march doubles the daily pace in the table. At the end of each day that includes forced-march travel, each character makes a DC 15 Constitution saving throw; a failure gives 1 level of Exhaustion. This saving throw is separate from the final Fatigue and doesn't receive a mount bonus. If Exhaustion changes the Speed, recalculate the remaining pace.\n\nThe Company can travel stealthily at half the normal daily pace, without a simultaneous forced march. In terrain that allows hiding, use Stealth and Passive Perception according to the base rules to avoid or surprise creatures. The DM can call for specific checks; stealth doesn't cancel events generated by the Guide.\n\n**09.9 Supplies, load, and rests.** Record the actual days, rations, water, feed for mounts, and carrying capacity. Use the hunger, thirst, foraging, and carrying rules of the edition in use. The Hunter role doesn't create rations automatically: obtaining supplies depends on foraging actions and checks or on the benefit narrated in an event. Spells and items can meet needs according to their descriptions.\n\nIf the table uses tiered encumbrance (5e/2014), apply its penalties to Speed and checks; encumbered characters also have Disadvantage on the final Fatigue. In 5.5e, use the current carrying capacity, without automatically importing the 2014 variant. Anyone who exceeds the limit must reduce the load or arrange transport.\n\n**09.10 Fatigue, Exhaustion, and recovery.** At the end of each travel leg, each character makes an individual Constitution saving throw against the accumulated DC. Fatigue is only a recorded collective difficulty; it isn't a condition and gives no penalties before the saving throw. Apply the Constitution modifiers, proficiency when applicable, current Exhaustion, and the mount bonus, if eligible.\n\nFinal Fatigue DC = 10 + the sum of the increases from events. The results are in the table at the end of this page.\n\nIn 5.5e/2024, each level of Exhaustion reduces d20 tests by 2 and Speed by 1.5 m; death occurs at 6 levels. In 5e/2014, apply that edition's Exhaustion table. Don't mix the tables. Levels received stack with previous levels and with Exhaustion from other causes.\n\nDuring an expedition, a Short Rest requires 8 hours. After interrupting the journey for at least 24 hours, it goes back to requiring 1 hour. A Long Rest requires a safe, protected, and suitable refuge, defined by the DM, in addition to the normal requirements of the edition in use. Camping in the open doesn't automatically grant its benefits. Recovery from Exhaustion follows the base rule; specific features and effects that remove Exhaustion remain valid.\n\n**09.11 Perilous Areas.** The DM can assign an area a Peril Rating, a positive whole number. When entering it, interrupt the Navigation cycle and resolve exactly as many events as the Peril Rating, without generating additional normal events during the crossing. Define the location of each event within the area and its terrain and region classification; count the time of the hexagons actually crossed.\n\nIf the destination is inside the area, resolve the events planned for the crossing before completing the leg. If you leave it, resume the checks from the first hexagon outside the area; that hexagon counts toward distance and time but doesn't generate an additional entry event. A specific regional table can replace the common table, as long as its Fatigue effects are defined.\n\n**09.12 Exploration experience.** Grant XP only if the expedition involves relevant risk, adversity, or a time constraint. Add up the XP of all hexagons entered and divide it by the number of player characters. For a Perilous Area, replace the actual count of its hexagons with the Peril Rating, using the predominant classification declared by the DM before entry. Don't count the same area twice. The values are in the table at the end of this page.\n\nIn milestone campaigns, the journey can contribute to a progression milestone without generating numerical XP. The universal progression of set 05 is not changed.\n\n**09.13 Example of application.** Four characters cross 10 hexagons in summer: 4 of border road, 4 open and wild, and 2 difficult and dark. All travel on foot at a normal pace, with an effective Speed above 4.5 m and below 15 m. The base time is 4 + 4 + 2 × 2 = 12 days. The initial Fatigue DC is 10. The events are in the table at the end of this page.\n\nThe leg ends in 12 days. Individual results on the Constitution saving throw: 19 and 16 cause no Exhaustion; 11 causes 1 level; 8 causes 2 levels. If eligible, total XP = 4 × 0 + 4 × 25 + 2 × 100 = 300 XP, or 75 XP per character.\n\n**09.14 Quick procedure for the DM.** The six steps are listed in the table at the end of this page.\n\n**09.15 Integration, precedence, and adaptation decisions.** This module replaces the generic overland travel procedure in the expeditions covered by 09.1; the specific rules for items, spells, features, rest, and conditions remain valid, except for the changes expressly made in this chapter. Travel by water and air requires the DM to determine the pace according to the vehicle, mount, and conditions, without automatically applying the overland table.\n\nChoices in this version: four mandatory roles and standard skills; Distress in place of Shadow; an upper tier of 24 m and difficult terrain at half pace; forced march with 1 level per failure; Exhaustion from the edition in use; recovery restricted to refuges; exploration XP and the edition's logistics. These are adaptation decisions, not a literal reproduction of the Free League rules. There has been no balance testing in a campaign.\n\nReference: Free League, The Lord of the Rings Roleplaying (2023), Chapter 5, Journey, according to a previous analysis of the 5e edition. The full licensed text was not revalidated in this revision.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "09.2 Double classification of the map: Physical terrain",
+     "titulo_na_fonte": "Physical Terrain",
      "colunas": [
       "Physical terrain",
       "Event DC",
@@ -727,22 +726,22 @@
       {
        "Physical terrain": "Road",
        "Event DC": "10",
-       "Examples": "Roads, well-kept trails"
+       "Examples": "Roads and well-kept trails"
       },
       {
        "Physical terrain": "Open",
        "Event DC": "15",
-       "Examples": "Plains, fields, passable terrain"
+       "Examples": "Plains, fields, and passable terrain"
       },
       {
        "Physical terrain": "Difficult",
        "Event DC": "20",
-       "Examples": "Swamps, mountains, dense forest"
+       "Examples": "Swamps, mountains, and dense forest"
       }
      ]
     },
     {
-     "titulo_na_fonte": "09.2 Double classification of the map: Region",
+     "titulo_na_fonte": "Region",
      "colunas": [
       "Region",
       "Event selection",
@@ -767,7 +766,7 @@
      ]
     },
     {
-     "titulo_na_fonte": "09.3 Mandatory roles",
+     "titulo_na_fonte": "Mandatory Roles",
      "colunas": [
       "Role",
       "Responsibility",
@@ -797,32 +796,32 @@
      ]
     },
     {
-     "titulo_na_fonte": "09.5 Navigation and event frequency",
+     "titulo_na_fonte": "Progress Until the Next Event",
      "colunas": [
       "Total result",
-      "Progress until next event"
+      "Progress until the next event"
      ],
      "linhas": [
       {
        "Total result": "10 or lower",
-       "Progress until next event": "1 hexagon"
+       "Progress until the next event": "1 hexagon"
       },
       {
        "Total result": "11–14",
-       "Progress until next event": "2 hexagons"
+       "Progress until the next event": "2 hexagons"
       },
       {
        "Total result": "15–19",
-       "Progress until next event": "3 hexagons"
+       "Progress until the next event": "3 hexagons"
       },
       {
        "Total result": "20 or higher",
-       "Progress until next event": "4 hexagons"
+       "Progress until the next event": "4 hexagons"
       }
      ]
     },
     {
-     "titulo_na_fonte": "09.7 Travel event table",
+     "titulo_na_fonte": "Travel Events",
      "colunas": [
       "d20 / Event",
       "DC increase",
@@ -867,37 +866,37 @@
      ]
     },
     {
-     "titulo_na_fonte": "09.8 Duration, pace, and mounts",
+     "titulo_na_fonte": "Travel Pace",
      "colunas": [
-      "Group's minimum effective Speed",
+      "Group's lowest effective Speed",
       "Road / open (hex/day)",
       "Difficult (hex/day)"
      ],
      "linhas": [
       {
-       "Group's minimum effective Speed": "Up to 4.5 m",
+       "Group's lowest effective Speed": "Up to 4.5 m",
        "Road / open (hex/day)": "0.5",
        "Difficult (hex/day)": "0.25"
       },
       {
-       "Group's minimum effective Speed": "Above 4.5 m and below 15 m",
+       "Group's lowest effective Speed": "Above 4.5 m and below 15 m",
        "Road / open (hex/day)": "1",
        "Difficult (hex/day)": "0.5"
       },
       {
-       "Group's minimum effective Speed": "15 m to 23.9 m",
+       "Group's lowest effective Speed": "15 m to 23.9 m",
        "Road / open (hex/day)": "2",
        "Difficult (hex/day)": "1"
       },
       {
-       "Group's minimum effective Speed": "24 m or more",
+       "Group's lowest effective Speed": "24 m or more",
        "Road / open (hex/day)": "3",
        "Difficult (hex/day)": "1.5"
       }
      ]
     },
     {
-     "titulo_na_fonte": "09.10 Fatigue, Exhaustion, and recovery",
+     "titulo_na_fonte": "Save Result",
      "colunas": [
       "Save result",
       "Exhaustion gained"
@@ -922,36 +921,36 @@
      ]
     },
     {
-     "titulo_na_fonte": "09.12 Exploration experience",
+     "titulo_na_fonte": "XP per Hexagon",
      "colunas": [
       "Terrain",
       "Border",
       "Wild",
-      "Shadowed"
+      "Dark"
      ],
      "linhas": [
       {
        "Terrain": "Road",
        "Border": "0",
        "Wild": "10",
-       "Shadowed": "25"
+       "Dark": "25"
       },
       {
        "Terrain": "Open",
        "Border": "10",
        "Wild": "25",
-       "Shadowed": "50"
+       "Dark": "50"
       },
       {
        "Terrain": "Difficult",
        "Border": "25",
        "Wild": "50",
-       "Shadowed": "100"
+       "Dark": "100"
       }
      ]
     },
     {
-     "titulo_na_fonte": "09.13 Example of application",
+     "titulo_na_fonte": "Example of Application",
      "colunas": [
       "Navigation",
       "Position",
@@ -962,19 +961,19 @@
       {
        "Navigation": "17 → 3 hexes",
        "Position": "3",
-       "Event and consequence": "Mishap; Hunter succeeds (+1 DC).",
+       "Event and consequence": "Mishap; the Hunter succeeds (+1 DC).",
        "Fatigue DC": "11"
       },
       {
        "Navigation": "16 → 3 hexes",
        "Position": "6",
-       "Event and consequence": "Short Cut; Scout succeeds (+1 DC; −1 day).",
+       "Event and consequence": "Short Cut; the Scout succeeds (+1 DC; −1 day).",
        "Fatigue DC": "12"
       },
       {
        "Navigation": "9 → 1 hex",
        "Position": "7",
-       "Event and consequence": "Mishap; Look-out fails (+2 DC; +1 day).",
+       "Event and consequence": "Mishap; the Look-out fails (+2 DC; +1 day).",
        "Fatigue DC": "14"
       },
       {
@@ -986,7 +985,7 @@
      ]
     },
     {
-     "titulo_na_fonte": "09.14 Quick procedure for the DM",
+     "titulo_na_fonte": "Quick Procedure",
      "colunas": [
       "Step",
       "Record / action"
@@ -998,7 +997,7 @@
       },
       {
        "Step": "2. Assign",
-       "Record / action": "Guide, Scout, Look-out, Hunter; identify multiple roles."
+       "Record / action": "Guide, Scout, Look-out, and Hunter; identify who holds multiple roles."
       },
       {
        "Step": "3. Navigate",
@@ -1006,7 +1005,7 @@
       },
       {
        "Step": "4. Resolve",
-       "Record / action": "If not yet arrived, draw the role and event; apply the terrain's DC, the effects, and the Fatigue increase. If entering a perilous area, apply 09.11."
+       "Record / action": "If you haven't arrived yet, draw the role and event; apply the terrain's DC, the effects, and the Fatigue increase. If entering a perilous area, apply 09.11."
       },
       {
        "Step": "5. Repeat",
@@ -1026,35 +1025,34 @@
    "id": "A",
    "nome_original": "Appendix A · Divergences to resolve",
    "modulos_hub_relacionados": [],
+   "texto_original_integral": "### A1. Background ability scores\n\nSet 03 allows +2 to any ability score and +1 to a different ability score, with no restriction to the ability scores associated with the background.\n\nSet 08 allows +2/+1 only among the ability scores associated with the background, OR +1/+1/+1 to the three associated ability scores.\n\nPending decision: determine which rule remains in effect. The two must not be applied simultaneously as a stackable benefit.\n\n### A2. The Common language and racial grants\n\nSet 07 records Common as automatic only when native to the race. This differs from the 2024 base rule, which normally grants Common at creation. If the decision is kept, it must appear as an explicit exception in the Languages module.\n\n### A3. Spell catalog and Concentration categories\n\nSet 02 depends on the CM/CI/CZ/CL classification of each spell, kept in the Hub's own data. This text records the coexistence and validation rule; it doesn't include an individual listing of all spells and versions.\n\n### A4. Precedence and source\n\nThe Magic Item Slots rule replaces Attunement. Its own \"Specific rule\" section states that the particular description of an item prevails in a conflict. Any new rules engine must explicitly preserve these relationships and exceptions.",
    "subtopicos": [
     {
      "titulo": "A1. Background ability scores",
-     "conteudo_original_integral": "Entry 03: allows +2 to any ability score and +1 to a different ability score, with no restriction to the ability scores associated with the Background.\n\nEntry 08: allows +2/+1 only among the ability scores associated with the Background, OR +1/+1/+1 to the three associated ability scores.\n\nDecision pending for the rebuild: determine which rule will remain in effect. The two must not be applied simultaneously as a stackable benefit."
+     "conteudo_original_integral": "Set 03 allows +2 to any ability score and +1 to a different ability score, with no restriction to the ability scores associated with the background.\n\nSet 08 allows +2/+1 only among the ability scores associated with the background, OR +1/+1/+1 to the three associated ability scores.\n\nPending decision: determine which rule remains in effect. The two must not be applied simultaneously as a stackable benefit."
     },
     {
      "titulo": "A2. The Common language and racial grants",
-     "conteudo_original_integral": "Set 07 records Common as automatic only when native to the Race. This treatment differs from the 2024 base rule, which normally grants Common at creation. If the Hub keeps this decision, it must appear as an explicit exception in the Languages module."
+     "conteudo_original_integral": "Set 07 records Common as automatic only when native to the race. This differs from the 2024 base rule, which normally grants Common at creation. If the decision is kept, it must appear as an explicit exception in the Languages module."
     },
     {
-     "titulo": "A3. Spell catalog and concentration categories",
-     "conteudo_original_integral": "Set 02 depends on the CM/CI/CZ/CL classification per spell, kept in data specific to the Hub. This document records the coexistence and validation rule; it doesn't incorporate an individual listing of all spells and their versions."
+     "titulo": "A3. Spell catalog and Concentration categories",
+     "conteudo_original_integral": "Set 02 depends on the CM/CI/CZ/CL classification of each spell, kept in the Hub's own data. This text records the coexistence and validation rule; it doesn't include an individual listing of all spells and versions."
     },
     {
      "titulo": "A4. Precedence and source",
-     "conteudo_original_integral": "The Magic Item Slots rule replaces Attunement. Its own \"Specific rule\" section states that the particular description of an item prevails in a conflict. Any new rules engine must preserve these explicit relationships and exceptions."
+     "conteudo_original_integral": "The Magic Item Slots rule replaces Attunement. Its own \"Specific rule\" section states that the particular description of an item prevails in a conflict. Any new rules engine must explicitly preserve these relationships and exceptions."
     }
-   ],
-   "texto_original_integral": "**A1. Background ability scores.** Entry 03: allows +2 to any ability score and +1 to a different ability score, with no restriction to the ability scores associated with the Background.\n\nEntry 08: allows +2/+1 only among the ability scores associated with the Background, OR +1/+1/+1 to the three associated ability scores.\n\nDecision pending for the rebuild: determine which rule will remain in effect. The two must not be applied simultaneously as a stackable benefit.\n\n**A2. The Common language and racial grants.** Set 07 records Common as automatic only when native to the Race. This treatment differs from the 2024 base rule, which normally grants Common at creation. If the Hub keeps this decision, it must appear as an explicit exception in the Languages module.\n\n**A3. Spell catalog and concentration categories.** Set 02 depends on the CM/CI/CZ/CL classification per spell, kept in data specific to the Hub. This document records the coexistence and validation rule; it doesn't incorporate an individual listing of all spells and their versions.\n\n**A4. Precedence and source.** The Magic Item Slots rule replaces Attunement. Its own \"Specific rule\" section states that the particular description of an item prevails in a conflict. Any new rules engine must preserve these explicit relationships and exceptions."
+   ]
   },
   {
    "id": "B",
    "nome_original": "Appendix B · Inventory and traceability",
    "modulos_hub_relacionados": [],
-   "subtopicos": [],
    "texto_original_integral": "The table below lists each set of rules, the file it came from, and its status in this compilation.",
    "tabelas_estruturadas": [
     {
-     "titulo_na_fonte": "Appendix B · Inventory and traceability",
+     "titulo_na_fonte": "Inventory and Traceability",
      "colunas": [
       "Set",
       "Source file",
@@ -1064,7 +1062,7 @@
       {
        "Set": "Magic Item Slots",
        "Source file": "Hub rules data file",
-       "Status in this compilation": "Included with 18 topics and the Attunement override"
+       "Status in this compilation": "Included with 18 topics and the Attunement replacement"
       },
       {
        "Set": "Expanded Concentration",
@@ -1099,7 +1097,7 @@
       {
        "Set": "Ability Score Increase",
        "Source file": "Additional house rules data file",
-       "Status in this compilation": "Included with 3 topics; conflict preserved"
+       "Status in this compilation": "Included with 3 topics; divergence kept"
       },
       {
        "Set": "Travel, Exploration, and Survival",

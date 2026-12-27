@@ -69,8 +69,7 @@ const EN=()=>!!(window.I18N&&window.I18N.en);
 A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=>String(r[c]??''))));
  const ent=(c,i,g)=>({id:g[0]+i,name:cap(c.nome_original).replace(/^anexo/i,'Anexo').replace(/^Anexo/,EN()?'Appendix':'Anexo'),num:c.numero||c.id||'',group:g,sub:(c.modulos_hub_relacionados||[]).join(', '),secs:(c.subtopicos&&c.subtopicos.length?c.subtopicos.map(s=>({t:cap(s.titulo).replace(/^Um(\d)/,'A$1'),html:md(s.conteudo_original_integral.replace(new RegExp('^'+String(s.titulo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*'),''))})):[{t:'',html:md(c.texto_original_integral)}]).concat((c.tabelas_estruturadas||[]).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t)})))});
  const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,EN()?'Sets':'Conjuntos'));(d.anexos||[]).forEach((c,i)=>e.push(ent(c,i,EN()?'Appendices':'Anexos')));
- const f=d.fonte_unica||{};
- return{intro:`<p>${esc([f.titulo_na_capa,f.sistema_declarado,f.revisao?(EN()?'Revised ':'Revisão de ')+f.revisao:''].filter(Boolean).join(' · '))}</p>`,entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']],group:x=>x.group}}};
+ return{entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']],group:x=>x.group}}};
 A.maldicoes=d=>{const r=d.regras_gerais||{};
  return{intro:md((d.introducao_integral&&d.introducao_integral.texto_reconstituido_por_inspecao_visual)||'')+(r.processo_remocao_na_fonte?`<p><b>${EN()?'Removal':'Remoção'}.</b> ${inl(r.processo_remocao_na_fonte)}</p>`:''),
   secs:[{t:`${EN()?'Curse table':'Tabela de maldições'} (${r.rolagem_para_escolha||'1d20'})`,html:T(['d20','Maldição','Descrição','Efeito','Ritual de quebra'],d.maldicoes.map(m=>[String(m.numero_d20),cap(m.nome_original),m.descricao_narrativa_integral||'',m.efeito_mecanico_integral||'',m.ritual_de_quebra_integral||'']),'rgdice rgwide')}]}};
