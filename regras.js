@@ -128,7 +128,7 @@ function get(cat,file){
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
-  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
+  return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cat==='Magias'?{groupSpells:true}:{}),...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}}}
  const m=DATA[file];if(file!==MERGE||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
@@ -174,6 +174,7 @@ function listHtml(cat,file,m,f){
  const q=norm(f.q);if(q)l=l.filter(x=>norm(x.name+' '+(x.sub||'')+' '+(x.kind||'')+' '+(x.type||'')+' '+(x.school||'')).includes(q));
  for(const[k]of L.filters||[]){const v=f['rg_'+k];if(v)l=l.filter(x=>Array.isArray(x[k])?x[k].includes(v):x[k]===v)}
  const total=l.length;let more='';
+ if(L.groupSpells&&f.rg_agr)return total?spellGroups(cat,file,l,f.rg_agr):`<div class="empty">Nada encontrado com esses filtros.</div>`;
  if(L.paged){const pg=f.rgpg&&f.rgpg[file]||1;if(l.length>PG*pg){more=`<div class="rgmore"><button data-rgmore="${esc(file)}">Mostrar mais ${Math.min(PG,l.length-PG*pg)} de ${pl(l.length-PG*pg,'restante','restantes')}</button></div>`;l=l.slice(0,PG*pg)}}
  if(!total)return`<div class="empty">Nada encontrado com esses filtros.</div>`;
  const one=x=>{if(L.inline)return`<div class="rgcard"><h4><a href="${href(cat,file,x.id)}">${esc(x.name)}</a></h4>${x.sub?`<div class="rgsub">${esc(x.sub)}</div>`:''}<div class="rgclamp">${md(x.md,{skipTitle:x.name})}</div></div>`;
@@ -185,7 +186,15 @@ function listHtml(cat,file,m,f){
   body=[...g].map(([k,a])=>g.size>1?`<h3 class="rgg">${esc(k)} <small>${a.length}</small></h3>${block(a)}${notes(a)}`:block(a)+notes(a)).join('')}
  else body=block(l);
  return body+more}
-function filtersHtml(file,m,f){const L=m.list||{};if(!L.filters)return'';return L.filters.map(([k,lab,opts])=>`<label class="nsel"><select data-rgf="${k}" aria-label="${esc(lab)}"><option value="">${esc(lab)}: todos</option>${opts.map(o=>`<option value="${esc(o)}"${f['rg_'+k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}
+/* Magias: agrupar pela lista de classe ou pela escola, lidas da linha em itálico de cada magia (pedido do Rafael, 2026-12-27) */
+const SCHOOLS=/Abjuração|Conjuração|Adivinhação|Encantamento|Evocação|Ilusão|Necromancia|Transmutação|Abjuration|Conjuration|Divination|Enchantment|Evocation|Illusion|Necromancy|Transmutation/;
+function spellInfo(t){const h=(String(t||'').match(/^\*[^*\n]*\([^)]*\)\*/m)||[''])[0],c=h.match(/\(([^)]*)\)/),sc=h.match(SCHOOLS),l=String(t||'').split('\n')[0].match(/\d/);return{lv:l?+l[0]:0,cls:c?c[1].split(/,\s*/):[],school:sc?sc[0]:''}}
+function spellGroups(cat,file,l,by){const en=EN(),rows=l.filter(x=>!(x.facts||[]).some(p=>p[0]==='Categoria')).map(x=>({x,...spellInfo(x.md)})),g=new Map(),rest=en?'No description yet':'Ainda sem descrição';
+ for(const r of rows)for(const k of (by==='escola'?[r.school]:r.cls.length?r.cls:[''])){const n=k||rest;if(!g.has(n))g.set(n,[]);g.get(n).push(r)}
+ const az=(a,b)=>a.localeCompare(b,en?'en':'pt');
+ return[...g].sort((a,b)=>(a[0]===rest)-(b[0]===rest)||az(a[0],b[0])).map(([k,a])=>`<details class="rgsec"><summary><b>${esc(k)}</b> (${a.length})</summary><div class="rgmd">${[0,1,2,3,4,5,6,7,8,9].map(n=>{const q=a.filter(r=>r.lv===n).sort((p,q)=>az(p.x.name,q.x.name));return q.length?`<h4>${n?(en?`Level ${n}`:`${n}º círculo`):(en?'Cantrips':'Truques')} (${q.length})</h4><p>${q.map(r=>`<a href="${href(cat,file,r.x.id)}">${esc(r.x.name)}</a>`).join(' · ')}</p>`:''}).join('')}</div></details>`).join('')}
+function groupSel(f){const en=EN(),o=[['',en?'Group: none':'Agrupar: não'],['classe',en?'Class Spell Lists':'Listas de magias por classe'],['escola',en?'Spells by School of Magic':'Magias por escola de magia']];return`<label class="nsel" data-noi18n><select data-rgf="agr" aria-label="${en?'Group spells':'Agrupar magias'}">${o.map(([v,t])=>`<option value="${v}"${(f.rg_agr||'')===v?' selected':''}>${t}</option>`).join('')}</select></label>`}
+function filtersHtml(file,m,f){const L=m.list||{};if(L.groupSpells)return groupSel(f);if(!L.filters)return'';return L.filters.map(([k,lab,opts])=>`<label class="nsel"><select data-rgf="${k}" aria-label="${esc(lab)}"><option value="">${esc(lab)}: todos</option>${opts.map(o=>`<option value="${esc(o)}"${f['rg_'+k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}
 function secsHtml(secs){return(secs||[]).filter(s=>s.html).map(s=>`<section class="rgsec">${s.t?`<h3 class="rgst">${esc(s.t)}${s.sub?` <small>${esc(s.sub)}</small>`:''}</h3>`:''}<div class="rgmd">${s.html}</div></section>`).join('')}
 function toc(secs){const t=(secs||[]).filter(s=>s.t&&s.html);return t.length>2?`<div class="rgtoc">${t.map((s,i)=>`<button data-rgjump="${i}">${esc(s.t)}</button>`).join('')}</div>`:''}
 /* Comércio e Despesas: uma única tabela, agrupada por assunto, com as linhas das páginas do SRD e dos itens importados;
