@@ -667,20 +667,20 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=fb19d4610f"></script>
-<script src="i18n.js?v=fb19d4610f"></script>
-<script src="qrcode.js?v=fb19d4610f"></script>
-<script src="regras.js?v=fb19d4610f"></script>
-<script src="importar.js?v=fb19d4610f"></script>
-<script src="criacao-dados.js?v=fb19d4610f"></script>
-<script src="criacao.js?v=fb19d4610f"></script>
-<script src="criacao-ui.js?v=fb19d4610f"></script>
-<script src="criacao-ficha.js?v=fb19d4610f"></script>
+<script src="i18n-en.js?v=760140da2a"></script>
+<script src="i18n.js?v=760140da2a"></script>
+<script src="qrcode.js?v=760140da2a"></script>
+<script src="regras.js?v=760140da2a"></script>
+<script src="importar.js?v=760140da2a"></script>
+<script src="criacao-dados.js?v=760140da2a"></script>
+<script src="criacao.js?v=760140da2a"></script>
+<script src="criacao-ui.js?v=760140da2a"></script>
+<script src="criacao-ficha.js?v=760140da2a"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=fb19d4610f"></script>
-<script src="config.js?v=fb19d4610f"></script>
+<script src="forja-encontros.js?v=760140da2a"></script>
+<script src="config.js?v=760140da2a"></script>
 </head>
 <body>
 <div class="app">
@@ -1259,6 +1259,8 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+  /* temporário */
+  if(ek==='_fix'&&asGM()){window.__get=impItems;window.__put=impSaveAll;return'<div class="vstack npg">pronto</div>'}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}

@@ -145,6 +145,10 @@ function get(cat,file){
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
+  /* Itens Mágicos: uma tabela com tipo e raridade, com filtro pelos dois (pedido do Rafael, 2026-12-27) */
+  if(cat==='Itens Mágicos'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'',RAR=[['Comum','Common',/(^|[^a-z])comum\b|(^|[^a-z])common\b/i],['Incomum','Uncommon',/incomum|uncommon/i],['Raro','Rare',/(?<!muito )(?<!very )\b(raro|rare)\b/i],['Muito Raro','Very Rare',/muito raro|very rare/i],['Lendário','Legendary',/lend[aá]rio|legendary/i],['Artefato','Artifact',/artefato|artifact/i],['Varia','Varies',/varia|varies/i]],rn=r=>r[EN()?1:0];
+   const entries=ex.map(x=>{const r=g(x,'Raridade');return{...impEntry(x),rule:false,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:x.f}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+   return{entries,facts:x=>x.facts,list:{title:'Itens importados',cols:[['tipo','Tipo'],['raridade','Raridade']],filters:[['rar','Raridade',RAR.map(rn).filter(n=>entries.some(e=>e.rar.includes(n)))],['tipo','Tipo',[...new Set(entries.map(e=>e.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}}}
   /* Talentos: filtro por categoria (pedido do Rafael, 2026-12-27) */
   const fc=cat==='Talentos'&&use.find(c=>norm(c[1])==='categoria');
   const sb=cat==='Subclasses';const cls=sb?[...new Set(ex.map(x=>(x.f.find(p=>p[0]==='Classe')||[])[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')):[];
