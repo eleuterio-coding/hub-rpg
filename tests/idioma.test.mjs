@@ -1,4 +1,4 @@
-// Idioma das regras: o site é sempre em português; só a Biblioteca e a criação de personagens e NPCs mudam, com inglês como padrão.
+// Idioma das regras: o site é sempre em português; só a Biblioteca e a criação de personagens e NPCs mudam, com português como padrão.
 // Roda com o emulador (auth 9099, firestore 8085) e o site servido em 127.0.0.1:8765 (config.js com emulator:true).
 import puppeteer from 'puppeteer-core';
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -6,7 +6,8 @@ const U='http://127.0.0.1:8765/index.html';const errs=[];const w=ms=>new Promise
 const ok=(c,m)=>{if(!c)fails++;console.log((c?'OK   ':'FALHA ')+m)};
 const ctx=await b.createBrowserContext();const p=await ctx.newPage();await p.setViewport({width:1440,height:900});p.on('pageerror',e=>errs.push(e.message));
 await p.goto(U);await w(2500);
-ok(await p.evaluate(()=>document.documentElement.lang==='pt-BR'&&I18N.lang==='en'),'sem escolha, as regras ficam em inglês e a página em português');
+ok(await p.evaluate(()=>document.documentElement.lang==='pt-BR'&&I18N.lang==='pt'),'sem escolha, as regras e a página ficam em português');
+await p.evaluate(()=>localStorage.setItem('rpg.lang','en'));await p.reload();await w(2500);
 const login=await p.$eval('#auth',e=>e.innerText);ok(/Esqueci a senha/.test(login)&&!/Sign in/.test(login),'tela de entrada em português');
 await p.click('[data-au=signup]');await p.type('input[name=name]','Rafael');await p.type('input[name=email]','mestre@idioma.com');await p.type('input[name=pass]','segredo123');await p.click('#auth button[type=submit]');await w(2500);await p.click('#claim');await w(2500);
 const menu=await p.$eval('nav, #side, aside',e=>e.innerText).catch(()=>'');ok(/Campanhas/.test(menu)&&/Configurações/.test(menu)&&!/Campaigns/.test(menu),'menu sempre em português');
