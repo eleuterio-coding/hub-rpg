@@ -1259,6 +1259,8 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+  /* temporário */
+  if(ek==='_ver'&&asGM()){const d=x=>({k:x.k,name:x.name,f:x.f,text:x.text,en:x.en&&x.en.name});const mg=impItems('Magias');const keys={};for(const x of mg)for(const[k]of x.f||[])keys[k]=(keys[k]||0)+1;const o={campos:keys,ex:mg.filter(x=>['Comando','Sonho','Bola de Fogo'].includes(x.name)).map(x=>({...d(x),text:x.text.slice(0,300),enf:x.en&&x.en.f})),arm:impItems('Armaduras').map(x=>[x.name,x.f,x.en&&x.en.name]),mont:impItems('Montarias e Veículos').filter(x=>/barda/i.test(x.name)).map(x=>({...d(x),e:x.en})),racas:impItems('Raças').map(x=>({k:x.k,name:x.name,f:x.f,text:x.text}))};return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(JSON.stringify(o))}</pre></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
