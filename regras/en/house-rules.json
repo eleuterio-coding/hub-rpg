@@ -1,5 +1,5 @@
 {
- "nota": "English translation of regras/pt/regras-da-casa.json. Table column titles stay in Portuguese by design.",
+ "nota": "English translation of regras/pt/regras-da-casa.json.",
  "fonte_unica": {
   "titulo_na_capa": "HOUSE RULES — Teias de Anansi · Consolidated compendium",
   "revisao": "28/11/2026",
@@ -99,53 +99,53 @@
     {
      "titulo_na_fonte": "Slots and examples",
      "colunas": [
-      "Espaço",
-      "Exemplos de itens"
+      "Slot",
+      "Example items"
      ],
      "linhas": [
       {
-       "Espaço": "Arms",
-       "Exemplos de itens": "Bracers, armbands, and bracelets"
+       "Slot": "Arms",
+       "Example items": "Bracers, armbands, and bracelets"
       },
       {
-       "Espaço": "Body",
-       "Exemplos de itens": "Armor and robes"
+       "Slot": "Body",
+       "Example items": "Armor and robes"
       },
       {
-       "Espaço": "Face",
-       "Exemplos de itens": "Goggles, lenses, masks, eyeglasses, and third eyes"
+       "Slot": "Face",
+       "Example items": "Goggles, lenses, masks, eyeglasses, and third eyes"
       },
       {
-       "Espaço": "Feet",
-       "Exemplos de itens": "Boots, sandals, shoes, and slippers"
+       "Slot": "Feet",
+       "Example items": "Boots, sandals, shoes, and slippers"
       },
       {
-       "Espaço": "Hands",
-       "Exemplos de itens": "Gauntlets and gloves"
+       "Slot": "Hands",
+       "Example items": "Gauntlets and gloves"
       },
       {
-       "Espaço": "Head",
-       "Exemplos de itens": "Diadems, crowns, hats, headbands, helms, and phylacteries"
+       "Slot": "Head",
+       "Example items": "Diadems, crowns, hats, headbands, helms, and phylacteries"
       },
       {
-       "Espaço": "Rings",
-       "Exemplos de itens": "Rings (two slots available)"
+       "Slot": "Rings",
+       "Example items": "Rings (two slots available)"
       },
       {
-       "Espaço": "Shoulders",
-       "Exemplos de itens": "Capelets, capes, cloaks, and shawls"
+       "Slot": "Shoulders",
+       "Example items": "Capelets, capes, cloaks, and shawls"
       },
       {
-       "Espaço": "Throat",
-       "Exemplos de itens": "Amulets, badges, brooches, chokers, medals, medallions, necklaces, pendants, periapts, scarabs, scarves, and torcs"
+       "Slot": "Throat",
+       "Example items": "Amulets, badges, brooches, chokers, medals, medallions, necklaces, pendants, periapts, scarabs, scarves, and torcs"
       },
       {
-       "Espaço": "Torso",
-       "Exemplos de itens": "Shirts, tunics, vests, and vestments"
+       "Slot": "Torso",
+       "Example items": "Shirts, tunics, vests, and vestments"
       },
       {
-       "Espaço": "Waist",
-       "Exemplos de itens": "Belts, girdles, and sashes"
+       "Slot": "Waist",
+       "Example items": "Belts, girdles, and sashes"
       }
      ]
     }
@@ -204,25 +204,25 @@
     {
      "titulo_na_fonte": "Concentration progression and coexistence limits",
      "colunas": [
-      "Nível de conjurador",
-      "Combinações permitidas"
+      "Caster level",
+      "Allowed combinations"
      ],
      "linhas": [
       {
-       "Nível de conjurador": "1",
-       "Combinações permitidas": "One concentration spell of any category."
+       "Caster level": "1",
+       "Allowed combinations": "One concentration spell of any category."
       },
       {
-       "Nível de conjurador": "5",
-       "Combinações permitidas": "One CM, CI, or CZ + one CL."
+       "Caster level": "5",
+       "Allowed combinations": "One CM, CI, or CZ + one CL."
       },
       {
-       "Nível de conjurador": "10",
-       "Combinações permitidas": "One CM, CI, or CZ + two CLs."
+       "Caster level": "10",
+       "Allowed combinations": "One CM, CI, or CZ + two CLs."
       },
       {
-       "Nível de conjurador": "20",
-       "Combinações permitidas": "One CM, CI, or CZ + two CLs; OR one CM + one CI; OR one CM + one CZ."
+       "Caster level": "20",
+       "Allowed combinations": "One CM, CI, or CZ + two CLs; OR one CM + one CI; OR one CM + one CZ."
       }
      ]
     }
@@ -334,20 +334,20 @@
     {
      "titulo_na_fonte": "Universal Feat and Ability Score Progression",
      "colunas": [
-      "Progressão",
-      "Níveis totais",
-      "Benefício"
+      "Progression",
+      "Total levels",
+      "Benefit"
      ],
      "linhas": [
       {
-       "Progressão": "Universal Feat",
-       "Níveis totais": "1, 3, 6, 9, 12, 15, 18",
-       "Benefício": "1 Feat at each milestone, subject to prerequisites."
+       "Progression": "Universal Feat",
+       "Total levels": "1, 3, 6, 9, 12, 15, 18",
+       "Benefit": "1 Feat at each milestone, subject to prerequisites."
       },
       {
-       "Progressão": "Universal increase",
-       "Níveis totais": "4, 8, 12, 16, 20",
-       "Benefício": "+1 to one ability score of your choice at each milestone, subject to the applicable limit."
+       "Progression": "Universal increase",
+       "Total levels": "4, 8, 12, 16, 20",
+       "Benefit": "+1 to one ability score of your choice at each milestone, subject to the applicable limit."
       }
      ]
     }
@@ -387,25 +387,25 @@
     {
      "titulo_na_fonte": "Exceptions for reduced base values",
      "colunas": [
-      "Configuração permitida",
-      "Orçamento resultante"
+      "Allowed configuration",
+      "Resulting budget"
      ],
      "linhas": [
       {
-       "Configuração permitida": "No ability score reduced below 10",
-       "Orçamento resultante": "72 points"
+       "Allowed configuration": "No ability score reduced below 10",
+       "Resulting budget": "72 points"
       },
       {
-       "Configuração permitida": "Exactly one ability score at 9",
-       "Orçamento resultante": "73 points"
+       "Allowed configuration": "Exactly one ability score at 9",
+       "Resulting budget": "73 points"
       },
       {
-       "Configuração permitida": "Two ability scores at 9",
-       "Orçamento resultante": "74 points"
+       "Allowed configuration": "Two ability scores at 9",
+       "Resulting budget": "74 points"
       },
       {
-       "Configuração permitida": "Exactly one ability score at 8",
-       "Orçamento resultante": "74 points"
+       "Allowed configuration": "Exactly one ability score at 8",
+       "Resulting budget": "74 points"
       }
      ]
     }
@@ -466,66 +466,66 @@
     {
      "titulo_na_fonte": "Economic Tiers",
      "colunas": [
-      "Faixa",
-      "Multiplicador"
+      "Tier",
+      "Multiplier"
      ],
      "linhas": [
       {
-       "Faixa": "Precarious",
-       "Multiplicador": "×0.90"
+       "Tier": "Precarious",
+       "Multiplier": "×0.90"
       },
       {
-       "Faixa": "Modest",
-       "Multiplicador": "×0.95"
+       "Tier": "Modest",
+       "Multiplier": "×0.95"
       },
       {
-       "Faixa": "Regular",
-       "Multiplicador": "×1.00"
+       "Tier": "Regular",
+       "Multiplier": "×1.00"
       },
       {
-       "Faixa": "Stable",
-       "Multiplicador": "×1.05"
+       "Tier": "Stable",
+       "Multiplier": "×1.05"
       },
       {
-       "Faixa": "Prosperous",
-       "Multiplicador": "×1.10"
+       "Tier": "Prosperous",
+       "Multiplier": "×1.10"
       },
       {
-       "Faixa": "Privileged",
-       "Multiplicador": "×1.15"
+       "Tier": "Privileged",
+       "Multiplier": "×1.15"
       }
      ]
     },
     {
      "titulo_na_fonte": "Standard classification of backgrounds",
      "colunas": [
-      "Faixa econômica",
-      "Antecedentes"
+      "Economic tier",
+      "Backgrounds"
      ],
      "linhas": [
       {
-       "Faixa econômica": "Precarious",
-       "Antecedentes": "Hermit, Urchin, Wayfarer"
+       "Economic tier": "Precarious",
+       "Backgrounds": "Hermit, Urchin, Wayfarer"
       },
       {
-       "Faixa econômica": "Modest",
-       "Antecedentes": "Acolyte, Criminal, Farmer, Guide, Outlander, Sage"
+       "Economic tier": "Modest",
+       "Backgrounds": "Acolyte, Criminal, Farmer, Guide, Outlander, Sage"
       },
       {
-       "Faixa econômica": "Regular",
-       "Antecedentes": "Charlatan, Entertainer, Guard, Sailor, Soldier"
+       "Economic tier": "Regular",
+       "Backgrounds": "Charlatan, Entertainer, Guard, Sailor, Soldier"
       },
       {
-       "Faixa econômica": "Stable",
-       "Antecedentes": "Artisan, Scribe"
+       "Economic tier": "Stable",
+       "Backgrounds": "Artisan, Scribe"
       },
       {
-       "Faixa econômica": "Prosperous",
-       "Antecedentes": "Merchant"
+       "Economic tier": "Prosperous",
+       "Backgrounds": "Merchant"
       },
       {
-       "Faixa econômica": "Privileged",
-       "Antecedentes": "Noble"
+       "Economic tier": "Privileged",
+       "Backgrounds": "Noble"
       }
      ]
     },
@@ -533,70 +533,70 @@
      "titulo_na_fonte": "Base wealth by Level",
      "colunas": [
       "Level",
-      "Riqueza-base (PO)",
-      "Level (coluna direita)",
-      "Riqueza-base (PO) (coluna direita)"
+      "Base wealth (GP)",
+      "Level ",
+      "Base wealth (GP) "
      ],
      "linhas": [
       {
        "Level": "1",
-       "Riqueza-base (PO)": "—",
-       "Level (coluna direita)": "11",
-       "Riqueza-base (PO) (coluna direita)": "6,500"
+       "Base wealth (GP)": "—",
+       "Level ": "11",
+       "Base wealth (GP) ": "6,500"
       },
       {
        "Level": "2",
-       "Riqueza-base (PO)": "25",
-       "Level (coluna direita)": "12",
-       "Riqueza-base (PO) (coluna direita)": "8,500"
+       "Base wealth (GP)": "25",
+       "Level ": "12",
+       "Base wealth (GP) ": "8,500"
       },
       {
        "Level": "3",
-       "Riqueza-base (PO)": "75",
-       "Level (coluna direita)": "13",
-       "Riqueza-base (PO) (coluna direita)": "11,000"
+       "Base wealth (GP)": "75",
+       "Level ": "13",
+       "Base wealth (GP) ": "11,000"
       },
       {
        "Level": "4",
-       "Riqueza-base (PO)": "150",
-       "Level (coluna direita)": "14",
-       "Riqueza-base (PO) (coluna direita)": "13,500"
+       "Base wealth (GP)": "150",
+       "Level ": "14",
+       "Base wealth (GP) ": "13,500"
       },
       {
        "Level": "5",
-       "Riqueza-base (PO)": "650",
-       "Level (coluna direita)": "15",
-       "Riqueza-base (PO) (coluna direita)": "16,000"
+       "Base wealth (GP)": "650",
+       "Level ": "15",
+       "Base wealth (GP) ": "16,000"
       },
       {
        "Level": "6",
-       "Riqueza-base (PO)": "1,250",
-       "Level (coluna direita)": "16",
-       "Riqueza-base (PO) (coluna direita)": "18,750"
+       "Base wealth (GP)": "1,250",
+       "Level ": "16",
+       "Base wealth (GP) ": "18,750"
       },
       {
        "Level": "7",
-       "Riqueza-base (PO)": "2,000",
-       "Level (coluna direita)": "17",
-       "Riqueza-base (PO) (coluna direita)": "21,500"
+       "Base wealth (GP)": "2,000",
+       "Level ": "17",
+       "Base wealth (GP) ": "21,500"
       },
       {
        "Level": "8",
-       "Riqueza-base (PO)": "3,000",
-       "Level (coluna direita)": "18",
-       "Riqueza-base (PO) (coluna direita)": "24,000"
+       "Base wealth (GP)": "3,000",
+       "Level ": "18",
+       "Base wealth (GP) ": "24,000"
       },
       {
        "Level": "9",
-       "Riqueza-base (PO)": "4,000",
-       "Level (coluna direita)": "19",
-       "Riqueza-base (PO) (coluna direita)": "27,000"
+       "Base wealth (GP)": "4,000",
+       "Level ": "19",
+       "Base wealth (GP) ": "27,000"
       },
       {
        "Level": "10",
-       "Riqueza-base (PO)": "5,000",
-       "Level (coluna direita)": "20",
-       "Riqueza-base (PO) (coluna direita)": "30,000"
+       "Base wealth (GP)": "5,000",
+       "Level ": "20",
+       "Base wealth (GP) ": "30,000"
       }
      ]
     }
@@ -711,302 +711,302 @@
     {
      "titulo_na_fonte": "09.2 Double classification of the map: Physical terrain",
      "colunas": [
-      "Terreno físico",
-      "CD de evento",
-      "Exemplos"
+      "Physical terrain",
+      "Event DC",
+      "Examples"
      ],
      "linhas": [
       {
-       "Terreno físico": "Road",
-       "CD de evento": "10",
-       "Exemplos": "Roads, well-kept trails"
+       "Physical terrain": "Road",
+       "Event DC": "10",
+       "Examples": "Roads, well-kept trails"
       },
       {
-       "Terreno físico": "Open",
-       "CD de evento": "15",
-       "Exemplos": "Plains, fields, passable terrain"
+       "Physical terrain": "Open",
+       "Event DC": "15",
+       "Examples": "Plains, fields, passable terrain"
       },
       {
-       "Terreno físico": "Difficult",
-       "CD de evento": "20",
-       "Exemplos": "Swamps, mountains, dense forest"
+       "Physical terrain": "Difficult",
+       "Event DC": "20",
+       "Examples": "Swamps, mountains, dense forest"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.2 Double classification of the map: Region",
      "colunas": [
-      "Região",
-      "Seleção do evento",
-      "Característica"
+      "Region",
+      "Event selection",
+      "Trait"
      ],
      "linhas": [
       {
-       "Região": "Border / safe",
-       "Seleção do evento": "2d20, higher",
-       "Característica": "Presence of communities or protection"
+       "Region": "Border / safe",
+       "Event selection": "2d20, higher",
+       "Trait": "Presence of communities or protection"
       },
       {
-       "Região": "Wild",
-       "Seleção do evento": "1d20",
-       "Característica": "Poorly controlled territory"
+       "Region": "Wild",
+       "Event selection": "1d20",
+       "Trait": "Poorly controlled territory"
       },
       {
-       "Região": "Dark / hostile",
-       "Seleção do evento": "2d20, lower",
-       "Característica": "Threat, corruption, or enemy dominion"
+       "Region": "Dark / hostile",
+       "Event selection": "2d20, lower",
+       "Trait": "Threat, corruption, or enemy dominion"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.3 Mandatory roles",
      "colunas": [
-      "Função",
-      "Responsabilidade",
-      "Teste padrão"
+      "Role",
+      "Responsibility",
+      "Default check"
      ],
      "linhas": [
       {
-       "Função": "Guide",
-       "Responsabilidade": "Navigation and planning",
-       "Teste padrão": "Wisdom (Survival)"
+       "Role": "Guide",
+       "Responsibility": "Navigation and planning",
+       "Default check": "Wisdom (Survival)"
       },
       {
-       "Função": "Scout",
-       "Responsabilidade": "Routes, obstacles, and camp",
-       "Teste padrão": "Wisdom (Survival)"
+       "Role": "Scout",
+       "Responsibility": "Routes, obstacles, and camp",
+       "Default check": "Wisdom (Survival)"
       },
       {
-       "Função": "Look-out",
-       "Responsabilidade": "Detecting dangers",
-       "Teste padrão": "Wisdom (Perception)"
+       "Role": "Look-out",
+       "Responsibility": "Detecting dangers",
+       "Default check": "Wisdom (Perception)"
       },
       {
-       "Função": "Hunter",
-       "Responsabilidade": "Finding food and water",
-       "Teste padrão": "Wisdom (Survival)"
+       "Role": "Hunter",
+       "Responsibility": "Finding food and water",
+       "Default check": "Wisdom (Survival)"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.5 Navigation and event frequency",
      "colunas": [
-      "Resultado total",
-      "Avanço até o próximo evento"
+      "Total result",
+      "Progress until next event"
      ],
      "linhas": [
       {
-       "Resultado total": "10 or lower",
-       "Avanço até o próximo evento": "1 hexagon"
+       "Total result": "10 or lower",
+       "Progress until next event": "1 hexagon"
       },
       {
-       "Resultado total": "11–14",
-       "Avanço até o próximo evento": "2 hexagons"
+       "Total result": "11–14",
+       "Progress until next event": "2 hexagons"
       },
       {
-       "Resultado total": "15–19",
-       "Avanço até o próximo evento": "3 hexagons"
+       "Total result": "15–19",
+       "Progress until next event": "3 hexagons"
       },
       {
-       "Resultado total": "20 or higher",
-       "Avanço até o próximo evento": "4 hexagons"
+       "Total result": "20 or higher",
+       "Progress until next event": "4 hexagons"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.7 Travel event table",
      "colunas": [
-      "d20 / Evento",
-      "Aumento da CD",
-      "Resultado do teste de função"
+      "d20 / Event",
+      "DC increase",
+      "Role check result"
      ],
      "linhas": [
       {
-       "d20 / Evento": "1–2 • Terrible Misfortune",
-       "Aumento da CD": "+3",
-       "Resultado do teste de função": "Success: the accident is avoided. Failure: the character responsible makes a Dexterity saving throw. On a failure, their current HP drops to 0; on a success, they lose half their maximum HP (round down), to a minimum of 0."
+       "d20 / Event": "1–2 • Terrible Misfortune",
+       "DC increase": "+3",
+       "Role check result": "Success: the accident is avoided. Failure: the character responsible makes a Dexterity saving throw. On a failure, their current HP drops to 0; on a success, they lose half their maximum HP (round down), to a minimum of 0."
       },
       {
-       "d20 / Evento": "3–4 • Despair",
-       "Aumento da CD": "+2",
-       "Resultado do teste de função": "Success: the distress is avoided. Failure: everyone makes a Charisma saving throw; anyone who fails gains Travel Distress."
+       "d20 / Event": "3–4 • Despair",
+       "DC increase": "+2",
+       "Role check result": "Success: the distress is avoided. Failure: everyone makes a Charisma saving throw; anyone who fails gains Travel Distress."
       },
       {
-       "d20 / Evento": "5–6 • Ill Choices",
-       "Aumento da CD": "+2",
-       "Resultado do teste de função": "Success: the distress is avoided. Failure: the character responsible makes a Wisdom saving throw; on a failure, they gain Travel Distress."
+       "d20 / Event": "5–6 • Ill Choices",
+       "DC increase": "+2",
+       "Role check result": "Success: the distress is avoided. Failure: the character responsible makes a Wisdom saving throw; on a failure, they gain Travel Distress."
       },
       {
-       "d20 / Evento": "7–14 • Mishap",
-       "Aumento da CD": "+1 / +2",
-       "Resultado do teste de função": "Success: +1. Failure: +2 and add one day to the duration."
+       "d20 / Event": "7–14 • Mishap",
+       "DC increase": "+1 / +2",
+       "Role check result": "Success: +1. Failure: +2 and add one day to the duration."
       },
       {
-       "d20 / Evento": "15–17 • Short Cut",
-       "Aumento da CD": "+1",
-       "Resultado do teste de função": "Success: reduce the duration by one day, to a minimum of one day per leg. Failure: no reduction."
+       "d20 / Event": "15–17 • Short Cut",
+       "DC increase": "+1",
+       "Role check result": "Success: reduce the duration by one day, to a minimum of one day per leg. Failure: no reduction."
       },
       {
-       "d20 / Evento": "18–19 • Chance Meeting",
-       "Aumento da CD": "+0 / +1",
-       "Resultado do teste de função": "Success: +0 and a beneficial encounter defined by the DM. Failure: +1, with no automatic benefit."
+       "d20 / Event": "18–19 • Chance Meeting",
+       "DC increase": "+0 / +1",
+       "Role check result": "Success: +0 and a beneficial encounter defined by the DM. Failure: +1, with no automatic benefit."
       },
       {
-       "d20 / Evento": "20 • Joyful Sight",
-       "Aumento da CD": "+0",
-       "Resultado do teste de função": "Success: everyone gains Heroic Inspiration (Inspiration in 2014). Failure: no benefit."
+       "d20 / Event": "20 • Joyful Sight",
+       "DC increase": "+0",
+       "Role check result": "Success: everyone gains Heroic Inspiration (Inspiration in 2014). Failure: no benefit."
       }
      ]
     },
     {
      "titulo_na_fonte": "09.8 Duration, pace, and mounts",
      "colunas": [
-      "Deslocamento efetivo mínimo do grupo",
-      "Estrada / aberto (hex./dia)",
-      "Difícil (hex./dia)"
+      "Group's minimum effective Speed",
+      "Road / open (hex/day)",
+      "Difficult (hex/day)"
      ],
      "linhas": [
       {
-       "Deslocamento efetivo mínimo do grupo": "Up to 4.5 m",
-       "Estrada / aberto (hex./dia)": "0.5",
-       "Difícil (hex./dia)": "0.25"
+       "Group's minimum effective Speed": "Up to 4.5 m",
+       "Road / open (hex/day)": "0.5",
+       "Difficult (hex/day)": "0.25"
       },
       {
-       "Deslocamento efetivo mínimo do grupo": "Above 4.5 m and below 15 m",
-       "Estrada / aberto (hex./dia)": "1",
-       "Difícil (hex./dia)": "0.5"
+       "Group's minimum effective Speed": "Above 4.5 m and below 15 m",
+       "Road / open (hex/day)": "1",
+       "Difficult (hex/day)": "0.5"
       },
       {
-       "Deslocamento efetivo mínimo do grupo": "15 m to 23.9 m",
-       "Estrada / aberto (hex./dia)": "2",
-       "Difícil (hex./dia)": "1"
+       "Group's minimum effective Speed": "15 m to 23.9 m",
+       "Road / open (hex/day)": "2",
+       "Difficult (hex/day)": "1"
       },
       {
-       "Deslocamento efetivo mínimo do grupo": "24 m or more",
-       "Estrada / aberto (hex./dia)": "3",
-       "Difícil (hex./dia)": "1.5"
+       "Group's minimum effective Speed": "24 m or more",
+       "Road / open (hex/day)": "3",
+       "Difficult (hex/day)": "1.5"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.10 Fatigue, Exhaustion, and recovery",
      "colunas": [
-      "Resultado da salvaguarda",
-      "Exaustão recebida"
+      "Save result",
+      "Exhaustion gained"
      ],
      "linhas": [
       {
-       "Resultado da salvaguarda": "Result ≥ DC",
-       "Exaustão recebida": "No additional level"
+       "Save result": "Result ≥ DC",
+       "Exhaustion gained": "No additional level"
       },
       {
-       "Resultado da salvaguarda": "Failure by 1–4",
-       "Exaustão recebida": "1 level"
+       "Save result": "Failure by 1–4",
+       "Exhaustion gained": "1 level"
       },
       {
-       "Resultado da salvaguarda": "Failure by 5–9",
-       "Exaustão recebida": "2 levels"
+       "Save result": "Failure by 5–9",
+       "Exhaustion gained": "2 levels"
       },
       {
-       "Resultado da salvaguarda": "Failure by 10 or more",
-       "Exaustão recebida": "3 levels"
+       "Save result": "Failure by 10 or more",
+       "Exhaustion gained": "3 levels"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.12 Exploration experience",
      "colunas": [
-      "Terreno",
-      "Fronteiriça",
-      "Selvagem",
-      "Sombria"
+      "Terrain",
+      "Border",
+      "Wild",
+      "Shadowed"
      ],
      "linhas": [
       {
-       "Terreno": "Road",
-       "Fronteiriça": "0",
-       "Selvagem": "10",
-       "Sombria": "25"
+       "Terrain": "Road",
+       "Border": "0",
+       "Wild": "10",
+       "Shadowed": "25"
       },
       {
-       "Terreno": "Open",
-       "Fronteiriça": "10",
-       "Selvagem": "25",
-       "Sombria": "50"
+       "Terrain": "Open",
+       "Border": "10",
+       "Wild": "25",
+       "Shadowed": "50"
       },
       {
-       "Terreno": "Difficult",
-       "Fronteiriça": "25",
-       "Selvagem": "50",
-       "Sombria": "100"
+       "Terrain": "Difficult",
+       "Border": "25",
+       "Wild": "50",
+       "Shadowed": "100"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.13 Example of application",
      "colunas": [
-      "Navegação",
-      "Posição",
-      "Evento e consequência",
-      "CD Fadiga"
+      "Navigation",
+      "Position",
+      "Event and consequence",
+      "Fatigue DC"
      ],
      "linhas": [
       {
-       "Navegação": "17 → 3 hexes",
-       "Posição": "3",
-       "Evento e consequência": "Mishap; Hunter succeeds (+1 DC).",
-       "CD Fadiga": "11"
+       "Navigation": "17 → 3 hexes",
+       "Position": "3",
+       "Event and consequence": "Mishap; Hunter succeeds (+1 DC).",
+       "Fatigue DC": "11"
       },
       {
-       "Navegação": "16 → 3 hexes",
-       "Posição": "6",
-       "Evento e consequência": "Short Cut; Scout succeeds (+1 DC; −1 day).",
-       "CD Fadiga": "12"
+       "Navigation": "16 → 3 hexes",
+       "Position": "6",
+       "Event and consequence": "Short Cut; Scout succeeds (+1 DC; −1 day).",
+       "Fatigue DC": "12"
       },
       {
-       "Navegação": "9 → 1 hex",
-       "Posição": "7",
-       "Evento e consequência": "Mishap; Look-out fails (+2 DC; +1 day).",
-       "CD Fadiga": "14"
+       "Navigation": "9 → 1 hex",
+       "Position": "7",
+       "Event and consequence": "Mishap; Look-out fails (+2 DC; +1 day).",
+       "Fatigue DC": "14"
       },
       {
-       "Navegação": "20 → 4 hexes",
-       "Posição": "10",
-       "Evento e consequência": "Arrival; 3 hexagons remained.",
-       "CD Fadiga": "14"
+       "Navigation": "20 → 4 hexes",
+       "Position": "10",
+       "Event and consequence": "Arrival; 3 hexagons remained.",
+       "Fatigue DC": "14"
       }
      ]
     },
     {
      "titulo_na_fonte": "09.14 Quick procedure for the DM",
      "colunas": [
-      "Passo",
-      "Registro / ação"
+      "Step",
+      "Record / action"
      ],
      "linhas": [
       {
-       "Passo": "1. Prepare",
-       "Registro / ação": "Origin, destination, hexagons, terrain, region, season, pace, load, and supplies."
+       "Step": "1. Prepare",
+       "Record / action": "Origin, destination, hexagons, terrain, region, season, pace, load, and supplies."
       },
       {
-       "Passo": "2. Assign",
-       "Registro / ação": "Guide, Scout, Look-out, Hunter; identify multiple roles."
+       "Step": "2. Assign",
+       "Record / action": "Guide, Scout, Look-out, Hunter; identify multiple roles."
       },
       {
-       "Passo": "3. Navigate",
-       "Registro / ação": "DC 15 check; advance 1 to 4 hexagons."
+       "Step": "3. Navigate",
+       "Record / action": "DC 15 check; advance 1 to 4 hexagons."
       },
       {
-       "Passo": "4. Resolve",
-       "Registro / ação": "If not yet arrived, draw the role and event; apply the terrain's DC, the effects, and the Fatigue increase. If entering a perilous area, apply 09.11."
+       "Step": "4. Resolve",
+       "Record / action": "If not yet arrived, draw the role and event; apply the terrain's DC, the effects, and the Fatigue increase. If entering a perilous area, apply 09.11."
       },
       {
-       "Passo": "5. Repeat",
-       "Registro / ação": "Resume Navigation until the destination; update duration, resources, and conditions."
+       "Step": "5. Repeat",
+       "Record / action": "Resume Navigation until the destination; update duration, resources, and conditions."
       },
       {
-       "Passo": "6. Close",
-       "Registro / ação": "Individual Constitution saving throws; record Exhaustion, XP, and the state of resources."
+       "Step": "6. Close",
+       "Record / action": "Individual Constitution saving throws; record Exhaustion, XP, and the state of resources."
       }
      ]
     }
@@ -1048,55 +1048,55 @@
     {
      "titulo_na_fonte": "Appendix B · Inventory and traceability",
      "colunas": [
-      "Conjunto",
-      "Arquivo de origem",
-      "Situação nesta compilação"
+      "Set",
+      "Source file",
+      "Status in this compilation"
      ],
      "linhas": [
       {
-       "Conjunto": "Magic Item Slots",
-       "Arquivo de origem": "Hub rules data file",
-       "Situação nesta compilação": "Included with 18 topics and the Attunement override"
+       "Set": "Magic Item Slots",
+       "Source file": "Hub rules data file",
+       "Status in this compilation": "Included with 18 topics and the Attunement override"
       },
       {
-       "Conjunto": "Expanded Concentration",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 13 topics and a table"
+       "Set": "Expanded Concentration",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 13 topics and a table"
       },
       {
-       "Conjunto": "Backgrounds: Mechanical Rules",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 3 topics"
+       "Set": "Backgrounds: Mechanical Rules",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 3 topics"
       },
       {
-       "Conjunto": "Backgrounds and Organizations",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 10 topics"
+       "Set": "Backgrounds and Organizations",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 10 topics"
       },
       {
-       "Conjunto": "Universal Progression",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 7 topics"
+       "Set": "Universal Progression",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 7 topics"
       },
       {
-       "Conjunto": "Base Ability Score Distribution",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 6 topics"
+       "Set": "Base Ability Score Distribution",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 6 topics"
       },
       {
-       "Conjunto": "Wealth by Level",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 12 topics and tables"
+       "Set": "Wealth by Level",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 12 topics and tables"
       },
       {
-       "Conjunto": "Ability Score Increase",
-       "Arquivo de origem": "Additional house rules data file",
-       "Situação nesta compilação": "Included with 3 topics; conflict preserved"
+       "Set": "Ability Score Increase",
+       "Source file": "Additional house rules data file",
+       "Status in this compilation": "Included with 3 topics; conflict preserved"
       },
       {
-       "Conjunto": "Travel, Exploration, and Survival",
-       "Arquivo de origem": "Set 09 of this compendium",
-       "Situação nesta compilação": "Proposed adaptation; not recorded in the Hub"
+       "Set": "Travel, Exploration, and Survival",
+       "Source file": "Set 09 of this compendium",
+       "Status in this compilation": "Proposed adaptation; not recorded in the Hub"
       }
      ]
     }

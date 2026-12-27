@@ -67,8 +67,8 @@ const A={};
 /* REGRA (Rafael, 2026-12-22): na versão English, título de coluna fica em português e todo o conteúdo em inglês */
 const EN=()=>!!(window.I18N&&window.I18N.en);
 A['regras-da-casa']=d=>{const tb=t=>T(t.colunas,t.linhas.map(r=>t.colunas.map(c=>String(r[c]??''))));
- const ent=(c,i,g)=>({id:g[0]+i,name:cap(c.nome_original).replace(/^anexo/i,'Anexo'),num:c.numero||c.id||'',group:g,sub:(c.modulos_hub_relacionados||[]).join(', '),secs:(c.subtopicos&&c.subtopicos.length?c.subtopicos.map(s=>({t:cap(s.titulo).replace(/^Um(\d)/,'A$1'),html:md(s.conteudo_original_integral.replace(new RegExp('^'+String(s.titulo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*'),''))})):[{t:'',html:md(c.texto_original_integral)}]).concat((c.tabelas_estruturadas||[]).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t)})))});
- const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,'Conjuntos'));(d.anexos||[]).forEach((c,i)=>e.push(ent(c,i,'Anexos')));
+ const ent=(c,i,g)=>({id:g[0]+i,name:cap(c.nome_original).replace(/^anexo/i,'Anexo').replace(/^Anexo/,EN()?'Appendix':'Anexo'),num:c.numero||c.id||'',group:g,sub:(c.modulos_hub_relacionados||[]).join(', '),secs:(c.subtopicos&&c.subtopicos.length?c.subtopicos.map(s=>({t:cap(s.titulo).replace(/^Um(\d)/,'A$1'),html:md(s.conteudo_original_integral.replace(new RegExp('^'+String(s.titulo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*'),''))})):[{t:'',html:md(c.texto_original_integral)}]).concat((c.tabelas_estruturadas||[]).map(t=>({t:cap(t.titulo_na_fonte),html:tb(t)})))});
+ const e=d.conjuntos_de_regras.map((c,i)=>ent(c,i,EN()?'Sets':'Conjuntos'));(d.anexos||[]).forEach((c,i)=>e.push(ent(c,i,EN()?'Appendices':'Anexos')));
  const f=d.fonte_unica||{};
  return{intro:`<p>${esc([f.titulo_na_capa,f.sistema_declarado,f.revisao?(EN()?'Revised ':'Revisão de ')+f.revisao:''].filter(Boolean).join(' · '))}</p>`,entries:e,list:{cols:[['num','Nº'],['sub','Aplicação']],group:x=>x.group}}};
 A.maldicoes=d=>{const r=d.regras_gerais||{};
