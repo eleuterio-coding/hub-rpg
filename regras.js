@@ -123,6 +123,8 @@ const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f=>MERGE.includes(f)))l.push(IMPF);return l};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+/* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
+const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),f=(p.match(/^.*?[.!?](?=\s|$)/)||[p])[0];return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
 function get(cat,file){
  if(file===IMPF){const ex=extra(cat),cols=[];for(const x of ex)for(const[k,v]of x.f)if(!cols.some(c=>norm(c[1])===norm(k)))cols.push(['c'+cols.length,k]);
   /* tabela de rolagem (coluna d100, 1d20…): ordem do dado, do menor para o maior; o "00" vem primeiro (pedido do Rafael) */
@@ -147,8 +149,8 @@ function get(cat,file){
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   /* Itens Mágicos: uma tabela com tipo e raridade, com filtro pelos dois (pedido do Rafael, 2026-12-27) */
   if(cat==='Itens Mágicos'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'',RAR=[['Comum','Common',/(^|[^a-z])comum\b|(^|[^a-z])common\b/i],['Incomum','Uncommon',/incomum|uncommon/i],['Raro','Rare',/(?<!muito )(?<!very )\b(raro|rare)\b/i],['Muito Raro','Very Rare',/muito raro|very rare/i],['Lendário','Legendary',/lend[aá]rio|legendary/i],['Artefato','Artifact',/artefato|artifact/i],['Varia','Varies',/varia|varies/i]],rn=r=>r[EN()?1:0];
-   const entries=ex.map(x=>{const r=g(x,'Raridade');return{...impEntry(x),rule:false,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:x.f}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
-   return{entries,facts:x=>x.facts,list:{title:'Itens importados',cols:[['tipo','Tipo'],['raridade','Raridade']],filters:[['rar','Raridade',RAR.map(rn).filter(n=>entries.some(e=>e.rar.includes(n)))],['tipo','Tipo',[...new Set(entries.map(e=>e.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}}}
+   const entries=ex.map(x=>{const r=g(x,'Raridade');return{...impEntry(x),rule:false,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:x.f,resumo:resumo(x.text)}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+   return{entries,facts:x=>x.facts,list:{title:'Itens importados',cls:'mag',cols:[['resumo','Descrição'],['tipo','Tipo'],['raridade','Raridade']],filters:[['rar','Raridade',RAR.map(rn).filter(n=>entries.some(e=>e.rar.includes(n)))],['tipo','Tipo',[...new Set(entries.map(e=>e.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}}}
   /* Monstros: tabela com tipo, ND, CA e PV; filtros por tipo e por ND (pedido do Rafael, 2026-12-27) */
   if(cat==='Monstros'){const g=(x,a,b)=>(x.f.find(p=>p[0]===a||p[0]===b)||[])[1]||'',cr=v=>v.includes('/')?1/(+v.split('/')[1]||1):+v,uniq=a=>[...new Set(a.filter(Boolean))];
    const entries=ex.map(x=>({...impEntry(x),rule:false,tipo:g(x,'Tipo','Type'),tipoF:g(x,'Tipo','Type').replace(/ \(.*/,''),nd:g(x,'ND','CR'),ca:g(x,'CA','AC').replace(/ \(.*/,''),pv:g(x,'PV','HP').replace(/ \(.*/,''),facts:x.f})).sort((a,b)=>a.name.localeCompare(b.name,'pt'));

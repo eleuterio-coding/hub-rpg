@@ -70,10 +70,26 @@ function parse(src,cat){
   const k=key(name);if(!k){erros.push(at+': sem nome');return}if(name.length>200){erros.push(`${at}: nome longo demais`);return}
   if(text.length+f.reduce((a,q)=>a+q[1].length,0)>MAXT){erros.push(`${name}: passa de ${MAXT} caracteres`);return}
   const it={k,name,text,f};if(en){name='';text='';f=[];ler(en);if(name||text||f.length){it.en={name,text,f:f.length?f:null};if(key(name))it.k=key(name)}}/* item traduzido é o mesmo item: a chave vem do nome em inglês */
+  if(cat==='Itens Mágicos')limpaMagico(it);
   if(de&&key(de)){it.de=de;it.k=key(de)}
   if(por)it.por=por;/* tradução de tabela de rolagem: acha o original pelo número do dado */
   if(seen.has(it.k)){erros.push(`${it.name}: repetido no arquivo; valeu o primeiro`);return}seen.set(it.k,1);if(it.text.length+(it.en?it.en.text.length:0)>MAXT){erros.push(`${it.name}: passa de ${MAXT} caracteres`);return}items.push(it)});
  return{items,erros}}
+/* Itens Mágicos (regra do Rafael, 2026-12-27): sem "Raridade/Aba", "Fonte", "Source" nem exigência de sintonização;
+   o tipo e a raridade saem da linha em itálico e viram campos, para não aparecerem duas vezes */
+const MTIPO={'weapon':'Arma','wondrous item':'Item Maravilhoso','wand':'Varinha','ring':'Anel','armor':'Armadura','potion':'Poção','scroll':'Pergaminho','staff':'Cajado','rod':'Bastão'};
+const MRAR=s=>s.replace(/very rare/gi,'\u0001').replace(/uncommon/gi,'Incomum').replace(/common/gi,'Comum').replace(/rare\b/gi,'Raro').replace(/\u0001/g,'Muito Raro').replace(/legendary/gi,'Lendário').replace(/artifact/gi,'Artefato').replace(/(rarity )?varies/gi,'Varia').replace(/,? or /g,' ou ');
+function limparTexto(t){const ls=String(t||'').replace(/\r/g,'').split('\n').filter(l=>!/^\s*\**(Raridade\/Aba|Raridade|Fonte|Source)\**\s*:/i.test(l));let head='';
+ const i=ls.findIndex(l=>/^\s*\*?[^*|]{3,60}, [^*|]*(Common|Uncommon|Rare|Legendary|Artifact|Varies|Comum|Incomum|Raro|Lend[aá]rio|Artefato|Varia)[^*|]*\*?\s*$/i.test(l));
+ if(i>=0&&ls.slice(0,i).filter(l=>l.trim()).length===0)head=ls.splice(i,1)[0].replace(/^\s*\*|\*\s*$/g,'');
+ return{text:ls.join('\n').replace(/\s*\((Requires Attunement|Requer Sintonização)[^()]*(\([^)]*\))?[^()]*\)/gi,'').replace(/\n{3,}/g,'\n\n').trim(),head:head.replace(/\s*\((requires attunement|requer sintonização)[\s\S]*$/i,'').trim()}}
+function limpaMagico(it){const r=limparTexto(it.text);it.text=r.text;
+ it.f=it.f.filter(q=>!/^(fonte|source|sintonizacao|attunement|raridade\/aba)$/.test(flat(q[0]))).map(([k,v])=>[k,v.replace(/_/g,' ')]);
+ if(it.en&&it.en.text)it.en.text=limparTexto(it.en.text).text;
+ const m=r.head.match(/^([^,(]+)(?:\((.*)\))?\s*,\s*(.+)$/);if(!m)return;const ty=m[1].trim(),base=(m[2]||'').trim(),rar=m[3].trim().replace(/_/g,' ');
+ const tem=k=>it.f.some(q=>flat(q[0])===k),en=[],add=(k,pt,v)=>{if(v&&!tem(flat(k))){it.f.push([k,pt]);en.push([k,v])}};
+ add('Tipo',MTIPO[flat(ty)]||ty,ty);add('Base',base,base);add('Raridade',MRAR(rar),rar);
+ if(!it.en&&en.length)it.en={name:'',text:'',f:en}}
 /* ---------- Classes e Subclasses ---------- */
 const CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
 const TRACOS=[['primary ability','Atributo principal'],['hit point die','Dado de vida'],['saving throw proficiencies','Salvaguardas']];
