@@ -1259,6 +1259,13 @@ function nEncontros(){
 function nBiblioteca(){
  const all=allOf('lib'),cats=libCats(all);const n=k=>all.filter(x=>x.cat===k).length;const R=window.RG;
  if(S.did){const sl=S.did.indexOf('/');const cn=sl>0?S.did.slice(0,sl):S.did,ek=sl>0?S.did.slice(sl+1):'';const c=cats.find(x=>x[0]===cn)||[cn,'book'];const l=all.filter(x=>x.cat===c[0]);
+  /* temporário */
+  if(ek==='_ver'&&asGM()){const C=Object.keys(IMP.CAMPOS),all=Object.fromEntries(C.map(c=>[c,impItems(c)]));const sb=all['Subclasses'];
+   const o={n:Object.fromEntries(C.map(c=>[c,all[c].length])),sub:{comTexto:sb.filter(x=>x.text).length,comEn:sb.filter(x=>x.en&&x.en.text).length,ex:sb.slice(0,3),exc:sb.filter(x=>x.text||(x.en&&x.en.text)).slice(0,3).map(x=>({n:x.name,t:x.text.slice(0,400),e:(x.en.text||'').slice(0,400)}))},
+   ven:all['Venenos'].map(x=>({k:x.k,name:x.name,f:x.f,len:x.text.length,head:x.text.slice(0,200),en:x.en&&x.en.name,enf:x.en&&x.en.f,rv:x.rv})),regras:all['Regras'].map(x=>[x.name,x.f,x.text.length]),
+   side:C.flatMap(c=>all[c].filter(x=>/sidekick|ajudante|parceiro/i.test(x.name+x.text+((x.en&&x.en.text)||''))).map(x=>{const t=x.name+' '+((x.en&&x.en.text)||x.text),i=t.search(/sidekick|ajudante|parceiro/i);return[c,x.name,t.slice(Math.max(0,i-200),i+250)]})),
+   dec:Object.fromEntries(C.map(c=>{const t=all[c].map(x=>x.text+' '+(x.f||[]).map(p=>p[1]).join(' ')).join(' ');const m=t.match(/\d+[.,]\d{2,}\s*(kg|g|m|km|cm|l)\b[^\s]*/g)||[];return[c,{n:m.length,ex:m.slice(0,6)}]}).filter(a=>a[1].n))};
+   return`<div class="vstack npg"><pre style="white-space:pre-wrap">${h(JSON.stringify(o))}</pre></div>`}
   /* só o mestre: texto gravado (sem conversão) dos próximos 25 importados ainda sem tradução, para traduzir em lotes */
   if(ek==='_texto'&&asGM()){const falta=impItems(c[0]).filter(x=>!x.en||x.en.text===x.text).sort((a,b)=>a.k.localeCompare(b.k));return`<div class="vstack npg"><pre style="white-space:pre-wrap">faltam ${falta.length}\n\n${h(falta.slice(0,25).map(x=>'=== '+x.name+'\n'+x.f.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+x.text).join('\n\n'))}</pre></div>`}
   const f=fl();if(f.rcat!==c[0]){for(const k of Object.keys(f))if(k.startsWith('rg_'))delete f[k];f.q='';f.rgpg={};f.rcat=c[0]}
