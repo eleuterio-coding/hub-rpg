@@ -441,7 +441,8 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  /* ataques */
  const ms=CR.masteries(b);
  const atk=(eq.weapons||[]).map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
-  return{n:w.n,id:w.id,bonus:am+(prof?pb:0),prof,dmg:`${w.dmg}${am?sg(am):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
+  /* estilo Arqueria: +2 no ataque com arma à distância */
+  return{n:w.n,id:w.id,bonus:am+(prof?pb:0)+(w.rng&&has('archery')?2:0),prof,dmg:`${w.dmg}${am?sg(am):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
  /* magia */
  const cs=casts(b);const spc=cs.map(k=>{const a=k.cast.ab;return{c:k.c,n:CR.nm(C[k.c],g),ab:a,dc:8+pb+M[a],atk:pb+M[a]}});
  const raceSp=[];const rsp=[...((r&&r.spells)||[]),...((s&&s.spells)||[])];const rab=(r&&r.spAb)||(b.rc||{}).spAb||'';
