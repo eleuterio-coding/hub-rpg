@@ -130,14 +130,20 @@ const SPAB=['INT','SAB','CAR'];
 const R={
  aasimar:{n:['Aasimar','Aasimar','Aasimar'],en:'Aasimar',sz:'MP',sp:9,dv:18,spells:[[1,'light','',0]],spAb:'CAR'},
  dragonborn:{n:['Draconato','Draconata','Draconate'],en:'Dragonborn',sz:'M',sp:9,dv:18,dragon:1},
- dwarf:{n:['Anão','Anã','Anãe'],en:'Dwarf',sz:'M',sp:9,dv:36,hpPer:1},
+ dwarf:{n:['Anão','Anã','Anãe'],en:'Dwarf',sz:'M',sp:9,dv:36,hpPer:1,opt:1,subN:'Tipo de anão',
+  sub:[{k:'std',std:1,n:['Anão comum','Anã comum','Anãe comum'],en:'Dwarf'},
+   {k:'duergar',item:'duergar',n:['Duergar','Duergar','Duergar'],en:'Duergar',spells:[[3,'enlarge-reduce'],[5,'invisibility']],nat:['Undercommon'],own:{hpPer:0,spAbPick:1}}]},
  elf:{n:['Elfo','Elfa','Elfe'],en:'Elf',sz:'M',sp:9,dv:18,skPick:[1,['intu','perc','sobr']],spAbPick:1,
   sub:[{k:'drow',n:['Drow','Drow','Drow'],en:'Drow',dv:36,spells:[[1,'dancing-lights'],[3,'faerie-fire'],[5,'darkness']]},
    {k:'high',n:['Alto elfo','Alta elfa','Alte elfe'],en:'High Elf',spells:[[1,'prestidigitation'],[3,'detect-magic'],[5,'misty-step']]},
-   {k:'wood',n:['Elfo da floresta','Elfa da floresta','Elfe da floresta'],en:'Wood Elf',sp:10.5,spells:[[1,'druidcraft'],[3,'longstrider'],[5,'pass-without-trace']]}],subN:'Linhagem élfica'},
+   {k:'wood',n:['Elfo da floresta','Elfa da floresta','Elfe da floresta'],en:'Wood Elf',sp:10.5,spells:[[1,'druidcraft'],[3,'longstrider'],[5,'pass-without-trace']]},
+   {k:'eladrin',item:'eladrin',n:['Eladrin','Eladrin','Eladrin'],en:'Eladrin',own:{skPick:null,sk:['perc'],spAbPick:0}},
+   {k:'sea',item:'sea-elf',n:['Elfo do Mar','Elfa do Mar','Elfe do Mar'],en:'Sea Elf',nat:['Primordial'],own:{skPick:null,sk:['perc'],spAbPick:0,swim:9}},
+   {k:'shadar',item:'shadar-kai',n:['Shadar-Kai','Shadar-Kai','Shadar-Kai'],en:'Shadar-Kai',own:{skPick:null,sk:['perc'],spAbPick:0}}],subN:'Linhagem élfica'},
  gnome:{n:['Gnomo','Gnoma','Gnome'],en:'Gnome',sz:'P',sp:9,dv:18,spAbPick:1,
   sub:[{k:'forest',n:['Gnomo da floresta','Gnoma da floresta','Gnome da floresta'],en:'Forest Gnome',spells:[[1,'minor-illusion'],[1,'speak-with-animals']]},
-   {k:'rock',n:['Gnomo das rochas','Gnoma das rochas','Gnome das rochas'],en:'Rock Gnome',spells:[[1,'mending'],[1,'prestidigitation']]}],subN:'Linhagem gnômica'},
+   {k:'rock',n:['Gnomo das rochas','Gnoma das rochas','Gnome das rochas'],en:'Rock Gnome',spells:[[1,'mending'],[1,'prestidigitation']]},
+   {k:'deep',item:'deep-gnome',n:['Gnomo das profundezas','Gnoma das profundezas','Gnome das profundezas'],en:'Deep Gnome',spells:[[3,'disguise-self'],[5,'nondetection']],nat:['Undercommon'],own:{dv:36}}],subN:'Linhagem gnômica'},
  goliath:{n:['Golias','Golias','Golias'],en:'Goliath',sz:'M',sp:10.5,
   sub:[{k:'cloud',n:['Golias (nuvens)'],en:'Cloud Giant'},{k:'fire',n:['Golias (fogo)'],en:'Fire Giant'},{k:'frost',n:['Golias (gelo)'],en:'Frost Giant'},{k:'hill',n:['Golias (colina)'],en:'Hill Giant'},{k:'stone',n:['Golias (pedra)'],en:'Stone Giant'},{k:'storm',n:['Golias (tempestade)'],en:'Storm Giant'}],subN:'Ancestralidade gigante',subName:0},
  halfling:{n:['Halfling','Halfling','Halfling'],en:'Halfling',sz:'P',sp:9},
@@ -151,11 +157,32 @@ const R={
  kalashtar:{n:['Kalashtar','Kalashtar','Kalashtar'],en:'Kalashtar',src:'E',sz:'M',sp:9},
  khoravar:{n:['Khoravar','Khoravar','Khoravar'],en:'Khoravar',src:'E',sz:'MP',sp:9,dv:18,skPick:[1,ALLSK]},
  shifter:{n:['Transmorfo','Transmorfa','Transmorfe'],en:'Shifter',src:'E',sz:'MP',sp:9,dv:18,skPick:[1,['acro','atle','inti','sobr']]},
- warforged:{n:['Forjado Bélico','Forjada Bélica','Forjade Bélique'],en:'Warforged',src:'E',sz:'MP',sp:9,acBonus:1,skPick:[1,ALLSK],toolPick:[1,'art|mus|jog|out']}
+ warforged:{n:['Forjado Bélico','Forjada Bélica','Forjade Bélique'],en:'Warforged',src:'E',sz:'MP',sp:9,acBonus:1,skPick:[1,ALLSK],toolPick:[1,'art|mus|jog|out']},
+ /* linhagens de 5e acrescentadas pelo Rafael (2026-12-28); o aumento de atributo delas não vale em 2024 */
+ aarakocra:{n:['Aarakocra','Aarakocra','Aarakocra'],en:'Aarakocra',src:'L',sz:'M',sp:9,fly:9,spells:[[3,'gust-of-wind']],spAbPick:1},
+ fairy:{n:['Fada','Fada','Fada'],en:'Fairy',src:'L',sz:'P',sp:9,fly:9,spells:[[1,'druidcraft'],[3,'faerie-fire'],[5,'enlarge-reduce']],spAbPick:1},
+ firbolg:{n:['Firbolg','Firbolg','Firbolg'],en:'Firbolg',src:'L',sz:'M',sp:9,spells:[[1,'detect-magic'],[1,'disguise-self']],spAbPick:1},
+ genasi:{n:['Genasi','Genasi','Genasi'],en:'Genasi',src:'L',sz:'MP',sp:9,dv:18,spAbPick:1,subN:'Elemento',
+  sub:[{k:'air',item:'genasi-air',n:['Genasi (Ar)'],en:'Genasi (Air)',spells:[[1,'shocking-grasp'],[3,'feather-fall'],[5,'levitate']],own:{sp:10.5}},
+   {k:'earth',item:'genasi-earth',n:['Genasi (Terra)'],en:'Genasi (Earth)',spells:[[1,'blade-ward'],[5,'pass-without-trace']]},
+   {k:'fire',item:'genasi-fire',n:['Genasi (Fogo)'],en:'Genasi (Fire)',spells:[[1,'produce-flame'],[3,'burning-hands'],[5,'flame-blade']]},
+   {k:'water',item:'genasi-water',n:['Genasi (Água)'],en:'Genasi (Water)',spells:[[1,'acid-splash'],[3,'create-or-destroy-water'],[5,'water-walk']],own:{swim:9}}]},
+ gith:{n:['Gith','Gith','Gith'],en:'Gith',src:'L',sz:'M',sp:9,spAbPick:1,spells:[[1,'mage-hand']],subN:'Povo',
+  sub:[{k:'yanki',item:'githyanki',n:['Githyanki'],en:'Githyanki',spells:[[3,'jump'],[5,'misty-step']]},{k:'zerai',item:'githzerai',n:['Githzerai'],en:'Githzerai',spells:[[3,'shield'],[5,'detect-thoughts']]}]},
+ harengon:{n:['Harengon','Harengon','Harengon'],en:'Harengon',src:'L',sz:'MP',sp:9,sk:['perc']},
+ kenku:{n:['Kenku','Kenku','Kenku'],en:'Kenku',src:'L',sz:'MP',sp:9,skPick:[2,ALLSK]},
+ locathah:{n:['Locathah','Locathah','Locathah'],en:'Locathah',src:'L',sz:'M',sp:9,swim:9,sk:['atle','perc'],natArm:{base:12,dex:1}},
+ owlin:{n:['Owlin','Owlin','Owlin'],en:'Owlin',src:'L',sz:'MP',sp:9,dv:36,fly:9,sk:['furt']},
+ satyr:{n:['Sátiro','Sátira','Sátire'],en:'Satyr',src:'L',sz:'M',sp:10.5,sk:['atua','pers'],toolPick:[1,'mus']},
+ tabaxi:{n:['Tabaxi','Tabaxi','Tabaxi'],en:'Tabaxi',src:'L',sz:'MP',sp:9,dv:18,climb:9,sk:['perc','furt']},
+ tortle:{n:['Tortle','Tortle','Tortle'],en:'Tortle',src:'L',sz:'MP',sp:9,skPick:[1,['ades','medi','natu','perc','furt','sobr']],natArm:{base:17,dex:0,only:1}},
+ triton:{n:['Tritão','Tritã','Tritãe'],en:'Triton',src:'L',sz:'M',sp:9,swim:9,dv:18,spells:[[1,'fog-cloud'],[3,'gust-of-wind'],[5,'water-walk']],spAbPick:1},
+ verdan:{n:['Verdan','Verdan','Verdan'],en:'Verdan',src:'L',sz:'P',grow:5,sp:9,sk:['pers']}
 };
 for(const k in R){R[k].lang=['Common'];R[k].langPick=2}
 /* idiomas nativos (Regras da Casa: automáticos, não gastam as duas escolhas). Nomes como no módulo Idiomas. */
-const NAT={aasimar:['Celestial'],dragonborn:['Draconic'],dwarf:['Dwarven'],elf:['Elven'],gnome:['Gnome'],goliath:['Giant'],halfling:['Halfling'],orc:['Orc'],khoravar:['Elven']};
+const NAT={aasimar:['Celestial'],dragonborn:['Draconic'],dwarf:['Dwarven'],elf:['Elven'],gnome:['Gnome'],goliath:['Giant'],halfling:['Halfling'],orc:['Orc'],khoravar:['Elven'],
+ aarakocra:['Primordial'],genasi:['Primordial'],fairy:['Sylvan'],firbolg:['Elven','Giant'],satyr:['Sylvan'],locathah:['Primordial'],triton:['Primordial'],verdan:['Goblin'],tortle:['Primordial'],kenku:['Primordial']};
 for(const k in NAT)R[k].nat=NAT[k];
 const NATSUB={elf:{drow:['Undercommon']},tiefling:{abyssal:['Abyssal'],chthonic:['Infernal'],infernal:['Infernal']}};
 for(const k in NATSUB)for(const s of R[k].sub)if(NATSUB[k][s.k])s.nat=NATSUB[k][s.k];

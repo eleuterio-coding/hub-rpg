@@ -31,9 +31,14 @@ test('os 21 cartões continuam, sem Encantos e Bênçãos',()=>{
  assert.deepEqual([...c.filter(k=>RG.count(k))].sort(),['Comércio e Despesas','Equipamentos de Aventura','Ferramentas','Idiomas','Regras','Regras da Casa']);
 });
 test('a criação tem as tabelas de números; os textos vêm da Biblioteca',()=>{
- assert.equal(Object.keys(CRD.C).length,13);assert.equal(Object.keys(CRD.R).length,15);assert.ok(Object.keys(CRD.B).length>=18);
+ assert.equal(Object.keys(CRD.C).length,13);assert.equal(Object.keys(CRD.R).length,29);assert.ok(Object.keys(CRD.B).length>=18);
  assert.deepEqual(Array.from(CRD.HOUSE.featLv),[1,3,6,9,12,15,18,19]);
  const src=rd('criacao.js');assert.ok(src.includes("collection('hub_pub')")&&!src.includes('hub_rules'));
+});
+test('linhagens: o subtipo muda só o que é dele na raça mãe',()=>{
+ const d=(race,sub,n=5)=>CR.derive({v:CR.V,g:'m',race,sub,levels:Array.from({length:n},()=>({c:'fighter',hpMode:'avg'})),cc:{},lc:{},base:{FOR:14,DES:12,CON:14,INT:10,SAB:12,CAR:10}});
+ assert.equal(d('dwarf','std').hp,d('dwarf','duergar').hp+5);assert.equal(d('genasi','air').sp,10.5);assert.equal(d('genasi','water').swim,9);
+ assert.equal(d('tortle').ac,17);assert.equal(d('locathah').ac,13);assert.equal(d('verdan','',4).size,'Pequeno');assert.equal(d('verdan').size,'Médio');
 });
 test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
  const b={v:CR.V,g:'m',levels:Array.from({length:5},()=>({c:'fighter',hpMode:'avg'})),cc:{},lc:{},base:{FOR:14,DES:12,CON:14,INT:10,SAB:12,CAR:10}};

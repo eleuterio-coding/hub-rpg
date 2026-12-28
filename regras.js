@@ -121,6 +121,11 @@ const files=cat=>CATS[cat]||[];
 const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';
 const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f=>MERGE.includes(f)))l.push(IMPF);return l};
+/* raça mãe de cada subtipo, e as mães que não têm item próprio: [nome, texto em português, texto em inglês] */
+const SPPAI={duergar:'dwarf','deep-gnome':'gnome',eladrin:'elf','sea-elf':'elf','shadar-kai':'elf','genasi-air':'genasi','genasi-earth':'genasi','genasi-fire':'genasi','genasi-water':'genasi',githyanki:'gith',githzerai:'gith'};
+const SPNOVO={genasi:['Genasi','Os genasi são a prole de gênios e mortais e carregam no sangue o poder de um dos quatro elementos: ar, terra, fogo ou água. Escolha um dos tipos abaixo.','Genasi are the offspring of genies and mortals and carry in their blood the power of one of the four elements: air, earth, fire, or water. Choose one of the types below.'],
+ gith:['Gith','Os gith escaparam juntos da escravidão dos illithids e depois se dividiram em dois povos inimigos: os githyanki e os githzerai. Escolha um dos tipos abaixo.','The gith escaped illithid slavery together and later split into two enemy peoples: the githyanki and the githzerai. Choose one of the types below.']};
+if(typeof window!=='undefined')window.RGsp={SPPAI,SPNOVO};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
 /* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
@@ -138,20 +143,38 @@ function get(cat,file){
   /* Maestrias de Arma: só a lista aberta, numa tabela, com as maestrias de escudo num grupo (pedido do Rafael, 2026-12-23) */
   if(cat===MAST)return{entries:ex.map(impEntry).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',mast:true}};
   /* Raças: uma tabela com todas; as colunas saem do próprio texto, nas duas línguas (pedido do Rafael, 2026-12-23) */
-  if(cat==='Raças'){const use=[['c0','Tipo de Criatura'],['c1','Tamanho'],['c2','Deslocamento'],['c3','Visão no Escuro'],['c4','Traços']];
-   return{entries:ex.map(x=>{const e=impEntry({...x,f:[]}),t=x.text.replace(/^[ \t]*\*{0,2}(Group|Grupo):.*$/m,'').trim(),one=re=>{const m=t.match(re);return m?m[1].trim():''},line=l=>one(new RegExp('^\\s*\\*{0,2}(?:'+l+')\\s*:\\*{0,2}\\s*(.+)$','mi'));
-     e.md=e.fn=t;e.rule=false;e.c0=line('Creature Type|Tipo de Criatura');e.c1=[...new Set(line('Size|Tamanho').match(/Medium|Small|Médio|Pequeno/g)||[])].join(' / ');e.c2=line('Speed|Deslocamento');
-     /* formato antigo (5e): "* **Speed.** Your walking speed is 9 m." */
-     const old=l=>one(new RegExp('^\\*\\s+\\*\\*(?:'+l+')\\.\\*\\*\\s*(.+)$','mi')),tr=(v,m)=>EN()?v:v.replace(/[A-Za-z]+/g,w=>m[w]||w);
-     if(!e.c0)e.c0=tr(one(/^\*\s+\*\*Creature Type\.\*\*[^\n]*?\b(Humanoid|Fey|Construct|Monstrosity|Aberration)\b/m),{Humanoid:'Humanoide',Fey:'Feérico',Construct:'Constructo',Monstrosity:'Monstruosidade',Aberration:'Aberração'});
-     if(!e.c1)e.c1=tr([...new Set(old('Size').match(/Medium|Small/g)||[])].join(' / '),{Medium:'Médio',Small:'Pequeno'});
-     if(!e.c2)e.c2=(old('Speed').match(/\d+(?:,\d+)? m(?![a-z])/)||[''])[0];
-     e.c3=one(/\*\*(?:Darkvision|Visão no Escuro)\.?\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/);
-     const after=t.split(/^#{0,6}[ \t]*\**(?:[\p{L}’' ]+ Traits|Traços d[eoa] [\p{L}’' ]+)\**[ \t]*$/miu);
-     const antigo=!after[1]&&/^\*\s+\*\*Speed\.\*\*/m.test(t);
-     if(antigo){const sec=t.split(/^## (?!Protector|Scourge|Fallen).*$/m).find(s=>/\*\*Speed\.\*\*/.test(s))||t;
-      e.c4=[...sec.matchAll(/^\*\s+\*\*([^*\n]+?)\.\*\*/gm)].map(m=>m[1].trim()).filter(n=>!/^(Ability Score|Age|Alignment|Creature Type|Size|Speed|Languages)/i.test(n)).join(', ');return e}
-     e.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(m=>m[1].trim()).filter(n=>!/^(Forest|Rock)\s+Gnome$/.test(n)).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:()=>[],list:{title:'Itens importados',cols:use}}}
+  if(cat==='Raças'){
+   const tira=s=>s.replace(/^[ \t]*\*{0,2}(Group|Grupo):.*$/m,'').trim();
+   const colunas=t=>{const one=re=>{const m=t.match(re);return m?m[1].trim():''},line=l=>one(new RegExp('^\\s*\\*{0,2}(?:'+l+')\\s*:\\*{0,2}\\s*(.+)$','mi'));
+    /* formato das linhagens de 5e: "**Speed.** …" sob o título de cada livro; a tabela lê o primeiro livro */
+    if(/^\*\*(Ability Score Increase|Aumento de Valor de Atributo)\.\*\*/m.test(t)){const sec=t.split(/^### .*$/m).find(s=>/^\*\*(Speed|Deslocamento)\.\*\*/m.test(s))||t,g=l=>{const m=sec.match(new RegExp('^\\*\\*(?:'+l+')\\.\\*\\*\\s*(.+)$','m'));return m?m[1]:''};
+     const sz=g('Size|Tamanho'),tam=[[/Medium|Médi[oa]/i,EN()?'Medium':'Médio'],[/Small|Pequen[oa]/i,EN()?'Small':'Pequeno']].filter(([re])=>re.test(sz)).map(x=>x[1]);
+     return{c0:(g('Creature Type|Tipo de Criatura|Type|Tipo').match(/Humanoide|Humanoid|Feérico|Fey/)||[''])[0],c1:tam.join(' / '),c2:(g('Speed|Deslocamento').match(/\d+(?:[.,]\d+)? m(?![a-z])/)||[''])[0],c3:(sec.match(/^\*\*(?:Darkvision|Visão no Escuro)\.\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/m)||[])[1]||'',
+      c4:[...sec.matchAll(/^\*\*([^*\n]+?)\.\*\*/gm)].map(m=>m[1].trim()).filter(n=>!/^(Ability Score|Aumento de Valor|Age|Idade|Alignment|Alinhamento|Creature Type|Tipo|Size|Tamanho|Speed|Deslocamento|Languages|Idiomas|Life Span|Expectativa)/i.test(n)).join(', ')}}
+    const r={c0:line('Creature Type|Tipo de Criatura'),c1:[...new Set(line('Size|Tamanho').match(/Medium|Small|Médio|Pequeno/g)||[])].join(' / '),c2:line('Speed|Deslocamento')};
+    /* formato antigo (5e): "* **Speed.** Your walking speed is 9 m." */
+    const old=l=>one(new RegExp('^\\*\\s+\\*\\*(?:'+l+')\\.\\*\\*\\s*(.+)$','mi')),tr=(v,m)=>EN()?v:v.replace(/[A-Za-z]+/g,w=>m[w]||w);
+    if(!r.c0)r.c0=tr(one(/^\*\s+\*\*Creature Type\.\*\*[^\n]*?\b(Humanoid|Fey|Construct|Monstrosity|Aberration)\b/m),{Humanoid:'Humanoide',Fey:'Feérico',Construct:'Constructo',Monstrosity:'Monstruosidade',Aberration:'Aberração'});
+    if(!r.c1)r.c1=tr([...new Set(old('Size').match(/Medium|Small/g)||[])].join(' / '),{Medium:'Médio',Small:'Pequeno'});
+    if(!r.c2)r.c2=(old('Speed').match(/\d+(?:,\d+)? m(?![a-z])/)||[''])[0];
+    r.c3=one(/\*\*(?:Darkvision|Visão no Escuro)\.?\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/);
+    const after=t.split(/^#{0,6}[ \t]*\**(?:[\p{L}’' ]+ Traits|Traços d[eoa] [\p{L}’' ]+)\**[ \t]*$/miu);
+    const antigo=!after[1]&&/^\*\s+\*\*Speed\.\*\*/m.test(t);
+    if(antigo){const sec=t.split(/^## (?!Protector|Scourge|Fallen).*$/m).find(s=>/\*\*Speed\.\*\*/.test(s))||t;
+     r.c4=[...sec.matchAll(/^\*\s+\*\*([^*\n]+?)\.\*\*/gm)].map(m=>m[1].trim()).filter(n=>!/^(Ability Score|Age|Alignment|Creature Type|Size|Speed|Languages)/i.test(n)).join(', ');return r}
+    r.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(m=>m[1].trim()).filter(n=>!/^(Forest|Rock)\s+Gnome$/.test(n)).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return r};
+   /* subtipos ficam dentro da raça mãe (pedido do Rafael, 2026-12-28): os itens continuam separados no banco */
+   const byName=(a,b)=>a.name.localeCompare(b.name,'pt'),tem=k=>ex.some(y=>y.k===k),kids=k=>ex.filter(y=>SPPAI[y.k]===k).sort(byName);
+   const base=ex.filter(y=>{const p=SPPAI[y.k];return!(p&&(SPNOVO[p]||tem(p)))});
+   for(const k in SPNOVO)if(kids(k).length&&!tem(k))base.push({k,name:SPNOVO[k][0],text:SPNOVO[k][EN()?2:1],f:[],novo:1});
+   const desce=t=>t.replace(/^(#{1,5}) /gm,'#$1 ');
+   const entries=base.map(x=>{const e=impEntry({...x,f:[]}),own=tira(x.text),f=kids(x.k),cs=(x.novo?f.map(y=>colunas(tira(y.text))):[colunas(own)]);
+    for(const c of['c0','c1','c2','c3'])e[c]=[...new Set(cs.map(y=>y[c]).filter(Boolean))].join(' / ');
+    e.c4=x.novo?'':cs[0].c4;e.c5=f.map(y=>y.name).join(', ');
+    e.md=e.fn=[own,f.length?'## '+(EN()?'Types':'Tipos'):'',...f.map(y=>'### '+y.name+'\n\n'+desce(tira(y.text)))].filter(Boolean).join('\n\n');
+    e.heads=[...e.md.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]);e.rule=false;return e}).sort(byName);
+   const use=[['c0','Tipo de Criatura'],['c1','Tamanho'],['c2','Deslocamento'],['c3','Visão no Escuro'],['c4','Traços'],...(entries.some(e=>e.c5)?[['c5','Tipos']]:[])];
+   return{entries,facts:()=>[],list:{title:'Itens importados',cols:use}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);

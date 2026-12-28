@@ -97,7 +97,10 @@ CR.lvSecs=lvSecs;
 function secsOf(x){const en=lvSecs(enText(x)),pt=lvSecs(x.text);return en.map((s,i)=>{const p=pt.length===en.length?pt[i]:pt.find(q=>q.lv===s.lv&&pt.filter(r=>r.lv===s.lv).length===1&&en.filter(r=>r.lv===s.lv).length===1);if(p)FPT[s.n]=p.n;return{lv:s.lv,n:s.n,md:EN()||!p?s.md:p.md}})}
 const skByEn=n=>{n=norm(n);return ALLSK.find(k=>norm(SK[k][2])===n)};
 const abByEn=n=>{n=norm(n);return AB.find(k=>norm(ABEN[k])===n)};
-CR.species=()=>memo('species',()=>items('species').filter(x=>R[x.k]).map(x=>entry('Raças',x)));
+CR.species=()=>memo('species',()=>{const it=items('species'),out=it.filter(x=>R[x.k]).map(x=>entry('Raças',x));const G=(window.RGsp||{}).SPNOVO||{};
+ for(const k in G)if(R[k]&&!out.some(x=>x.id===k)&&(R[k].sub||[]).some(s=>it.some(x=>x.k===s.item)))out.push({id:k,name:G[k][0],md:G[k][EN()?2:1],en:G[k][2],enName:G[k][0],src:'',lib:lib('Raças',k)});return out});
+/* texto da raça escolhida: o do subtipo, quando ele tem item próprio (o link abre a raça mãe) */
+CR.speciesOf=b=>{const{s}=race(b);const x=s&&s.item&&items('species').find(y=>y.k===s.item);return x?{...entry('Raças',x),id:b.race,lib:lib('Raças',b.race)}:CR.species().find(y=>y.id===b.race)};
 CR.classes=()=>memo('classes',()=>{const m={};for(const x of items('classes'))if(C[x.k])m[x.k]={...entry('Classes',x),secs:secsOf(x)};return m});
 const clsId=n=>Object.keys(C).find(k=>norm(C[k].en)===norm(n));
 const subId=x=>clsId(enF(x,'Classe'))+'-'+x.k;
@@ -173,7 +176,8 @@ CR.house=()=>memo('house',()=>{const r=RAW.house;if(!r)return{};const o={};const
  (r.conjuntos_de_regras||[]).forEach((c,i)=>{o[c.numero]={n:cap(c.nome_original),md:c.texto_original_integral,lib:hl('C'+i)}});return o});
 
 /* ---------- cálculo ---------- */
-function race(b){const r=R[b.race];if(!r)return{};const s=(r.sub||[]).find(x=>x.k===b.sub);return{r,s}}
+/* own: o que o subtipo muda na raça mãe */
+function race(b){const r=R[b.race];if(!r)return{};const s=(r.sub||[]).find(x=>x.k===b.sub);return{r:s&&s.own?{...r,...s.own}:r,s}}
 CR.race=race;
 function timeline(b){const cnt={};return(b.levels||[]).map((l,i)=>{const c=l&&C[l.c]?l.c:null;if(c)cnt[c]=(cnt[c]||0)+1;return{i,tl:i+1,c,k:c?cnt[c]:0}})}
 CR.timeline=timeline;
@@ -280,7 +284,7 @@ CR.levelChoices=levelChoices;
 const ORD={protector:{arm:'H',wpn:['marciais']},warden:{arm:'M',wpn:['marciais']}};
 function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);const bg=CR.bg(b.bg)||{};const bc=b.bc||{},rc=b.rc||{},cc=b.cc||{};const FS=RAW.feats?CR.feats():{};
  const sk={},src={};const addS=(k,w)=>{if(SK[k]&&!sk[k]){sk[k]=1;src[k]=w}};
- for(const k of rc.sk||[])addS(k,'Espécie');
+ for(const k of[...((r&&r.sk)||[]),...((r&&r.skPick&&rc.sk)||[])])addS(k,'Espécie');
  if(c0)for(const k of(cc[c0]||{}).sk||[])addS(k,'Classe');
  const rep=new Set(CR.bgOverlap(b));for(const k of bg.sk||[])if(!rep.has(k))addS(k,'Antecedente');for(const k of bc.rep||[])addS(k,'Antecedente');
  for(const fo of featsOf(b))for(const k of fo.f.sk||[])addS(k,'Talento');
@@ -319,7 +323,7 @@ CR.masteries=b=>{const s=new Set();for(const[j,l]of lcAll(b))if(j<(b.levels||[])
 /* ficha calculada */
 CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=(b.levels||[]).filter(l=>l&&C[l.c]).length;const{r,s}=race(b);const bg=CR.bg(b.bg);
  const ab=abAt(b,lvl);const M={};for(const k of AB)M[k]=mod(ab[k]);const pb=2+Math.floor((Math.max(1,lvl)-1)/4);const P=profs(b);const fos=featsOf(b);const has=id=>fos.some(f=>f.f.id===id);
- const raceN=s&&R[b.race].subName!==0?CR.nm(s,g):r?CR.nm(r,g):'';
+ const raceN=s&&!s.std&&R[b.race].subName!==0?CR.nm(s,g):r?CR.nm(r,g):'';
  const clsN=ord.map(c=>({c,n:CR.nm(C[c],g),lv:m[c],sub:CR.subName(c,subOf(b,c))}));
  const bgN=bg?CR.bgName(b.bg,g):'';
  /* PV */
@@ -336,12 +340,15 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  if(worn)opts.push([worn.ac+(worn.dex===99?M.DES:Math.min(M.DES,worn.dex)),worn.n]);
  else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);if(m.barbarian)opts.push([10+M.DES+M.CON,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.barbarian,g)+')']);if(m.monk&&!shield)opts.push([10+M.DES+M.SAB,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.monk,g)+')']);
   if(drac)opts.push([10+M.DES+M.CAR,EN()?'Draconic Resilience':'Resiliência dracônica'])}
+ /* armadura natural; o casco do tortle não aceita armadura */
+ if(r&&r.natArm){if(r.natArm.only)opts.splice(0,worn?1:0);opts.push([r.natArm.base+(r.natArm.dex?M.DES:0),EN()?'Natural Armor':'Armadura natural'])}
  opts.sort((a,c)=>c[0]-a[0]);let ac=opts[0][0],acW=opts[0][1];if(shield){ac+=shd?shd.ac:2;acW+=shd?' + '+shd.n.toLowerCase():EN()?' + shield':' + escudo'}
  if(r&&r.acBonus){ac+=r.acBonus;acW+=' + '+CR.nm(r,g)}
  if(worn&&has('defense')){ac+=1;acW+=' + '+featName('defense')}
  /* deslocamento */
  let sp=(s&&s.sp)||(r&&r.sp)||9;if(m.monk>=2&&!worn&&!shield)sp+=m.monk>=18?9:m.monk>=14?7.5:m.monk>=10?6:m.monk>=6?4.5:3;if(m.barbarian>=5&&!(worn&&worn.k==='H'))sp+=3;
  if(worn&&worn.str&&ab.FOR<worn.str)sp=Math.max(0,sp-3);
+ const fly=r&&r.fly&&!(worn&&(worn.k==='M'||worn.k==='H'))?r.fly:0,swim=(r&&r.swim)||0,climb=(r&&r.climb)||0;
  /* perícias */
  const jack=m.bard>=2;const wisB=Math.max(1,M.SAB);const ordB={};for(const[,l]of lcAll(b)){if(l.order==='thaumaturge'){ordB.arca=1;ordB.reli=1}if(l.order==='magician'){ordB.arca=1;ordB.natu=1}}
  const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:jack?Math.floor(pb/2):0)+(ordB[k]?wisB:0)}});
@@ -363,8 +370,8 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
  const spent=(eq.buy||[]).reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
  const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,total:Math.round((goldC+goldB+extraW-spent)*100)/100};
- const sz=(b.rc||{}).size||((r&&r.sz)==='P'?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
- return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+(ord.length>1?' '+x.lv:'')).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:(s&&s.dv)||(r&&r.dv)||0,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
+ const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
+ return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+(ord.length>1?' '+x.lv:'')).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:(s&&s.dv)||(r&&r.dv)||0,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 
 /* pendências: o que falta em cada passo */
 CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg);const d=CR.derive(b);const{r,s}=race(b);const bg=CR.bg(b.bg);const{ord}=clsMap(b);const cc=b.cc||{},rc=b.rc||{},bc=b.bc||{};
@@ -402,7 +409,7 @@ CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg
 CR.mcBlock=(b,t)=>{const a=abAt(b,t.i);const ok=c=>{const mc=C[c].mc;const all=l=>l.every(([k,v])=>a[k]>=v);return all(mc.req)||(mc.alt&&all(mc.alt))};
  const before=new Set(timeline(b).filter(x=>x.i<t.i&&x.c).map(x=>x.c));const bad=[t.c,...before].filter(c=>!ok(c));
  return bad.length?`a multiclasse pede ${bad.map(c=>CR.nm(C[c],b.g)+' ('+C[c].mc.req.map(([k,v])=>CR.abN(k)+' '+v).join(' e ')+(C[c].mc.alt?' ou '+C[c].mc.alt.map(([k,v])=>CR.abN(k)+' '+v).join(' e '):'')+')').join(', ')}.`:''};
-CR.bgOverlap=b=>{const bg=CR.bg(b.bg);if(!bg)return[];const{ord}=clsMap(b);const have=new Set([...((b.rc||{}).sk||[]),...(ord[0]?(((b.cc||{})[ord[0]]||{}).sk||[]):[])]);return(bg.sk||[]).filter(k=>have.has(k))};
+CR.bgOverlap=b=>{const bg=CR.bg(b.bg);if(!bg)return[];const{ord}=clsMap(b);const have=new Set([...((race(b).r||{}).sk||[]),...((b.rc||{}).sk||[]),...(ord[0]?(((b.cc||{})[ord[0]]||{}).sk||[]):[])]);return(bg.sk||[]).filter(k=>have.has(k))};
 CR.baseCheck=base=>{base=base||{};const v=AB.map(k=>+base[k]||10);if(v.some(x=>x>HOUSE.base.max))return`Nenhum valor-base passa de ${HOUSE.base.max}.`;
  const n9=v.filter(x=>x===9).length,n8=v.filter(x=>x===8).length;if(v.some(x=>x<8))return'Nenhum valor-base fica abaixo de 8.';
  if(n8>1)return'Só um atributo pode ficar em 8.';if(n8&&n9)return'Não dá para ter um atributo em 8 e outro em 9.';if(n9>2)return'No máximo dois atributos em 9.';

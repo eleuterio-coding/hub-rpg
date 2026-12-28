@@ -57,6 +57,8 @@ CR.redraw=draw;
 const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
 function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
+ const ro=(R[b.race]||{});if(ro.opt&&!(ro.sub||[]).some(y=>y.k===b.sub))b.sub=ro.sub[0].k;
+ const rr=CR.race(b).r;if(rr&&!rr.skPick&&b.rc)delete b.rc.sk;
  const nat=CR.natLangs(b);if(b.rc&&b.rc.lang)b.rc.lang=b.rc.lang.filter(l=>!nat.includes(l)&&l!=='Druidic');
  for(const l of Object.values(b.lc))if(l.langs)l.langs=l.langs.filter(x=>x!=='Druidic');
  const{ord}=CR.clsMap(b);for(const c of Object.keys(b.cc||{}))if(!ord.includes(c))delete b.cc[c];
@@ -98,6 +100,7 @@ const langOpts=have=>LANGS.filter(([en])=>en!=='Common'&&en!=='Druidic').map(([e
 const lvTxt=n=>n===0?'Truque':n+'º círculo';
 const mt=n=>String(n).replace('.',',')+' m';
 const srcTxt=s=>/Eberron/.test(s||'')?'Eberron':"Player's Handbook";
+const spSrc=k=>({E:'Eberron',L:'Linhagens de 5e'})[(R[k]||{}).src]||"Player's Handbook";
 
 /* ---------- passos ---------- */
 const PANE={};
@@ -111,13 +114,14 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
   <label class="full">O que os jogadores sabem${area('npc.summary')}</label><label class="full">Segredos do mestre (nunca liberados)${area('npc.secret')}</label><label class="full">Quem pode ver${sel('npc.reveal',[['none','Só o mestre'],['all','Todos os jogadores'],...(x.revealSome?[['some','Jogadores escolhidos (como está hoje)']]:[])])}</label></div>`)
  :box('Vínculo',`<div class="fields">${x.gm?`<label>Campanha${sel('link.campaign',(x.camps||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Aventura${sel('link.adventure',(x.advs||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Sessão${sel('link.session',(x.sess||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label>`:'<p class="cw-hint full">Campanha, aventura e sessão são definidas pelo mestre.</p>'}<label>Status${sel('link.status',['Ativo','Aposentado','Desaparecido','Morto'].map(s=>[s,s]))}</label></div>`)}`};
 
-PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
- if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=srcTxt(x.src);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
+PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=CR.race(b).r;
+ if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=spSrc(x.id);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
   return`<h2>Espécie</h2><p class="cw-hint">Em 2024 a espécie não dá aumento de atributo: os bônus vêm do antecedente.</p>${az([...grp],e=>e[0]).map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
- const x=rs.find(y=>y.id===b.race);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
- let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
+ const x=CR.speciesOf(b);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
+ let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',r.fly?'voo '+mt(r.fly):'',r.swim?'natação '+mt(r.swim):'',r.climb?'escalada '+mt(r.climb):'',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
+ if(r.sk)h+=box('Perícias da espécie',`<p>${r.sk.map(k=>`<span class="pill">${esc(CR.skN(k))}</span>`).join(' ')}</p>`);
  if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,skChips('rc.sk',r.skPick[1],r.skPick[0]));
  if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(CR.natLangs(b)),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));

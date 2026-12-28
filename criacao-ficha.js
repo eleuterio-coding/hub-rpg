@@ -49,7 +49,7 @@ CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const
   ${[...byC].map(([c,l])=>`<h4 class="cs-h4">${lvTxt(c)}</h4><div class="cs-spl">${l.map(x=>`<a ${x.lib?`href="${x.lib}" target="_blank" rel="noopener"`:''}>${esc(x.n)}<small>${esc([x.school,x.src,x.tag].filter(Boolean).join(' · '))}</small></a>`).join('')}</div>`).join('')}</div></section>`:'';
  const lk=l=>l?`<a href="${l}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a>`:'';
  const feats=CR.featsOf(b).map(fo=>{const f=CR.feats()[fo.f.id];return f?`<details><summary><span class="ntag">${fo.tl?'Nível '+fo.tl:'Origem'}</span> <b>${esc(f.name)}</b> <small>${esc(fo.src)}${fo.f.a?' · +1 '+ABN[fo.f.a]:''}${fo.f.list?' · '+esc(CR.listN(fo.f.list)):''}</small></summary><div class="rgmd">${md(f.md)}</div>${lk(f.lib)}</details>`:''}).join('');
- const rc=CR.species().find(x=>x.id===b.race);const bgM=CR.bg(b.bg);
+ const rc=CR.speciesOf(b);const bgM=CR.bg(b.bg);
  const ch=choicesTxt(b);
  const traits=`<section class="ngrp"><h2>Características e talentos</h2><div class="box"><div class="cw-feats">${rc?`<details><summary><span class="ntag">Espécie</span> <b>${esc(d.raceN)}</b> <small>traços da espécie</small></summary><div class="rgmd">${md(rc.md)}</div>${lk(rc.lib)}</details>`:''}${bgM?`<details><summary><span class="ntag">Antecedente</span> <b>${esc(d.bgN)}</b> <small>antecedente</small></summary><div class="rgmd">${md(bgM.md)}</div>${lk(bgM.lib)}</details>`:''}${feats}</div>
   ${ch.length?`<div class="cs-ch">${ch.map(([tl,k,v])=>`<div><small>Nível ${tl} · ${esc(k)}</small><span>${esc(v)}</span></div>`).join('')}</div>`:''}${CR.featList(b)}</div></section>`;
