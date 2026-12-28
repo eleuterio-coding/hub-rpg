@@ -54,7 +54,7 @@ function draw(){if(!host)return;
 CR.redraw=draw;
 
 /* remove escolhas que deixaram de valer (outra classe, outro nível…) */
-const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
+const KEYS={feat:['feat'],nepfeat:['nep'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
 function clean(){const b=st.b;b.lc=b.lc||{};if(CR.raw('backgrounds'))CR.applyMandatory(b);const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
  const ro=(R[b.race]||{});if(ro.opt&&!(ro.sub||[]).some(y=>y.k===b.sub))b.sub=ro.sub[0].k;
@@ -256,7 +256,7 @@ PANE.atributos=d=>{const b=st.b;const{bud,sum}=CR.budget(b.base);const H=CR.hous
  <p class="cw-hint">Os bônus de talentos e níveis entram no passo Evolução. Até o nível 4, nenhum atributo passa de 20; do nível 5 em diante pode passar, até 30 (Regra da Casa 10).</p>`};
 
 PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c))return'<h2>Evolução por nível</h2><div class="empty">Escolha a classe primeiro.</div>';
- const cl=CR.classes();let open=true;let h=`<h2>Evolução por nível</h2><p class="cw-hint">Cada nível libera quando o anterior está completo. As Regras da Casa trocam as melhorias de atributo e a dádiva épica das classes por uma progressão universal: talento nos níveis totais ${HOUSE.featLv.join(', ')} e +1 em um atributo nos níveis ${HOUSE.plusLv.join(', ')}.</p>`;
+ const cl=CR.classes();let open=true;let h=`<h2>Evolução por nível</h2><p class="cw-hint">Cada nível libera quando o anterior está completo. As Regras da Casa trocam as melhorias de atributo e a dádiva épica das classes por uma progressão universal: talento nos níveis totais ${HOUSE.featLv.join(', ')} e +1 em um atributo nos níveis ${HOUSE.plusLv.join(', ')}.</p><p class="cw-hint">Talento de NEP: um talento a mais nos níveis totais ${HOUSE.nepLv.join(', ')}, qualquer um cujos pré-requisitos você atenda.</p>`;
  {const dados=d.hpRows.reduce((q,y)=>q+Math.max(1,y.v+y.con),0);const r1=d.hpRows[0];
   h+=box('Pontos de vida',`<p>Máximo atual: <b>${d.hp}</b> = ${dados} de dados de vida e Constituição${d.hpExtra.map(esc).map(x=>' '+x).join('')}.</p>${r1?`<p class="cw-hint">Nível 1: o máximo do dado (${r1.v}) ${sg(r1.con)} de Constituição${r1.bon.map(([n,v])=>` +${v} de ${esc(n)}`).join('')}.</p>`:''}`)}
  for(const t of lcs){if(!t.c)continue;const c=C[t.c];const l=(b.lc||{})[t.i]||{};const miss=t.L.map(x=>CR.choiceMissing(b,t,x,l)).filter(Boolean);
@@ -274,6 +274,7 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
  switch(x.t){
  case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
+  case'nepfeat':return box('Talento de NEP (Regra da Casa 05)',featPick(p+'.nep',t.i,{}));
  case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab,CR.abCap(t.i+1))));
  case'asi':{const m=(l.asi||{}).mode||'asi';return box('Melhoria de atributo (extra da classe)',`${one(p+'.asi.mode',[['asi','+2 em um ou +1 em dois'],['feat','Talento']])}${m!=='feat'?`<div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.asi.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`:featPick(p+'.asi.f',t.i,{})}`)}
  case'style':{const fs=CR.feats();const opts=Object.values(fs).filter(f=>f.cat==='Fighting Style').map(f=>{const bad=CR.featBlock(b,f.id,t.i,p+'.style');return[f.id,f.name,!!bad&&l.style!==f.id,bad]});

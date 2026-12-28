@@ -211,7 +211,7 @@ const F={
  defense:{acArmor:1},'boon-of-skill':{allSkills:1}
 };
 const HOUSE={
- featLv:[1,3,6,9,12,15,18,19],plusLv:[4,8,12,16,20],
+ featLv:[1,3,6,9,12,15,18,19],plusLv:[4,8,12,16,20],nepLv:[3,9,15],
  base:{min:10,max:18,cases:[[0,0,72],[1,0,73],[2,0,74],[0,1,74]]},
  bands:{'Precária':.9,'Modesta':.95,'Regular':1,'Estável':1.05,'Próspera':1.1,'Privilegiada':1.15},
  wealth:[0,0,25,75,150,650,1250,2000,3000,4000,5000,6500,8500,11000,13500,16000,18750,21500,24000,27000,30000],

@@ -199,6 +199,7 @@ function featsOf(b){const o=[];const bc=b.bc||{},rc=b.rc||{};
  for(const[j,l]of lcAll(b)){if(j>=(b.levels||[]).length)continue;
   if(l.style&&!String(l.style).startsWith('_'))o.push({tl:j+1,src:'Estilo de luta',f:{id:l.style},path:`lc.${j}.style`,style:1});
   if(l.feat&&l.feat.id)o.push({tl:j+1,src:'Progressão universal',f:l.feat,path:`lc.${j}.feat`});
+  if(l.nep&&l.nep.id)o.push({tl:j+1,src:'Talento de NEP',f:l.nep,path:`lc.${j}.nep`});
   if(l.asi&&l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)o.push({tl:j+1,src:'Melhoria de atributo da classe',f:l.asi.f,path:`lc.${j}.asi.f`})}
  return o}
 CR.featsOf=featsOf;
@@ -310,6 +311,7 @@ function levelChoices(b){const out=[];const tl=timeline(b);
    for(const x of[...(cl.ch||[]),...((sx&&sx.ch)||[])])if(x.lv===t.k&&!['secrets','arcanum'].includes(x.t))L.push({...x});
    if((cl.extraAsi||[]).includes(t.k))L.push({t:'asi'})}
   if(HOUSE.featLv.includes(t.tl))L.push({t:'feat'});
+  if(HOUSE.nepLv.includes(t.tl))L.push({t:'nepfeat'});
   if(HOUSE.plusLv.includes(t.tl))L.push({t:'plus'});
   if(t.i>0)L.push({t:'hp'});
   out.push({...t,L})}
@@ -506,6 +508,7 @@ CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas 
 CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;switch(x.t){
  case'sub':return subOf(b,t.c)?'':'escolha a subclasse.';
  case'feat':return l.feat&&l.feat.id?'':'escolha o talento da progressão universal.';
+  case'nepfeat':return l.nep&&l.nep.id?'':'escolha o talento de NEP.';
  case'plus':return l.plus?'':'escolha o atributo que recebe +1.';
  case'asi':return l.asi&&((l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)||(l.asi.mode!=='feat'&&Object.values(l.asi.a||{}).reduce((a,v)=>a+v,0)===2))?'':'escolha a melhoria de atributo (ou um talento).';
  case'style':return l.style?'':'escolha o estilo de luta.';

@@ -276,7 +276,7 @@
     "Classes",
     "Talentos"
    ],
-   "texto_original_integral": "### Progressão universal\n\nOs talentos e aumentos de atributo seguem o nível total do personagem, conforme a tabela Progressão Universal.\n\n**Progressão Universal**\n\n| Progressão | Níveis totais | Benefício |\n| --- | --- | --- |\n| Talento universal | 1, 3, 6, 9, 12, 15, 18 | 1 talento em cada marco, respeitando os pré-requisitos |\n| Aumento universal | 4, 8, 12, 16, 20 | +1 em um atributo à sua escolha em cada marco, respeitando o limite aplicável |\n| Dádiva Épica | 19 | 1 Dádiva Épica (ou outro talento elegível) |\n\n### Pré-requisitos\n\n- Todo talento exige que os pré-requisitos sejam atendidos.\n- Por isso, os talentos universais dos níveis 1 e 3 só podem ser Talentos de Origem ou outros sem pré-requisito de nível (ou um Estilo de Luta, se você tiver a característica).\n- Talentos Gerais exigem nível 4 ou superior.\n\n### Acúmulo no nível 12\n\nNo nível total 12, você recebe os dois benefícios: um talento e +1 em um atributo.\n\n### Dádiva Épica\n\nNo nível total 19 você recebe uma Dádiva Épica, ou outro talento cujos pré-requisitos atenda. É uma só, mesmo com várias classes.\n\n### Substituição dos marcos de classe\n\nVocê não recebe mais da classe o Aumento no Valor de Atributo nos níveis de classe 4, 8, 12 e 16, nem a Dádiva Épica no nível de classe 19; os marcos universais os substituem.\n\n### Benefícios adicionais de classe\n\nOs aumentos extras continuam valendo: Guerreiro nos níveis de classe 6 e 14 e Ladino no nível de classe 10. Outros benefícios genuinamente extras de classe ou subclasse também continuam.\n\n### Talento de Origem\n\nO Talento de Origem recebido pelo antecedente é independente da progressão universal, inclusive do talento universal obtido no nível total 1.\n\n### Multiclasse\n\nOs marcos universais consideram a soma dos níveis de todas as classes e são recebidos uma única vez. Eles não se repetem quando classes diferentes alcançam individualmente o mesmo nível.",
+   "texto_original_integral": "### Progressão universal\n\nOs talentos e aumentos de atributo seguem o nível total do personagem, conforme a tabela Progressão Universal.\n\n**Progressão Universal**\n\n| Progressão | Níveis totais | Benefício |\n| --- | --- | --- |\n| Talento universal | 1, 3, 6, 9, 12, 15, 18 | 1 talento em cada marco, respeitando os pré-requisitos |\n| Talento de NEP | 3, 9, 15 | 1 talento adicional em cada marco, qualquer um cujos pré-requisitos atenda |\n| Aumento universal | 4, 8, 12, 16, 20 | +1 em um atributo à sua escolha em cada marco, respeitando o limite aplicável |\n| Dádiva Épica | 19 | 1 Dádiva Épica (ou outro talento elegível) |\n\n### Talento de NEP\n\nNos níveis totais 3, 9 e 15 (Nível Efetivo de Personagem) você recebe um talento a mais, além do talento universal. Pode ser qualquer talento cujos pré-requisitos próprios você atenda.\n\n### Pré-requisitos\n\n- Todo talento exige que os pré-requisitos sejam atendidos.\n- Por isso, os talentos universais dos níveis 1 e 3 só podem ser Talentos de Origem ou outros sem pré-requisito de nível (ou um Estilo de Luta, se você tiver a característica).\n- Talentos Gerais exigem nível 4 ou superior.\n\n### Acúmulo no nível 12\n\nNo nível total 12, você recebe os dois benefícios: um talento e +1 em um atributo.\n\n### Dádiva Épica\n\nNo nível total 19 você recebe uma Dádiva Épica, ou outro talento cujos pré-requisitos atenda. É uma só, mesmo com várias classes.\n\n### Substituição dos marcos de classe\n\nVocê não recebe mais da classe o Aumento no Valor de Atributo nos níveis de classe 4, 8, 12 e 16, nem a Dádiva Épica no nível de classe 19; os marcos universais os substituem.\n\n### Benefícios adicionais de classe\n\nOs aumentos extras continuam valendo: Guerreiro nos níveis de classe 6 e 14 e Ladino no nível de classe 10. Outros benefícios genuinamente extras de classe ou subclasse também continuam.\n\n### Talento de Origem\n\nO Talento de Origem recebido pelo antecedente é independente da progressão universal, inclusive do talento universal obtido no nível total 1.\n\n### Multiclasse\n\nOs marcos universais consideram a soma dos níveis de todas as classes e são recebidos uma única vez. Eles não se repetem quando classes diferentes alcançam individualmente o mesmo nível.",
    "subtopicos": [
     {
      "titulo": "Progressão universal",
@@ -284,6 +284,10 @@
      "tabelas": [
       "Progressão Universal"
      ]
+    },
+    {
+     "titulo": "Talento de NEP",
+     "conteudo_original_integral": "Nos níveis totais 3, 9 e 15 (Nível Efetivo de Personagem) você recebe um talento a mais, além do talento universal. Pode ser qualquer talento cujos pré-requisitos próprios você atenda."
     },
     {
      "titulo": "Pré-requisitos",
@@ -327,6 +331,11 @@
        "Progressão": "Talento universal",
        "Níveis totais": "1, 3, 6, 9, 12, 15, 18",
        "Benefício": "1 talento em cada marco, respeitando os pré-requisitos"
+      },
+      {
+       "Progressão": "Talento de NEP",
+       "Níveis totais": "3, 9, 15",
+       "Benefício": "1 talento adicional em cada marco, qualquer um cujos pré-requisitos atenda"
       },
       {
        "Progressão": "Aumento universal",
