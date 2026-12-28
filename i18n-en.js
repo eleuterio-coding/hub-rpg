@@ -84,6 +84,8 @@ window.I18N_EN={
 "Altura": "Height",
 "Altura:": "Height:",
 "Anotações": "Notes",
+"Características": "Features",
+"Notas": "Notes",
 "Anotações do mestre": "GM notes",
 "Antecedente": "Background",
 "Antecedente (talento de origem)": "Background (origin feat)",

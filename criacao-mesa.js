@@ -92,7 +92,7 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  void ord;return''};
 
 /* ---------- tela ---------- */
-const TABS=[['combate','Combate'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['notas','Características e notas']];
+const TABS=[['combate','Combate'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['caracteristicas','Características'],['notas','Notas']];
 const ui={tab:'combate',lvl:''};
 CR.playUi=ui;
 const dots=(act,key,max,used,label)=>`<span class="pm-dots">${Array.from({length:max},(_,i)=>`<button class="pm-dot${i<used?' on':''}" data-m="${act}" data-arg="${key}:${i+1}" aria-pressed="${i<used}" aria-label="${esc(label)} ${i+1}"></button>`).join('')}</span>`;
@@ -145,8 +145,9 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
   const coins=[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']].map(([k,n])=>`<label>${n}<input type="number" min="0" value="${p.coins[k]||0}" data-mc="coin" data-arg="${k}"${dis}></label>`).join('');
   const li=eq=>p.items.map((it,i)=>({it,i})).filter(x=>!!x.it.eq===eq).map(({it,i})=>`<div class="pm-item"><span>${esc(it.n)}</span>${ro?'':`<button class="sm" data-m="itemeq" data-arg="${i}">${eq?'Guardar':'Equipar'}</button><button class="sm s" data-m="itemdel" data-arg="${i}" aria-label="Remover ${esc(it.n)}">✕</button>`}</div>`).join('')||'<p class="pm-hint">Nada aqui.</p>';
   body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização.</p><div class="pm-body">${BODY.map(([k,n])=>`<label>${n}<input value="${esc(p.body[k]||'')}" data-mc="body" data-arg="${k}" placeholder="—"${dis}></label>`).join('')}</div>`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
+ else if(tab==='caracteristicas'){body=opts.full||'<p class="pm-hint">Nada aqui.</p>'}
  else{
-  body=box('Anotações',`<textarea rows="6" data-mc="notes"${dis} aria-label="Anotações">${esc(p.notes||'')}</textarea>`)+(opts.full||'')}
+  body=box('Notas',`<textarea rows="12" data-mc="notes"${dis} aria-label="Notas">${esc(p.notes||'')}</textarea>`)}
  const look=CR.lookOf(c);const title=`<div class="pm-title"><h2>${esc(c.name||b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' Lv. '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN,d.clsN.length!==1&&'Nível '+d.lvl].filter(Boolean).join(' · '))}</p></div>`;
  return`${ro?'':lookBar(look)}<div class="pm" data-look="${look.theme}" style="--acc:${look.color}">${title}${head}${tabs}<div class="pm-pane">${body}</div></div>`};
 
