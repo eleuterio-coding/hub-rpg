@@ -60,3 +60,14 @@ test('ficha de mesa: tabela de coexistência da Concentração Expandida (Regra 
   assert.equal(ok(['CM', 'CI'], 20), true); assert.equal(ok(['CM', 'CZ'], 20), true); assert.equal(ok(['CM', 'CM'], 20), false);
   assert.equal(ok(['CI', 'CZ'], 20), false); assert.equal(ok(['', 'CL'], 20), false);
 });
+
+test('só o mestre liga personagem a campanha, aventura ou sessão', () => {
+  const m = rd('index.html').match(/const LINKS=\[[^\n]*\n[^\n]*linksFor=[^\n]*/)[0];
+  for (const [gm, want] of [[false, 'velha||'], [true, 'nova|a|s']]) {
+    const r = runInContext(m + ";Object.values(linksFor({campaign:'nova',adventure:'a',session:'s'},{campaign:'velha'})).join('|')",
+      createContext({ asGM: () => gm }));
+    assert.equal(r, want);
+  }
+  assert.ok(rd('criacao-ui.js').includes('x.gm?'));
+  assert.ok(!/campaign:fm\.elements/.test(rd('index.html').replace(/type:'npc'[^\n]*/g, '').split('function saveQuickChar')[1].split('\n').slice(0, 3).join('')));
+});

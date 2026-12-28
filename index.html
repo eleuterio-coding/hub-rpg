@@ -675,21 +675,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .lsw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lsw span{color:var(--mute);font-size:13px;margin-right:4px}.lsw button{width:auto}.lsw button.on{border-color:var(--blue);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=92de053489"></script>
-<script src="i18n.js?v=92de053489"></script>
-<script src="qrcode.js?v=92de053489"></script>
-<script src="regras.js?v=92de053489"></script>
-<script src="importar.js?v=92de053489"></script>
-<script src="criacao-dados.js?v=92de053489"></script>
-<script src="criacao.js?v=92de053489"></script>
-<script src="criacao-ui.js?v=92de053489"></script>
-<script src="criacao-ficha.js?v=92de053489"></script>
-<script src="criacao-mesa.js?v=92de053489"></script>
+<script src="i18n-en.js?v=4081928f3c"></script>
+<script src="i18n.js?v=4081928f3c"></script>
+<script src="qrcode.js?v=4081928f3c"></script>
+<script src="regras.js?v=4081928f3c"></script>
+<script src="importar.js?v=4081928f3c"></script>
+<script src="criacao-dados.js?v=4081928f3c"></script>
+<script src="criacao.js?v=4081928f3c"></script>
+<script src="criacao-ui.js?v=4081928f3c"></script>
+<script src="criacao-ficha.js?v=4081928f3c"></script>
+<script src="criacao-mesa.js?v=4081928f3c"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=92de053489"></script>
-<script src="config.js?v=92de053489"></script>
+<script src="forja-encontros.js?v=4081928f3c"></script>
+<script src="config.js?v=4081928f3c"></script>
 </head>
 <body>
 <div class="app">
@@ -1465,12 +1465,16 @@ function nPersonagens(){
  const list2=mode==='editar'?charsVisible().filter(canEditC):charsVisible();
  return`<div class="vstack npg">${nHead(mode==='editar'?'Editar Personagens':'Visualizar Personagens',mode==='editar'?(asGM()?'Todos os personagens da mesa. Clique para editar.':'Os seus personagens. Clique para editar.'):'Clique num personagem para ver a ficha.')}
  ${list2.length?linkGroups(list2,c=>charRow(c,mode)):`<div class="empty">${mode==='editar'?'Você ainda não tem personagens para editar.':'Nenhum personagem para mostrar.'}</div>`}</div>`}
+/* só o mestre liga personagem a campanha, aventura ou sessão; o jogador mantém o que já estava (pedido do Rafael, 2026-12-28) */
+const LINKS=['campaign','adventure','session'];
+const linksFor=(novo,old)=>Object.fromEntries(LINKS.map(k=>[k,(asGM()?novo[k]:(old||{})[k])||'']));
+const GMLINK='<p class="full" style="margin:0;color:var(--mute);font-size:13.5px">Campanha, aventura e sessão são definidas pelo mestre.</p>';
 function quickChar(){const camps=list('campaign');S.cform={owner:S.me,cid:null,quick:1};
  open(`<h2>Criar personagem rápido</h2><form id="chq" class="fields"><label class="full">Nome<input name="name"></label><label>Raça<input name="race" placeholder="Humana"></label><label>Classe<input name="cls" placeholder="Barda"></label><label>Nível<input type="number" name="level" value="1"></label>
- <label>Campanha<select name="campaign"><option value="">Nenhuma</option>${camps.map(x=>`<option value="${h(x.id)}"${x.id===S.camp?' selected':''}>${h(x.name)}</option>`).join('')}</select></label><label>Aventura<select name="adventure"><option value="">Nenhuma</option>${allOf('adventure').map(x=>`<option value="${h(x.id)}">${h(x.name)}</option>`).join('')}</select></label><label>Sessão<select name="session"><option value="">Nenhuma</option>${allOf('session').map(x=>`<option value="${h(x.id)}">${h(x.name||'Sem nome')}</option>`).join('')}</select></label></form>
+ ${asGM()?`<label>Campanha<select name="campaign"><option value="">Nenhuma</option>${camps.map(x=>`<option value="${h(x.id)}"${x.id===S.camp?' selected':''}>${h(x.name)}</option>`).join('')}</select></label><label>Aventura<select name="adventure"><option value="">Nenhuma</option>${allOf('adventure').map(x=>`<option value="${h(x.id)}">${h(x.name)}</option>`).join('')}</select></label><label>Sessão<select name="session"><option value="">Nenhuma</option>${allOf('session').map(x=>`<option value="${h(x.id)}">${h(x.name||'Sem nome')}</option>`).join('')}</select></label>`:GMLINK}</form>
  <div class="row"><button class="p" data-a="cqsave">Criar</button><button data-a="close">Cancelar</button></div>`)}
 function saveQuickChar(){const fm=$('#chq');const name=fm.elements.name.value.trim();if(!name){toast('Dê um nome ao personagem.');return}
- const c={id:uid(),name,race:fm.elements.race.value,cls:fm.elements.cls.value,level:+fm.elements.level.value||1,campaign:fm.elements.campaign.value,adventure:fm.elements.adventure.value,session:fm.elements.session.value,status:'Ativo',hp:10,hpMax:10,ca:10,initB:0,concept:'',skills:'',inv:'',notes:'',star:false,upd:Date.now()};for(const a of ATTR)c[a]=10;
+ const c={id:uid(),name,race:fm.elements.race.value,cls:fm.elements.cls.value,level:+fm.elements.level.value||1,...linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),null),status:'Ativo',hp:10,hpMax:10,ca:10,initB:0,concept:'',skills:'',inv:'',notes:'',star:false,upd:Date.now()};for(const a of ATTR)c[a]=10;
  const cur=((S.chars[S.me]||{}).list||[]).slice();const d={list:[...cur,c]};S.chars[S.me]=d;put('hub_chars/'+S.me,d);close();toast('Personagem criado.');location.hash='#personagens/ver/'+S.me+'~'+c.id;render()}
 /* NPCs (só o mestre) */
 function npcRow(n,mode){const r=ROLES.find(x=>x[0]===(n.role||'Neutro'));const act=mode==='editar'?`data-a="edit" data-id="${h(n.id)}"`:`data-a="nopen" data-h="#npcs/ver/${h(n.id)}"`;
@@ -1506,7 +1510,7 @@ function crMount(ck){const w=$('#crw');if(!w)return;
   else b.link={campaign:cur.campaign||'',adventure:cur.adventure||'',session:cur.session||'',status:cur.status||'Ativo'}}
  const back=cur?(npc?'#npcs/ver/'+cur.id:'#personagens/ver/'+cur.owner+'~'+cur.id):'#'+S.tab;
  CR.mount(w,{key:ck,kind:npc?'npc':'pc',b,upd:cur&&cur.b?(cur.upd||0):0,cur,img:cur&&hasImg(cur)?imgEl(cur):'',
-  camps:nmList(list('campaign')),advs:nmList(allOf('adventure')),sess:nmList(allOf('session')),roles:ROLES.map(r=>r[0]),revealSome:!!(npc&&cur&&Array.isArray(cur.reveal)),
+  gm:asGM(),camps:nmList(list('campaign')),advs:nmList(allOf('adventure')),sess:nmList(allOf('session')),roles:ROLES.map(r=>r[0]),revealSome:!!(npc&&cur&&Array.isArray(cur.reveal)),
   cancel:()=>{CR.dropDraft(ck);CR.reset();location.hash=back},
   save:async r=>{await(npc?crSaveNpc(cur,r):crSavePc(cur,r));CR.dropDraft(ck);CR.reset()}})}
 async function crImg(old,file,del,allow,owner,max){
@@ -1522,7 +1526,7 @@ async function crSavePc(cur,{b,d,file,imgDel}){
  Object.assign(c,{name:b.name||'Sem nome',race:d.raceN||old.race||'',cls:d.clsTxt||old.cls||'',bgN:d.bgN||'',level:d.lvl||1,ca:CR.has(CRD.C)?d.ac:+old.ca||d.ac,initB:d.init-mod(d.ab.DES),hpMax,
   hp:old.id?Math.max(0,Math.min(hpMax,(+old.hp||0)+(hpMax-(+old.hpMax||0)))):hpMax,
   skills:d.skills.filter(s=>s.p||s.e).map(s=>s.n+' '+sg(s.v)).join(', '),inv:[...CR.eqList(b,d),det.inv||''].filter(Boolean).join('\n'),concept:d.bgN||'',notes:det.story||'',
-  campaign:L.campaign||'',adventure:L.adventure||'',session:L.session||'',status:L.status||'Ativo',star:!!old.star,b,upd:Date.now()});
+  ...linksFor(L,old),status:L.status||'Ativo',star:!!old.star,b,upd:Date.now()});
  for(const a of ATTR)c[a]=d.ab[a];
  if(im.img){c.img=im.img;c.imgN=im.imgN}else{delete c.img;delete c.imgN}
  const i=lst.findIndex(x=>x.id===c.id);if(i>=0)lst[i]=c;else lst.push(c);
@@ -1795,7 +1799,7 @@ function charForm(owner,cid){
  <label class="cb"><input type="checkbox" name="star"${c.star?' checked':''}> Em destaque</label>
  <label class="full">Conceito ou origem (opcional)<input name="concept" value="${h(c.concept)}"></label>
  <label>Nível<input type="number" name="level" value="${h(c.level)}"></label><label>PV atuais<input type="number" name="hp" value="${h(c.hp)}"></label><label>PV máximos<input type="number" name="hpMax" value="${h(c.hpMax)}"></label><label>CA<input type="number" name="ca" value="${h(c.ca)}"></label><label>Bônus extra de iniciativa<input type="number" name="initB" value="${h(c.initB||0)}"></label>
- <label>Campanha<select name="campaign"><option value="">Nenhuma</option>${camps.map(x=>`<option value="${h(x.id)}"${x.id===c.campaign?' selected':''}>${h(x.name)}</option>`).join('')}</select></label><label>Aventura<select name="adventure"><option value="">Nenhuma</option>${allOf('adventure').map(x=>`<option value="${h(x.id)}"${x.id===c.adventure?' selected':''}>${h(x.name)} (${h(campName(x.campaign))})</option>`).join('')}</select></label><label>Sessão<select name="session"><option value="">Nenhuma</option>${allOf('session').map(x=>`<option value="${h(x.id)}"${x.id===c.session?' selected':''}>${h(x.name||'Sem nome')}</option>`).join('')}</select></label>
+ ${asGM()?`<label>Campanha<select name="campaign"><option value="">Nenhuma</option>${camps.map(x=>`<option value="${h(x.id)}"${x.id===c.campaign?' selected':''}>${h(x.name)}</option>`).join('')}</select></label><label>Aventura<select name="adventure"><option value="">Nenhuma</option>${allOf('adventure').map(x=>`<option value="${h(x.id)}"${x.id===c.adventure?' selected':''}>${h(x.name)} (${h(campName(x.campaign))})</option>`).join('')}</select></label><label>Sessão<select name="session"><option value="">Nenhuma</option>${allOf('session').map(x=>`<option value="${h(x.id)}"${x.id===c.session?' selected':''}>${h(x.name||'Sem nome')}</option>`).join('')}</select></label>`:GMLINK}
  ${ATTR.map(a=>`<label>${a}<input type="number" name="${a}" value="${h(c[a]??10)}"></label>`).join('')}
  <label class="full">Perícias e proficiências<input name="skills" value="${h(c.skills)}"></label>
  <label class="full">Itens e equipamento<textarea name="inv">${h(c.inv)}</textarea></label>
@@ -1805,7 +1809,7 @@ async function saveChar(del){
  const{owner,cid}=S.cform;const cur=((S.chars[owner]||{}).list||[]).slice();let lst;
  const oldC=cur.find(x=>x.id===cid)||{};
  if(del){lst=cur.filter(x=>x.id!==cid);if(oldC.img)delImg(oldC.img,oldC.imgN)}
- else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','campaign','adventure','session','race','cls','status'])c[k]=fm.elements[k].value;c.star=fm.elements.star.checked;c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
+ else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','race','cls','status'])c[k]=fm.elements[k].value;Object.assign(c,linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),oldC));c.star=fm.elements.star.checked;c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
   lst=cid?cur.map(x=>x.id===cid?c:x):[...cur,c]}
  const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);if(!del){const nc=lst.find(x=>x.id===(cid||lst[lst.length-1].id));logChange(owner,cid?oldC:null,nc)}else if(cid)logChange(owner,oldC,null);close();render()}
 function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});render()}
