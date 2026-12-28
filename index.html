@@ -1282,8 +1282,8 @@ function nBiblioteca(){
   return`<div class="vstack npg">${nHead(h(catN(c[0])),sub)}${impBar(c[0])}${own}${rg?R.catView(c[0],f):l.length?'':'<div class="empty">Nenhum conteúdo nesta categoria ainda.</div>'}</div>`}
  const tot=k=>n(k)+(R&&R.has(k)?R.count(k):0)+(R?R.rows(k,impItems(k)):impItems(k).length);
  return`<div class="vstack npg">${nHead('Biblioteca','Regras, itens, criaturas, raças e outros conteúdos das suas campanhas')}
- <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(catN(k))}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div>${credits()}</div>`}
-/* crédito exigido pela licença CC BY 4.0 do SRD: uma vez só, recolhido no rodapé da Biblioteca */
+ <div class="lcats">${cats.map(([k,i])=>{const im=layImg('cat.'+k);return`<a class="lcat" href="#biblioteca/${encodeURIComponent(k)}">${im?`<span class="lim">${imgEl(im)}</span>`:`<span class="lic">${ic(i)}</span>`}<b>${h(catN(k))}</b><small>${plural(tot(k),'item','itens')}</small></a>`}).join('')}</div></div>`}
+/* crédito exigido pela licença CC BY 4.0 do SRD: uma vez só, recolhido em Configurações */
 function credits(){const u='<a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">SRD 5.2.1</a>',c='<a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">CC BY 4.0</a>';
  return`<details class="rgnote" data-noi18n style="margin-top:18px">${I18N.en?`<summary>Credits</summary><p>Includes material from the System Reference Document 5.2.1 (${u}) by Wizards of the Coast LLC, licensed under ${c}. Measurements converted to metric.</p>`:`<summary>Créditos</summary><p>Inclui material do System Reference Document 5.2.1 (${u}) da Wizards of the Coast LLC, sob a licença ${c}. Medidas convertidas para o sistema métrico e texto traduzido para o português.</p>`}</details>`}
 window.RGrender=()=>render();
@@ -2035,7 +2035,7 @@ function nConfig(){
  ${blk('Layout','O espaço entre os cards e o tamanho das imagens.',opt('dens','conf','<span class="cfi conf"><i></i><i></i></span>','Confortável','Padrão, mais espaço')+opt('dens','cmp','<span class="cfi cmpi"><i></i><i></i><i></i><i></i></span>','Compacto','Cabe mais na tela'))}
  ${blk('Menu lateral','Como o menu da esquerda aparece.',opt('menu','full',`<span class="cfm">${ic('home')}<em>Início</em></span>`,'Completo','Ícones e nomes')+opt('menu','mini',`<span class="cfm">${ic('home')}</span>`,'Só ícones','Mais espaço para as páginas'))}
  ${blk('Cor de destaque','Muda a cor dos botões, links e marcações e dá o tom do fundo, dos cards e das bordas do site todo.',ACCENTS.map(a=>opt('accent',a[0],`<span class="cfsw" style="background:${a[2]}"></span>`,a[1],a[0]==='azul'?'Padrão':'')).join(''))}
- <div class="row"><button class="sm" data-a="prefreset">Voltar ao padrão</button></div></div>`}
+ <div class="row"><button class="sm" data-a="prefreset">Voltar ao padrão</button></div>${credits()}</div>`}
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',ev=>{
