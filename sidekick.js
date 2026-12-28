@@ -23,6 +23,9 @@ function avgLevel(chars,pc){if(!pc)return 1;const g=pc.campaign?chars.filter(c=>
 const api={CLS,ROLE,crNum,parsePV,parseAttrs,speaks,hpAt,prof,avgLevel};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 window.SKK=api;
+/* o script do index.html fica dentro de um bloco: ele entrega aqui o que as telas usam */
+let S,$,h,uid,nm,asGM,put,open,close,toast,findChar,allChars,LINKS,render,renderNow,nHead;
+window.skInit=x=>({S,$,h,uid,nm,asGM,put,open,close,toast,findChar,allChars,LINKS,render,renderNow,nHead}=x);
 
 /* ---------- telas ---------- */
 const monsters=()=>(window.RGextra?window.RGextra('Monstros'):[]).filter(x=>crNum(fv(x,'ND','CR'))<=.5).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
