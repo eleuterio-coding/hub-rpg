@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {buildIndex,find,manual}=createRequire(import.meta.url)('../wiki.js');
+const e=(name,cat,extra)=>({name,cat,href:'#'+cat+'/'+name,...extra});
+const ix=buildIndex([e('Bola de Fogo','Magias'),e('Luz','Magias'),e('Ajuda','Magias'),e('Alerta','Talentos'),e('Caído','Regras',{solo:true}),e('Ação','Regras',{auto:false}),e('Passos Longos','Magias')]);
+const names=(t,w)=>find(t,ix,w).map(h=>t.slice(h.i,h.i+h.len));
+test('nome composto com maiúsculas vira link',()=>assert.deepEqual(names('Você conjura Bola de Fogo e Passos Longos.'),['Bola de Fogo','Passos Longos']));
+test('texto em minúsculas não vira link',()=>assert.deepEqual(names('uma bola de fogo de passos longos'),[]));
+test('palavra comum só vira link com pista',()=>{assert.deepEqual(names('Luz forte enche a sala. Ajuda é bem-vinda.'),[]);assert.deepEqual(names('Você conhece o truque Luz e tem o talento Alerta.'),['Luz','Alerta'])});
+test('célula que é só o nome vira link',()=>assert.deepEqual(names('Luz',true),['Luz']));
+test('condição vira link; termo geral do glossário não',()=>assert.deepEqual(names('O alvo fica Caído como Ação.'),['Caído']));
+test('não casa no meio de outra palavra',()=>assert.deepEqual(names('Bola de Fogos'),[]));
+test('[[nome]] liga; desconhecido perde só os colchetes',()=>{const r=manual('Use [[bola de fogo]] e [[Maldição X|algo]].',ix);assert.equal(r[1].e.name,'Bola de Fogo');assert.equal(r[1].label,'bola de fogo');assert.equal(r.filter(p=>typeof p==='string').join(''),'Use  e algo.')});

@@ -344,5 +344,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rgjump],
  else if(b.dataset.rgmore){if(window.RGmore)window.RGmore(b.dataset.rgmore)}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.rgf&&window.RGfilter){window.RGfilter(el.dataset.rgf,el.value);el.blur()}});
 
-window.RG={rows,noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
+/* para os links de wiki: itens dos arquivos de regras (glossário: só as condições viram link sozinhas) e endereço dos importados */
+let wkv=0;
+const WKCAT=['Regras','Idiomas','Ferramentas','Equipamentos de Aventura','Regras da Casa'];
+function wkList(){const out=[];wkv=0;for(const cat of WKCAT)for(const[file]of files(cat)){need(file);const m=DATA[file];if(!m)continue;wkv++;
+ for(const x of m.entries||[]){const cond=file==='regras-srd'&&/^(Condição|Condition)$/.test(x.tp||'');out.push({name:x.name,cat,href:href(cat,file,x.id),auto:file==='regras-srd'?cond:true,solo:cond})}}return out}
+const wkHref=(cat,k)=>{const f=files(cat).map(x=>x[0]).find(x=>MERGE.includes(x))||IMPF;return href(cat,f,IID+k)};
+window.RG={wkList,wkHref,wkVersion:()=>WKCAT.reduce((n,c)=>n+files(c).filter(x=>DATA[x[0]]).length,0),rows,noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
 })();
