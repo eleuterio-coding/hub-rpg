@@ -118,7 +118,7 @@ CR.bgs=()=>memo('bgs',()=>items('backgrounds').filter(x=>B[x.k]).map(x=>{
  const fm=enF(x,'Talento').match(/^([^(]+?)\s*(?:\(([^)]+)\))?$/)||[];const fe=items('feats').find(f=>norm(enName(f))===norm(fm[1]));
  const tl=enF(x,'Ferramentas').replace(/[’]/g,"'");const tp=tl.match(/Choose one kind of (Artisan|Musical|Gaming)/i);
  const eqT=enF(x,'Equipamento')||(enText(x).match(/Equipment:?\*\*:?\s*([^\n]+)/)||[])[1]||'';const ea=eqT.match(/\(A\)\s*([^]*?);?\s*or\s*\(B\)/i);const eqA=ea?ea[1].replace(/[;,]\s*$/,'').trim():'';
- const pm=String(x.text).match(/\(A\)\s*([^]*?);?\s*ou\s*\(B\)/i);
+ const re=/\(A\)\s*([^]*?);?\s*ou\s*\(B\)/i;const pm=String(((x.f||[]).find(p=>p[0]==='Equipamento')||[])[1]||'').match(re)||String(x.text).match(re);
  return{...entry('Antecedentes',x),n:B[x.k][0],band:B[x.k][1],at,sk,feat:fe?{id:fe.k,list:fm[2]||''}:null,
   tool:tp?null:tl,toolPick:tp?[1,{artisan:'art',musical:'mus',gaming:'jog'}[tp[1].toLowerCase()]]:null,eqA,eqAShow:EN()||!pm?eqA:pm[1].replace(/[;,]\s*$/,'').trim(),goldA:goldEn((eqA.match(/[\d,.]+\s*GP\s*$/i)||[''])[0])}}));
 CR.bg=k=>CR.bgs().find(x=>x.id===k)||null;
