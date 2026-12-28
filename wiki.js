@@ -65,7 +65,7 @@ function run(){queued=false;if(!H)return;const body=document.body;obs.disconnect
   for(const box of auto){box.dataset.wk='1';const seen=new Set(box.closest('a')?null:[...box.querySelectorAll('a')].map(a=>decodeURIComponent(a.getAttribute('href')||'')));if(box.closest('a'))continue;seen.add(here);
    for(const n of texts(box,n=>!n.parentElement.closest(SKIP))){const t=n.nodeValue,p=n.parentElement,whole=/^(TD|LI|I|EM)$/.test(p.tagName)&&p.childNodes.length===1;
     const hits=find(t,ix,whole).filter(h=>{const k=decodeURIComponent(h.e.href);if(seen.has(k))return false;seen.add(k);return true});if(!hits.length)continue;
-    const parts=[];let pos=0;for(const h of hits){parts.push(t.slice(pos,h.i),link(h.e,t.slice(h.i,h.i+h.len)));pos=h.i+h.len}parts.push(t.slice(pos));swap(n,parts)}}
+    const parts=[];let pos=0;for(const h of hits){const l=link(h.e,t.slice(h.i,h.i+h.len));if(p.closest('.cw'))l.target='_blank';/* na criação, abre ao lado para não sair do passo a passo */parts.push(t.slice(pos,h.i),l);pos=h.i+h.len}parts.push(t.slice(pos));swap(n,parts)}}
  }catch(e){console.error('wiki',e)}
  finally{obs.observe(body,{childList:true,subtree:true,characterData:true})}}
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(run)}};

@@ -149,7 +149,6 @@ const langOpts=have=>LANGS.filter(([en])=>en!=='Common'&&en!=='Druidic'&&en!=='G
 const lvTxt=n=>n===0?'Truque':n+'º círculo';
 const mt=n=>String(n).replace('.',',')+' m';
 const srcTxt=s=>/Eberron/.test(s||'')?'Eberron':"Player's Handbook";
-const spSrc=k=>({E:'Eberron',L:'Linhagens de 5e'})[(R[k]||{}).src]||"Player's Handbook";
 
 /* ---------- passos ---------- */
 const PANE={};
@@ -164,8 +163,8 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
  :box('Vínculo',`<div class="fields">${x.gm?`<label>Campanha${sel('link.campaign',(x.camps||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Aventura${sel('link.adventure',(x.advs||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label><label>Sessão${sel('link.session',(x.sess||[]).map(c=>[c.id,c.name]),'Nenhuma')}</label>`:'<p class="cw-hint full">Campanha, aventura e sessão são definidas pelo mestre.</p>'}<label>Status${sel('link.status',['Ativo','Aposentado','Desaparecido','Morto'].map(s=>[s,s]))}</label></div>`)}`};
 
 PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=CR.race(b).r;
- if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=spSrc(x.id);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Raça</h2><p class="cw-hint">Em 2024 a raça não dá aumento de atributo: os bônus vêm do antecedente.</p>${az([...grp],e=>e[0]).map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
+ if(!r||st.q.pickRace){
+  return`<h2>Raça</h2><p class="cw-hint">Em 2024 a raça não dá aumento de atributo: os bônus vêm do antecedente.</p><div class="cw-cards">${az(rs,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`}
  const x=CR.speciesOf(b);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
  let h=`<h2>Raça</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',r.fly?'voo '+mt(r.fly):'',r.swim?'natação '+mt(r.swim):'',r.climb?'escalada '+mt(r.climb):'',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar raça</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
