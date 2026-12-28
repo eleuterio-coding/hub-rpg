@@ -30,15 +30,13 @@ test('os 21 cartões continuam, sem Encantos e Bênçãos',()=>{
  assert.equal(c.length,21);assert.ok(!c.includes('Encantos')&&!c.includes('Bênçãos'));
  assert.deepEqual([...c.filter(k=>RG.count(k))].sort(),['Comércio e Despesas','Equipamentos de Aventura','Ferramentas','Idiomas','Regras','Regras da Casa']);
 });
-test('a criação não tem regras, só a estrutura, e não trava por causa disso',()=>{
- for(const k of['C','SUB','R','B','F','SPELLS'])assert.equal(Object.keys(CRD[k]).length,0,k);
- for(const k of['WEAP','ARM','GEAR','LANGS','DRAGONS'])assert.equal(CRD[k].length,0,k);
- const b={v:CR.V,g:'f',name:'Lyra',levels:[{c:''},{c:''},{c:''}],base:{FOR:12,DES:14,CON:12,INT:12,SAB:12,CAR:10}};
- assert.equal(Object.keys(CR.pending(b)).length,0);const d=CR.derive(b);assert.equal(d.lvl,3);assert.equal(d.ac,12);assert.equal(d.hp,10);
- assert.ok(CR.pending({...b,base:{...b.base,FOR:18}}).atributos,'a Regra da Casa 06 continua valendo');
+test('a criação tem as tabelas de números; os textos vêm da Biblioteca',()=>{
+ assert.equal(Object.keys(CRD.C).length,13);assert.equal(Object.keys(CRD.R).length,15);assert.ok(Object.keys(CRD.B).length>=18);
+ assert.deepEqual(Array.from(CRD.HOUSE.featLv),[1,3,6,9,12,15,18,19]);
+ const src=rd('criacao.js');assert.ok(src.includes("collection('hub_pub')")&&!src.includes('hub_rules'));
 });
-test('a estrutura calcula de novo quando as tabelas são preenchidas',()=>{
- CRD.C.teste={n:['Teste','Teste','Teste'],en:'Test',hd:8,sv:['FOR','CON'],arm:'L',wpn:['simples'],sk:[1,['atle']],prim:'FOR',sub:3,mc:{req:[['FOR',13]]},eq:{A:{items:[],gp:5}},f:[[1,'Algo','texto']]};
- const b={v:CR.V,g:'m',levels:[{c:'teste'},{c:'teste',hpMode:'avg'}],cc:{teste:{sk:['atle'],pack:'A'}},lc:{},base:{FOR:12,DES:12,CON:12,INT:12,SAB:12,CAR:12}};
- const d=CR.derive(b);assert.equal(d.hp,8+1+5+1);assert.equal(d.skills.find(s=>s.k==='atle').v,3);assert.equal(Object.keys(CR.pending(b)).length,0);delete CRD.C.teste;
+test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
+ const b={v:CR.V,g:'m',levels:Array.from({length:5},()=>({c:'fighter',hpMode:'avg'})),cc:{},lc:{},base:{FOR:14,DES:12,CON:14,INT:10,SAB:12,CAR:10}};
+ const d=CR.derive(b);assert.equal(d.lvl,5);assert.equal(d.hp,12+4*8);assert.equal(d.pb,3);
+ assert.ok(CR.pending({...b,base:{...b.base,FOR:19}}).atributos,'a Regra da Casa 06 continua valendo');
 });
