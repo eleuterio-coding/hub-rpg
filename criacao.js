@@ -32,7 +32,13 @@ CR.mastN=m=>EN()?m:(MASTERY[m]||m);
 const PROP={Range:'alcance','Two-Handed':'Duas Mãos','unless mounted':'exceto montado',Light:'Leve',Finesse:'Acuidade',Thrown:'Arremesso',Versatile:'Versátil',Heavy:'Pesada',Reach:'Alcance',Ammunition:'Munição',Loading:'Recarga',Arrow:'Flecha',Bolt:'Virote',Bullet:'Bala',Needle:'Agulha'};
 CR.propN=t=>EN()?t:String(t||'').replace(/Two-Handed|unless mounted|Light|Finesse|Thrown|Versatile|Heavy|Reach|Ammunition|Loading|Arrow|Bolt|Bullet|Needle|Range/g,k=>PROP[k]);
 /* itens dos pacotes: armas e armaduras conhecidas aparecem em português */
-CR.itemN=t=>{if(EN())return t;const m=String(t).match(/^(?:(\d+) )?(.+)$/);const q=m[1],n=m[2];const x=[...WEAP,...ARM].find(y=>y.en===n||(q&&y.en+'s'===n)||(q&&y.en.replace(/f$/,'ves')===n));if(x)return x.pt+(q?' ×'+q:'');const k=ITEMPT[norm(n)]||ITEMPT[norm(n.replace(/s$/,''))];return k?k+(q?' ×'+q:''):t};
+/* itens dos kits iniciais que não vêm dos módulos, e o complemento entre parênteses (pedido do Rafael, 2026-12-28) */
+const KITPT={'arrows':'Flecha','quiver':'Aljava','shield':'Escudo','robe':'Manto','spellbook':'Grimório','book':'Livro','holy symbol':'Símbolo Sagrado','druidic focus':'Foco Druídico','arcane focus':'Foco Arcano','musical instrument':'Instrumento Musical',"artisan's tools or musical instrument":'Ferramentas de Artesão ou Instrumento Musical',
+ "thieves' tools":'Ferramentas de Ladrão',"tinker's tools":'Ferramentas de Funileiro','herbalism kit':'Kit de Herbalismo',"burglar's pack":'Pacote de Assaltante',"dungeoneer's pack":'Pacote de Explorador de Masmorras',"entertainer's pack":'Pacote de Artista',"explorer's pack":'Pacote de Explorador',"priest's pack":'Pacote de Sacerdote',"scholar's pack":'Pacote de Estudioso',
+ 'quarterstaff':'Bordão','sprig of mistletoe':'ramo de visco','crystal':'cristal','orb':'orbe','occult lore':'saber oculto'};
+const slug=e=>e.id||norm(e.item).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+CR.itemN=t=>{if(EN())return t;const par=String(t).match(/^(.+?) \(([^)]+)\)$/);if(par){const d=CR.itemN(par[2]);return CR.itemN(par[1])+' ('+d+')'}
+ const m=String(t).match(/^(?:(\d+) )?(.+)$/);const q=m[1],n=m[2];const x=[...WEAP,...ARM].find(y=>y.en===n||(q&&y.en+'s'===n)||(q&&y.en.replace(/f$/,'ves')===n));if(x)return x.pt+(q?' ×'+q:'');const k=ITEMPT[norm(n)]||ITEMPT[norm(n.replace(/s$/,''))]||KITPT[norm(n)];return k?k+(q?' ×'+q:''):t};
 const ITEMPT={};
 
 /* ---------- carregamento: tudo vem da Biblioteca (itens importados, Firestore hub_pub) e dos módulos do repositório ----------
@@ -85,9 +91,9 @@ function catalogs(){
  const A=[];for(const x of items('armors')){const tp=enF(x,'Tipo');if(!tp)continue;const k=/^Light/i.test(tp)?'L':/^Medium/i.test(tp)?'M':/^Heavy/i.test(tp)?'H':/^Shield/i.test(tp)?'S':'';if(!k)continue;const ca=enF(x,'CA');
   A.push({id:String(x.k).replace(/-armor$/,''),en:enName(x),pt:x.name,k,ac:+(ca.match(/\d+/)||[0])[0],dex:k==='L'?99:k==='M'?2:0,str:+((x.en&&x.en.f||[]).map(p=>p[1]).join(' ').match(/Str (\d+)/)||[0,0])[1],stealth:(x.en&&x.en.f||[]).some(p=>p[1]==='Disadvantage')?1:0,cost:goldEn(((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/ GP$/.test(v))||'')})}
  if(A.length){ARM.length=0;ARM.push(...A)}
- const T=RAW.rtools;if(T)for(const g in TOOLS)for(const t of TOOLS[g]){const e=(T.en.items||[]).find(y=>norm(y.item)===norm(t[0]));const p=e&&(T.pt.items||[]).find(y=>y.id===e.id);if(p)t[1]=p.item}
+ const T=RAW.rtools;if(T)for(const g in TOOLS)for(const t of TOOLS[g]){const e=(T.en.items||[]).find(y=>norm(y.item)===norm(t[0]));const p=e&&(T.pt.items||[]).find(y=>y.id===slug(e));if(p)t[1]=p.item}
  Object.keys(TOOLPT).forEach(k=>delete TOOLPT[k]);Object.assign(TOOLPT,Object.fromEntries(Object.values(TOOLS).flat()));
- for(const r of[RAW.rgear,RAW.rtools])if(r)for(const e of r.en.items||[]){const p=(r.pt.items||[]).find(y=>y.id===e.id);if(p)ITEMPT[norm(e.item)]=p.item}
+ for(const r of[RAW.rgear,RAW.rtools])if(r)for(const e of r.en.items||[]){const p=(r.pt.items||[]).find(y=>y.id===slug(e));if(p)ITEMPT[norm(e.item)]=p.item}
  for(const k of['advgear','armors'])for(const x of items(k))ITEMPT[norm(enName(x))]=x.name;
  const L=RAW.rlang;if(L){const all=(L.en.items||[]).map(e=>[e.item,((L.pt.items||[]).find(p=>p.id===(e.id||e.item.toLowerCase().replace(/\s+/g,'-')))||e).item]);if(all.length){LANGS.length=0;LANGS.push(...all);RARE.length=0;Object.assign(LANGPT,Object.fromEntries(all))}}
 }
