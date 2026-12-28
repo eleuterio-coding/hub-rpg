@@ -298,7 +298,7 @@ window.I18N_EN={
 "E-mail": "Email",
 "E-mail inválido.": "Invalid email.",
 "E-mail ou senha incorretos.": "Wrong email or password.",
-"Este navegador bloqueou o login com Google. Abra o link no Chrome ou no Safari, ou use e-mail e senha.": "This browser blocked Google sign-in. Open the link in Chrome or Safari, or use email and password.",
+"O navegador bloqueou a janela do Google. Não use esse botão: crie a conta aqui, com seu nome, e-mail e uma senha nova. Se você já criou conta assim, toque em “Já tenho conta”.": "The browser blocked the Google window. Don't use that button: create the account here, with your name, email and a new password. If you already created one this way, tap “I already have an account”.",
 "Você abriu o link dentro de outro aplicativo, e o login pode não funcionar aqui. Abra este endereço no Chrome ou no Safari.": "You opened the link inside another app, and signing in may not work here. Open this address in Chrome or Safari.",
 "A conta foi criada, mas este navegador não guardou o login. Abra o link no Chrome ou no Safari, fora do modo anônimo, e entre com o mesmo e-mail e senha.": "Your account was created, but this browser didn't keep you signed in. Open the link in Chrome or Safari, outside private mode, and sign in with the same email and password.",
 "Editar": "Edit",
