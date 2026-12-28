@@ -1,5 +1,5 @@
 {
- "note": "Languages, typical speakers, and alphabets follow the D&D 3.5 table, with Aquan, Auran, Ignan, and Terran grouped as Primordial.",
+ "note": "Languages, typical speakers, and alphabets follow the D&D 3.5 table, with Aquan, Auran, Ignan, and Terran grouped as Primordial. Gith and Quori were added because of the species in this hub.",
  "items": [
   {
    "item": "Abyssal",
@@ -58,6 +58,13 @@
    "short": "Tongue of giants."
   },
   {
+   "item": "Gith",
+   "speakers": "Githyanki, githzerai",
+   "alphabet": "Tir'su",
+   "desc": "Tongue of the people who broke free of illithid rule and then split in two. Githyanki and githzerai still share it, but each people speaks and uses it in its own way: one for war commands, the other for the discipline of the mind. Its script, called Tir'su, is recognized at once across the planes.",
+   "short": "Tongue of the gith."
+  },
+  {
    "item": "Gnoll",
    "speakers": "Gnolls",
    "alphabet": "Common",
@@ -106,6 +113,13 @@
    "text": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one.",
    "desc": "Spoken by elementals since before the worlds took shape, it sounds like waves, wind, flame or stone depending on the dialect. Aquan, Auran, Ignan and Terran are its four voices, and whoever masters one understands the others. Ancient spellcasters used it to bind genies and calm storms.",
    "short": "Tongue of elementals."
+  },
+  {
+   "item": "Quori",
+   "speakers": "Quori, kalashtar",
+   "alphabet": "Quori",
+   "desc": "Born in Dal Quor, the plane of dreams, it is the tongue of the quori spirits. The kalashtar inherited it from the spirits bound to their ancestors and use it in meditation, teaching and the tradition that holds them together. Listeners often say it sounds like something remembered from a dream.",
+   "short": "Tongue of the quori."
   },
   {
    "item": "Sylvan",

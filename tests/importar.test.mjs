@@ -48,8 +48,8 @@ test('Regras do SRD: 180 textos em cada língua, com os mesmos ids',()=>{
  const pt=rd('regras/pt/regras-srd.json'),en=ctx.window.I18N.metric(rd('regras/en/srd-rules.json'));
  assert.deepEqual(JSON.parse(pt).items.map(x=>[x.id,x.chapter,x.tag]),JSON.parse(en).items.map(x=>[x.id,x.chapter,x.tag]));assert.ok(!/½ by|\| 5 by 1\.5 m/.test(en));const e=RG._A['regras-srd'](JSON.parse(pt)).entries;
  assert.equal(e.length,RG.count('Regras'));assert.equal(new Set(e.map(x=>x.id)).size,180);assert.equal(e.filter(x=>x.tag==='Condition').length,15);assert.ok(e.every(x=>RG.md(x.md,{heads:x.heads}).length>30))});
-test('Idiomas: 17 nas duas línguas, com os elementais só como Primordial',()=>{const en=JSON.parse(rd('regras/en/languages.json')).items,pt=JSON.parse(rd('regras/pt/idiomas.json')).items;
- for(const l of[en,pt]){const n=l.map(x=>x.item);assert.equal(n.length,17);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))}
+test('Idiomas: 19 nas duas línguas, com os elementais só como Primordial',()=>{const en=JSON.parse(rd('regras/en/languages.json')).items,pt=JSON.parse(rd('regras/pt/idiomas.json')).items;
+ for(const l of[en,pt]){const n=l.map(x=>x.item);assert.equal(n.length,19);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.ok(n.includes('Primordial')&&!n.some(x=>/Aquan|Auran|Ignan|Terran/.test(x)))}
  assert.deepEqual(pt.map(x=>x.id).sort(),en.map(x=>x.item.toLowerCase()).sort())});
 test('Despesas do SRD: quatro páginas e preços conferidos nas duas línguas',()=>{const i=JSON.parse(rd('regras/en/expenses.json')).items,p=JSON.parse(rd('regras/pt/despesas.json')).items;assert.deepEqual(i.map(x=>x.item),['Lifestyle Expenses','Food, Drink, and Lodging','Hirelings','Spellcasting']);
  const t=i[1].text.replace(/ +/g,' ');for(const x of['| Comfortable | 8 SP |','| Wealthy | 2 GP |','| Aristocratic | 4 GP |','| Meal, Aristocratic | 6 SP |','| Ale (mug) | 4 CP |'])assert.ok(t.includes(x),x);assert.equal(i[0].text.match(/^### /gm).length,7);

@@ -1,5 +1,5 @@
 {
- "note": "Os idiomas, falantes típicos e alfabetos seguem a tabela do D&D 3.5, com Aquan, Auran, Ignan e Terran agrupados como Primordial.",
+ "note": "Os idiomas, falantes típicos e alfabetos seguem a tabela do D&D 3.5, com Aquan, Auran, Ignan e Terran agrupados como Primordial. Gith e Quori foram acrescentados por causa das raças do hub.",
  "items": [
   {
    "id": "abyssal",
@@ -66,6 +66,14 @@
    "short": "Língua dos gigantes."
   },
   {
+   "id": "gith",
+   "item": "Gith",
+   "speakers": "Githyanki, githzerai",
+   "alphabet": "Tir'su",
+   "desc": "Língua do povo que se libertou do jugo dos illithids e depois se partiu em dois. Githyanki e githzerai ainda a compartilham, mas cada povo a pronuncia e a usa à sua maneira: uns para ordens de guerra, outros para a disciplina da mente. Sua escrita, chamada Tir'su, é reconhecível de imediato entre os planos.",
+   "short": "Língua dos gith."
+  },
+  {
    "id": "gnoll",
    "item": "Gnoll",
    "speakers": "Gnolls",
@@ -121,6 +129,14 @@
    "text": "Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com as que conhecem um diferente.",
    "desc": "Falada pelos elementais desde antes de os mundos tomarem forma, soa como ondas, vento, chama ou pedra conforme o dialeto. Aquan, Auran, Ignan e Terran são suas quatro vozes, e quem domina uma compreende as outras. Antigos conjuradores a usavam para prender gênios e acalmar tempestades.",
    "short": "Língua dos elementais."
+  },
+  {
+   "id": "quori",
+   "item": "Quori",
+   "speakers": "Quori, kalashtar",
+   "alphabet": "Quori",
+   "desc": "Nascida em Dal Quor, o plano dos sonhos, é a língua dos espíritos quori. Os kalashtar a herdaram dos espíritos que se uniram aos seus ancestrais e a usam em meditações, ensinamentos e na tradição que os mantém unidos. Quem a ouve costuma dizer que soa como algo lembrado de um sonho.",
+   "short": "Língua dos quori."
   },
   {
    "id": "sylvan",

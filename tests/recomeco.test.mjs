@@ -95,6 +95,10 @@ test('espécie dá o idioma nativo sem gastar as duas escolhas', () => {
   assert.equal(j({ race: 'elf', sub: 'drow' }), '["Elvish","Undercommon"]');
   assert.equal(j({ race: 'human' }), '[]');
   assert.equal(j({ race: 'tiefling', sub: 'infernal' }), '["Infernal"]');
+  assert.equal(j({ race: 'gith', sub: 'zerai' }), '["Gith"]');
+  assert.equal(j({ race: 'kalashtar' }), '["Quori"]');
+  assert.equal(j({ race: 'harengon' }), '["Sylvan"]');
+  assert.equal(j({ race: 'owlin' }), '["Sylvan"]');
 });
 
 test('a lista de idiomas recebe uma lista (um Set travava o passo Espécie)', () => {

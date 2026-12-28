@@ -18,7 +18,7 @@ const TOOLS={art:[["Alchemist's Supplies",'Suprimentos de alquimista'],["Brewer'
  out:[['Disguise Kit','Kit de disfarce'],['Forgery Kit','Kit de falsificação'],['Herbalism Kit','Kit de herbalismo'],["Navigator's Tools",'Ferramentas de navegador'],["Poisoner's Kit",'Kit de envenenador'],["Thieves' Tools",'Ferramentas de ladrão']]};
 /* idiomas de 2024: Comum + 2 idiomas padrão na origem do personagem */
 const LANGS=[['Common','Comum'],['Common Sign Language','Língua de sinais comum'],['Draconic','Dracônico'],['Dwarvish','Anão'],['Elvish','Élfico'],['Giant','Gigante'],['Gnomish','Gnômico'],['Goblin','Goblin'],['Halfling','Halfling'],['Orc','Orc']];
-const RARE=[['Abyssal','Abissal'],['Celestial','Celestial'],['Deep Speech','Dialeto Subterrâneo'],['Druidic','Druídico'],['Infernal','Infernal'],['Primordial','Primordial'],['Sylvan','Silvestre'],["Thieves' Cant",'Gíria de ladrão'],['Undercommon','Subcomum']];
+const RARE=[['Abyssal','Abissal'],['Celestial','Celestial'],['Deep Speech','Dialeto Subterrâneo'],['Druidic','Druídico'],['Gith','Gith'],['Infernal','Infernal'],['Primordial','Primordial'],['Quori','Quori'],['Sylvan','Silvestre'],["Thieves' Cant",'Gíria de ladrão'],['Undercommon','Subcomum']];
 /* espaços de magia de conjurador completo por nível */
 const FULL=[[],[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
 /* tabelas por nível de classe (índice 0 não usado) */
@@ -182,7 +182,7 @@ const R={
 for(const k in R){R[k].lang=['Common'];R[k].langPick=2}
 /* idiomas nativos (Regras da Casa: automáticos, não gastam as duas escolhas). Nomes como no módulo Idiomas. */
 const NAT={aasimar:['Celestial'],dragonborn:['Draconic'],dwarf:['Dwarven'],elf:['Elven'],gnome:['Gnome'],goliath:['Giant'],halfling:['Halfling'],orc:['Orc'],khoravar:['Elven'],
- aarakocra:['Primordial'],genasi:['Primordial'],fairy:['Sylvan'],firbolg:['Elven','Giant'],satyr:['Sylvan'],locathah:['Primordial'],triton:['Primordial'],verdan:['Goblin'],tortle:['Primordial'],kenku:['Primordial']};
+ aarakocra:['Primordial'],genasi:['Primordial'],fairy:['Sylvan'],firbolg:['Elven','Giant'],satyr:['Sylvan'],locathah:['Primordial'],triton:['Primordial'],verdan:['Goblin'],tortle:['Primordial'],kenku:['Primordial'],gith:['Gith'],kalashtar:['Quori'],harengon:['Sylvan'],owlin:['Sylvan']};
 for(const k in NAT)R[k].nat=NAT[k];
 const NATSUB={elf:{drow:['Undercommon']},tiefling:{abyssal:['Abyssal'],chthonic:['Infernal'],infernal:['Infernal']}};
 for(const k in NATSUB)for(const s of R[k].sub)if(NATSUB[k][s.k])s.nat=NATSUB[k][s.k];
