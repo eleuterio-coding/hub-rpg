@@ -29,8 +29,8 @@ CR.featureN=n=>EN()?n:(FPT[n]||n);
 CR.wN=w=>w?(EN()?w.en:w.pt):'';
 CR.dtyN=t=>EN()?t:(DTY[t]||t);
 CR.mastN=m=>EN()?m:(MASTERY[m]||m);
-const PROP={'Two-Handed':'Duas Mãos','unless mounted':'exceto montado',Light:'Leve',Finesse:'Acuidade',Thrown:'Arremesso',Versatile:'Versátil',Heavy:'Pesada',Reach:'Alcance',Ammunition:'Munição',Loading:'Recarga',Arrow:'Flecha',Bolt:'Virote',Bullet:'Bala',Needle:'Agulha'};
-CR.propN=t=>EN()?t:String(t||'').replace(/Two-Handed|unless mounted|Light|Finesse|Thrown|Versatile|Heavy|Reach|Ammunition|Loading|Arrow|Bolt|Bullet|Needle/g,k=>PROP[k]);
+const PROP={Range:'alcance','Two-Handed':'Duas Mãos','unless mounted':'exceto montado',Light:'Leve',Finesse:'Acuidade',Thrown:'Arremesso',Versatile:'Versátil',Heavy:'Pesada',Reach:'Alcance',Ammunition:'Munição',Loading:'Recarga',Arrow:'Flecha',Bolt:'Virote',Bullet:'Bala',Needle:'Agulha'};
+CR.propN=t=>EN()?t:String(t||'').replace(/Two-Handed|unless mounted|Light|Finesse|Thrown|Versatile|Heavy|Reach|Ammunition|Loading|Arrow|Bolt|Bullet|Needle|Range/g,k=>PROP[k]);
 /* itens dos pacotes: armas e armaduras conhecidas aparecem em português */
 CR.itemN=t=>{if(EN())return t;const m=String(t).match(/^(?:(\d+) )?(.+)$/);const q=m[1],n=m[2];const x=[...WEAP,...ARM].find(y=>y.en===n||(q&&y.en+'s'===n)||(q&&y.en.replace(/f$/,'ves')===n));if(x)return x.pt+(q?' ×'+q:'');const k=ITEMPT[norm(n)]||ITEMPT[norm(n.replace(/s$/,''))];return k?k+(q?' ×'+q:''):t};
 const ITEMPT={};
