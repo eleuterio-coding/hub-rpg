@@ -179,9 +179,14 @@ CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,gr
  for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
  return out});
 /* itens mágicos liberados, por raridade, com os atributos básicos (pedido do Rafael, 2026-12-28) */
+const MPRECO=[100,400,4000,40000,200000];
 const MRARO=[['Comum','Common'],['Incomum','Uncommon'],['Raro','Rare'],['Muito Raro','Very Rare'],['Lendário','Legendary'],['Artefato','Artifact'],['Varia','Varies']];
 CR.magic=()=>memo('magic',()=>{const g=(x,k)=>(EN()&&enF(x,k))||fv(x.f,k);const rank=r=>{const v=norm(fv(r,'Raridade'));const i=MRARO.findIndex(p=>v===norm(p[0])||v===norm(p[1]));return i<0?MRARO.length-1:i};
- return items('magic').map(x=>{const r=rank(x.f);return{id:x.k,n:EN()?enName(x):x.name,tipo:g(x,'Tipo'),base:g(x,'Base'),res:g(x,'Restrição'),r,rar:MRARO[r][EN()?1:0],md:EN()?enText(x):x.text,lib:lib('Itens Mágicos',x.k)}}).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,'pt'))});
+ /* valor por raridade (regras base); consumível custa metade; arma ou armadura soma o preço da peça base */
+ const tiers=v=>{const t=norm(v);const has=[[/(^|[^a-z])(comum|common)\b/,0],[/incomum|uncommon/,1],[/(?<!muito )(?<!very )\b(raro|rare)\b/,2],[/muito raro|very rare/,3],[/lendario|legendary/,4]].filter(p=>p[0].test(t)).map(p=>p[1]);return has.length?has:/artefato|artifact/.test(t)?[]:[0,1,2,3,4]};
+ return items('magic').map(x=>{const r=rank(x.f);const ty=norm(fv(x.f,'Tipo')),bs=norm(fv(x.f,'Base'));const half=/pocao|potion|pergaminho|scroll/.test(ty)||/municao|ammunition/.test(bs+' '+norm(x.name+' '+enName(x)));
+  const kind=half?'':/^(arma|weapon)$/.test(ty)?'w':/^(armadura|armor)$/.test(ty)?'a':'';const pool=kind==='w'?WEAP:kind==='a'?ARM:[];const fixed=pool.find(y=>[norm(y.en),norm(CR.wN(y))].includes(bs));
+  return{opts:tiers(fv(x.f,'Raridade')).map(i=>({r:i,rar:MRARO[i][EN()?1:0],cost:MPRECO[i]*(half?.5:1)})),kind,fixed:fixed?fixed.id:'',id:x.k,n:EN()?enName(x):x.name,tipo:g(x,'Tipo'),base:g(x,'Base'),res:g(x,'Restrição'),r,rar:MRARO[r][EN()?1:0],md:EN()?enText(x):x.text,lib:lib('Itens Mágicos',x.k)}}).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,'pt'))});
 CR.house=()=>memo('house',()=>{const r=RAW.house;if(!r)return{};const o={};const hl=id=>`#biblioteca/${encodeURIComponent('Regras da Casa')}/${encodeURIComponent('regras-da-casa~'+id)}`;
  (r.conjuntos_de_regras||[]).forEach((c,i)=>{o[c.numero]={n:cap(c.nome_original),md:c.texto_original_integral,lib:hl('C'+i)}});return o});
 
@@ -204,6 +209,7 @@ function featsOf(b){const o=[];const bc=b.bc||{},rc=b.rc||{};
   if(l.style&&!String(l.style).startsWith('_'))o.push({tl:j+1,src:'Estilo de luta',f:{id:l.style},path:`lc.${j}.style`,style:1});
   if(l.feat&&l.feat.id)o.push({tl:j+1,src:'Progressão universal',f:l.feat,path:`lc.${j}.feat`});
   if(l.nep&&l.nep.id)o.push({tl:j+1,src:'Talento de NEP',f:l.nep,path:`lc.${j}.nep`});
+  if(l.boon&&l.boon.id)o.push({tl:j+1,src:'Dádiva Épica da classe',f:l.boon,path:`lc.${j}.boon`});
   if(l.lesson&&l.lesson.id)o.push({tl:j+1,src:'Invocação (talento de origem)',f:l.lesson,path:`lc.${j}.lesson`});
   if(l.asi&&l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)o.push({tl:j+1,src:'Melhoria de atributo da classe',f:l.asi.f,path:`lc.${j}.asi.f`})}
  return o}
@@ -316,7 +322,8 @@ function levelChoices(b){const out=[];const tl=timeline(b);
    for(const[lv,n]of cl.mastery||[]){if(lv!==t.k)continue;const prev=(cl.mastery.filter(x=>x[0]<lv).pop()||[0,0])[1];L.push({t:'mastery',n:n-prev})}
    const sx=SUBX[subOf(b,t.c)];
    for(const x of[...(cl.ch||[]),...((sx&&sx.ch)||[])])if(x.lv===t.k&&!['secrets','arcanum'].includes(x.t))L.push({...x});
-   if((cl.extraAsi||[]).includes(t.k))L.push({t:'asi'})}
+   if(HOUSE.classAsiLv.includes(t.k)||(cl.extraAsi||[]).includes(t.k))L.push({t:'asi'});
+   if(t.k===HOUSE.classBoonLv)L.push({t:'boon'})}
   if(HOUSE.featLv.includes(t.tl))L.push({t:'feat'});
   if(HOUSE.nepLv.includes(t.tl))L.push({t:'nepfeat'});
   if(HOUSE.plusLv.includes(t.tl))L.push({t:'plus'});
@@ -421,7 +428,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const c0=ord[0];const C0=C[c0];const cc0=(b.cc||{})[c0]||{};const opt=C0&&cc0.pack&&C0.eq[cc0.pack];
  const goldC=opt?opt.gp:0;const band=(bg&&bg.band)||'Regular';const bp=(b.bc||{}).pack;const goldB=bg?(bp==='A'?bg.goldA:bp==='B'?HOUSE.bgGold:0):0;
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
- const spent=(eq.buy||[]).reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
+ const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
  const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,total:Math.round((goldC+goldB+extraW-spent)*100)/100};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
  return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:(s&&s.dv)||(r&&r.dv)||0,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
@@ -517,6 +524,7 @@ CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;sw
  case'sub':return subOf(b,t.c)?'':'escolha a subclasse.';
  case'feat':return l.feat&&l.feat.id?'':'escolha o talento da progressão universal.';
   case'lesson':return l.lesson&&l.lesson.id?'':'escolha o talento de origem da invocação.';
+  case'boon':return l.boon&&l.boon.id?'':'escolha a Dádiva Épica da classe (ou um talento).';
   case'nepfeat':return l.nep&&l.nep.id?'':'escolha o talento de NEP.';
  case'plus':return l.plus?'':'escolha o atributo que recebe +1.';
  case'asi':return l.asi&&((l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)||(l.asi.mode!=='feat'&&Object.values(l.asi.a||{}).reduce((a,v)=>a+v,0)===2))?'':'escolha a melhoria de atributo (ou um talento).';
