@@ -31,7 +31,7 @@ CR.dropDraft=key=>{try{localStorage.removeItem('rpg.cr.'+key)}catch(e){}};
 
 function visible(d){const hasSp=(d.spells||[]).length||d.raceSp.length||d.spc.length;return STEPS.filter(([k])=>k!=='magias'||hasSp)}
 /* ficha antiga (regras de 2014): oferece refazer em 2024 guardando nome, detalhes e vínculos */
-function oldHtml(){const o=st.old;return`<div class="cw"><div class="cw-top"><div><h1>${st.ctx.kind==='npc'?'Editar NPC':'Editar personagem'}</h1>${I18N.switchHtml()}</div></div>
+function oldHtml(){const o=st.old;return`<div class="cw"><div class="cw-top"><div><h1>${st.ctx.kind==='npc'?'Editar NPC':'Editar personagem'}</h1></div></div>
  ${'<div class="cw-box"><h3>Ficha nas regras antigas</h3><p>Esta ficha foi feita com as regras de 2014, que a criação não usa mais. Para continuar no passo a passo, refaça a ficha nas regras de 2024. O nome, o gênero, o retrato, os detalhes e os vínculos continuam; espécie, classe, antecedente, atributos, talentos, magias e equipamento são escolhidos de novo.</p><div class="row"><button class="p" data-cr="redo">Refazer nas regras de 2024</button><button class="s" data-cr="cancel">Cancelar</button></div></div>'}</div>`.replace('{o}',esc(o.name||''))}
 function draw(){if(!host)return;
  if(!st.b){host.innerHTML=oldHtml();if(window.CRhydrate)CRhydrate(host);return}
@@ -44,7 +44,7 @@ function draw(){if(!host)return;
  const nav=vis.map(([k,n],j)=>{const p=(pend[k]||[]).length;return`<button class="cw-st${k===st.step?' on':''}${p?' pend':' ok'}" data-cr="step" data-v="${k}" aria-current="${k===st.step?'step':'false'}"><i>${p?j+1:'✓'}</i><span>${n}</span></button>`}).join('');
  const title=st.ctx.kind==='npc'?(st.ctx.cur?'Editar NPC':'Criar NPC'):(st.ctx.cur?'Editar personagem':'Criar personagem');
  const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl?` · Nível ${d.lvl}`:''}</small></div></div>`;
- host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p>${I18N.switchHtml()}</div>${sum}</div>
+ host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p></div>${sum}</div>
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}

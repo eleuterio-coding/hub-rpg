@@ -1,5 +1,5 @@
 /* Idioma das regras (Biblioteca e criação de personagens e NPCs). O resto do site é sempre em português.
-   Português é o padrão; inglês é a outra opção (Configurações ou o seletor no alto dessas páginas).
+   Português é o padrão; inglês é a outra opção (a troca é só em Configurações).
    Biblioteca: na versão English a página inteira fica em inglês; o resto do site é em português.
    Criação: as telas também são traduzidas, pelo dicionário de i18n-en.js (texto exato, {n} = números, e alguns padrões). */
 (function(){
@@ -10,7 +10,6 @@ try{const s=localStorage.getItem('rpg.lang');if(LANGS.includes(s))lang=s}catch(e
 const I=window.I18N={LANGS,lang};
 I.en=lang==='en';
 I.loc='pt-BR';
-I.switchHtml=()=>`<div class="lsw rgl" data-noi18n><span>${I.en?'Rules language':'Idioma das regras'}</span>${LANGS.map(l=>`<button type="button" class="sm${l===lang?' on':''}" data-lang="${l}" aria-pressed="${l===lang}">${l==='en'?'English':'Português'}</button>`).join('')}</div>`;
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
