@@ -6,7 +6,7 @@ const md=t=>window.RG?RG.md(t):`<p>${esc(t)}</p>`;
 const lvTxt=n=>n===0?'Truques':n+'º círculo';
 
 const abS=k=>CR.EN()?({FOR:'STR',DES:'DEX',CON:'CON',INT:'INT',SAB:'WIS',CAR:'CHA'})[k]:k;
-const TAGN={book:'grimório',prep:'preparada',secrets:'segredo mágico',arcanum:'arcano místico',domain:'domínio',oath:'juramento',circle:'círculo',patron:'patrono',sub:'subclasse'};
+const TAGN={book:'grimório',prep:'preparada',secrets:'segredo mágico',arcanum:'arcano místico',domain:'domínio',oath:'juramento',circle:'círculo',patron:'patrono',sub:'subclasse',classe:'classe'};
 /* magias da ficha, por círculo */
 function spellBook(b,d){if(!CR.raw('spells'))return[];const O=CR.spells().o;const out=[];const add=(id,src,tag)=>{const x=O[id];if(!x)return;if(out.some(y=>y.id===id&&y.src===src))return;out.push({id,n:x.n,c:x.c,school:x.school,lib:x.lib,src,tag})};
  const books=new Set();for(const g of d.spells||[])if(g.type==='book')g.picks.forEach(i=>books.add(i));

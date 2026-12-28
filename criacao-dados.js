@@ -111,6 +111,7 @@ const FPT={'Spellcasting':'Conjuração','Rage':'Fúria','Unarmored Defense':'De
 
 /* ---------- subclasses (só o que muda a ficha; o resto vem do texto) ---------- */
 const SUBX={
+ 'fighter-champion':{ch:[{lv:7,t:'style'}]},
  'fighter-eldritch-knight':{cast:{ab:'INT',type:'third',list:'Wizard',start:3,cant:[0,0,0,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3],prep:PREP_THIRD}},
  'rogue-arcane-trickster':{cast:{ab:'INT',type:'third',list:'Wizard',start:3,cant:[0,0,0,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3],prep:PREP_THIRD,fixed:['mage-hand']}},
  'fighter-battle-master':{ch:[{lv:3,t:'maneuver',n:3},{lv:3,t:'toolpick',n:1,grp:'art'},{lv:3,t:'skillpick',n:1,from:['acro','ades','atle','hist','intu','inti','pers','perc','sobr']},{lv:7,t:'maneuver',n:2},{lv:10,t:'maneuver',n:2},{lv:15,t:'maneuver',n:2}]},

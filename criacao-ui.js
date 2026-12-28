@@ -54,7 +54,7 @@ function draw(){if(!host)return;
 CR.redraw=draw;
 
 /* remove escolhas que deixaram de valer (outra classe, outro nível…) */
-const KEYS={feat:['feat'],nepfeat:['nep'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
+const KEYS={feat:['feat'],nepfeat:['nep'],lesson:['lesson'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
 function clean(){const b=st.b;b.lc=b.lc||{};if(CR.raw('backgrounds'))CR.applyMandatory(b);const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
  const ro=(R[b.race]||{});if(ro.opt&&!(ro.sub||[]).some(y=>y.k===b.sub))b.sub=ro.sub[0].k;
@@ -274,6 +274,7 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
  switch(x.t){
  case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
+  case'lesson':return box('Talento de origem (invocação)',featPick(p+'.lesson',t.i,{origin:1}));
   case'nepfeat':return box('Talento de NEP (Regra da Casa 05)',featPick(p+'.nep',t.i,{}));
  case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab,CR.abCap(t.i+1))));
  case'asi':{const m=(l.asi||{}).mode||'asi';return box('Melhoria de atributo (extra da classe)',`${one(p+'.asi.mode',[['asi','+2 em um ou +1 em dois'],['feat','Talento']])}${m!=='feat'?`<div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.asi.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`:featPick(p+'.asi.f',t.i,{})}`)}

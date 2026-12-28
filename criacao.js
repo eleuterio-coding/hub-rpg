@@ -200,6 +200,7 @@ function featsOf(b){const o=[];const bc=b.bc||{},rc=b.rc||{};
   if(l.style&&!String(l.style).startsWith('_'))o.push({tl:j+1,src:'Estilo de luta',f:{id:l.style},path:`lc.${j}.style`,style:1});
   if(l.feat&&l.feat.id)o.push({tl:j+1,src:'Progressão universal',f:l.feat,path:`lc.${j}.feat`});
   if(l.nep&&l.nep.id)o.push({tl:j+1,src:'Talento de NEP',f:l.nep,path:`lc.${j}.nep`});
+  if(l.lesson&&l.lesson.id)o.push({tl:j+1,src:'Invocação (talento de origem)',f:l.lesson,path:`lc.${j}.lesson`});
   if(l.asi&&l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)o.push({tl:j+1,src:'Melhoria de atributo da classe',f:l.asi.f,path:`lc.${j}.asi.f`})}
  return o}
 CR.featsOf=featsOf;
@@ -276,6 +277,8 @@ function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
    if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who,type:'known',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c,tag:'arcanum'})}
   if((l.invoc||[]).includes('pact-of-the-tome')){g.push({key:`${t.c}:${t.tl}:tomec`,tl:t.tl,who:who+' (Pact of the Tome)',type:'cant',n:3,list:null,src:'tome'});g.push({key:`${t.c}:${t.tl}:tomer`,tl:t.tl,who:who+' (Pact of the Tome)',type:'known',n:2,list:null,exactC:1,maxC:1,ritual:1,src:'tome'})}}
  for(const t of tl){if(!t.c)continue;const s=subSpells(b,t.c,t.k);if(s)g.push({key:`${t.c}:${t.tl}:sub`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:s.tag,fixed:s.fixed,ask:s.ask,subName:s.name})}
+ /* Destruição do Paladino (regra base): Destruição Divina sempre preparada a partir do nível 2 */
+ for(const t of tl){if(t.c!=='paladin'||t.k!==2)continue;const id=memo('spid:divine-smite',()=>(items('spells').find(s=>slug(enName(s))==='divine-smite')||{}).k);if(id)g.push({key:`${t.c}:${t.tl}:cls`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:'classe',fixed:[id],subName:CR.featureN("Paladin's Smite")})}
  void invOf;
  return g.sort((a,c)=>a.tl-c.tl)}
 CR.spellGroups=spellGroups;
@@ -313,6 +316,7 @@ function levelChoices(b){const out=[];const tl=timeline(b);
   if(HOUSE.featLv.includes(t.tl))L.push({t:'feat'});
   if(HOUSE.nepLv.includes(t.tl))L.push({t:'nepfeat'});
   if(HOUSE.plusLv.includes(t.tl))L.push({t:'plus'});
+  if((((b.lc||{})[t.i]||{}).invoc||[]).includes('lessons-of-the-first-ones'))L.push({t:'lesson'});
   if(t.i>0)L.push({t:'hp'});
   out.push({...t,L})}
  return out}
@@ -486,7 +490,7 @@ CR.featMissing=(b,fo)=>{const f=CR.feats()[fo.f.id];if(!f)return[];const x=fo.f;
  return out};
 /* talento: pré-requisito não cumprido (texto) ou '' */
 CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas fontes escolhidas.';const P=f.P||{};const tl=i+1;
- const origin=path==='bc.feat'||path==='rc.feat';const style=/\.style$/.test(path||'');
+ const origin=path==='bc.feat'||path==='rc.feat'||/\.lesson$/.test(path||'');const style=/\.style$/.test(path||'');
  if(origin){if(!['Origin','Dragonmark'].includes(f.cat))return'não é talento de origem.'}
  else if(style){if(f.cat!=='Fighting Style')return'não é estilo de luta.'}
 
@@ -508,6 +512,7 @@ CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas 
 CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;switch(x.t){
  case'sub':return subOf(b,t.c)?'':'escolha a subclasse.';
  case'feat':return l.feat&&l.feat.id?'':'escolha o talento da progressão universal.';
+  case'lesson':return l.lesson&&l.lesson.id?'':'escolha o talento de origem da invocação.';
   case'nepfeat':return l.nep&&l.nep.id?'':'escolha o talento de NEP.';
  case'plus':return l.plus?'':'escolha o atributo que recebe +1.';
  case'asi':return l.asi&&((l.asi.mode==='feat'&&l.asi.f&&l.asi.f.id)||(l.asi.mode!=='feat'&&Object.values(l.asi.a||{}).reduce((a,v)=>a+v,0)===2))?'':'escolha a melhoria de atributo (ou um talento).';
