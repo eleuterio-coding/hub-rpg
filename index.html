@@ -675,21 +675,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=b14271894e"></script>
-<script src="i18n.js?v=b14271894e"></script>
-<script src="qrcode.js?v=b14271894e"></script>
-<script src="regras.js?v=b14271894e"></script>
-<script src="importar.js?v=b14271894e"></script>
-<script src="criacao-dados.js?v=b14271894e"></script>
-<script src="criacao.js?v=b14271894e"></script>
-<script src="criacao-ui.js?v=b14271894e"></script>
-<script src="criacao-ficha.js?v=b14271894e"></script>
-<script src="criacao-mesa.js?v=b14271894e"></script>
+<script src="i18n-en.js?v=de8f42b5a4"></script>
+<script src="i18n.js?v=de8f42b5a4"></script>
+<script src="qrcode.js?v=de8f42b5a4"></script>
+<script src="regras.js?v=de8f42b5a4"></script>
+<script src="importar.js?v=de8f42b5a4"></script>
+<script src="criacao-dados.js?v=de8f42b5a4"></script>
+<script src="criacao.js?v=de8f42b5a4"></script>
+<script src="criacao-ui.js?v=de8f42b5a4"></script>
+<script src="criacao-ficha.js?v=de8f42b5a4"></script>
+<script src="criacao-mesa.js?v=de8f42b5a4"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=b14271894e"></script>
-<script src="config.js?v=b14271894e"></script>
+<script src="forja-encontros.js?v=de8f42b5a4"></script>
+<script src="config.js?v=de8f42b5a4"></script>
 </head>
 <body>
 <div class="app">
@@ -1452,7 +1452,7 @@ function linkGroups(arr,row){const g=new Map();
 const findChar=k=>{const[o,id]=String(k).split('~');const c=((S.chars[o]||{}).list||[]).find(x=>x.id===id);return c?{...c,owner:o}:null};
 function charsVisible(){const gm=asGM();return allChars().filter(c=>gm||c.owner===S.me||(c.campaign&&items()[c.campaign])||(c.adventure&&items()[c.adventure])||(c.session&&items()[c.session]))}
 const canEditC=c=>asGM()||(c.owner===S.me&&S.canW);
-function charRow(c,mode){const sub=[subOf(c),'Nível '+(c.level||1),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner)].filter(Boolean).join(' · ');
+function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner)].filter(Boolean).join(' · ');
  const act=mode==='editar'?`data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}"`:`data-a="nopen" data-h="#personagens/ver/${h(c.owner)}~${h(c.id)}"`;
  return`<div class="nrow" role="link" tabindex="0" ${act}><div class="ncov th">${hasImg(c)?imgEl(c):`<div class="ph-img">${h((c.name||'?')[0].toUpperCase())}</div>`}</div><div class="nbody"><h3>${h(c.name||'Sem nome')}</h3><div class="nsub">${h(sub)}</div></div><div class="nright"><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span>${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
 function nPersonagens(){
@@ -1465,7 +1465,7 @@ function nPersonagens(){
  if(key){const c=findChar(key);if(!c||!charsVisible().some(x=>x.owner===c.owner&&x.id===c.id))return'<div class="empty">Personagem não encontrado ou sem acesso. <a href="#personagens/ver">Voltar</a></div>';
   const meta=[['castle','Campanha',c.campaign&&items()[c.campaign]?`<a href="#campanhas/${h(c.campaign)}">${h(campName(c.campaign))}</a>`:'Nenhuma'],['map','Aventura',c.adventure&&items()[c.adventure]?`<a href="#aventuras/${h(c.adventure)}">${h(advName(c.adventure))}</a>`:'Nenhuma'],['cal','Sessão',c.session&&items()[c.session]?`<a href="#sessoes/${h(c.session)}">${h(advName(c.session))}</a>`:'Nenhuma'],['user','Jogador',h(c.owner===S.gmUid?'Mestre':nm(c.owner))]];
   const kv=a=>a.filter(([,v])=>v!==''&&v!=null).map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('');
-  return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),'Nível '+(c.level||1)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row">${canEditC(c)?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button>${isV2(c)?'':`<button data-a="nopen" data-h="#personagens/criar/${h(c.owner)}~${h(c.id)}">${ic('user')}${c.b?'Refazer no passo a passo':'Completar no passo a passo'}</button>`}`:''}${isV2(c)?`<button data-a="crpdf" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('download')}Exportar PDF</button>${canEditC(c)?`<button class="s" data-a="delv" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('x')}Excluir</button>`:''}`:''}</div></div></div>
+  return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),lvTxt(c)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row">${canEditC(c)?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button>${isV2(c)?'':`<button data-a="nopen" data-h="#personagens/criar/${h(c.owner)}~${h(c.id)}">${ic('user')}${c.b?'Refazer no passo a passo':'Completar no passo a passo'}</button>`}`:''}${isV2(c)?`<button data-a="crpdf" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('download')}Exportar PDF</button>${canEditC(c)?`<button class="s" data-a="delv" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('x')}Excluir</button>`:''}`:''}</div></div></div>
   ${isV2(c)?askPdf(c.owner+'~'+c.id,`data-o="${h(c.owner)}" data-id="${h(c.id)}"`)+crPlay(c)+(asGM()?clogHtml(c):''):`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${kv([['PV',`${c.hp??''} / ${c.hpMax??''}`],['CA',c.ca],...ATTR.map(a=>[a,`${c[a]??10} (${sg(mod(c[a]))})`])])}</div></section>${asGM()?clogHtml(c):''}`}
   ${isV2(c)?'':c.skills||c.inv?`<section class="ngrp"><h2>Perícias e itens</h2><div class="box nkvs">${kv([['Perícias e proficiências',c.skills],['Itens e equipamento',c.inv]])}</div></section>`:''}
   ${!isV2(c)&&(c.concept||c.notes)?`<section class="ngrp"><h2>História</h2><div class="box ntxt">${h([c.concept,c.notes].filter(Boolean).join('\n\n'))}</div></section>`:''}</div>`}
@@ -1599,16 +1599,20 @@ function sceneCards(it,gm){const sc=it.scenes||[];return sc.map((c,i)=>{const lo
  return`<div class="box scard2"><label class="cb"><input type="checkbox" data-scene="${h(it.id)}" data-i="${i}"${c.d?' checked':''}${gm?'':' disabled'}> <b>${h(c.n)}</b></label>${gm&&(loc||np||en)?`<div class="nmetas">${loc?`<div>${ic('pin')}<small>Local</small><span>${loc}</span></div>`:''}${np?`<div>${ic('mask')}<small>NPCs</small><span>${np}</span></div>`:''}${en?`<div>${ic('swords')}<small>Encontro</small><span>${en}</span></div>`:''}</div>`:''}${gm&&c.nar?`<div class="nkv"><small>Narração</small><span>${h(c.nar)}</span></div>`:''}${gm&&c.notes?`<div class="nkv"><small>Anotações do mestre</small><span>${h(c.notes)}</span></div>`:''}</div>`}).join('')}
 function miniRow(x,sub,right){return`<div class="nrow"${nClick(x)}>${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(sub||'')}</div></div><div class="nright">${right||''}</div></div>`}
 /* ----- Personagens ----- */
-const subOf=c=>[c.race,c.cls].filter(Boolean).join(' • ')||c.concept||'';
+/* classe com nível: "Patrulheiro Lv. 4" (pedido do Rafael, 2026-12-28); fichas antigas e manuais são ajustadas na exibição */
+const clsLv=c=>{const s=String(c.cls||'').trim();if(!s||/ Lv\. \d/.test(s))return s;const p=s.split(' / ');if(p.every(x=>/ \d+$/.test(x)))return p.map(x=>x.replace(/ (\d+)$/,' Lv. $1')).join(' / ');return p.length>1?s:s+' Lv. '+(c.level||1)};
+const clsOnly=c=>String(c.cls||'').replace(/ (Lv\. )?\d+(?= \/ |$)/g,'');
+const lvTxt=c=>c.cls&&!String(c.cls).includes(' / ')?'':'Nível '+(c.level||1);
+const subOf=c=>[c.race,clsLv(c)].filter(Boolean).join(' • ')||c.concept||'';
 function charsFiltered(){const f=fl();let cs=allChars();
  if(f.q)cs=cs.filter(c=>(c.name||'').toLowerCase().includes(f.q.toLowerCase()));
  if(f.camp)cs=cs.filter(c=>c.campaign===f.camp);if(f.adv)cs=cs.filter(c=>c.adventure===f.adv);if(f.st)cs=cs.filter(c=>(c.status||'Ativo')===f.st);if(f.star)cs=cs.filter(c=>c.star);
  const s=f.sort||'rec';cs.sort(s==='az'?(a,b)=>String(a.name).localeCompare(b.name):s==='lv'?(a,b)=>(+b.level||0)-(+a.level||0):(a,b)=>(b.upd||0)-(a.upd||0));return cs}
 function pcCard(c){const ed=(c.owner===S.me||asGM())&&S.canW;const place=c.adventure&&advName(c.adventure)?['fire',advName(c.adventure)]:['castle',campName(c.campaign)||'Sem campanha'];
  return`<div class="pc${c.star?' star':''}" role="button" tabindex="0" data-a="detc" data-o="${h(c.owner)}" data-id="${h(c.id)}"><div class="im">${hasImg(c)?imgEl(c):h((c.name||'?')[0].toUpperCase())}</div>${c.star?`<span class="fav">${ic('starf')}</span>`:''}
- <div class="tx"><b>${h(c.name||'Sem nome')}</b><small>${h(subOf(c))}</small><span class="lvl">Nível ${h(c.level||1)}</span></div>
+ <div class="tx"><b>${h(c.name||'Sem nome')}</b><small>${h(subOf(c))}</small>${lvTxt(c)?`<span class="lvl">${h(lvTxt(c))}</span>`:''}</div>
  <div class="ft">${ic(place[0])}<span>${h(place[1])}</span>${ed?`<button class="kb" data-a="kbc" data-o="${h(c.owner)}" data-id="${h(c.id)}" aria-label="Mais opções">${ic('dots')}</button>`:''}</div></div>`}
-function charTable(cs){return`<div class="box scroll"><table class="stack"><thead><tr><th>Nome</th><th>Raça • Classe</th><th>Nível</th><th>PV</th><th>CA</th><th>Jogador</th><th>Campanha</th><th>Status</th></tr></thead><tbody>${cs.map(c=>`<tr role="button" tabindex="0" data-a="detc" data-o="${h(c.owner)}" data-id="${h(c.id)}" style="cursor:pointer"><td><b>${c.star?'★ ':''}${h(c.name||'Sem nome')}</b></td><td>${h(subOf(c))}</td><td>${h(c.level||1)}</td><td>${h(c.hp)}/${h(c.hpMax)}</td><td>${h(c.ca)}</td><td>${h(nm(c.owner))}</td><td>${h(campName(c.campaign))}</td><td>${h(c.status||'Ativo')}</td></tr>`).join('')}</tbody></table></div>`}
+function charTable(cs){return`<div class="box scroll"><table class="stack"><thead><tr><th>Nome</th><th>Raça • Classe</th><th>Nível</th><th>PV</th><th>CA</th><th>Jogador</th><th>Campanha</th><th>Status</th></tr></thead><tbody>${cs.map(c=>`<tr role="button" tabindex="0" data-a="detc" data-o="${h(c.owner)}" data-id="${h(c.id)}" style="cursor:pointer"><td><b>${c.star?'★ ':''}${h(c.name||'Sem nome')}</b></td><td>${h([c.race,clsOnly(c)].filter(Boolean).join(' • ')||c.concept||'')}</td><td>${h(c.level||1)}</td><td>${h(c.hp)}/${h(c.hpMax)}</td><td>${h(c.ca)}</td><td>${h(nm(c.owner))}</td><td>${h(campName(c.campaign))}</td><td>${h(c.status||'Ativo')}</td></tr>`).join('')}</tbody></table></div>`}
 function vPersonagens(){
  const f=fl(),all=allChars(),cs=charsFiltered();
  let body;
@@ -1620,7 +1624,7 @@ function vPersonagens(){
  <div class="flt pflt">${srch('Buscar personagem...')}${selI('camp','Campanha',campOpts(),f.camp,200)}${selI('adv','Aventura',advOpts(f.camp),f.adv,200)}${selI('st','Status',[['','Todos'],...CSTAT.map(s=>[s,s])],f.st,192)}${vt()}<span style="flex:1"></span>${selI('sort','',[['rec','Mais recente'],['az','Nome (A–Z)'],['lv','Maior nível']],f.sort||'rec',198)}</div>
  <div class="with" style="gap:20px"><div>${f.star||f.grp?`<div class="row" style="margin-bottom:12px">${f.star?'<span class="pill wh">Só em destaque</span>':''}${f.grp?'<span class="pill next">Agrupado por campanha</span>':''}<button class="sm s" data-a="clrf">Limpar</button></div>`:''}${body}</div>
  <div class="rcol">${quickPanel('Acessos rápidos','link',[qb('folder','Ver todas as fichas','data-a="allc"'),qb('star','Personagens em destaque','data-a="starc"'),qb('share','Vínculos por campanha','data-a="grpc"')])}
- <div class="pn"><h3>${ic('chart')}Distribuição por classe</h3>${donut(countBy(all,c=>c.cls),all.length,'Personagens')}</div></div></div></div>`}
+ <div class="pn"><h3>${ic('chart')}Distribuição por classe</h3>${donut(countBy(all,c=>clsOnly(c)),all.length,'Personagens')}</div></div></div></div>`}
 /* ----- NPCs ----- */
 function npcsFiltered(){const f=fl();let l=allOf('npc');
  if(f.q)l=l.filter(n=>(n.name||'').toLowerCase().includes(f.q.toLowerCase()));if(f.camp)l=l.filter(n=>n.campaign===f.camp);if(f.adv)l=l.filter(n=>n.adventure===f.adv);if(f.role)l=l.filter(n=>n.role===f.role);
@@ -1738,7 +1742,7 @@ function vAjuda(){
  return`<div class="vstack">${pageHead('Ajuda','Respostas rápidas sobre o uso da mesa.','help')}<div class="with"><div class="vstack" style="gap:12px">${q.map(([a,b])=>`<div class="pn"><h3>${ic('help')}${a}</h3><p style="margin:0;color:var(--ink2)">${b}</p></div>`).join('')}</div><div class="rcol"><div class="pn"><h3>${ic('dice')}Sistema de regras</h3><p style="margin:0;color:var(--ink2)">Provisório: d20 genérico. Atributo de 3 a 20, modificador = (valor − 10) ÷ 2. Teste: 1d20 + modificador contra a dificuldade do mestre. Natural 20 é crítico; natural 1 é falha.</p></div></div></div></div>`}
 
 function charSheet(owner,id){const c={...((S.chars[owner]||{}).list||[]).find(x=>x.id===id),owner};if(!c.id)return;const ed=(c.owner===S.me||asGM())&&S.canW;
- open(`<div class="row" style="gap:14px;align-items:flex-start"><div class="tok" style="width:96px;height:96px;font-size:40px;background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><h2>${h(c.name||'Sem nome')}</h2><div class="note">${h(subOf(c))} · Nível ${h(c.level||1)} · ${h(nm(c.owner))}${c.campaign?' · '+h(campName(c.campaign)):''}</div>
+ open(`<div class="row" style="gap:14px;align-items:flex-start"><div class="tok" style="width:96px;height:96px;font-size:40px;background:${col(c.id)}">${c.img?imgTag(c,''):h((c.name||'?')[0].toUpperCase())}</div><div style="flex:1"><h2>${h(c.name||'Sem nome')}</h2><div class="note">${h([subOf(c),lvTxt(c)].filter(Boolean).join(' · '))} · ${h(nm(c.owner))}${c.campaign?' · '+h(campName(c.campaign)):''}</div>
  <div class="row" style="margin-top:8px"><span class="pill on">PV ${h(c.hp)}/${h(c.hpMax)}</span><span class="pill">CA ${h(c.ca)}</span><span class="pill">Inic. ${h(sg(mod(c.DES)+(+c.initB||0)))}</span></div></div></div>
  <div class="attrs">${ATTR.map(a=>`<div class="at" role="button" tabindex="0" data-a="ra" data-o="${h(c.owner)}" data-id="${h(c.id)}" data-k="${a}"><small>${a}</small><b>${h(c[a]||10)}</b><span>${sg(mod(c[a]))}</span></div>`).join('')}</div>
  ${c.skills?`<div><b>Perícias:</b> ${h(c.skills)}</div>`:''}${c.inv?`<div style="white-space:pre-wrap"><b>Itens:</b> ${h(c.inv)}</div>`:''}${c.notes?`<p style="margin:0;white-space:pre-wrap;color:#c3cde0">${h(c.notes)}</p>`:''}

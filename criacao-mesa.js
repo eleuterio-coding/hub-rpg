@@ -146,7 +146,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
   body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização.</p><div class="pm-body">${BODY.map(([k,n])=>`<label>${n}<input value="${esc(p.body[k]||'')}" data-mc="body" data-arg="${k}" placeholder="—"${dis}></label>`).join('')}</div>`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
  else{
   body=box('Anotações',`<textarea rows="6" data-mc="notes"${dis} aria-label="Anotações">${esc(p.notes||'')}</textarea>`)+(opts.full||'')}
- const look=CR.lookOf(c);const title=`<div class="pm-title"><h2>${esc(c.name||b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN,'Nível '+d.lvl].filter(Boolean).join(' · '))}</p></div>`;
+ const look=CR.lookOf(c);const title=`<div class="pm-title"><h2>${esc(c.name||b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' Lv. '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN,d.clsN.length!==1&&'Nível '+d.lvl].filter(Boolean).join(' · '))}</p></div>`;
  return`${ro?'':lookBar(look)}<div class="pm" data-look="${look.theme}" style="--acc:${look.color}">${title}${head}${tabs}<div class="pm-pane">${body}</div></div>`};
 
 /* ---------- eventos ---------- */

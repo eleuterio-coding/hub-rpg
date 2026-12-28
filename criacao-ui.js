@@ -43,7 +43,7 @@ function draw(){if(!host)return;
  const i=vis.findIndex(s=>s[0]===st.step);
  const nav=vis.map(([k,n],j)=>{const p=(pend[k]||[]).length;return`<button class="cw-st${k===st.step?' on':''}${p?' pend':' ok'}" data-cr="step" data-v="${k}" aria-current="${k===st.step?'step':'false'}"><i>${p?j+1:'✓'}</i><span>${n}</span></button>`}).join('');
  const title=st.ctx.kind==='npc'?(st.ctx.cur?'Editar NPC':'Criar NPC'):(st.ctx.cur?'Editar personagem':'Criar personagem');
- const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl?` · Nível ${d.lvl}`:''}</small></div></div>`;
+ const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl&&d.clsN.length!==1?` · Nível ${d.lvl}`:''}</small></div></div>`;
  host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p></div>${sum}</div>
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend).replace('</h2>',()=>`</h2><p class="cw-why">${STEPWHY[st.step]||''}</p>`)}</section>
@@ -202,7 +202,7 @@ const HOUSEF=/^(Ability Score Improvement|Epic Boon)$/;
 function featList(b){const cl=CR.classes();const rows=[];
  for(const t of CR.timeline(b)){if(!t.c)continue;const c=C[t.c];const x=cl[t.c]||{};const secs=(x.secs||[]).filter(s=>s.lv===t.k);
   const list=secs.length?secs.map(s=>[s.n,s.md]):c.f.filter(f=>f[0]===t.k).map(f=>[f[1],'']);
-  for(const[n,t2]of list){if(HOUSEF.test(n)||/Subclass Feature$/.test(n))continue;rows.push([t.tl,CR.nm(c,b.g)+' '+t.k,/ Subclass$/.test(n)?'Subclasse':CR.featureN(n),t2,x.lib])}
+  for(const[n,t2]of list){if(HOUSEF.test(n)||/Subclass Feature$/.test(n))continue;rows.push([t.tl,CR.nm(c,b.g)+' Lv. '+t.k,/ Subclass$/.test(n)?'Subclasse':CR.featureN(n),t2,x.lib])}
   const sub=CR.subOf(b,t.c);if(sub){const sx=CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))rows.push([t.tl,sx.name,f.n,f.md,sx.lib])}}
  return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${libA(l)}</details>`).join('')}</div><p class="cw-hint">As melhorias de atributo e a dádiva épica das classes são trocadas pela progressão universal das Regras da Casa.</p>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
 CR.featList=featList;
@@ -263,7 +263,7 @@ PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c)
   const secs=((cl[t.c]||{}).secs||[]).filter(s=>s.lv===t.k).map(s=>s.n);const feats=(secs.length?secs:c.f.filter(f=>f[0]===t.k).map(f=>f[1])).filter(n=>!HOUSEF.test(n)&&!/Subclass Feature$/.test(n)).map(n=>/ Subclass$/.test(n)?'Subclasse':CR.featureN(n));
   const sub=CR.subOf(b,t.c);const sx=sub&&CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))feats.push(f.n);
   if(t.i>0&&t.k===1&&CR.mcBlock(b,t))miss.push('mc');
-  h+=`<section class="cw-lv${open?'':' lock'}${miss.length?'':' done'}"><header><b>Nível ${t.tl}</b><span>${esc(nm(c))} ${t.k}</span>${miss.length?'':'<span class="ntag on">Completo</span>'}</header>${feats.length?`<p class="cw-gain">Ganha: ${feats.map(esc).join(', ')}</p>`:''}`;
+  h+=`<section class="cw-lv${open?'':' lock'}${miss.length?'':' done'}"><header><b>Nível ${t.tl}</b><span>${esc(nm(c))} Lv. ${t.k}</span>${miss.length?'':'<span class="ntag on">Completo</span>'}</header>${feats.length?`<p class="cw-gain">Ganha: ${feats.map(esc).join(', ')}</p>`:''}`;
   if(!open){h+=`<p class="cw-hint">Complete o nível ${t.tl-1} para liberar este.</p></section>`;continue}
   if(t.i>0&&t.k===1){const w=CR.mcBlock(b,t);if(w)h+=`<p class="cw-bad">${esc(w)}</p>`}
   for(const x of t.L)h+=choiceHtml(b,t,x,l,d);

@@ -10,7 +10,7 @@ const TAGN={book:'grimório',prep:'preparada',secrets:'segredo mágico',arcanum:
 /* magias da ficha, por círculo */
 function spellBook(b,d){if(!CR.raw('spells'))return[];const O=CR.spells().o;const out=[];const add=(id,src,tag)=>{const x=O[id];if(!x)return;if(out.some(y=>y.id===id&&y.src===src))return;out.push({id,n:x.n,c:x.c,school:x.school,lib:x.lib,src,tag})};
  const books=new Set();for(const g of d.spells||[])if(g.type==='book')g.picks.forEach(i=>books.add(i));
- for(const g of d.spells||[]){if(g.type==='needlist')continue;const who=g.who.replace(/ \d+$/,'');for(const id of[...(g.fixedList||[]),...g.picks]){if(g.type==='book')continue;add(id,who,g.type==='prep'?(g.book?'grimório, preparada':'preparada'):TAGN[g.tag]||'')}}
+ for(const g of d.spells||[]){if(g.type==='needlist')continue;const who=g.who.replace(/ Lv\. \d+$/,'');for(const id of[...(g.fixedList||[]),...g.picks]){if(g.type==='book')continue;add(id,who,g.type==='prep'?(g.book?'grimório, preparada':'preparada'):TAGN[g.tag]||'')}}
  for(const id of books)if(!out.some(x=>x.id===id))add(id,CR.nm(C.wizard,b.g),'grimório');
  for(const x of d.raceSp)add(x.id,CR.EN()?'Species':'Raça','');
  return out.sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n))}
@@ -39,7 +39,7 @@ CR.eqList=eqList;
 const dl=rows=>`<dl class="cw-dl">${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
 
 CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const P=d.P;
- const head=`<div class="cs-head">${o.img?`<div class="cs-av">${o.img}</div>`:''}<div><div class="nlab">${b.kind==='npc'?'NPC':'Personagem'}</div><h2>${esc(b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN].filter(Boolean).join(' · '))}</p><p class="cs-sub">${esc(['Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '))}</p></div>${o.actions||''}</div>`;
+ const head=`<div class="cs-head">${o.img?`<div class="cs-av">${o.img}</div>`:''}<div><div class="nlab">${b.kind==='npc'?'NPC':'Personagem'}</div><h2>${esc(b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' Lv. '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN].filter(Boolean).join(' · '))}</p><p class="cs-sub">${esc([d.clsN.length!==1&&'Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '))}</p></div>${o.actions||''}</div>`;
  const stats=[['CA',d.ac,d.acW],['PV máximos',d.hp,d.hpExtra.join(' ')],['Iniciativa',sg(d.init),''],['Deslocamento',String(d.sp).replace('.',',')+' m',[d.fly?'voo '+d.fly+' m':'',d.swim?'natação '+d.swim+' m':'',d.climb?'escalada '+d.climb+' m':''].filter(Boolean).join(', ')],['Proficiência',sg(d.pb),''],['Percepção passiva',d.passive,''],['Dados de vida',d.hd,''],['Tamanho',d.size,d.dv?`visão no escuro ${d.dv} m`:'']];
  const abil=`<div class="cs-ab">${AB.map(k=>{const s=d.saves.find(x=>x.k===k);return`<div><small>${ABN[k]}</small><b>${d.ab[k]}</b><span>${sg(d.M[k])}</span><em class="${s.p?'p':''}">Salvaguarda ${sg(s.v)}</em></div>`}).join('')}</div>`;
  const skills=`<div class="cs-sk">${d.skills.map(s=>`<div class="${s.e?'e':s.p?'p':''}"><i title="${s.e?'Aptidão':s.p?'Proficiente':''}"></i><span>${esc(s.n)} <small>${abS(s.a)}</small></span><b>${sg(s.v)}</b></div>`).join('')}</div>`;
@@ -82,8 +82,8 @@ CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;
  const hasImg=imgData&&/^data:image\/(png|jpe?g|webp)/.test(imgData);let hx=M;
  if(hasImg){try{const fmt=/png/.test(imgData)?'PNG':/webp/.test(imgData)?'WEBP':'JPEG';doc.addImage(imgData,fmt,M,6,28,28,undefined,'FAST');doc.setDrawColor(...line);doc.rect(M,6,28,28);hx=M+32}catch(e){hx=M}}
  T(b.name||'Sem nome',hx,15,{s:20,b:1,c:hc});
- T([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / ')].filter(Boolean).join(' · '),hx,22,{s:10.5,w:W-hx-M,c:th==='cristal'?[255,255,255]:ink});
- T([d.bgN&&'Antecedente: '+d.bgN,'Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '),hx,28,{s:9,c:hm,w:W-hx-M});
+ T([d.raceN,d.clsN.map(x=>x.n+' Lv. '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / ')].filter(Boolean).join(' · '),hx,22,{s:10.5,w:W-hx-M,c:th==='cristal'?[255,255,255]:ink});
+ T([d.bgN&&'Antecedente: '+d.bgN,d.clsN.length!==1&&'Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '),hx,28,{s:9,c:hm,w:W-hx-M});
  let y=38;
  /* coluna esquerda: atributos */
  const cx=M,cw=28;AB.forEach((k,i)=>{const yy=y+i*25;boxR(cx,yy,cw,23,ABN[k]);T(sg(d.M[k]),cx+cw/2,yy+11,{s:17,b:1,a:'center'});doc.setDrawColor(...line);doc.roundedRect(cx+cw/2-6,yy+13.5,12,5.6,2.6,2.6);T(d.ab[k],cx+cw/2,yy+17.6,{s:9,b:1,a:'center'})});
@@ -107,7 +107,7 @@ CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;
  boxR(rx,y+72,rw,90,'Características e talentos');let fy=y+76;const fl=[];
  for(const fo of CR.featsOf(b)){const f=CR.feats()[fo.f.id];if(f)fl.push(`${f.name} (talento${fo.tl?', nível '+fo.tl:', origem'})`)}
  for(const[tl,k,v]of choicesTxt(b))fl.push(`${k}: ${v}`);
- for(const t of CR.timeline(b)){if(!t.c)continue;for(const f of C[t.c].f.filter(f=>f[0]===t.k&&!/ Subclass$/.test(f[1])))fl.push(`${CR.featureN(f[1])} (${CR.nm(C[t.c],b.g)} ${t.k})`)}
+ for(const t of CR.timeline(b)){if(!t.c)continue;for(const f of C[t.c].f.filter(f=>f[0]===t.k&&!/ Subclass$/.test(f[1])))fl.push(`${CR.featureN(f[1])} (${CR.nm(C[t.c],b.g)} Lv. ${t.k})`)}
  for(const x of fl){const l=wrap('• '+x,rw-4,7);if(fy+l.length*2.8>y+156){T('… continua na página 2',rx+2,fy,{s:7,c:mute});break}T(l,rx+2,fy,{s:7});fy+=l.length*2.8+.5}
  foot();
  /* página 2: características completas */
@@ -117,7 +117,7 @@ CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;
  y=newPage('Características e talentos');
  const it=[];for(const fo of CR.featsOf(b)){const f=CR.feats()[fo.f.id];if(f)it.push([`${f.name} (${fo.src}${fo.tl?', nível '+fo.tl:''})`,plain(f.md).slice(0,1400)])}
  for(const[tl,k,v]of choicesTxt(b))it.push([`${k} (nível ${tl})`,v]);
- const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of(x.secs||[]).filter(f=>f.lv===t.k&&!/^(Ability Score Improvement|Epic Boon)$|Subclass( Feature)?$/.test(f.n)))it.push([`${CR.featureN(f.n)} (${CR.nm(C[t.c],b.g)} ${t.k})`,plain(f.md).slice(0,900)]);
+ const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of(x.secs||[]).filter(f=>f.lv===t.k&&!/^(Ability Score Improvement|Epic Boon)$|Subclass( Feature)?$/.test(f.n)))it.push([`${CR.featureN(f.n)} (${CR.nm(C[t.c],b.g)} Lv. ${t.k})`,plain(f.md).slice(0,900)]);
   const sub=CR.subOf(b,t.c);const sxx=sub&&CR.subclasses(t.c).find(z=>z.id===sub);if(sxx)for(const f of sxx.secs.filter(f=>f.lv===t.k))it.push([`${f.n} (${sxx.name})`,plain(f.md).slice(0,900)])}
  y=flow(it,y);
  /* magias */
