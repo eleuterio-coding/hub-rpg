@@ -2198,6 +2198,7 @@ const toMap=s=>{const o={};for(const d of s.docs)o[d.id]=d.data();return o};
 const back=()=>location.href.split('#')[0];
 function authForm(mode,note){
  if(mode==='signup'&&S.signup===false)mode='login';
+ const antes={};for(const n of ['name','email']){const i=document.querySelector('#auth [name='+n+']');if(i)antes[n]=i.value}
  S.authMode=mode;const su=mode==='signup',rs=mode==='reset';
  if(!note&&/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(navigator.userAgent))note='Você abriu o link dentro de outro aplicativo, e o login pode não funcionar aqui. Abra este endereço no Chrome ou no Safari.';
  S.err=`<form id="auth" data-mode="${mode}" style="display:flex;flex-direction:column;gap:14px"><h2>${su?'Criar conta':rs?'Recuperar senha':'Entrar na mesa'}</h2>${note?`<div class="msg">${h(note)}</div>`:''}
@@ -2206,7 +2207,7 @@ function authForm(mode,note){
  ${rs?'':`<label>Senha<input name="pass" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>`}
  <button class="p" type="submit">${su?'Criar conta':rs?'Enviar link':'Entrar'}</button>
  ${rs?'':`<div class="ordiv"><i></i><span>ou</span><i></i></div><button type="button" class="gbtn" id="gsign"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${su?'Criar conta com Google':'Entrar com Google'}</button>`}
- <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>${rs?'':`<div class="gqr"><div class="uqr">${qrSvg(siteUrl())}</div><div><b>Abrir no celular</b><p>Aponte a câmera do celular para o QR e o hub abre nele, para entrar ou criar a conta por lá.</p></div></div>`}`;render()}
+ <div class="row">${mode==='login'?(S.signup===false?'<span class="note">Novos cadastros fechados pelo mestre.</span>':'<button type="button" class="s" data-au="signup">Criar conta</button>')+'<button type="button" class="s" data-au="reset">Esqueci a senha</button>':'<button type="button" class="s" data-au="login">Já tenho conta</button>'}</div></form>${rs?'':`<div class="gqr"><div class="uqr">${qrSvg(siteUrl())}</div><div><b>Abrir no celular</b><p>Aponte a câmera do celular para o QR e o hub abre nele, para entrar ou criar a conta por lá.</p></div></div>`}`;renderNow();for(const n in antes){const i=document.querySelector('#auth [name='+n+']');if(i)i.value=antes[n]}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lang]');if(b){ev.preventDefault();I18N.set(b.dataset.lang)}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au]');if(b){ev.preventDefault();authForm(b.dataset.au)}});
 document.addEventListener('click',async ev=>{const g=ev.target.closest('#gsign');if(!g)return;ev.preventDefault();const mode=S.authMode||'login';const A=firebase.auth(),pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});g.disabled=true;
@@ -2221,21 +2222,22 @@ document.addEventListener('submit',async ev=>{
   else await A.signInWithEmailAndPassword(email,pass);
  }catch(e){const c=e.code||'';authForm(mode,/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'E-mail ou senha incorretos.':c==='auth/email-already-in-use'?'Esse e-mail já tem conta. Entre ou recupere a senha.':c==='auth/weak-password'?'Use uma senha com pelo menos 6 caracteres.':c==='auth/invalid-email'?'E-mail inválido.':/too-many/.test(c)?'Muitas tentativas. Espere um pouco.':c==='auth/operation-not-allowed'?'Ative o login por e-mail e senha no Firebase (veja o README).':c==='auth/admin-restricted-operation'?'O Firebase está bloqueando novas contas. Em Authentication > Configurações > Ações do usuário, marque Ativar criação (inscrição).':'Não deu certo agora. Tente de novo.'+' (código: '+(c||e.message||'?')+')')}
 });
-function gate(html){S.err=html;S.ok=false;render()}
+/* sempre redesenha: render() pula com o cursor num campo, e o login ficava preso no formulário (2026-12-27) */
+function gate(html){S.err=html;S.ok=false;renderNow()}
 let started=false;
 async function start(user){
  if(started)return location.reload();started=true;
  const db=firebase.firestore();S.db=db;S.me=user.uid;$('#out').hidden=false;
  let myName=user.displayName;try{myName=myName||localStorage.getItem('rpg.name')}catch(e){}myName=myName||(user.email||'').split('@')[0];S.names[S.me]=myName;
  let cfg,acc;
- try{cfg=await db.doc('hub_config/main').get();acc=await db.doc('hub_access/'+S.me).get()}catch(e){return gate('<div class="empty">Não foi possível abrir a mesa. Confira se o Firestore e as regras do repositório foram publicados (veja o README).</div>')}
+ try{cfg=await db.doc('hub_config/main').get();acc=await db.doc('hub_access/'+S.me).get()}catch(e){return gate('<div class="empty">Não foi possível abrir a mesa. Confira se o Firestore e as regras do repositório foram publicados (veja o README). (código: '+h(e.code||e.message||'?')+')</div>')}
  if(!cfg.exists)return gate(`<div style="display:flex;flex-direction:column;gap:12px"><h2>Esta mesa ainda não tem mestre</h2><p>A primeira pessoa que assumir vira o mestre, com acesso a tudo. Isso não pode ser mudado depois pelo site.</p><button class="p" id="claim">Sou o mestre: assumir a mesa</button></div>`);
  S.gmUid=cfg.data().gm;S.gm=S.gmUid===S.me;S.canW=S.gm||acc.exists;
  // jogador: recarrega quando é aprovado ou removido
  if(!S.gm){let first=true;db.doc('hub_access/'+S.me).onSnapshot(s=>{if(!first&&s.exists!==S.canW)location.reload();first=false},()=>{})}
  if(!S.canW){
   try{const sg=await db.doc('hub_config/signup').get();S.signup=!sg.exists||sg.data().open!==false}catch(e){}
-  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div style="display:flex;flex-direction:column;gap:12px"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p>${S.signup===false?'<div class="msg">O mestre fechou os cadastros no momento. Peça a ele para abrir e recarregue a página.</div>':'<button class="p" id="join">Pedir para entrar na mesa</button>'}</div>`),()=>{});
+  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div style="display:flex;flex-direction:column;gap:12px"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p>${S.signup===false?'<div class="msg">O mestre fechou os cadastros no momento. Peça a ele para abrir e recarregue a página.</div>':'<button class="p" id="join">Pedir para entrar na mesa</button>'}</div>`),e=>gate(`<div class="empty">Não foi possível abrir a mesa. (código: ${h(e.code||e.message||'?')})</div>`));
   return}
  S.ok=true;S.lt=setTimeout(()=>toast('Os dados da mesa ainda não responderam. Verifique sua conexão.'),10000);
  db.collection('hub_names').onSnapshot(s=>{S.hubNames={};S.avs={};for(const d of s.docs){const v=d.data();S.hubNames[d.id]=v.name||'';if(v.av&&v.avN)S.avs[d.id]={img:v.av,imgN:v.avN}}
@@ -2267,7 +2269,7 @@ async function setAccess(id,on){try{on?await S.db.doc('hub_access/'+id).set({rol
  firebase.initializeApp(CFG.firebase);
  firebase.firestore().settings({ignoreUndefinedProperties:true});
  if(CFG.emulator){firebase.auth().useEmulator('http://127.0.0.1:9099');firebase.firestore().useEmulator('127.0.0.1',8085)}
- firebase.firestore().doc('hub_config/signup').get().then(s=>{S.signup=!s.exists||s.data().open!==false;if(!started&&S.authMode)authForm(S.authMode==='signup'&&!S.signup?'login':S.authMode)}).catch(()=>{});
+ firebase.firestore().doc('hub_config/signup').get().then(s=>{S.signup=!s.exists||s.data().open!==false;if(!started&&S.authMode&&!(S.signup===false&&document.activeElement&&document.activeElement.closest('#auth'))&&!(S.signup&&document.querySelector('#auth')))authForm(S.authMode==='signup'&&!S.signup?'login':S.authMode)}).catch(()=>{});
  firebase.auth().onAuthStateChanged(u=>{let novo;try{novo=sessionStorage.getItem('rpg.novo');sessionStorage.removeItem('rpg.novo')}catch(e){}if(u)start(u);else if(started)location.reload();else authForm('login',novo?'A conta foi criada, mas este navegador não guardou o login. Abra o link no Chrome ou no Safari, fora do modo anônimo, e entre com o mesmo e-mail e senha.':undefined)});
 })();
 }
