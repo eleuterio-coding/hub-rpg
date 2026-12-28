@@ -437,7 +437,9 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:jack?Math.floor(pb/2):0)+(ordB[k]?wisB:0)}});
  const saves=AB.map(k=>({k,p:P.sv.has(k),v:M[k]+(P.sv.has(k)?pb:0)}));
  const passive=10+skills.find(x=>x.k==='perc').v;
- const init=M.DES+(has('alert')?pb:0);
+ /* Perseguidor Sombrio 3+: soma Sabedoria à iniciativa e ganha 18 m de visão no escuro (soma se já tiver) */
+ const gloom=m.ranger>=3&&subOf(b,'ranger')==='ranger-gloom-stalker';
+ const init=M.DES+(has('alert')?pb:0)+(gloom?M.SAB:0);
  /* ataques */
  const ms=CR.masteries(b);
  const atk=(eq.weapons||[]).map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
@@ -455,7 +457,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
  const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.round((goldC+goldB+extraW-spent+(+eq.goldAdj||0))*100)/100};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
- return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:(s&&s.dv)||(r&&r.dv)||0,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
+ return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:((s&&s.dv)||(r&&r.dv)||0)+(gloom?60:0),worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 
 /* pendências: o que falta em cada passo */
 CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg);const d=CR.derive(b);const{r,s}=race(b);const bg=CR.bg(b.bg);const{ord}=clsMap(b);const cc=b.cc||{},rc=b.rc||{},bc=b.bc||{};
