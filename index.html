@@ -503,7 +503,7 @@ button.lg{min-height:52px;font-size:16px;padding:0 22px;border-radius:9px}
 .nbar{width:100%;height:6px;border-radius:3px;background:var(--k52);overflow:hidden;margin-top:4px}.nbar i{display:block;height:100%;background:var(--blue)}
 .nlist{display:flex;flex-direction:column;gap:8px}
 .nrow{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;padding-right:14px}.nrow .ncov.th{height:72px}.nrow .nbody{display:flex;flex-direction:column;gap:3px;padding:8px 0}
-.nright{display:flex;align-items:center;gap:12px}.nenc{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:14px}.nenc svg{width:16px;height:16px}
+.nright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.eyeb{width:auto;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}.eyeb.on{color:var(--ink);border-color:var(--blue)}.eyeb svg{width:15px;height:15px}.nenc{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:14px}.nenc svg{width:16px;height:16px}
 .nnext{grid-template-columns:200px 1fr auto}.nnext .ncov.thb{height:128px}.nnext h2{font:700 30px/1.1 var(--serif);color:#fff}.nlab{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}.nnext .p svg{width:16px;height:16px;margin-right:6px}
 @media(max-width:1100px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.ngrid{grid-template-columns:minmax(0,1fr)}.nfeat{grid-template-columns:1fr}.nhd{flex-direction:column}.nrow{grid-template-columns:72px 1fr}.nrow .nright{grid-column:1/-1;padding:0 0 10px 14px}.nnext{grid-template-columns:110px 1fr}.nnext .ncov.thb{height:100px}.nnext h2,.nfeat h2{font-size:24px}}
@@ -924,6 +924,13 @@ const hasImg=it=>!!(it&&it.img&&it.imgN);
 const imgEl=(it,z)=>hasImg(it)?`<img data-img="${h(it.img)}" data-n="${h(it.imgN)}" alt="${h(it.name||'')}"${z?' data-a="zoom"':''}>`:'';
 const mono=(it,cls)=>`<div class="${cls} mono">${hasImg(it)?imgEl(it):h((it.name||'?')[0].toUpperCase())}</div>`;
 const imCol=(it,cls='im')=>hasImg(it)?`<div class="${cls}">${imgEl(it,1)}</div>`:'';
+/* mostrar ou esconder o card dos jogadores; ao esconder, guarda quem via para devolver depois */
+const isShown=it=>it.reveal==='all'||(Array.isArray(it.reveal)&&it.reveal.length>0);
+function flipVis(it){const n={...it};if(isShown(n)){if(Array.isArray(n.reveal))n.revWas=n.reveal;n.reveal='none'}else{n.reveal=n.revWas||'all';delete n.revWas}return n}
+function toggleVis(id){const it=flipVis(S.gmI[id]);S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(isShown(it)?'Card visível para os jogadores.':'Card escondido dos jogadores.')}
+const eyeHtml=(on,some,attrs)=>`<button type="button" class="sm eyeb${on?' on':''}" ${attrs} aria-pressed="${on}" title="${on?'Os jogadores veem este card. Clique para esconder.':'Os jogadores não veem este card. Clique para mostrar.'}">${ic('eye')}${on?(some?'Só alguns':'Visível'):'Oculto'}</button>`;
+const eyeBtn=it=>asGM()?eyeHtml(isShown(it),Array.isArray(it.reveal),`data-a="rev" data-id="${h(it.id)}"`):'';
+const cbEye=e=>eyeHtml(!e.cbHide,false,`data-a="cbvis" data-id="${h(e.id)}"`);
 function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="pill vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="pill wh">Só: ${h(r.map(nm).join(', '))}</span>`;return'<span class="pill hid">Oculto</span>'}
 const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
 const advName=id=>(items()[id]||{}).name||'';
@@ -940,7 +947,7 @@ const campOpts=(all='Todas')=>[['',all],...list('campaign').map(c=>[c.id,c.name|
 const advOpts=(camp,all='Todas')=>[['',all],...allOf('adventure').filter(a=>!camp||a.campaign===camp).map(a=>[a.id,a.name||'Sem nome'])];
 function newBtn(type,cls='p sm'){return asGM()?`<button class="${cls}" data-a="new" data-t="${type}">+ ${TYPES[type].n}</button>`:''}
 function statLine(s){if(!s||!Object.keys(s).length)return'';return`<div class="note">CA ${h(s.ca||'–')} · PV ${h(s.hp||'–')} · Inic. ${h(sg(+s.init||0))}${s.atk?' · '+h(s.atk):''}</div><div class="note">${ATTR.map(a=>a+' '+h(s[a]||10)+' ('+sg(mod(s[a]))+')').join(' · ')}</div>`}
-function gmBtns(it){return asGM()?`<button class="sm" data-a="edit" data-id="${h(it.id)}">Editar</button><button class="sm" data-a="rev" data-id="${h(it.id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}
+function gmBtns(it){return asGM()?`<button class="sm" data-a="edit" data-id="${h(it.id)}">Editar</button><button class="sm" data-a="rev" data-id="${h(it.id)}">${isShown(it)?'Ocultar':'Mostrar aos jogadores'}</button>`:''}
 function card(it,extra=''){
  return`<div class="box card" style="display:flex;flex-direction:column;gap:8px">${imgTag(it,'pic')}<div class="row"><h3 style="flex:1;margin:0;font:700 21px var(--serif)">${h(it.name||'Sem nome')}</h3>${visTag(it)}</div>
  <div class="note">${h([it.role,it.cat,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure)].filter(Boolean).join(' · '))}</div>
@@ -954,7 +961,7 @@ function detail(id){const it={id,...items()[id]};if(!it.type)return;
  open(`${imgTag(it,'pic')}<div class="row"><h2 style="flex:1">${h(it.name||'Sem nome')}</h2>${it.status?pillSt(it.status):''}${it.type==='npc'&&it.role?`<span class="rp" style="--rc:${roleOf(it.role)[1]}">${h(it.role)}</span>`:''}${visTag(it)}</div>
  <div class="note">${h([TYPES[it.type]?.n,it.race,it.faction,it.cat,it.mod,it.date&&fmtDate(it.date),it.adventure&&advName(it.adventure),campName(it.campaign)].filter(Boolean).join(' · '))}</div>
  ${it.summary?`<p style="margin:0;white-space:pre-wrap">${h(it.summary)}</p>`:'<p class="note">Sem descrição.</p>'}${asGM()&&it.secret?`<div class="secret">${h(it.secret)}</div>`:''}${it.stats?statLine(it.stats):''}${it.type==='adventure'?relHtml(id):''}${it.type==='session'?sesDet(id):''}
- <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${it.reveal==='all'?'Ocultar':'Liberar a todos'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
+ <div class="row">${asGM()?`<button class="p" data-a="edit" data-id="${h(id)}">Editar</button><button data-a="rev" data-id="${h(id)}">${isShown(it)?'Ocultar':'Mostrar aos jogadores'}</button>`:''}<button data-a="close">Fechar</button></div>`)}
 function layImg(slot){const v=slot.split('.').reduce((o,k)=>o&&o[k],lay());return hasImg(v)?v:null}
 
 const RESET=[];
@@ -1124,27 +1131,27 @@ const advSes=a=>allOf('session').filter(s=>s.adventure===a.id);
 function advBar(a){const l=advSes(a),d=l.filter(s=>s.status==='Concluída').length;return`<div class="nbar" title="Progresso"><i style="width:${l.length?Math.round(d/l.length*100):0}%"></i></div>`}
 /* Campanhas */
 function campCounts(c){const a=allOf('adventure').filter(x=>x.campaign===c.id).length,s=allOf('session').filter(x=>x.campaign===c.id).length;return plural(a,'aventura','aventuras')+' · '+plural(s,'sessão','sessões')}
-function campCard(c){return`<div class="ncard"${nClick(c)}>${nCov(c)}<div class="nbody"><h3>${h(c.name||'Sem nome')}</h3>${c.setting?`<div class="nsub">${h(c.setting)}</div>`:''}<div class="nsub">${campCounts(c)}</div>${stTag(c.status)}</div></div>`}
+function campCard(c){return`<div class="ncard"${nClick(c)}>${nCov(c)}<div class="nbody"><h3>${h(c.name||'Sem nome')}</h3>${c.setting?`<div class="nsub">${h(c.setting)}</div>`:''}<div class="nsub">${campCounts(c)}</div>${stTag(c.status)}${eyeBtn(c)}</div></div>`}
 function nCampanhas(){
  const f=fl();const all=nFilter(list('campaign'),f);
  const ft=all.find(c=>c.id===S.camp&&c.status==='Em andamento')||all.find(c=>c.status==='Em andamento');
  const rest=all.filter(c=>c!==ft);
  let feat='';
  if(ft){const pcs=allChars().filter(x=>x.campaign===ft.id);
-  feat=`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2>${ft.setting?`<div class="nsub">Cenário: ${h(ft.setting)}</div>`:''}<div>${stTag(ft.status)}</div><div class="nsub nmeta">${campCounts(ft)}${pcs.length?` · <span class="nav4">${pcs.slice(0,6).map(x=>`<i style="background:${col(x.name||x.id)}" title="${h(x.name)}">${h((x.name||'?')[0].toUpperCase())}</i>`).join('')}</span> ${plural(pcs.length,'jogador','jogadores')}`:''}</div>${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}</div></div>`}
+  feat=`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2>${ft.setting?`<div class="nsub">Cenário: ${h(ft.setting)}</div>`:''}<div>${stTag(ft.status)}</div><div class="nsub nmeta">${campCounts(ft)}${pcs.length?` · <span class="nav4">${pcs.slice(0,6).map(x=>`<i style="background:${col(x.name||x.id)}" title="${h(x.name)}">${h((x.name||'?')[0].toUpperCase())}</i>`).join('')}</span> ${plural(pcs.length,'jogador','jogadores')}`:''}</div>${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}<div>${eyeBtn(ft)}</div></div></div>`}
  const grid=x=>`<div class="ngrid${f.view==='list'?' lst':''}">${x}</div>`;
  return`<div class="vstack npg">${nHead('Campanhas','Suas mesas e mundos',['campaign','Nova campanha'])}
  ${nTool('Buscar campanha…',nSel('st','Status',nStOpts(),f.st),1)}
  ${feat}${nGroups(rest,campCard,grid)}${all.length?'':`<div class="empty">${list('campaign').length?'Nenhuma campanha encontrada.':'Nenhuma campanha ainda.'}</div>`}</div>`}
 /* Aventuras */
 const advCamp=a=>a.campaign?campName(a.campaign)||'Campanha':'Avulsa';
-function advCard(a){return`<div class="ncard"${nClick(a)}>${nCov(a)}<div class="nbody"><h3>${h(a.name||'Sem nome')}</h3><div class="nsub">${h(advCamp(a))}</div>${stTag(a.status)}</div></div>`}
+function advCard(a){return`<div class="ncard"${nClick(a)}>${nCov(a)}<div class="nbody"><h3>${h(a.name||'Sem nome')}</h3><div class="nsub">${h(advCamp(a))}</div>${stTag(a.status)}${eyeBtn(a)}</div></div>`}
 function nAventuras(){
  const f=fl();let base=allOf('adventure');if(f.camp)base=base.filter(a=>f.camp==='_none'?!a.campaign:a.campaign===f.camp);
  const all=nFilter(base,f,a=>[advCamp(a)]);
  const ft=all.find(a=>a.status==='Em andamento'&&a.campaign===S.camp)||all.find(a=>a.status==='Em andamento');
  const rest=all.filter(a=>a!==ft);
- const feat=ft?`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(advCamp(ft))}</div><div>${stTag(ft.status)}</div>${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}</div></div>`:'';
+ const feat=ft?`<div class="nfeat"${nClick(ft)}>${nCov(ft,'big')}<div class="nbody"><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(advCamp(ft))}</div><div>${stTag(ft.status)}</div>${ft.summary?`<p class="nsum">${h(ft.summary)}</p>`:''}<div>${eyeBtn(ft)}</div></div></div>`:'';
  const grid=x=>`<div class="ngrid">${x}</div>`;
  return`<div class="vstack npg">${nHead('Aventuras','Arcos de história, com ou sem campanha',['adventure','Nova aventura'])}
  ${nTool('Buscar aventura…',nSel('camp','Campanha',[['','Campanha: todas'],['_none','Avulsas'],...list('campaign').map(c=>[c.id,c.name||'Sem nome'])],f.camp)+nSel('st','Status',nStOpts(),f.st))}
@@ -1152,13 +1159,13 @@ function nAventuras(){
 /* Sessões */
 const sesWhere=s=>[s.adventure?advName(s.adventure):'',s.campaign?campName(s.campaign):''].filter(Boolean).join(' · ')||'Avulsa';
 const encN=s=>{const n=sesOf(s.id).length;return`${ic('swords')}${plural(n,'encontro','encontros')}`};
-function sesRow2(s){return`<div class="nrow"${nClick(s)}>${nCov(s,'th')}<div class="nbody"><h3>${h(s.name||'Sem nome')}</h3><div class="nsub">${h(sesWhere(s))}</div></div><div class="nright"><span class="nenc">${encN(s)}</span>${stTag(s.status)}</div></div>`}
+function sesRow2(s){return`<div class="nrow"${nClick(s)}>${nCov(s,'th')}<div class="nbody"><h3>${h(s.name||'Sem nome')}</h3><div class="nsub">${h(sesWhere(s))}</div></div><div class="nright"><span class="nenc">${encN(s)}</span>${stTag(s.status)}${eyeBtn(s)}</div></div>`}
 function nSessoes(){
  const f=fl();let base=allOf('session');if(f.adv)base=base.filter(s=>f.adv==='_none'?!s.adventure:s.adventure===f.adv);
  const all=nFilter(base,f,s=>[advName(s.adventure),campName(s.campaign)]).sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))||(a.order||0)-(b.order||0));
  const ft=all.find(s=>s.status==='Em andamento')||all.find(s=>(s.status||'Planejada')==='Planejada');
  const rest=all.filter(s=>s!==ft);
- const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${ft.status==='Em andamento'?'Sessão em andamento':'Próxima sessão'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(sesWhere(ft))}</div><div class="nsub nenc">${encN(ft)}${sesOf(ft.id).length&&ft.status!=='Em andamento'?' preparados':''}</div></div><div class="nright">${stTag(ft.status)}${asGM()&&ft.status!=='Em andamento'?`<button class="p" data-a="nstart" data-id="${h(ft.id)}">${ic('play')}Iniciar</button>`:''}</div></div>`:'';
+ const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${ft.status==='Em andamento'?'Sessão em andamento':'Próxima sessão'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(sesWhere(ft))}</div><div class="nsub nenc">${encN(ft)}${sesOf(ft.id).length&&ft.status!=='Em andamento'?' preparados':''}</div></div><div class="nright">${stTag(ft.status)}${eyeBtn(ft)}${asGM()&&ft.status!=='Em andamento'?`<button class="p" data-a="nstart" data-id="${h(ft.id)}">${ic('play')}Iniciar</button>`:''}</div></div>`:'';
  const grpL=GRP.map(([v,t])=>{let l=rest.filter(x=>(x.status||'Planejada')===v);if(v==='Concluída')l=l.reverse();return l.length?`<section class="ngrp"><h2>${v==='Planejada'?'Próximas':t}</h2><div class="nlist">${l.map(sesRow2).join('')}</div></section>`:''}).join('');
  return`<div class="vstack npg">${nHead('Sessões','A agenda da mesa',['session','Nova sessão'])}
  ${nTool('Buscar sessão…',nSel('adv','Aventura',[['','Aventura: todas'],['_none','Sem aventura'],...allOf('adventure').map(a=>[a.id,a.name||'Sem nome'])],f.adv)+nSel('st','Status',nStOpts(0),f.st))}
@@ -1170,7 +1177,7 @@ const encSt=e=>e.status||(e.active?'Em andamento':e.done?'Concluída':'Planejada
 const encTag=e=>`<span class="ntag ${ST_CLS(encSt(e))}">${MASC[encSt(e)]}</span>`;
 const encWhere=e=>[e.session?advName(e.session)||'Sessão':'Sem sessão',e.adventure?advName(e.adventure):''].filter(Boolean).join(' · ');
 const etTag=e=>e.etype?`<span class="ntag et">${h(e.etype)}</span>`:'';
-function encRow(e){return`<div class="nrow"${nClick(e)}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}</div></div><div class="nright">${etTag(e)}${encTag(e)}</div></div>`}
+function encRow(e){return`<div class="nrow"${nClick(e)}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}</div></div><div class="nright">${etTag(e)}${encTag(e)}${eyeBtn(e)}</div></div>`}
 let FF_importing=false;
 function ffPanel(){
  if(!asGM())return '';
@@ -1260,7 +1267,7 @@ function nEncontros(){
  const all=base.sort((a,b)=>String(sd(a)).localeCompare(String(sd(b)))||(a.order||0)-(b.order||0));
  const ft=all.find(e=>encSt(e)==='Em andamento')||all.find(e=>encSt(e)==='Planejada'&&(items()[e.session]||{}).status!=='Concluída')||all.find(e=>encSt(e)==='Planejada');
  const rest=all.filter(e=>e!==ft);
- const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${encSt(ft)==='Em andamento'?'Encontro em andamento':'Próximo encontro'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(encWhere(ft))}</div></div><div class="nright">${etTag(ft)}${encTag(ft)}</div></div>`:'';
+ const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${encSt(ft)==='Em andamento'?'Encontro em andamento':'Próximo encontro'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(encWhere(ft))}</div></div><div class="nright">${etTag(ft)}${encTag(ft)}${eyeBtn(ft)}</div></div>`:'';
  const lab={'Em andamento':'Em andamento','Planejada':'Próximos','Concluída':'Concluídos'};
  const grpL=GRP.map(([v])=>{let l=rest.filter(x=>encSt(x)===v);if(v==='Concluída')l=l.reverse();return l.length?`<section class="ngrp"><h2>${lab[v]}</h2><div class="nlist">${l.map(encRow).join('')}</div></section>`:''}).join('');
  return`<div class="vstack npg">${nHead('Encontros','Cada encontro acontece dentro de uma sessão',['encounter','Novo encontro'])}
@@ -1354,7 +1361,7 @@ function nDetail(){
  if(it.type==='faction'){meta.push(['map','Aventura',lk(it.adventure,'aventuras')||'Nenhuma'])}
  if(it.type==='encounter'){meta.push(['cal','Sessão',lk(it.session,'sessoes')||'Nenhuma']);if(it.etype)meta.push(['tag','Tipo',h(it.etype)]);if(it.local)meta.push(['pin','Local',h(it.local)])}
  if(it.type==='session'&&it.date)meta.push(['cal','Data',h(fmtLong(it.date))]);
- const btns=gm?`<div class="row"><button class="p" data-a="edit" data-id="${h(it.id)}">${ic('pencil')}Editar</button>${it.type==='encounter'&&it.etype==='Combate'?(it.fight?`<button data-a="nopen" data-h="#combates/${h(it.id)}">${ic('bolt')}Ver combate</button>`:`<button data-a="cbopen" data-id="${h(it.id)}">${ic('bolt')}Abrir combate</button>`):''}<button data-a="rev" data-id="${h(it.id)}">${ic('eye')}${it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos'}</button>${visTag(it)}</div>`:'';
+ const btns=gm?`<div class="row"><button class="p" data-a="edit" data-id="${h(it.id)}">${ic('pencil')}Editar</button>${it.type==='encounter'&&it.etype==='Combate'?(it.fight?`<button data-a="nopen" data-h="#combates/${h(it.id)}">${ic('bolt')}Ver combate</button>`:`<button data-a="cbopen" data-id="${h(it.id)}">${ic('bolt')}Abrir combate</button>`):''}<button data-a="rev" data-id="${h(it.id)}">${ic('eye')}${isShown(it)?'Ocultar dos jogadores':'Mostrar aos jogadores'}</button>${visTag(it)}</div>`:'';
  const sec=(t,btn,body)=>`<section class="ngrp"><div class="nsech"><h2>${t}</h2>${btn&&gm?btn:''}</div>${body}</section>`;
  const nb=(t,attrs)=>`<button class="sm" data-a="new" ${attrs}>+ ${t}</button>`;
  let rel='';
@@ -1859,7 +1866,7 @@ function cbSave(id,f,keepCur){const e={...S.gmI[id]};const curId=keepCur!==undef
  f.list=f.list||[];delete f.log;if(!f.started)f.turn=0;else if(curId){const i=f.list.findIndex(x=>x.id===curId);if(i>=0)f.turn=i}if(!(f.turn<f.list.length))f.turn=0;
  e.fight=f;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);cbPush(id);renderNow()}
 function cbPush(id){const e=S.gmI[id];if(!e)return;const f=e.fight;
- if(!f||!f.on){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
+ if(!f||!f.on||e.cbHide){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
  if(e.sourceId==='forja-da-furia:main'&&(!f.list.length||f.list.some(x=>x.pending))){if(S.live.fight?.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
  const list=f.list.map(x=>{const o={id:x.id,k:x.k,n:x.n,i:+x.init||0,cd:(x.conds||[]).map(c=>({n:c.n,r:c.r||0}))};if(x.k==='pc'){o.o=x.ow;o.ch=x.ch}else if(e.showHp){o.hp=+x.hp||0;o.max=+x.max||0}else o.b=cbBand(x.hp,x.max);return o});
  S.live={...S.live,fight:{enc:id,name:e.name||'Combate',round:f.round||1,turn:f.turn||0,showHp:!!e.showHp,list}};put('hub_live/state',S.live)}
@@ -1894,7 +1901,7 @@ function cbSide(id,f){const x=f.list.find(z=>z.id===S.cbSel)||f.list[f.turn];if(
 function cbView(id){const e={id,...S.gmI[id]};const f=e.fight;const cur=f.list[f.turn];const nfo=foeCount(e);
  const top=`<div class="box cbtop"><div><div class="nlab">${f.on?'Combate em andamento':'Combate encerrado'}</div><h1>${h(e.name||'Combate')}</h1><div class="nsub"><a href="#encontros/${h(id)}">Ver encontro</a>${e.session&&S.gmI[e.session]?` · Sessão: <a href="#sessoes/${h(e.session)}">${h(S.gmI[e.session].name)}</a>`:''}</div></div>
  <div class="cbrd"><div><small>Rodada</small><b>${f.round||1}</b></div><div><small>Turnos</small><b>${(f.turns||0)+1}</b></div><div><small>${f.on?'Vez de':'Duração'}</small><b>${f.on?h(cur?cur.n:'Ninguém'):cbDur(f).replace('Durou ','')}</b></div></div>
- <div class="row">${f.on?`<button data-a="cbprev">‹ Voltar turno</button><button class="p" data-a="cbnext">Próximo turno ›</button><button class="d" data-a="cbend">Encerrar combate</button>`:`<button class="p" data-a="cbopen" data-id="${h(id)}">Reabrir combate</button>`}</div><div class="row cbmng">${f.on?'<button class="sm" data-a="cbreset">Resetar combate</button>':''}<button class="sm d" data-a="cbdel">Excluir combate</button></div></div>`;
+ <div class="row">${f.on?cbEye(e):''}${f.on?`<button data-a="cbprev">‹ Voltar turno</button><button class="p" data-a="cbnext">Próximo turno ›</button><button class="d" data-a="cbend">Encerrar combate</button>`:`<button class="p" data-a="cbopen" data-id="${h(id)}">Reabrir combate</button>`}</div><div class="row cbmng">${f.on?'<button class="sm" data-a="cbreset">Resetar combate</button>':''}<button class="sm d" data-a="cbdel">Excluir combate</button></div></div>`;
  const tools=f.on?`<div class="cbtools"><button data-a="cbfoes"${nfo?'':' disabled title="Este encontro não tem inimigos cadastrados"'}>${ic('swords')}Trazer inimigos do encontro${nfo?` (${nfo})`:''}</button><button data-a="cbpcs">${ic('users')}Adicionar personagens</button><button data-a="cbone">${ic('plus')}Combatente avulso</button></div>`:'';
  return`<div class="vstack npg">${top}${tools}${ffPendingNotice(f)}<div class="cbgrid"><section class="ngrp"><div class="nsech"><h2>Ordem do combate (${f.list.length})</h2>${f.list.length>1?'<span class="nsub">Arraste pelo ícone para mudar a ordem</span>':''}</div>${f.list.length?`<div class="cblist">${cbRowsGM(id,f,e)}</div>`:'<div class="empty">Ninguém no combate ainda. Traga os inimigos do encontro e adicione os personagens.</div>'}</section>
  <section class="ngrp"><h2>Combatente</h2>${cbSide(id,f)}</section></div>
@@ -1916,7 +1923,7 @@ function nGuerra(){
  if(S.did){const e=S.gmI[S.did];if(!e||e.type!=='encounter')return`<div class="vstack npg"><div class="empty">Combate não encontrado. <a href="#combates">Voltar</a></div></div>`;
   if(!e.fight)return`<div class="vstack npg">${nHead(h(e.name||'Combate'),'Este encontro ainda não virou combate.')}<div class="row"><button class="p" data-a="cbopen" data-id="${h(S.did)}">Abrir combate</button></div></div>`;return cbView(S.did)}
  const enc=allOf('encounter');const on=enc.filter(e=>e.fight&&e.fight.on),ready=enc.filter(e=>!e.fight&&e.etype==='Combate'&&encSt(e)!=='Concluída'&&encSt(e)!=='Cancelada'),past=enc.filter(e=>e.fight&&!e.fight.on);
- const row=(e,btn)=>`<div class="nrow"${btn?'':` role="link" tabindex="0" data-a="nopen" data-h="#combates/${h(e.id)}"`}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}${e.fight?(e.fight.on?' · Rodada '+(e.fight.round||1):' · '+cbDur(e.fight))+' · '+plural(e.fight.list.length,'combatente','combatentes'):foeCount(e)?' · '+plural(foeCount(e),'inimigo','inimigos'):''}</div></div><div class="nright">${encTag(e)}${btn?`<button class="p sm" data-a="cbopen" data-id="${h(e.id)}">Abrir combate</button>`:''}</div></div>`;
+ const row=(e,btn)=>`<div class="nrow"${btn?'':` role="link" tabindex="0" data-a="nopen" data-h="#combates/${h(e.id)}"`}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}${e.fight?(e.fight.on?' · Rodada '+(e.fight.round||1):' · '+cbDur(e.fight))+' · '+plural(e.fight.list.length,'combatente','combatentes'):foeCount(e)?' · '+plural(foeCount(e),'inimigo','inimigos'):''}</div></div><div class="nright">${encTag(e)}${e.fight&&!e.fight.on?'':cbEye(e)}${btn?`<button class="p sm" data-a="cbopen" data-id="${h(e.id)}">Abrir combate</button>`:''}</div></div>`;
  return`<div class="vstack npg">${nHead('Combates','O organizador de batalhas da mesa')}
  ${ffPanel()}
  ${on.length?`<section class="ngrp"><h2>Em andamento</h2><div class="nlist">${on.map(e=>row(e)).join('')}</div></section>`:''}
@@ -1937,6 +1944,7 @@ document.addEventListener('keydown',ev=>{const hd=ev.target.closest&&ev.target.c
  if(ev.key==='ArrowUp'&&row.previousElementSibling)wrap.insertBefore(row,row.previousElementSibling);else if(ev.key==='ArrowDown'&&row.nextElementSibling)wrap.insertBefore(row.nextElementSibling,row);cbOrder([...wrap.children].map(r=>r.dataset.row));setTimeout(()=>document.querySelector(`[data-drag="${k}"]`)?.focus(),0)});
 function cbAct(a,el){
  if(a==='cbopen'){cbStart(el.dataset.id);return}
+ if(a==='cbvis'){const k=el.dataset.id,n={...S.gmI[k],cbHide:!S.gmI[k].cbHide,upd:Date.now()};S.gmI[k]=n;put('hub_gm/'+k,n);cbPush(k);renderNow();toast(n.cbHide?'Combate escondido dos jogadores.':'Combate visível para os jogadores.');return}
  const id=S.did;const f=cbGet(id);if(!f)return;const find=x=>f.list.find(z=>z.id===x);const e=S.gmI[id];
  if(a==='cbedit'){ffEditPage(find(el.dataset.x));return}
  if(a==='cbeditgo'){ffSaveStats(id,f,find(el.dataset.x));return}
@@ -2086,7 +2094,7 @@ document.addEventListener('click',ev=>{
  else if(a==='zoom'&&el.src){open(`<img id="zoom" alt=""><div class="row"><button data-a="close">Fechar</button></div>`);$('#zoom').src=el.src}
  else if(a==='saveit')saveItem();
  else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.fight&&kill.includes(S.live.fight.enc)){S.live={...S.live,fight:null};put('hub_live/state',S.live)}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();if(S.did&&kill.includes(S.did))location.hash='#'+S.tab;render()}
- else if(a==='rev'){const id=el.dataset.id,it={...S.gmI[id]};it.reveal=it.reveal==='all'?'none':'all';S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(it.reveal==='all'?'Liberado para todos os jogadores.':'Ocultado dos jogadores.')}
+ else if(a==='rev'){toggleVis(el.dataset.id)}
  else if(a==='newc')charForm(S.me);
  else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
@@ -2102,7 +2110,7 @@ document.addEventListener('click',ev=>{
  else if(a==='pickc'){S.camp=el.dataset.id;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}close();renderNow()}
  else if(a==='delq'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar';return}const id=el.dataset.id,o=S.gmI[id];if(!o)return;if(o.img)delImg(o.img,o.imgN);delete S.gmI[id];put('hub_gm/'+id,null);syncReveal();renderNow();toast('Excluído.')}
  else if(a==='sgcol'){const f=fl();f.col=f.col||{};f.col[el.dataset.v]=!f.col[el.dataset.v];renderNow()}
- else if(a==='kbs'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it||!asGM()){detail(id);return}menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],['+ Encontro nesta sessão',()=>itemForm(null,'encounter',{ses:id})],[it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos',()=>{const n={...S.gmI[id]};n.reveal=n.reveal==='all'?'none':'all';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow()}]])}
+ else if(a==='kbs'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it||!asGM()){detail(id);return}menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],['+ Encontro nesta sessão',()=>itemForm(null,'encounter',{ses:id})],[isShown(it)?'Ocultar dos jogadores':'Mostrar aos jogadores',()=>toggleVis(id)]])}
  else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
  else if(a==='unseen'){const id=el.dataset.id,p=el.dataset.p,n={...S.gmI[id]};n.reveal=(Array.isArray(n.reveal)?n.reveal:[]).filter(x=>x!==p);if(!n.reveal.length)n.reveal='none';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow();toast('Ocultado deste jogador.')}
  else if(a==='kick'){ev.stopPropagation();if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent=S.access[el.dataset.id]?'Confirmar remoção':'Confirmar';return}const back=el.dataset.back;const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}impForget(id);for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();toast('Jogador removido da mesa.');if(back||S.tab==='jogadores'&&S.did)location.hash='#jogadores';else renderNow()}
@@ -2123,7 +2131,7 @@ document.addEventListener('click',ev=>{
  else if(a==='libmods'){const l=libItems(),m={};for(const x of l){const k=x.mod||'Sem módulo';m[k]=(m[k]||0)+1}open(`<h2>Módulos</h2>${Object.keys(m).length?Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="li"><div><b>${h(k)}</b><small>${v} ${v===1?'item':'itens'}</small></div>${asGM()&&k!=='Sem módulo'?`<input value="${h(k)}" data-mod="${h(k)}" style="width:200px" aria-label="Novo nome do módulo"><button class="sm" data-a="modren" data-v="${h(k)}">Renomear</button>`:''}<button class="sm" data-a="modgo" data-v="${h(k==='Sem módulo'?'':k)}">Ver itens</button></div>`).join(''):'<p class="note">Nenhum item ainda.</p>'}<p class="note">O módulo é o campo "Módulo ou livro" de cada item. Use-o para separar conteúdo de livros diferentes.</p><div class="row"><button data-a="close">Fechar</button></div>`)}
  else if(a==='libtags'){const l=libItems();open(`<h2>Categorias</h2>${libCats(l).map(([k,i])=>{const n=l.filter(x=>x.cat===k).length;return`<div class="li" role="button" tabindex="0" data-a="libcat" data-v="${h(k)}" style="cursor:pointer"><div class="im mono">${ic(i,'width="20" height="20"')}</div><div><b>${h(k)}</b><small>${n} ${n===1?'item':'itens'}</small></div></div>`}).join('')}<div class="row"><button data-a="close">Fechar</button></div>`)}
  else if(a==='kbc'){ev.stopPropagation();const o=el.dataset.o,id=el.dataset.id,c=fc(o,id);if(!c)return;menu(el,[['Abrir ficha',()=>charSheet(o,id)],['Editar ficha',()=>editChar(o,id)],[c.star?'Tirar do destaque':'Colocar em destaque',()=>{const d=S.chars[o];const lst=d.list.map(x=>x.id===id?{...x,star:!x.star}:x);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});renderNow()}]])}
- else if(a==='kbn'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it)return;menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],[it.reveal==='all'?'Ocultar dos jogadores':'Liberar a todos',()=>{const n={...S.gmI[id]};n.reveal=n.reveal==='all'?'none':'all';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow()}]])}
+ else if(a==='kbn'){ev.stopPropagation();const id=el.dataset.id,it=S.gmI[id];if(!it)return;menu(el,[['Abrir',()=>detail(id)],['Editar',()=>itemForm(id)],[isShown(it)?'Ocultar dos jogadores':'Mostrar aos jogadores',()=>toggleVis(id)]])}
  else if(a==='allc'){S.fl.personagens={view:'grid',pg:1,q:'',camp:'',adv:'',st:'',sort:''};renderNow()}
  else if(a==='starc'){fl().star=!fl().star;renderNow()}
  else if(a==='grpc'){fl().grp=!fl().grp;renderNow()}

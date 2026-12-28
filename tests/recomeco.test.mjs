@@ -71,3 +71,11 @@ test('só o mestre liga personagem a campanha, aventura ou sessão', () => {
   assert.ok(rd('criacao-ui.js').includes('x.gm?'));
   assert.ok(!/campaign:fm\.elements/.test(rd('index.html').replace(/type:'npc'[^\n]*/g, '').split('function saveQuickChar')[1].split('\n').slice(0, 3).join('')));
 });
+
+test('mestre mostra ou esconde cards, sem perder quem via', () => {
+  const src = rd('index.html').match(/const isShown=[^\n]*\nfunction flipVis[^\n]*/)[0];
+  const r = runInContext(src + `;const a=flipVis({reveal:['p1']});const b=flipVis(a);const c=flipVis({reveal:'none'});
+    JSON.stringify([a.reveal,b.reveal,'revWas' in b,c.reveal,flipVis(c).reveal])`, createContext({}));
+  assert.equal(r, JSON.stringify(['none', ['p1'], false, 'all', 'none']));
+  assert.ok(rd('index.html').includes('!f.on||e.cbHide'));
+});
