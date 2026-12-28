@@ -132,6 +132,8 @@ const R={
  dragonborn:{n:['Draconato','Draconata','Draconate'],en:'Dragonborn',sz:'M',sp:9,dv:18,dragon:1},
  dwarf:{n:['Anão','Anã','Anãe'],en:'Dwarf',sz:'M',sp:9,dv:36,hpPer:1,opt:1,subN:'Tipo de anão',
   sub:[{k:'std',std:1,n:['Anão comum','Anã comum','Anãe comum'],en:'Dwarf'},
+   {k:'hill',item:'hill-dwarf',n:['Anão da colina','Anã da colina','Anãe da colina'],en:'Hill Dwarf'},
+   {k:'mountain',item:'mountain-dwarf',n:['Anão da montanha','Anã da montanha','Anãe da montanha'],en:'Mountain Dwarf',own:{arm:'LM'}},
    {k:'duergar',item:'duergar',n:['Duergar','Duergar','Duergar'],en:'Duergar',spells:[[3,'enlarge-reduce'],[5,'invisibility']],nat:['Undercommon'],own:{hpPer:0,spAbPick:1}}]},
  elf:{n:['Elfo','Elfa','Elfe'],en:'Elf',sz:'M',sp:9,dv:18,skPick:[1,['intu','perc','sobr']],spAbPick:1,
   sub:[{k:'drow',n:['Drow','Drow','Drow'],en:'Drow',dv:36,spells:[[1,'dancing-lights'],[3,'faerie-fire'],[5,'darkness']]},

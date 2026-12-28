@@ -122,7 +122,7 @@ const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],I
 const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f=>MERGE.includes(f)))l.push(IMPF);return l};
 /* raça mãe de cada subtipo, e as mães que não têm item próprio: [nome, texto em português, texto em inglês] */
-const SPPAI={duergar:'dwarf','deep-gnome':'gnome',eladrin:'elf','sea-elf':'elf','shadar-kai':'elf','genasi-air':'genasi','genasi-earth':'genasi','genasi-fire':'genasi','genasi-water':'genasi',githyanki:'gith',githzerai:'gith'};
+const SPPAI={duergar:'dwarf','hill-dwarf':'dwarf','mountain-dwarf':'dwarf','deep-gnome':'gnome',eladrin:'elf','sea-elf':'elf','shadar-kai':'elf','genasi-air':'genasi','genasi-earth':'genasi','genasi-fire':'genasi','genasi-water':'genasi',githyanki:'gith',githzerai:'gith'};
 const SPNOVO={genasi:['Genasi','Os genasi são a prole de gênios e mortais e carregam no sangue o poder de um dos quatro elementos: ar, terra, fogo ou água. Escolha um dos tipos abaixo.','Genasi are the offspring of genies and mortals and carry in their blood the power of one of the four elements: air, earth, fire, or water. Choose one of the types below.'],
  gith:['Gith','Os gith escaparam juntos da escravidão dos illithids e depois se dividiram em dois povos inimigos: os githyanki e os githzerai. Escolha um dos tipos abaixo.','The gith escaped illithid slavery together and later split into two enemy peoples: the githyanki and the githzerai. Choose one of the types below.']};
 if(typeof window!=='undefined')window.RGsp={SPPAI,SPNOVO};

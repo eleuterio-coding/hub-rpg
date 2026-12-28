@@ -296,6 +296,7 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  for(const fo of featsOf(b)){if(fo.f.ex)ex[fo.f.ex]=1;const f=FS[fo.f.id]||{};if(f.expertOpt&&fo.f.obs){if(sk[fo.f.obs])ex[fo.f.obs]=1;else addS(fo.f.obs,'Talento')}}
  const sv=new Set(c0?C[c0].sv:[]);for(const fo of featsOf(b)){const f=FS[fo.f.id]||{};if(f.save&&fo.f.a)sv.add(fo.f.a)}
  const arm=new Set(String(c0?C[c0].arm:'').split(''));for(const c of ord.slice(1))for(const x of(C[c].mc.arm||''))arm.add(x);
+ for(const x of(r&&r.arm)||'')arm.add(x);/* treino com armadura que vem da espécie (anão da montanha) */
  const wpn=new Set(c0?C[c0].wpn:[]);for(const c of ord.slice(1))for(const x of C[c].mc.wpn||[])wpn.add(x);
  for(const c of ord){const sx=SUBX[subOf(b,c)];if(sx&&sx.arm)for(const x of sx.arm)arm.add(x);if(sx&&sx.wpn)sx.wpn.forEach(x=>wpn.add(x))}
  for(const[,l]of lcs){const o=ORD[l.order];if(o){for(const x of o.arm)arm.add(x);o.wpn.forEach(x=>wpn.add(x))}}
