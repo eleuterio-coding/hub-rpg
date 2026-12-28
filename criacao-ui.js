@@ -4,7 +4,7 @@
 'use strict';
 const CR=window.CR,D=window.CRD;const{esc,norm,sg,pl}=CR;const{AB,SK,ALLSK,C,R,B,HOUSE,DRAGONS,TOOLS,LANGS,SPAB}=D;
 const md=t=>window.RG?RG.md(t):`<p>${esc(t)}</p>`;
-const STEPS=[['inicio','Início'],['raca','Espécie'],['classe','Classe'],['antecedente','Antecedente'],['atributos','Atributos'],['evolucao','Evolução por nível'],['magias','Magias'],['equipamento','Equipamento'],['detalhes','Detalhes'],['resumo','Resumo']];
+const STEPS=[['inicio','Início'],['classe','Classe'],['antecedente','Antecedente'],['raca','Espécie'],['atributos','Atributos'],['evolucao','Evolução por nível'],['magias','Magias'],['equipamento','Equipamento'],['detalhes','Detalhes'],['resumo','Resumo']];
 CR.STEPS=STEPS;
 let st=null,host=null;
 CR.st=()=>st;

@@ -48,3 +48,15 @@ test('criação: o motor oferece tudo o que as telas chamam', () => {
   for (const n of used) assert.ok(new RegExp(`CR\\.${n}\\s*=(?!=)|[{,]\\s*${n}\\s*[:,}]`).test(all), 'CR.' + n + ' não está definido');
   for (const m of all.matchAll(/CR\.MODS\.(\w+)/g)) assert.ok(m[1] === 'all' || all.includes('MODS.' + m[1] + '='), 'MODS.' + m[1]);
 });
+
+test('ficha de mesa: tabela de coexistência da Concentração Expandida (Regra da Casa 02)', () => {
+  const win = { CR: { esc: String, sg: String }, CRD: { AB: [], C: {} } };
+  const c = createContext({ window: win, console });
+  runInContext(rd('criacao-mesa.js'), c);
+  const ok = (cats, lv) => win.CR.concOk(cats, lv);
+  assert.equal(ok(['CM'], 1), true); assert.equal(ok(['CM', 'CL'], 4), false);
+  assert.equal(ok(['CM', 'CL'], 5), true); assert.equal(ok(['CL', 'CL'], 5), true); assert.equal(ok(['CM', 'CL', 'CL'], 9), false);
+  assert.equal(ok(['CZ', 'CL', 'CL'], 10), true); assert.equal(ok(['CM', 'CI'], 19), false);
+  assert.equal(ok(['CM', 'CI'], 20), true); assert.equal(ok(['CM', 'CZ'], 20), true); assert.equal(ok(['CM', 'CM'], 20), false);
+  assert.equal(ok(['CI', 'CZ'], 20), false); assert.equal(ok(['', 'CL'], 20), false);
+});
