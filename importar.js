@@ -57,11 +57,19 @@ function mdMix(src,cat){
  for(const r of rows){if(!r._p||r._p.some(p=>TEXTO.includes(flat(p[0]))))continue;const k=key(r._p[0][1]);const d=def.find(x=>key(x[0])===k)||def.find(x=>key(x[0]).endsWith('-'+k));if(d){r._p[0][1]=d[0];r._p.push(['texto',unlink(d[1])])}}
  const prosa=p=>{const t=p._p.find(x=>x[0]==='texto');return t&&t[1].split('\n').some(l=>l.trim()&&!/^\s*(\||#)/.test(l))};
  return rows.concat(pages.filter(prosa))}
+/* página copiada de wiki com abas por livro (Raças): é uma raça só, e cada livro vira um subtítulo.
+   Sem isso cada livro virava um "item" e, como o mesmo livro aparece em várias raças, um texto apagava o outro */
+const RACAS24=['aasimar','changeling','dragonborn','dwarf','elf','gnome','goliath','halfling','human','kalashtar','khoravar','orc','shifter','tiefling','warforged'];
+const pes=n=>String(Math.round(n*3)/10).replace('.',',');
+function wiki(src){src=src.replace(/\b(\d+)(\s*(?:and|to|-|–)\s*)(\d+) feet\b/g,(m,a,s,b)=>pes(+a)+s+pes(+b)+' m');
+ if(!/^Grupo: /m.test(src))return src;const g=(src.match(/^Grupo: *(.+)$/m)||[])[1]||'';
+ src=src.replace(/^\[Fold\].*$|^Table of Contents[ \t]*$|^\[[^\]\n]+\]\(#toc\d+\)[ \t]*$|^FoldUnfold[ \t]*$/gm,'');
+ let n=0;return src.replace(/^# (.+)$/gm,(m,t)=>n++?'## '+t:'# '+(/^5e/i.test(g)&&RACAS24.includes(key(t))?t.trim()+' (5e)':t))}
 function parse(src,cat){
  const erros=[],items=[],seen=new Map();src=String(src).replace(/^\uFEFF/,'');let arr;
  if(/^\s*[\[{]/.test(src)){let d;try{d=JSON.parse(src)}catch(e){return{items,erros:['O arquivo não é um JSON válido: '+e.message]}}
   if(!Array.isArray(d)){const m=d.modulo||d.module;if(m&&key(m)!==key(cat)&&key(m)!==key(catN(cat)))return{items,erros:[`Este arquivo é do módulo "${m}", e você está em "${catN(cat)}".`]};arr=d.itens||d.items}else arr=d}
- else arr=mdMix(src,cat);
+ else arr=mdMix(cat==='Raças'?wiki(src):src,cat);
  if(!Array.isArray(arr)||!arr.length)return{items,erros:['Não encontrei itens. O arquivo precisa ser um JSON como o do modelo uma tabela em Markdown ou uma página em Markdown com o nome do item no título.']};
  if(arr.length>MAXI)return{items,erros:[`O arquivo tem ${arr.length} itens; o limite é ${MAXI} por vez.`]};
  arr.forEach((x,i)=>{const at=`item ${i+1}`;if(x&&x._erro){erros.push(x._erro);return}if(!x||typeof x!=='object'||Array.isArray(x)){erros.push(at+': formato inválido');return}

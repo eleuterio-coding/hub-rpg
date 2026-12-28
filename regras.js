@@ -141,8 +141,16 @@ function get(cat,file){
   if(cat==='Raças'){const use=[['c0','Tipo de Criatura'],['c1','Tamanho'],['c2','Deslocamento'],['c3','Visão no Escuro'],['c4','Traços']];
    return{entries:ex.map(x=>{const e=impEntry({...x,f:[]}),t=x.text.replace(/^[ \t]*\*{0,2}(Group|Grupo):.*$/m,'').trim(),one=re=>{const m=t.match(re);return m?m[1].trim():''},line=l=>one(new RegExp('^\\s*\\*{0,2}(?:'+l+')\\s*:\\*{0,2}\\s*(.+)$','mi'));
      e.md=e.fn=t;e.rule=false;e.c0=line('Creature Type|Tipo de Criatura');e.c1=[...new Set(line('Size|Tamanho').match(/Medium|Small|Médio|Pequeno/g)||[])].join(' / ');e.c2=line('Speed|Deslocamento');
+     /* formato antigo (5e): "* **Speed.** Your walking speed is 9 m." */
+     const old=l=>one(new RegExp('^\\*\\s+\\*\\*(?:'+l+')\\.\\*\\*\\s*(.+)$','mi')),tr=(v,m)=>EN()?v:v.replace(/[A-Za-z]+/g,w=>m[w]||w);
+     if(!e.c0)e.c0=tr(one(/^\*\s+\*\*Creature Type\.\*\*[^\n]*?\b(Humanoid|Fey|Construct|Monstrosity|Aberration)\b/m),{Humanoid:'Humanoide',Fey:'Feérico',Construct:'Constructo',Monstrosity:'Monstruosidade',Aberration:'Aberração'});
+     if(!e.c1)e.c1=tr([...new Set(old('Size').match(/Medium|Small/g)||[])].join(' / '),{Medium:'Médio',Small:'Pequeno'});
+     if(!e.c2)e.c2=(old('Speed').match(/\d+(?:,\d+)? m(?![a-z])/)||[''])[0];
      e.c3=one(/\*\*(?:Darkvision|Visão no Escuro)\.?\*\*[^\n]*?(\d+(?:[.,]\d+)? m)(?![a-z])/);
      const after=t.split(/^#{0,6}[ \t]*\**(?:[\p{L}’' ]+ Traits|Traços d[eoa] [\p{L}’' ]+)\**[ \t]*$/miu);
+     const antigo=!after[1]&&/^\*\s+\*\*Speed\.\*\*/m.test(t);
+     if(antigo){const sec=t.split(/^## (?!Protector|Scourge|Fallen).*$/m).find(s=>/\*\*Speed\.\*\*/.test(s))||t;
+      e.c4=[...sec.matchAll(/^\*\s+\*\*([^*\n]+?)\.\*\*/gm)].map(m=>m[1].trim()).filter(n=>!/^(Ability Score|Age|Alignment|Creature Type|Size|Speed|Languages)/i.test(n)).join(', ');return e}
      e.c4=[...(after[1]||t).matchAll(/^[ \t]*\*{2,3}([^*\n]+?)(?:[.:]\*{2,3}|\*{2,3}[.:])/gm)].map(m=>m[1].trim()).filter(n=>!/^(Forest|Rock)\s+Gnome$/.test(n)).filter(n=>!/^(Creature Type|Size|Speed|Tipo de Criatura|Tamanho|Deslocamento|Group|Grupo)/i.test(n)).join(', ');return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:()=>[],list:{title:'Itens importados',cols:use}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
    return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}

@@ -103,3 +103,13 @@ test('PV de personagem sempre no máximo (Regra da Casa 09)', () => {
   const src = rd('criacao.js');
   assert.ok(src.includes("t.i===0||b.kind!=='npc'?hd:"));
 });
+
+test('Raças: página de wiki com abas por livro é uma raça só', () => {
+  const c = createContext({ window: {}, console });
+  runInContext(rd('importar.js'), c);
+  const md = n => `# ${n}\n\nGrupo: 5e_Exotic_Lineages\n\n---\n\n[Fold](javascript:;)[Unfold](javascript:;)\n\nTable of Contents\n\n[Livro A](#toc0)\n\n# Livro A\n\n* **Speed.** 30 feet.\n\n# Livro B\n\nBetween 5 and 6 feet tall.\n`;
+  const r = c.window.IMP.parseAll([['a.md', md('Aarakocra')], ['b.md', md('Goliath')]], 'Raças');
+  assert.equal(JSON.stringify(r.items.map(x => x.name)), '["Aarakocra","Goliath (5e)"]');
+  assert.ok(r.items[0].text.includes('## Livro A') && r.items[0].text.includes('## Livro B'));
+  assert.ok(r.items[0].text.includes('1,5 and 1,8 m') && !r.items[0].text.includes('Table of Contents'));
+});
