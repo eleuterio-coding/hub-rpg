@@ -43,7 +43,7 @@ const ITEMPT={};
 
 /* ---------- carregamento: tudo vem da Biblioteca (itens importados, Firestore hub_pub) e dos módulos do repositório ----------
    Os leitores de regras usam o texto em inglês (formato estável); a tela mostra o idioma escolhido. */
-const CATS={species:'Raças',classes:'Classes',subclasses:'Subclasses',backgrounds:'Antecedentes',feats:'Talentos',spells:'Magias',weapons:'Armas',armors:'Armaduras',advgear:'Equipamentos de Aventura',tools:'Ferramentas',poisons:'Venenos',mounts:'Montarias e Veículos'};
+const CATS={species:'Raças',classes:'Classes',subclasses:'Subclasses',backgrounds:'Antecedentes',feats:'Talentos',spells:'Magias',weapons:'Armas',armors:'Armaduras',advgear:'Equipamentos de Aventura',tools:'Ferramentas',poisons:'Venenos',mounts:'Montarias e Veículos',magic:'Itens Mágicos'};
 const FILES={house:'regras-da-casa',rgear:['equipamentos-de-aventura','adventuring-gear'],rtools:['ferramentas','tools'],rlang:['idiomas','languages']};
 const MODS={all:[...Object.keys(CATS),...Object.keys(FILES)]};
 /* o assistente só desenha com tudo carregado (catalogs() monta armas, armaduras e idiomas) */
@@ -178,6 +178,10 @@ CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,gr
  for(const w of WEAP)add('w-'+w.id,CR.wN(w),w.cost,G('Weapons','Armas'));for(const a of ARM)add('a-'+a.id,CR.wN(a),a.cost,G('Armor and shields','Armaduras e escudos'));
  for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
  return out});
+/* itens mágicos liberados, por raridade, com os atributos básicos (pedido do Rafael, 2026-12-28) */
+const MRARO=[['Comum','Common'],['Incomum','Uncommon'],['Raro','Rare'],['Muito Raro','Very Rare'],['Lendário','Legendary'],['Artefato','Artifact'],['Varia','Varies']];
+CR.magic=()=>memo('magic',()=>{const g=(x,k)=>(EN()&&enF(x,k))||fv(x.f,k);const rank=r=>{const v=norm(fv(r,'Raridade'));const i=MRARO.findIndex(p=>v===norm(p[0])||v===norm(p[1]));return i<0?MRARO.length-1:i};
+ return items('magic').map(x=>{const r=rank(x.f);return{id:x.k,n:EN()?enName(x):x.name,tipo:g(x,'Tipo'),base:g(x,'Base'),res:g(x,'Restrição'),r,rar:MRARO[r][EN()?1:0],md:EN()?enText(x):x.text,lib:lib('Itens Mágicos',x.k)}}).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,'pt'))});
 CR.house=()=>memo('house',()=>{const r=RAW.house;if(!r)return{};const o={};const hl=id=>`#biblioteca/${encodeURIComponent('Regras da Casa')}/${encodeURIComponent('regras-da-casa~'+id)}`;
  (r.conjuntos_de_regras||[]).forEach((c,i)=>{o[c.numero]={n:cap(c.nome_original),md:c.texto_original_integral,lib:hl('C'+i)}});return o});
 
@@ -545,7 +549,7 @@ CR.diff=function(oldC,newC){const out=[];const o=oldC||{},n=newC||{};const ob=o.
    for(const[,l]of lcAll(x)){if(l.plus)t.push('+1 em '+l.plus);if(l.order)t.push('Ordem: '+l.order);if(l.opt)t.push('Opção: '+l.opt);if(String(l.style||'').startsWith('_'))t.push('Estilo de luta: '+l.style);
     for(const k of l.expert||[])t.push('Especialização: '+CR.skN(k));for(const k of l.mastery||[])t.push('Maestria: '+k);for(const k of l.langs||[])t.push('Idioma: '+k);
     for(const[k,a]of[['meta','metamagic'],['invoc','invocations'],['maneuver','maneuvers'],['plans','plans']])for(const v of l[k]||[])t.push(({meta:'Metamagia',invoc:'Invocação',maneuver:'Manobra',plans:'Plano'})[k]+': '+nmA(a,v))}
-   const e=x.eq||{};for(const id of e.weapons||[])t.push('Arma '+id);if(e.armor)t.push('Armadura '+e.armor);if(e.shield)t.push('Escudo');for(const p of e.buy||[])t.push('Compra '+p.n+' x'+(p.q||1));return t};
+   const e=x.eq||{};for(const id of e.weapons||[])t.push('Arma '+id);if(e.armor)t.push('Armadura '+e.armor);if(e.shield)t.push('Escudo');for(const p of e.magic||[])t.push('Item mágico '+p.n+(p.q>1?' ×'+p.q:''));for(const p of e.buy||[])t.push('Compra '+p.n+' x'+(p.q||1));return t};
   const A=ls(ob),Bx=ls(nb);for(const x of Bx.filter(x=>!A.includes(x)))out.push('Adicionou '+x);for(const x of A.filter(x=>!Bx.includes(x)))out.push('Removeu '+x);
   const DL={story:'História',looks:'Aparência',pers:'Traços de personalidade',ideal:'Ideais',bond:'Vínculos',flaw:'Defeitos',align:'Tendência',faith:'Fé',age:'Idade',height:'Altura',weight:'Peso',eyes:'Olhos',hair:'Cabelo',skin:'Pele',inv:'Outros itens'};
   for(const k of Object.keys(DL)){const a=((ob||{}).det||{})[k]||'',c=((nb||{}).det||{})[k]||'';if(a!==c)out.push(`${DL[k]}: ${a.length>60||c.length>60?'texto alterado':`${a||'—'} → ${c||'—'}`}`)}

@@ -34,6 +34,7 @@ function eqList(b,d){const{ord}=CR.clsMap(b);const c0=ord[0];const out=[];const 
  const o=c0&&C[c0].eq[cc.pack];if(o)for(const x of o.items||[])out.push(CR.itemN(x));
  const bg=CR.bg(b.bg);if(bg&&(b.bc||{}).pack==='A'&&bg.eqAShow)out.push(...bg.eqAShow.split(/,\s*/).filter(x=>!/^\d[\d,.]*\s*(GP|PO)$/i.test(x)));
  for(const x of(b.eq||{}).buy||[])out.push(x.n+(x.q>1?' ×'+x.q:''));
+ for(const x of(b.eq||{}).magic||[])out.push(x.n+(x.q>1?' ×'+x.q:''));
  return out}
 CR.eqList=eqList;
 const dl=rows=>`<dl class="cw-dl">${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
