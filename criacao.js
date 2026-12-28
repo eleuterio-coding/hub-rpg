@@ -331,10 +331,16 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  let hp=0;const hpRows=[];
  timeline(b).forEach(t=>{if(!t.c)return;const hd=C[t.c].hd;const L=b.levels[t.i]||{};/* Regra da Casa 09: PV de personagem sempre no máximo; NPC segue média ou rolagem */
   const v=t.i===0||b.kind!=='npc'?hd:(L.hpMode==='roll'&&L.hp!=null?+L.hp:hd/2+1);hp+=Math.max(1,v+M.CON);hpRows.push({tl:t.tl,c:t.c,v,con:M.CON})});
- const extra=[];
- if(r&&r.hpPer){hp+=lvl*r.hpPer;extra.push(`+${lvl} (${CR.nm(r,g)})`)}
- if(has('tough')){hp+=2*lvl;extra.push(`+${2*lvl} (${featName('tough')})`)}
- const drac=m.sorcerer&&subOf(b,'sorcerer')==='sorcerer-draconic-sorcery'&&m.sorcerer>=3;if(drac){hp+=m.sorcerer;extra.push(`+${m.sorcerer} (${CR.subName('sorcerer','sorcerer-draconic-sorcery')})`)}
+ /* bônus de PV de todas as fontes, lançados no nível em que entram (pedido do Rafael, 2026-12-28) */
+ const extra=[],tot=new Map(),soma=(row,n,v)=>{if(!v)return;row.bon.push([n,v]);hp+=v;tot.set(n,(tot.get(n)||0)+v)};
+ const drac=m.sorcerer&&subOf(b,'sorcerer')==='sorcerer-draconic-sorcery'&&m.sorcerer>=3;
+ const gained=id=>Math.max(1,Math.min(...fos.filter(f=>f.f.id===id).map(f=>f.tl)));let nsor=0;
+ for(const row of hpRows){row.bon=[];
+  if(r&&r.hpPer)soma(row,EN()?'Dwarven Toughness':'Tenacidade Anã',r.hpPer);
+  if(has('tough')){const g0=gained('tough');soma(row,featName('tough'),row.tl===g0?2*row.tl:row.tl>g0?2:0)}
+  if(has('boon-of-fortitude')&&row.tl===gained('boon-of-fortitude'))soma(row,featName('boon-of-fortitude'),40);
+  if(row.c==='sorcerer'){nsor++;if(drac)soma(row,CR.subName('sorcerer','sorcerer-draconic-sorcery'),nsor===3?3:nsor>3?1:0)}}
+ for(const[n,v]of tot)extra.push(`+${v} (${n})`);
  /* CA */
  const eq=b.eq||{};const worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');const shield=!!eq.shield;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
  const opts=[];

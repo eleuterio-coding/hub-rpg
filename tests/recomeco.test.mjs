@@ -39,6 +39,7 @@ test('linhagens: o subtipo muda só o que é dele na raça mãe',()=>{
  const d=(race,sub,n=5)=>CR.derive({v:CR.V,g:'m',race,sub,levels:Array.from({length:n},()=>({c:'fighter',hpMode:'avg'})),cc:{},lc:{},base:{FOR:14,DES:12,CON:14,INT:10,SAB:12,CAR:10}});
  assert.equal(d('dwarf','std').hp,d('dwarf','duergar').hp+5);assert.equal(d('genasi','air').sp,10.5);assert.equal(d('genasi','water').swim,9);
  assert.ok(d('dwarf','mountain').P.arm.has('M'));assert.equal(d('dwarf','hill').hp,d('dwarf','std').hp);/* anão da colina e da montanha */
+ {const x=d('dwarf','std');assert.equal(x.hpRows.reduce((a,y)=>a+y.v+y.con+y.bon.reduce((q,z)=>q+z[1],0),0),x.hp);assert.ok(x.hpRows.every(y=>y.bon.some(z=>z[1]===1)))}/* PV: cada fonte no seu nível */
  assert.equal(d('tortle').ac,17);assert.equal(d('locathah').ac,13);assert.equal(d('verdan','',4).size,'Pequeno');assert.equal(d('verdan').size,'Médio');
 });
 test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
