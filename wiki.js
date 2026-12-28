@@ -31,7 +31,7 @@ function find(text,ix,whole){const out=[],re=/[\p{L}\p{N}]+/gu,words=[];let m;
    const solo=!/\s/.test(all[0].name),isWhole=whole&&text.trim()===got;
    let e=cue&&all.find(x=>x.cat===cue&&x.auto!==false);
    if(!e)e=all.find(x=>x.auto!==false&&(!solo||isWhole||x.solo));
-   if(!e)continue;
+   if(!e||(!cue&&all.some(x=>x.term)))continue;
    out.push({i,len,e});while(w+1<words.length&&words[w+1][0]<i+len)w++;break}}
  return out}
 const MANUAL=/\[\[([^\[\]|\n]{1,120})(?:\|([^\[\]\n]{1,120}))?\]\]/g;
@@ -63,7 +63,8 @@ function run(){queued=false;if(!H)return;const body=document.body;obs.disconnect
   /* 2. citações automáticas, só nos textos da Biblioteca: cada assunto vira link uma vez por bloco */
   const here=decodeURIComponent(location.hash);
   for(const box of auto){box.dataset.wk='1';const seen=new Set(box.closest('a')?null:[...box.querySelectorAll('a')].map(a=>decodeURIComponent(a.getAttribute('href')||'')));if(box.closest('a'))continue;seen.add(here);
-   for(const n of texts(box,n=>!n.parentElement.closest(SKIP))){const t=n.nodeValue,p=n.parentElement,whole=/^(TD|LI|I|EM)$/.test(p.tagName)&&p.childNodes.length===1;
+   const lead=p=>p.tagName==='B'&&p.parentElement&&p.parentElement.tagName==='P'&&p.parentElement.firstChild===p;
+   for(const n of texts(box,n=>!n.parentElement.closest(SKIP)&&!lead(n.parentElement))){const t=n.nodeValue,p=n.parentElement,whole=/^(TD|LI|I|EM)$/.test(p.tagName)&&p.childNodes.length===1;
     const hits=find(t,ix,whole).filter(h=>{const k=decodeURIComponent(h.e.href);if(seen.has(k))return false;seen.add(k);return true});if(!hits.length)continue;
     const parts=[];let pos=0;for(const h of hits){const l=link(h.e,t.slice(h.i,h.i+h.len));if(p.closest('.cw'))l.target='_blank';/* na criação, abre ao lado para não sair do passo a passo */parts.push(t.slice(pos,h.i),l);pos=h.i+h.len}parts.push(t.slice(pos));swap(n,parts)}}
  }catch(e){console.error('wiki',e)}

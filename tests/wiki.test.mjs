@@ -12,3 +12,4 @@ test('célula que é só o nome vira link',()=>assert.deepEqual(names('Luz',true
 test('condição vira link; termo geral do glossário não',()=>assert.deepEqual(names('O alvo fica Caído como Ação.'),['Caído']));
 test('não casa no meio de outra palavra',()=>assert.deepEqual(names('Bola de Fogos'),[]));
 test('[[nome]] liga; desconhecido perde só os colchetes',()=>{const r=manual('Use [[bola de fogo]] e [[Maldição X|algo]].',ix);assert.equal(r[1].e.name,'Bola de Fogo');assert.equal(r[1].label,'bola de fogo');assert.equal(r.filter(p=>typeof p==='string').join(''),'Use  e algo.')});
+test('nome que também é termo do glossário só vira link com pista',()=>{const i=buildIndex([e('Visão no Escuro','Magias'),e('Visão no Escuro','Regras',{auto:false,term:true})]);assert.equal(find('Você tem Visão no Escuro de 18 m.',i).length,0);assert.equal(find('Conjure a magia Visão no Escuro.',i).length,1)});
