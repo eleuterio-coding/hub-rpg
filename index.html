@@ -676,21 +676,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=9d461a7a2e"></script>
-<script src="i18n.js?v=9d461a7a2e"></script>
-<script src="qrcode.js?v=9d461a7a2e"></script>
-<script src="regras.js?v=9d461a7a2e"></script>
-<script src="importar.js?v=9d461a7a2e"></script>
-<script src="criacao-dados.js?v=9d461a7a2e"></script>
-<script src="criacao.js?v=9d461a7a2e"></script>
-<script src="criacao-ui.js?v=9d461a7a2e"></script>
-<script src="criacao-ficha.js?v=9d461a7a2e"></script>
-<script src="criacao-mesa.js?v=9d461a7a2e"></script>
+<script src="i18n-en.js?v=85464627a4"></script>
+<script src="i18n.js?v=85464627a4"></script>
+<script src="qrcode.js?v=85464627a4"></script>
+<script src="regras.js?v=85464627a4"></script>
+<script src="importar.js?v=85464627a4"></script>
+<script src="criacao-dados.js?v=85464627a4"></script>
+<script src="criacao.js?v=85464627a4"></script>
+<script src="criacao-ui.js?v=85464627a4"></script>
+<script src="criacao-ficha.js?v=85464627a4"></script>
+<script src="criacao-mesa.js?v=85464627a4"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=9d461a7a2e"></script>
-<script src="config.js?v=9d461a7a2e"></script>
+<script src="forja-encontros.js?v=85464627a4"></script>
+<script src="config.js?v=85464627a4"></script>
 </head>
 <body>
 <div class="app">
@@ -2229,7 +2229,17 @@ document.addEventListener('mousedown',ev=>{if(menuEl&&!menuEl.contains(ev.target
 function profilePage(){const gm=S.gm;open(`<h2>Meu perfil</h2><div class="pfh">${ptok(S.me)}<div><b>${h(nm(S.me))}</b><small>${gm?'Mestre da mesa':'Jogador'}</small></div></div>
  ${gm?`<label>Meu nome na mesa<input id="nmIn" value="${h(nm(S.me))}" maxlength="60"></label><div class="row"><button class="p" data-a="savename">Salvar nome</button></div>`:`<div class="msg">Seu nome na mesa é <b>${h(nm(S.me))}</b>. Só o mestre pode mudar o nome dos jogadores.</div>`}
  <label>Avatar<input type="file" accept="image/*" id="avIn"></label><p class="note">A imagem é reduzida e fica guardada dentro da mesa. Todos da mesa veem o avatar.</p>
+ ${pwBlock()}
  <div class="row"><button class="p" data-a="saveav" data-id="${h(S.me)}">Salvar avatar</button>${S.avs&&S.avs[S.me]?`<button data-a="delav" data-id="${h(S.me)}">Remover avatar</button>`:''}<button data-a="close">Voltar</button><span style="flex:1"></span><button class="d" id="out3">Sair da conta</button></div>`)}
+/* cada um troca a própria senha; o Firebase exige a senha atual */
+function pwBlock(){const u=window.firebase&&firebase.auth().currentUser;if(!u)return'';if(!u.providerData.some(p=>p.providerId==='password'))return '<p class="note">Você entra com o Google: a senha é trocada na sua conta Google.</p>';
+ const f=(id,t,a)=>`<label>${t}<span style="display:flex;gap:8px"><input id="${id}" type="password" minlength="6" autocomplete="${a}" style="flex:1;min-width:0"><button type="button" class="s" data-pw aria-pressed="false">Mostrar</button></span></label>`;
+ return `<h3>Mudar senha</h3>${f('pwOld','Senha atual','current-password')}${f('pwNew','Senha nova','new-password')}${f('pwNew2','Repita a senha nova','new-password')}<div class="row"><button type="button" id="pwSave">Mudar senha</button></div><p class="note" id="pwMsg" role="status"></p>`}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('#pwSave');if(!b)return;const v=id=>document.getElementById(id).value,say=t=>{const m=document.getElementById('pwMsg');if(m)m.textContent=t};
+ const old=v('pwOld'),a=v('pwNew');if(!old)return say('Digite a senha atual.');if(a.length<6)return say('Use uma senha com pelo menos 6 caracteres.');if(a!==v('pwNew2'))return say('As duas senhas novas não são iguais.');
+ b.disabled=true;say('');try{const u=firebase.auth().currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,old));await u.updatePassword(a);for(const id of ['pwOld','pwNew','pwNew2'])document.getElementById(id).value='';say('Senha alterada.')}
+ catch(e){const c=e.code||'';say(/wrong-password|invalid-credential|invalid-login/.test(c)?'A senha atual está incorreta.':/too-many/.test(c)?'Muitas tentativas. Espere um pouco.':/network/.test(c)?'Sem conexão. Tente de novo.':'Não deu certo agora. Tente de novo.'+' (código: '+(c||e.message||'?')+')')}
+ b.disabled=false});
 async function saveAv(id,file){const cur=S.avs[id];const name=id in S.hubNames?S.hubNames[id]:nm(id);let r={img:'',imgN:0};
  if(file){toast('Enviando avatar…');try{r=await uploadImg(file,'all',id,320)}catch(e){toast(e&&e.message==='grande'?'Imagem grande demais mesmo depois de comprimir.':'Não foi possível enviar o avatar.');return false}}
  if(cur)delImg(cur.img,cur.imgN);const d={name};if(r.img){d.av=r.img;d.avN=r.imgN;S.avs[id]={img:r.img,imgN:r.imgN}}else delete S.avs[id];
