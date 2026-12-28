@@ -44,7 +44,7 @@ function draw(){if(!host)return;
  const nav=vis.map(([k,n],j)=>{const p=(pend[k]||[]).length;return`<button class="cw-st${k===st.step?' on':''}${p?' pend':' ok'}" data-cr="step" data-v="${k}" aria-current="${k===st.step?'step':'false'}"><i>${p?j+1:'✓'}</i><span>${n}</span></button>`}).join('');
  const title=st.ctx.kind==='npc'?(st.ctx.cur?'Editar NPC':'Criar NPC'):(st.ctx.cur?'Editar personagem':'Criar personagem');
  const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl&&d.clsN.length!==1?` · Nível ${d.lvl}`:''}</small></div></div>`;
- host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p></div>${sum}</div>
+ host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice. As Regras da Casa valem acima de tudo.</p></div>${sum}</div>
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend).replace('</h2>',()=>`</h2><p class="cw-why">${STEPWHY[st.step]||''}</p>`)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}

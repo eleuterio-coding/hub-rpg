@@ -12,35 +12,35 @@
    "item": "Celestial",
    "speakers": "Good outsiders",
    "alphabet": "Celestial",
-   "desc": "Forged in the great halls beneath the mountains, it is a firm speech full of hard consonants that ring like hammer on anvil. Dwarves use it to recite lineages, oaths and grudges that span generations. Its runes, carved in stone, keep the memory of long-lost kingdoms.",
+   "desc": "The melodious tongue of angels and other beings of the upper planes, which many describe as song. It appears in sacred vows, relics and the inscriptions of ancient temples. Clerics and paladins study it to read omens and speak with divine messengers.",
    "short": "Tongue of angels."
   },
   {
    "item": "Common",
    "speakers": "Humans, halflings, half-elves, half-orcs",
    "alphabet": "Common",
-   "desc": "The melodious tongue of angels and other beings of the upper planes, which many describe as song. It appears in sacred vows, relics and the inscriptions of ancient temples. Clerics and paladins study it to read omens and speak with divine messengers.",
+   "desc": "Born on the trade roads between human peoples, it is the shared tongue of markets, ports and taverns. Over the centuries it has borrowed words from dwarves, elves and halflings. Nearly every traveler speaks it, though each region has its own accent.",
    "short": "Trade tongue."
   },
   {
    "item": "Draconic",
    "speakers": "Kobolds, troglodytes, lizardfolk, dragons",
    "alphabet": "Draconic",
-   "desc": "Born on the trade roads between human peoples, it is the shared tongue of markets, ports and taverns. Over the centuries it has borrowed words from dwarves, elves and halflings. Nearly every traveler speaks it, though each region has its own accent.",
+   "desc": "Held by many to be one of the oldest languages, it is sibilant, solemn and relentlessly precise. Dragon empires carved into it pacts and prophecies that still stir the greed of scholars. That is why so many arcane treatises and magical formulas are written in Draconic.",
    "short": "Tongue of dragons."
   },
   {
    "item": "Druidic",
    "speakers": "Druids (only)",
    "alphabet": "Druidic",
-   "desc": "Held by many to be one of the oldest languages, it is sibilant, solemn and relentlessly precise. Dragon empires carved into it pacts and prophecies that still stir the greed of scholars. That is why so many arcane treatises and magical formulas are written in Draconic.",
+   "desc": "The secret language of druids, passed from master to apprentice and forbidden to outsiders. Beyond speech, it lives in subtle signs: a bent twig, an arrangement of stones, marks on the bark of a tree. Teaching it to a stranger is counted among the gravest betrayals of a circle.",
    "short": "Secret druid tongue."
   },
   {
    "item": "Dwarven",
    "speakers": "Dwarves",
    "alphabet": "Dwarven",
-   "desc": "The secret language of druids, passed from master to apprentice and forbidden to outsiders. Beyond speech, it lives in subtle signs: a bent twig, an arrangement of stones, marks on the bark of a tree. Teaching it to a stranger is counted among the gravest betrayals of a circle.",
+   "desc": "Forged in the great halls beneath the mountains, it is a firm speech full of hard consonants that ring like hammer on anvil. Dwarves use it to recite lineages, oaths and grudges that span generations. Its runes, carved in stone, keep the memory of long-lost kingdoms.",
    "short": "Tongue of dwarves."
   },
   {
