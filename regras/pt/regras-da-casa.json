@@ -422,7 +422,7 @@
     "Antecedentes",
     "Idiomas"
    ],
-   "texto_original_integral": "### Aplicação\n\nA riqueza adicional é concedida somente na criação direta de personagens de nível 2 ou superior. Subir de nível durante uma campanha não concede automaticamente essas PO.\n\n### Nível 1 e pacotes iniciais\n\n- No nível 1, a riqueza adicional é zero.\n- Em qualquer nível de criação, você mantém os pacotes iniciais de classe e antecedente, incluindo os itens e as PO restantes que eles fornecem.\n- Itens recebidos não são convertidos em PO para este cálculo.\n\n### Opções em moedas\n\nO pacote B padrão de antecedente oferece 50 PO. As alternativas em moedas das classes mantêm seus valores específicos; classes com opções A, B e C preservam as três, conforme aplicável.\n\n### Fórmula oficial do hub\n\nPO inicial para compras e saldo = PO da opção de classe + PO da opção de antecedente + (Riqueza-Base do Nível × Multiplicador Econômico do Antecedente).\n\nArredonde apenas a parcela adicional da Riqueza por Nível para a PO inteira mais próxima antes de somá-la às PO dos pacotes.\n\n### Faixas Econômicas\n\n- Os multiplicadores estão na tabela Faixas Econômicas.\n- A Faixa Econômica afeta apenas a riqueza adicional, não as PO nem os itens dos pacotes de classe e antecedente.\n- Antecedentes personalizados podem ter a própria faixa; se não tiverem, use Regular (×1,00).\n\n**Faixas Econômicas**\n\n| Faixa | Multiplicador |\n| --- | --- |\n| Precária | ×0,90 |\n| Modesta | ×0,95 |\n| Regular | ×1,00 |\n| Estável | ×1,05 |\n| Próspera | ×1,10 |\n| Privilegiada | ×1,15 |\n\n### Classificação padrão dos antecedentes\n\nA faixa de cada antecedente está na tabela Classificação dos Antecedentes.\n\n**Classificação dos Antecedentes**\n\n| Faixa Econômica | Antecedentes |\n| --- | --- |\n| Precária | Andarilho, Eremita |\n| Modesta | Acólito, Criminoso, Fazendeiro, Guia, Sábio |\n| Regular | Arqueólogo, Artista, Charlatão, Guarda, Investigador, Marinheiro, Soldado |\n| Estável | Artesão, Escriba |\n| Próspera | Mercador |\n| Privilegiada | Nobre |\n\n### Classe e riqueza\n\nA classe não altera o multiplicador. Suas vantagens econômicas já são representadas pelos itens e moedas iniciais; o alto custo de armas ou armaduras não significa uma Faixa Econômica maior.\n\n### Compras e inventário\n\nCompras feitas na criação reduzem as PO disponíveis. Armas, armaduras, equipamentos de aventura, ferramentas, montarias, veículos e itens mágicos adquiridos entram no inventário, e o saldo deve ser atualizado.\n\n### Idiomas nativos raciais\n\n- Todas as raças sabem Comum.\n- Comum e os idiomas nativos de uma raça são automáticos e não consomem as duas escolhas de idioma da criação.\n- Isso vale independentemente de nível, Faixa Econômica ou Riqueza por Nível.\n\n### Riqueza-base por nível\n\nA riqueza-base de cada nível está na tabela Riqueza-Base por Nível.\n\n**Riqueza-Base por Nível**\n\n| Nível | Riqueza-base (PO) | Nível  | Riqueza-base (PO)  |\n| --- | --- | --- | --- |\n| 1 | — | 11 | 6.500 |\n| 2 | 25 | 12 | 8.500 |\n| 3 | 75 | 13 | 11.000 |\n| 4 | 150 | 14 | 13.500 |\n| 5 | 650 | 15 | 16.000 |\n| 6 | 1.250 | 16 | 18.750 |\n| 7 | 2.000 | 17 | 21.500 |\n| 8 | 3.000 | 18 | 24.000 |\n| 9 | 4.000 | 19 | 27.000 |\n| 10 | 5.000 | 20 | 30.000 |",
+   "texto_original_integral": "### Aplicação\n\nA riqueza adicional é concedida somente na criação direta de personagens de nível 2 ou superior. Subir de nível durante uma campanha não concede automaticamente essas PO.\n\n### Nível 1 e pacotes iniciais\n\n- No nível 1, a riqueza adicional é zero.\n- Em qualquer nível de criação, você mantém os pacotes iniciais de classe e antecedente, incluindo os itens e as PO restantes que eles fornecem.\n- Itens recebidos não são convertidos em PO para este cálculo.\n\n### Opções em moedas\n\nO pacote B padrão de antecedente oferece 50 PO. As alternativas em moedas das classes mantêm seus valores específicos; classes com opções A, B e C preservam as três, conforme aplicável.\n\n### Fórmula oficial do hub\n\nPO inicial para compras e saldo = PO da opção de classe + PO da opção de antecedente + (Riqueza-Base do Nível × Multiplicador Econômico do Antecedente).\n\nArredonde apenas a parcela adicional da Riqueza por Nível para a PO inteira mais próxima antes de somá-la às PO dos pacotes.\n\n### Faixas Econômicas\n\n- Os multiplicadores estão na tabela Faixas Econômicas.\n- A Faixa Econômica afeta apenas a riqueza adicional, não as PO nem os itens dos pacotes de classe e antecedente.\n- Antecedentes personalizados podem ter a própria faixa; se não tiverem, use Regular (×1,00).\n\n**Faixas Econômicas**\n\n| Faixa | Multiplicador |\n| --- | --- |\n| Precária | ×0,90 |\n| Modesta | ×0,95 |\n| Regular | ×1,00 |\n| Estável | ×1,05 |\n| Próspera | ×1,10 |\n| Privilegiada | ×1,15 |\n\n### Classificação padrão dos antecedentes\n\nA faixa de cada antecedente está na tabela Classificação dos Antecedentes.\n\n**Classificação dos Antecedentes**\n\n| Faixa Econômica | Antecedentes |\n| --- | --- |\n| Precária | Andarilho, Eremita |\n| Modesta | Acólito, Criminoso, Fazendeiro, Guia, Sábio |\n| Regular | Arqueólogo, Artista, Charlatão, Guarda, Investigador, Marinheiro, Soldado |\n| Estável | Artesão, Escriba |\n| Próspera | Mercador |\n| Privilegiada | Nobre |\n\n### Classe e riqueza\n\nA classe não altera o multiplicador. Suas vantagens econômicas já são representadas pelos itens e moedas iniciais; o alto custo de armas ou armaduras não significa uma Faixa Econômica maior.\n\n### Compras e inventário\n\nCompras feitas na criação reduzem as PO disponíveis. Armas, armaduras, equipamentos de aventura, ferramentas, montarias, veículos e itens mágicos adquiridos entram no inventário, e o saldo deve ser atualizado.\n\n### Idiomas nativos raciais\n\n- Todas as raças sabem Comum.\n- Comum e os idiomas nativos de uma raça são automáticos e não consomem as duas escolhas de idioma da criação.\n- Isso vale independentemente de nível, Faixa Econômica ou Riqueza por Nível.\n\n### Riqueza-base por nível\n\nA riqueza-base de cada nível está na tabela Riqueza-Base por Nível.\n\n**Riqueza-Base por Nível**\n\n| Nível | Riqueza-base (PO) | Nível  | Riqueza-base (PO)  |\n| --- | --- | --- | --- |\n| 1 | — | 11 | 19.500 |\n| 2 | 75 | 12 | 25.500 |\n| 3 | 225 | 13 | 33.000 |\n| 4 | 450 | 14 | 40.500 |\n| 5 | 1.950 | 15 | 48.000 |\n| 6 | 3.750 | 16 | 56.250 |\n| 7 | 6.000 | 17 | 64.500 |\n| 8 | 9.000 | 18 | 72.000 |\n| 9 | 12.000 | 19 | 81.000 |\n| 10 | 15.000 | 20 | 90.000 |",
    "subtopicos": [
     {
      "titulo": "Aplicação",
@@ -554,61 +554,61 @@
        "Nível": "1",
        "Riqueza-base (PO)": "—",
        "Nível ": "11",
-       "Riqueza-base (PO) ": "6.500"
+       "Riqueza-base (PO) ": "19.500"
       },
       {
        "Nível": "2",
-       "Riqueza-base (PO)": "25",
+       "Riqueza-base (PO)": "75",
        "Nível ": "12",
-       "Riqueza-base (PO) ": "8.500"
+       "Riqueza-base (PO) ": "25.500"
       },
       {
        "Nível": "3",
-       "Riqueza-base (PO)": "75",
+       "Riqueza-base (PO)": "225",
        "Nível ": "13",
-       "Riqueza-base (PO) ": "11.000"
+       "Riqueza-base (PO) ": "33.000"
       },
       {
        "Nível": "4",
-       "Riqueza-base (PO)": "150",
+       "Riqueza-base (PO)": "450",
        "Nível ": "14",
-       "Riqueza-base (PO) ": "13.500"
+       "Riqueza-base (PO) ": "40.500"
       },
       {
        "Nível": "5",
-       "Riqueza-base (PO)": "650",
+       "Riqueza-base (PO)": "1.950",
        "Nível ": "15",
-       "Riqueza-base (PO) ": "16.000"
+       "Riqueza-base (PO) ": "48.000"
       },
       {
        "Nível": "6",
-       "Riqueza-base (PO)": "1.250",
+       "Riqueza-base (PO)": "3.750",
        "Nível ": "16",
-       "Riqueza-base (PO) ": "18.750"
+       "Riqueza-base (PO) ": "56.250"
       },
       {
        "Nível": "7",
-       "Riqueza-base (PO)": "2.000",
+       "Riqueza-base (PO)": "6.000",
        "Nível ": "17",
-       "Riqueza-base (PO) ": "21.500"
+       "Riqueza-base (PO) ": "64.500"
       },
       {
        "Nível": "8",
-       "Riqueza-base (PO)": "3.000",
+       "Riqueza-base (PO)": "9.000",
        "Nível ": "18",
-       "Riqueza-base (PO) ": "24.000"
+       "Riqueza-base (PO) ": "72.000"
       },
       {
        "Nível": "9",
-       "Riqueza-base (PO)": "4.000",
+       "Riqueza-base (PO)": "12.000",
        "Nível ": "19",
-       "Riqueza-base (PO) ": "27.000"
+       "Riqueza-base (PO) ": "81.000"
       },
       {
        "Nível": "10",
-       "Riqueza-base (PO)": "5.000",
+       "Riqueza-base (PO)": "15.000",
        "Nível ": "20",
-       "Riqueza-base (PO) ": "30.000"
+       "Riqueza-base (PO) ": "90.000"
       }
      ]
     }

@@ -215,7 +215,7 @@ const HOUSE={
  featLv:[1,3,6,9,12,15,18,19],plusLv:[4,8,12,16,20],nepLv:[3,9,15],classAsiLv:[4,8,12,16],classBoonLv:19,
  base:{min:10,max:18,cases:[[0,0,72],[1,0,73],[2,0,74],[0,1,74]]},
  bands:{'Precária':.9,'Modesta':.95,'Regular':1,'Estável':1.05,'Próspera':1.1,'Privilegiada':1.15},
- wealth:[0,0,25,75,150,650,1250,2000,3000,4000,5000,6500,8500,11000,13500,16000,18750,21500,24000,27000,30000],
+ wealth:[0,0,75,225,450,1950,3750,6000,9000,12000,15000,19500,25500,33000,40500,48000,56250,64500,72000,81000,90000],
  bgGold:50,
  /* fontes que entram na criação (escolha do Rafael, 2026-12-19) */
  srcs:["Player's Handbook",'Eberron - Forge of the Artificer']
