@@ -301,7 +301,12 @@ PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div cla
  if(d.raceSp.length)h+=box('Magias da raça',`<ul class="cw-ul">${d.raceSp.map(x=>`<li>${spLink(x.id)}</li>`).join('')}</ul>`);
  if(!d.spells.length)return h+(d.raceSp.length?'':'<div class="empty">Este personagem não tem escolhas de magia.</div>');
  h+=`<p class="cw-hint">Escolha na ordem dos níveis. O próximo grupo só libera quando o anterior está completo, e cada grupo só mostra magias que você pode preparar naquele nível. Em 2024 você pode trocar as magias preparadas conforme as regras da sua classe.</p>`;
- for(const g of d.spells){const lock=!g.open;const P1=g.need===1;const lab=g.type==='cant'?(P1?'truque':'truques'):g.type==='book'?(P1?'magia para o grimório':'magias para o grimório'):g.type==='prep'?(P1?'magia preparada':'magias preparadas'):(P1?'magia':'magias');
+ for(const g of d.spells){
+  if(g.type==='auto'){const E=CR.EN();h+=`<section class="cw-lv done"><header><b>Nível ${Math.floor(g.tl)}</b><span>${esc(g.who)}</span><span class="ntag on">${esc(g.subName)}</span></header>`;
+   if(g.ask)h+=`<p><b>${g.ask.kind==='terra'?(E?'Land type':'Tipo de terreno'):(E?'Cleric domain':'Domínio de Clérigo')}</b></p>${one(g.ask.path,g.ask.opts.map(([v,n])=>[v,esc(n)]))}${g.ask.kind==='terra'?`<p class="cw-hint">${E?'You can change it after each Long Rest, by editing the character.':'Você pode trocar a cada Descanso Longo, editando o personagem.'}</p>`:''}`;
+   if(g.fixedList.length)h+=`<p class="cw-hint">${E?'Always prepared (they do not count against your limit):':'Sempre preparadas (não contam no limite):'} ${g.fixedList.map(spLink).join(', ')}</p>`;
+   h+='</section>';continue}
+  const lock=!g.open;const P1=g.need===1;const lab=g.type==='cant'?(P1?'truque':'truques'):g.type==='book'?(P1?'magia para o grimório':'magias para o grimório'):g.type==='prep'?(P1?'magia preparada':'magias preparadas'):(P1?'magia':'magias');
   const lim=g.type==='cant'?'':g.exactC?` (${g.exactC}º círculo)`:` (até o ${g.maxC}º círculo)`;
   const from=g.list?` da lista de ${g.list.map(CR.listN).join(', ')}`:' de qualquer lista';
   h+=`<section class="cw-lv${lock?' lock':''}${g.done?' done':''}"><header><b>Nível ${Math.floor(g.tl)}</b><span>${esc(g.who)}</span>${g.done?'<span class="ntag on">Completo</span>':''}</header>`;
@@ -315,7 +320,7 @@ PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div cla
  return h};
 function spLink(id){const x=CR.spells().o[id];return x?(x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)):esc(id)}
 function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]||'');const fc=st.q['sc:'+g.key]||'';
- const sk=k=>k.src+':'+(k.type==='book'?'book':k.type==='prep'&&k.book?'prep':'k');const taken=new Set();for(const x of d.spells)if(x.key!==g.key&&sk(x)===sk(g))x.picks.forEach(i=>taken.add(i));
+ const sk=k=>k.src+':'+(k.type==='book'?'book':k.type==='prep'&&k.book?'prep':'k');const taken=new Set();for(const x of d.spells)if(x.key!==g.key&&sk(x)===sk(g))x.picks.forEach(i=>taken.add(i));for(const x of d.spells)if(x.type==='auto'&&x.src===g.src)x.fixedList.forEach(i=>taken.add(i));
  let ids=Object.keys(o).filter(id=>!g.picks.includes(id)&&!taken.has(id)&&CR.spellOk(b,g,id));
  const circles=[...new Set(ids.map(id=>o[id].c))].sort((a,c)=>a-c);
  let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+x.school).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);

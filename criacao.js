@@ -225,6 +225,32 @@ CR.slots=slots;
 const LISTPT={Artificer:'Artífice',Bard:'Bardo',Cleric:'Clérigo',Druid:'Druida',Paladin:'Paladino',Ranger:'Patrulheiro',Sorcerer:'Feiticeiro',Warlock:'Bruxo',Wizard:'Mago'};
 CR.listN=l=>EN()?l:(LISTPT[l]||l);
 const clsWho=(b,c,k)=>CR.nm(C[c],b.g)+(k?' Lv. '+k:'');
+/* magias que a subclasse dá sempre preparadas: lidas das tabelas "Nível | Magias" da descrição */
+const SUBTAG={cleric:'domain',paladin:'oath',druid:'circle',warlock:'patron',sorcerer:'sub',ranger:'sub',artificer:'sub'};
+function spellTables(md){const out=[];let title='',cur=null,skip=false;for(const l of String(md||'').split('\n')){
+ if(!l.startsWith('|')){cur=null;skip=false;if(l.trim())title=l.replace(/^#+\s*|\*/g,'').trim();continue}
+ const c=l.split('|').slice(1,-1).map(s=>s.trim());if(skip||/^:?-+/.test(c[0]||''))continue;
+ if(!cur){if(/n[ií]vel|level/i.test(c[0]||'')&&/magia|spell/i.test(c[1]||'')){cur={title,rows:{}};out.push(cur)}else skip=true;continue}
+ const lv=parseInt(c[0],10);if(lv)cur.rows[lv]=String(c[1]||'').split(/\s*[,;]\s*/).filter(Boolean)}
+ return out}
+/* uma lista por tabela, juntando o texto em inglês e o traduzido (nomes das magias em qualquer dos dois) */
+function subLists(x){const ids=memo('spnames',()=>{const m={};for(const s of items('spells')){m[norm(enName(s))]=s.k;m[norm(s.name)]=s.k}return m});
+ const en=spellTables(x.en),loc=spellTables(x.md);const out=[];
+ for(let i=0;i<Math.max(en.length,loc.length);i++){const rows={};for(const t of[en[i],loc[i]])for(const lv in(t||{}).rows||{}){const a=rows[lv]=rows[lv]||[];for(const n of t.rows[lv]){const id=ids[norm(n.replace(/[*\\]|\s*\([^)]*\)/g,''))];if(id&&!a.includes(id))a.push(id)}}
+  if(Object.values(rows).some(a=>a.length))out.push({title:((loc[i]||en[i])||{}).title||'',rows})}
+ return out}
+/* o que a subclasse dá neste nível de classe; ask = escolha que ainda define a lista (terreno ou domínio) */
+function subSpells(b,c,k){const tag=SUBTAG[c],sid=subOf(b,c);if(!tag||!sid||!RAW.subclasses)return null;const x=CR.subclasses(c).find(y=>y.id===sid);if(!x)return null;
+ let lists=subLists(x),ask=null;const cc=(b.cc||{})[c]||{};
+ if(c==='warlock'&&/vestige/i.test(x.enName)){const doms=CR.subclasses('cleric').filter(y=>subLists(y).length);ask={path:'cc.warlock.dom',kind:'dom',opts:doms.map(y=>[y.id,y.name]),val:cc.dom||''};
+  const d=doms.find(y=>y.id===cc.dom);lists=d?subLists(d):[]}
+ else if(c==='druid'&&lists.length>1){ask={path:'cc.druid.terra',kind:'terra',opts:lists.map((l,i)=>[String(i),l.title]),val:cc.terra||''};lists=lists[+cc.terra]&&cc.terra!==undefined&&cc.terra!==''?[lists[+cc.terra]]:[]}
+ let ids=lists[0]?(lists[0].rows[k]||[]):[];
+ /* Círculo das Estrelas: vêm do Mapa Estelar, sem tabela */
+ if(c==='druid'&&/stars/i.test(x.enName)&&k===3)ids=['guidance','guiding-bolt'].map(n=>memo('spid:'+n,()=>(items('spells').find(s=>slug(enName(s))===n)||{}).k)).filter(Boolean);
+ const first=k===C[c].sub;if(!ids.length&&!(ask&&first))return null;
+ return{fixed:ids,tag,ask:first?ask:null,name:x.name}}
+CR.subSpells=subSpells;
 /* grupos de escolha de magia, em ordem de nível total; cada um só libera quando os anteriores estão completos */
 function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
  for(const fo of featsOf(b)){const f=FS[fo.f.id];if(!f||!f.spells)continue;const sp=f.spells;const t0=Math.max(1,fo.tl);const who=(EN()?'Feat: ':'Talento: ')+f.name;
@@ -245,6 +271,7 @@ function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
   for(const x of chs){if(x.t==='secrets')g.push({key:`${t.c}:${t.tl}:secrets`,tl:t.tl,who,type:'known',n:x.n,list:x.lists,maxC:maxC(cast,t.k),src:t.c,tag:'secrets'});
    if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who,type:'known',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c,tag:'arcanum'})}
   if((l.invoc||[]).includes('pact-of-the-tome')){g.push({key:`${t.c}:${t.tl}:tomec`,tl:t.tl,who:who+' (Pact of the Tome)',type:'cant',n:3,list:null,src:'tome'});g.push({key:`${t.c}:${t.tl}:tomer`,tl:t.tl,who:who+' (Pact of the Tome)',type:'known',n:2,list:null,exactC:1,maxC:1,ritual:1,src:'tome'})}}
+ for(const t of tl){if(!t.c)continue;const s=subSpells(b,t.c,t.k);if(s)g.push({key:`${t.c}:${t.tl}:sub`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:s.tag,fixed:s.fixed,ask:s.ask,subName:s.name})}
  void invOf;
  return g.sort((a,c)=>a.tl-c.tl)}
 CR.spellGroups=spellGroups;
@@ -258,9 +285,9 @@ function spellOk(b,grp,id){const{o,lists}=CR.spells();const x=o[id];if(!x)return
  if(grp.ritual&&!x.ritual)return false;
  return true}
 CR.spellOk=spellOk;
-function spellState(b){const gs=spellGroups(b);const sp=b.sp||{};const out=[];let blockTl=null;const seen={};
+function spellState(b){const gs=spellGroups(b);const sp=b.sp||{};const out=[];let blockTl=null;const seen={};const auto={};for(const g of gs)if(g.type==='auto')for(const id of g.fixed)(auto[g.src]=auto[g.src]||new Set()).add(id);
  for(const g of gs){const open=blockTl==null||g.tl<=blockTl;
-  let picks=(sp[g.key]||[]).filter(id=>spellOk(b,g,id));
+  let picks=(sp[g.key]||[]).filter(id=>spellOk(b,g,id)&&!(auto[g.src]&&auto[g.src].has(id)));
   const sk=g.src+':'+(g.type==='book'?'book':g.type==='prep'&&g.book?'prep':'k');seen[sk]=seen[sk]||new Set();
   picks=picks.filter(id=>{if(seen[sk].has(id))return false;seen[sk].add(id);return true});
   const fixed=(g.fixed||[]).filter(f=>!picks.includes(f));picks=picks.slice(0,g.n-(g.type==='cant'?fixed.length:0));
@@ -411,6 +438,7 @@ CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg
  const bs=CR.baseCheck(b.base);if(bs)add('atributos',bs);
  for(const fo of featsOf(b)){const st=fo.path.startsWith('lc')?'evolucao':fo.path.startsWith('bc')?'antecedente':'raca';for(const x of CR.featMissing(b,fo))add(st,`${featName(fo.f.id)}: ${x}.`);const bad=CR.featBlock(b,fo.f.id,Math.max(0,fo.tl-1),fo.path);if(bad)add(st,`${featName(fo.f.id)}: ${bad}`)}
  for(const t of levelChoices(b)){const l=(b.lc||{})[t.i]||{};for(const x of t.L){const miss=CR.choiceMissing(b,t,x,l);if(miss)add('evolucao',`Nível ${t.tl}: ${miss}`)}}
+ for(const g of d.spells)if(g.ask&&!g.ask.opts.some(o=>o[0]===g.ask.val))add('magias',`${g.who}: ${g.ask.kind==='terra'?(CR.EN()?'choose the land type.':'escolha o tipo de terreno.'):(CR.EN()?'choose the Cleric domain.':'escolha o domínio de Clérigo.')}`);
  for(const g of d.spells)if(g.type==='needlist')add('magias',`${g.who}: escolha a lista de magias do talento.`);else if(!g.done){const n=g.need-g.picks.length;add('magias',`${g.who}: escolha ${n} ${g.type==='cant'?pl(n,'truque','truques'):pl(n,'magia','magias')}.`)}
  if(c0&&!(cc[c0]||{}).pack)add('equipamento','Escolha a opção de equipamento da classe.');
  if(bg&&!bc.pack)add('equipamento','Escolha a opção de equipamento do antecedente.');
