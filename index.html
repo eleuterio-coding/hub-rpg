@@ -676,21 +676,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=7b69f9953f"></script>
-<script src="i18n.js?v=7b69f9953f"></script>
-<script src="qrcode.js?v=7b69f9953f"></script>
-<script src="regras.js?v=7b69f9953f"></script>
-<script src="importar.js?v=7b69f9953f"></script>
-<script src="criacao-dados.js?v=7b69f9953f"></script>
-<script src="criacao.js?v=7b69f9953f"></script>
-<script src="criacao-ui.js?v=7b69f9953f"></script>
-<script src="criacao-ficha.js?v=7b69f9953f"></script>
-<script src="criacao-mesa.js?v=7b69f9953f"></script>
+<script src="i18n-en.js?v=84bbe77306"></script>
+<script src="i18n.js?v=84bbe77306"></script>
+<script src="qrcode.js?v=84bbe77306"></script>
+<script src="regras.js?v=84bbe77306"></script>
+<script src="importar.js?v=84bbe77306"></script>
+<script src="criacao-dados.js?v=84bbe77306"></script>
+<script src="criacao.js?v=84bbe77306"></script>
+<script src="criacao-ui.js?v=84bbe77306"></script>
+<script src="criacao-ficha.js?v=84bbe77306"></script>
+<script src="criacao-mesa.js?v=84bbe77306"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=7b69f9953f"></script>
-<script src="config.js?v=7b69f9953f"></script>
+<script src="forja-encontros.js?v=84bbe77306"></script>
+<script src="config.js?v=84bbe77306"></script>
 </head>
 <body>
 <div class="app">
@@ -2295,9 +2295,9 @@ document.addEventListener('submit',async ev=>{
  f.querySelector('button[type=submit]').disabled=true;
  try{
   if(mode==='signup'){const name=f.elements.name.value.trim();try{localStorage.setItem('rpg.name',name)}catch(e){}const c=await A.createUserWithEmailAndPassword(email,pass);await c.user.updateProfile({displayName:name});try{sessionStorage.setItem('rpg.novo','1')}catch(e){}location.reload()}
-  else if(mode==='reset'){await A.sendPasswordResetEmail(email);authForm('login','Se esse e-mail tiver conta, enviamos um link para criar uma nova senha.')}
+  else if(mode==='reset'){await A.sendPasswordResetEmail(email);authForm('login','Enviamos o link para o seu e-mail (olhe o spam). Crie a senha por ele e depois entre aqui.')}
   else await A.signInWithEmailAndPassword(email,pass);
- }catch(e){const c=e.code||'';authForm(mode,/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'E-mail ou senha incorretos.':c==='auth/email-already-in-use'?'Esse e-mail já tem conta. Entre ou recupere a senha.':c==='auth/weak-password'?'Use uma senha com pelo menos 6 caracteres.':c==='auth/invalid-email'?'E-mail inválido.':/too-many/.test(c)?'Muitas tentativas. Espere um pouco.':c==='auth/operation-not-allowed'?'Ative o login por e-mail e senha no Firebase (veja o README).':c==='auth/admin-restricted-operation'?'O Firebase está bloqueando novas contas. Em Authentication > Configurações > Ações do usuário, marque Ativar criação (inscrição).':'Não deu certo agora. Tente de novo.'+' (código: '+(c||e.message||'?')+')')}
+ }catch(e){const c=e.code||'';if(c==='auth/email-already-in-use')return authForm('reset','Esse e-mail já tem conta. Não precisa criar outra: toque em “Enviar link” e crie sua senha pelo e-mail que vai chegar (olhe o spam).');authForm(mode,/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'E-mail ou senha incorretos. Se antes você entrava com o Google, toque em “Esqueci a senha” para criar uma senha.':c==='auth/email-already-in-use'?'Esse e-mail já tem conta. Entre ou recupere a senha.':c==='auth/weak-password'?'Use uma senha com pelo menos 6 caracteres.':c==='auth/invalid-email'?'E-mail inválido.':/too-many/.test(c)?'Muitas tentativas. Espere um pouco.':c==='auth/operation-not-allowed'?'Ative o login por e-mail e senha no Firebase (veja o README).':c==='auth/admin-restricted-operation'?'O Firebase está bloqueando novas contas. Em Authentication > Configurações > Ações do usuário, marque Ativar criação (inscrição).':'Não deu certo agora. Tente de novo.'+' (código: '+(c||e.message||'?')+')')}
 });
 /* sempre redesenha: render() pula com o cursor num campo, e o login ficava preso no formulário (2026-12-27) */
 function gate(html){S.err=html;S.ok=false;renderNow()}
