@@ -1037,6 +1037,23 @@
     }
    ],
    "resumo": "Os Pontos de Vida do personagem são sempre o máximo que as regras permitem."
+  },
+  {
+   "numero": "10",
+   "nome_original": "Atributos Acima de 20",
+   "modulos_hub_relacionados": [
+    "Talentos",
+    "Classes"
+   ],
+   "texto_original_integral": "### Limite de atributos\n\n- Até o nível total 4, nenhum atributo passa de 20.\n- A partir do nível total 5, os atributos podem ultrapassar 20, até o máximo de 30.\n- Vale para os aumentos recebidos no nível total 5 ou depois, como os da Progressão Universal e os de talentos.\n- O que se perdeu por causa do limite antes do nível 5 não é recuperado.",
+   "subtopicos": [
+    {
+     "titulo": "Limite de atributos",
+     "conteudo_original_integral": "- Até o nível total 4, nenhum atributo passa de 20.\n- A partir do nível total 5, os atributos podem ultrapassar 20, até o máximo de 30.\n- Vale para os aumentos recebidos no nível total 5 ou depois, como os da Progressão Universal e os de talentos.\n- O que se perdeu por causa do limite antes do nível 5 não é recuperado."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "A partir do nível total 5, os atributos podem passar de 20."
   }
  ],
  "anexos": []

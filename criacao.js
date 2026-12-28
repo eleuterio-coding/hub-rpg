@@ -203,12 +203,15 @@ function featsOf(b){const o=[];const bc=b.bc||{},rc=b.rc||{};
  return o}
 CR.featsOf=featsOf;
 /* atributos depois dos i primeiros níveis */
-function abAt(b,i){const a={};for(const k of AB)a[k]=+((b.base||{})[k])||10;const add=(k,v,max)=>{if(AB.includes(k))a[k]=Math.min(Math.max(max||20,a[k]),a[k]+(+v||0))};
+/* Regra da Casa 10: do nível total 5 em diante, o atributo passa de 20 (até 30) */
+const abCap=(tl,max)=>Math.max(max||20,tl>=5?30:20);
+CR.abCap=abCap;
+function abAt(b,i){const a={};for(const k of AB)a[k]=+((b.base||{})[k])||10;const add=(k,v,max,tl)=>{if(AB.includes(k))a[k]=Math.min(Math.max(abCap(tl||1,max),a[k]),a[k]+(+v||0))};
  const bc=b.bc||{};for(const k in bc.asi||{})add(k,bc.asi[k]);
  const FS=RAW.feats?CR.feats():{};
- const fa=(fo)=>{const f=FS[fo.f.id]||{};const mx=f.asiMax||20;if(f.asi2){for(const k in fo.f.aa||{})add(k,fo.f.aa[k],mx)}else if(fo.f.a&&(f.asi||[]).includes(fo.f.a))add(fo.f.a,1,mx);else if(f.asi&&f.asi.length===1)add(f.asi[0],1,mx)};
+ const fa=(fo)=>{const f=FS[fo.f.id]||{};const mx=f.asiMax||20;if(f.asi2){for(const k in fo.f.aa||{})add(k,fo.f.aa[k],mx,fo.tl)}else if(fo.f.a&&(f.asi||[]).includes(fo.f.a))add(fo.f.a,1,mx,fo.tl);else if(f.asi&&f.asi.length===1)add(f.asi[0],1,mx,fo.tl)};
  for(const fo of featsOf(b))if(fo.tl<=i)fa(fo);
- for(const[j,l]of lcAll(b)){if(j>=i)continue;if(l.plus)add(l.plus,1);if(l.asi&&l.asi.mode!=='feat')for(const k in l.asi.a||{})add(k,l.asi.a[k])}
+ for(const[j,l]of lcAll(b)){if(j>=i)continue;if(l.plus)add(l.plus,1,20,j+1);if(l.asi&&l.asi.mode!=='feat')for(const k in l.asi.a||{})add(k,l.asi.a[k],20,j+1)}
  return a}
 CR.abAt=abAt;
 /* conjuradores */

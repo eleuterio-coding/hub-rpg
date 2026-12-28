@@ -236,7 +236,7 @@ function featPick(p,i,o){const b=st.b;const fs=CR.feats();const cur=get(b,p)||{}
 function featSub(p,f,cur,i){const b=st.b;let h='';if(f.pre)h+=`<p class="cw-hint">Pré-requisito: ${esc(f.pre)}</p>`;h+=txt(f.md,f.lib);
  const ab=CR.abAt(b,i);const P=CR.profs(b);
  if(f.asi2)h+=`<label>Aumento de atributo: +2 em um ou +1 em dois</label><div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`;
- else if(f.asi&&f.asi.length>1)h+=`<label>Atributo +1${f.save?' (e proficiência na salvaguarda dele)':''}</label>${one(p+'.a',abOpts(f.save?f.asi.filter(k=>!P.sv.has(k)||cur.a===k):f.asi,ab,f.asiMax))}`;
+ else if(f.asi&&f.asi.length>1)h+=`<label>Atributo +1${f.save?' (e proficiência na salvaguarda dele)':''}</label>${one(p+'.a',abOpts(f.save?f.asi.filter(k=>!P.sv.has(k)||cur.a===k):f.asi,ab,CR.abCap(i+1,f.asiMax)))}`;
  else if(f.asi&&f.asi.length===1)h+=`<p class="cw-hint">+1 em ${esc(CR.abN(f.asi[0]))}.</p>`;
  if(f.skPick)h+=`<label>Perícias do talento</label>${skChips(p+'.sk',ALLSK,f.skPick)}`;
  if(f.expert)h+=`<label>Especialização em uma perícia</label>${one(p+'.ex',Object.keys(P.sk).map(k=>[k,CR.skN(k)]))}`;
@@ -253,7 +253,7 @@ PANE.atributos=d=>{const b=st.b;const{bud,sum}=CR.budget(b.base);const H=CR.hous
  <div class="cw-bud ${err?'bad':'ok'}">Soma dos valores-base: <b>${sum}</b> de <b>${bud??'—'}</b>${err?` · ${esc(err)}`:' · Tudo certo'}</div>
  <div class="cw-abt"><div class="cw-abh"><span>Atributo</span><span>Base</span><span>Antecedente</span><span>Talentos e níveis</span><span>Total</span><span>Mod.</span></div>
  ${AB.map(k=>{const v=+((b.base||{})[k])||10;const bg=aB[k]-a0[k],lv=d.ab[k]-aB[k];return`<div class="cw-abr"><b>${esc(CR.abN(k))}</b><span class="cw-step"><button class="sm" data-cr="base" data-k="${k}" data-v="-1" aria-label="Diminuir ${esc(CR.abN(k))}"${v<=8?' disabled':''}>−</button><input type="number" min="8" max="18" data-f="base.${k}" data-redraw="1" value="${v}" aria-label="Base de ${esc(CR.abN(k))}"><button class="sm" data-cr="base" data-k="${k}" data-v="1" aria-label="Aumentar ${esc(CR.abN(k))}"${v>=18?' disabled':''}>+</button></span><span>${bg?sg(bg):'—'}</span><span>${lv?sg(lv):'—'}</span><b class="cw-tot">${d.ab[k]}</b><span class="cw-mod2">${sg(d.M[k])}</span></div>`}).join('')}</div>
- <p class="cw-hint">Os bônus de talentos e níveis entram no passo Evolução. Nenhuma fonte leva um atributo acima de 20.</p>`};
+ <p class="cw-hint">Os bônus de talentos e níveis entram no passo Evolução. Até o nível 4, nenhum atributo passa de 20; do nível 5 em diante pode passar, até 30 (Regra da Casa 10).</p>`};
 
 PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c))return'<h2>Evolução por nível</h2><div class="empty">Escolha a classe primeiro.</div>';
  const cl=CR.classes();let open=true;let h=`<h2>Evolução por nível</h2><p class="cw-hint">Cada nível libera quando o anterior está completo. As Regras da Casa trocam as melhorias de atributo e a dádiva épica das classes por uma progressão universal: talento nos níveis totais ${HOUSE.featLv.join(', ')} e +1 em um atributo nos níveis ${HOUSE.plusLv.join(', ')}.</p>`;
@@ -274,7 +274,7 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
  switch(x.t){
  case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
- case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab)));
+ case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab,CR.abCap(t.i+1))));
  case'asi':{const m=(l.asi||{}).mode||'asi';return box('Melhoria de atributo (extra da classe)',`${one(p+'.asi.mode',[['asi','+2 em um ou +1 em dois'],['feat','Talento']])}${m!=='feat'?`<div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.asi.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`:featPick(p+'.asi.f',t.i,{})}`)}
  case'style':{const fs=CR.feats();const opts=Object.values(fs).filter(f=>f.cat==='Fighting Style').map(f=>{const bad=CR.featBlock(b,f.id,t.i,p+'.style');return[f.id,f.name,!!bad&&l.style!==f.id,bad]});
   if(t.c==='paladin')opts.push(['_blessed',CR.EN()?'Blessed Warrior (2 Cleric cantrips)':'Guerreiro abençoado (2 truques de clérigo)']);if(t.c==='ranger')opts.push(['_druidic',CR.EN()?'Druidic Warrior (2 Druid cantrips)':'Guerreiro druídico (2 truques de druida)']);

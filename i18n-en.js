@@ -745,7 +745,7 @@ window.I18N_EN={
 "Ordenar por": "Sort by",
 "Ordenar por:": "Sort by:",
 "Origem": "Source",
-"Os bônus de talentos e níveis entram no passo Evolução. Nenhuma fonte leva um atributo acima de 20.": "Bonuses from feats and levels go in the Progression step. No source takes an ability above 20.",
+"Os bônus de talentos e níveis entram no passo Evolução. Até o nível 4, nenhum atributo passa de 20; do nível 5 em diante pode passar, até 30 (Regra da Casa 10).": "Bonuses from feats and levels go in the Progression step. Up to level 4 no ability goes above 20; from level 5 on it can, up to 30 (House Rule 10).",
 "Os dados da mesa ainda não responderam. Verifique sua conexão.": "The table's data hasn't answered yet. Check your connection.",
 "Os jogadores da mesa, seus personagens e o que cada um vê": "The table's players, their characters and what each one sees",
 "Os personagens que você pode ver": "The characters you can see",
@@ -1330,7 +1330,7 @@ Object.assign(window.I18N_EN,{
 "Ficha nas regras antigas":"Sheet in the old rules","Raça (talento de origem)":"Species (origin feat)","Melhoria de atributo da classe":"Class Ability Score Improvement","Armas marciais com a propriedade Leve":"Martial weapons with the Light property","Armas marciais com Acuidade ou Leve":"Martial weapons with Finesse or Light",
 "A referência de cada atributo é {n} e a soma dos seis valores-base é {n}. Nenhum valor-base passa de {n} nem fica abaixo de {n}, com estas exceções: um atributo em {n} (soma {n}), dois em {n} (soma {n}) ou um em {n} (soma {n}); não dá para combinar {n} com {n}. Os bônus do antecedente, dos talentos e dos níveis vêm depois.":"Each ability's reference is {n} and the six base values add up to {n}. No base value goes above {n} or below {n}, with these exceptions: one ability at {n} (sum {n}), two at {n} (sum {n}) or one at {n} (sum {n}); you can't combine {n} with {n}. Bonuses from background, feats and levels come later.",
 "Cada nível libera quando o anterior está completo. As Regras da Casa trocam as melhorias de atributo e a dádiva épica das classes por uma progressão universal: talento nos níveis totais {n}, {n}, {n}, {n}, {n}, {n}, {n} e +{n} em um atributo nos níveis {n}, {n}, {n}, {n}, {n}.":"Each level unlocks when the previous one is complete. The House Rules replace class Ability Score Improvements and the Epic Boon with a universal progression: a feat at total levels {n}, {n}, {n}, {n}, {n}, {n}, {n} and +{n} to one ability at levels {n}, {n}, {n}, {n}, {n}.",
-"Os bônus de talentos e níveis entram no passo Evolução. Nenhuma fonte leva um atributo acima de 20.":"Feat and level bonuses come in the Level progression step. No source takes an ability above 20.",
+"Os bônus de talentos e níveis entram no passo Evolução. Até o nível 4, nenhum atributo passa de 20; do nível 5 em diante pode passar, até 30 (Regra da Casa 10).":"Feat and level bonuses come in the Level progression step. Up to level 4 no ability goes above 20; from level 5 on it can, up to 30 (House Rule 10).",
 "Escolha a lista de magias do talento no passo em que ele foi escolhido.":"Choose the feat's spell list in the step where you chose it.","Faixa econômica":"Economic band","Talentos e níveis":"Feats and levels"
 });
 (function(){const T=s=>{const y=window.I18N&&I18N.tr(s);return y==null?null:y.trim()};const P=window.I18N_EN_P;

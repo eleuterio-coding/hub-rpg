@@ -1037,6 +1037,23 @@
     }
    ],
    "resumo": "A character's Hit Points are always the maximum the rules allow."
+  },
+  {
+   "numero": "10",
+   "nome_original": "Ability Scores Above 20",
+   "modulos_hub_relacionados": [
+    "Talentos",
+    "Classes"
+   ],
+   "texto_original_integral": "### Ability score limit\n\n- Up to total level 4, no ability score goes above 20.\n- From total level 5 on, ability scores can go above 20, to a maximum of 30.\n- This applies to increases gained at total level 5 or later, such as those from the Universal Progression and from feats.\n- Anything lost to the limit before level 5 is not recovered.",
+   "subtopicos": [
+    {
+     "titulo": "Ability score limit",
+     "conteudo_original_integral": "- Up to total level 4, no ability score goes above 20.\n- From total level 5 on, ability scores can go above 20, to a maximum of 30.\n- This applies to increases gained at total level 5 or later, such as those from the Universal Progression and from feats.\n- Anything lost to the limit before level 5 is not recovered."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "From total level 5 on, ability scores can go above 20."
   }
  ],
  "anexos": []
