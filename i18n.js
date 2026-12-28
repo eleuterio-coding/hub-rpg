@@ -1,7 +1,5 @@
-/* Idioma das regras (Biblioteca e criação de personagens e NPCs). O resto do site é sempre em português.
-   Português é o padrão; inglês é a outra opção (a troca é só em Configurações).
-   Biblioteca: na versão English a página inteira fica em inglês; o resto do site é em português.
-   Criação: as telas também são traduzidas, pelo dicionário de i18n-en.js (texto exato, {n} = números, e alguns padrões). */
+/* Idioma do site. Português é o padrão; inglês é a outra opção (a troca é só em Configurações) e vale para o site inteiro.
+   As telas são traduzidas pelo dicionário de i18n-en.js (texto exato, {n} = números, padrões e trechos). */
 (function(){
 'use strict';
 const LANGS=['en','pt'];
@@ -9,7 +7,7 @@ let lang='pt';
 try{const s=localStorage.getItem('rpg.lang');if(LANGS.includes(s))lang=s}catch(e){}
 const I=window.I18N={LANGS,lang};
 I.en=lang==='en';
-I.loc='pt-BR';
+I.loc=I.en?'en-US':'pt-BR';
 I.set=function(l){if(!LANGS.includes(l))return;try{localStorage.setItem('rpg.lang',l)}catch(e){}if(l!==lang)location.reload()};
 
 /* ---------- regras: arquivo em português -> arquivo em inglês ---------- */
@@ -79,6 +77,8 @@ I.json=function(f){return fetch(I.ruleUrl(f)+VER,{cache:VER?'force-cache':'defau
 /* ---------- tradução das telas ---------- */
 const D=window.I18N_EN||{};const P=window.I18N_EN_P||[];
 const map=new Map(Object.entries(D));
+/* trechos longos dentro de um texto montado com nomes e números */
+let FR=null;const frag=t=>{if(!FR)FR=[...(window.I18N_EN_F||[])].sort((a,b)=>b.length-a.length);let r=t;for(const k of FR)if(r.includes(k))r=r.split(k).join(map.get(k));return r===t?null:r};
 const NUM=/\d+(?:[.,]\d+)*/g;
 function tr(s){
  const t=s.trim();if(!t||t.length>400||!/[A-Za-zÀ-ÿ]/.test(t))return null;
@@ -90,6 +90,7 @@ function tr(s){
  if(r==null){const m=t.match(/^([^:]{1,40}):\s+([\s\S]+)$/);if(m){const l=map.get(m[1])||map.get(m[1]+':')||tr(m[1]);if(l!=null){const v=tr(m[2]);r=l.replace(/:$/,'')+': '+(v==null?m[2]:v.trim())}}}
  // listas: "Intuição, Religião", "Força ou Destreza" (só quando todas as partes têm tradução)
  if(r==null&&/, | ou | e /.test(t)){const ps=t.split(/(, | ou | e )/);const o=[];let all=true;for(let i=0;i<ps.length;i++){if(i%2){o.push({', ':', ',' ou ':' or ',' e ':' and '}[ps[i]]);continue}const y=map.get(ps[i])!=null?map.get(ps[i]):tr(ps[i]);if(y==null){all=false;break}o.push(y)}if(all)r=o.join('')}
+ if(r==null)r=frag(t);
  if(r==null||r===t)return null;
  const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0];return a+r+b}
 I.t=s=>{if(!I.en||s==null)return s;const r=tr(String(s));return r==null?s:r};
@@ -97,12 +98,13 @@ I.tr=tr;
 if(!I.en)return;
 const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','NOSCRIPT']);
 const ATTR=['placeholder','title','aria-label','alt','data-tip'];
-function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.dataset&&'noi18n' in e.dataset))return true}return false}
-/* traduzidas: a criação de personagens e NPCs e a página Biblioteca inteira (dentro de #main e nos avisos) */
-const ROUTE=/^#(personagens\/criar|npcs\/criar|biblioteca)(\/|$)/;
-function inScope(n){if(!ROUTE.test(location.hash))return false;const e=n.nodeType===1?n:n.parentElement;return!!(e&&e.closest&&e.closest('#main,#toast'))}
+function skip(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.tagName==='TEXTAREA'||e.isContentEditable||(e.classList&&e.classList.contains('ntxt'))||(e.dataset&&'noi18n' in e.dataset))return true}return false}
+/* o site inteiro é traduzido (pedido do Rafael, 2026-12-28); textos escritos pela mesa (história, anotações) ficam como foram escritos */
+const inScope=n=>!!n;
 I.inScope=inScope;
-function textNode(n){if(!n.parentElement||skip(n.parentElement)||!inScope(n))return;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}
+/* <option> sem value usa o texto como valor: guarda o original antes de traduzir, para nada ser salvo em inglês */
+const keep=el=>{if(el&&el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.textContent)};
+function textNode(n){if(!n.parentElement||skip(n.parentElement)||!inScope(n))return;const r=tr(n.nodeValue);if(r!=null){keep(n.parentElement);n.nodeValue=r}}
 function attrs(el){if(!el.getAttribute)return;for(const a of ATTR){const v=el.getAttribute(a);if(v){const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
  if(el.tagName==='INPUT'&&/^(button|submit)$/i.test(el.type)&&el.value){const r=tr(el.value);if(r!=null)el.value=r}}
 const rej=n=>SKIP.has(n.tagName)||n.isContentEditable||'noi18n' in n.dataset;
@@ -110,10 +112,9 @@ function walk(root){
  if(root.nodeType===3){textNode(root);return}
  if(root.nodeType!==1)return;
  if(skip(root))return;
- if(!inScope(root)){const m=root.querySelector&&ROUTE.test(location.hash)&&root.querySelector('#main');if(m)walk(m);return}
- attrs(root);
+  attrs(root);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&rej(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
- let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.parentElement.tagName==='TEXTAREA')continue;const r=tr(n.nodeValue);if(r!=null)n.nodeValue=r}else attrs(n)}}
+ let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.parentElement.tagName==='TEXTAREA')continue;const r=tr(n.nodeValue);if(r!=null){keep(n.parentElement);n.nodeValue=r}}else attrs(n)}}
 I.walk=walk;
 const mo=new MutationObserver(ms=>{for(const m of ms){
  if(m.type==='childList')m.addedNodes.forEach(walk);
