@@ -91,3 +91,10 @@ test('espécie dá o idioma nativo sem gastar as duas escolhas', () => {
   assert.equal(j({ race: 'human' }), '[]');
   assert.equal(j({ race: 'tiefling', sub: 'infernal' }), '["Infernal"]');
 });
+
+test('a lista de idiomas recebe uma lista (um Set travava o passo Espécie)', () => {
+  assert.ok(!/langOpts\(new Set/.test(rd('criacao-ui.js')));
+  const src = rd('criacao-ui.js').match(/const langOpts=[^\n]*/)[0];
+  const f = runInContext(src + ';langOpts', createContext({ LANGS: [['Common'], ['Elven'], ['Druidic'], ['Orc']], CR: { langN: x => x } }));
+  assert.equal(JSON.stringify(f(['Elven']).map(o => [o[0], o[2]])), '[["Elven",true],["Orc",false]]');
+});

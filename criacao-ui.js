@@ -106,7 +106,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
  if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,chips('rc.sk',skOpts(r.skPick[1]),r.skPick[0]));
- if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(new Set(CR.natLangs(b))),r.langPick));
+ if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(CR.natLangs(b)),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));
  if(r.dragon)h+=box('Ancestral dracônico',sel('rc.dragon',DRAGONS.map(([en,pt,de,dp],i)=>[i,CR.EN()?`${en} (${de})`:`${pt} (dano de ${dp})`]),'Escolha'));
  const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.raw('spells')?CR.spells().o:{};h+=box('Magias da espécie',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}
