@@ -92,7 +92,7 @@ window.skSheet=c=>{
  ${m?`<section class="ngrp"><h2>Criatura: ${h(m.name)}</h2><div class="box rgmd">${RG.md(m.text)}</div></section>`:''}`};
 window.skForm=form;
 document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-a^="sk"]');if(!el)return;const a=el.dataset.a;
- if(a==='skopen')form();else if(a==='skedit')form(el.dataset.v);else if(a==='sksave')save();else if(a==='skdel')remove(el)});
+ if(a==='skopen')form();else if(a==='skedit')form(el.dataset.v);else if(a==='sksave')save();else if(a==='skdel')remove(el);else if(a==='skview'){S.skv=el.dataset.v;renderNow()}});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dataset.sklink){link(el.dataset.sklink,el.value);el.blur();return}
  const f=el.closest&&el.closest('#skf');if(!f)return;
  if(el.name==='mon'){const n=f.elements.name,m=monsters().find(x=>x.k===el.value);if(m&&!n.value)n.value=m.name}
