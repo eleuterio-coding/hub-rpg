@@ -57,7 +57,8 @@ CR.redraw=draw;
 const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
 function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
- const nat=CR.natLangs(b);if(b.rc&&b.rc.lang)b.rc.lang=b.rc.lang.filter(l=>!nat.includes(l));
+ const nat=CR.natLangs(b);if(b.rc&&b.rc.lang)b.rc.lang=b.rc.lang.filter(l=>!nat.includes(l)&&l!=='Druidic');
+ for(const l of Object.values(b.lc))if(l.langs)l.langs=l.langs.filter(x=>x!=='Druidic');
  const{ord}=CR.clsMap(b);for(const c of Object.keys(b.cc||{}))if(!ord.includes(c))delete b.cc[c];
  if(CR.raw('spells')){const keys=new Set(CR.spellGroups(b).map(g=>g.key));for(const k of Object.keys(b.sp||{}))if(!keys.has(k))delete b.sp[k]}
  const P=CR.profs(b);for(const l of Object.values(b.lc))if(l.expert)l.expert=l.expert.filter(k=>P.sk[k])}
@@ -80,7 +81,7 @@ const nm=x=>CR.nm(x,g());
 const skOpts=(list,have)=>list.map(k=>[k,CR.skN(k),!!(have&&have.has(k)),have&&have.has(k)?'já tem':'']);
 const abOpts=(list,a,max)=>(list||AB).map(k=>[k,CR.abN(k)+(a?` (${a[k]})`:''),!!(a&&a[k]>=(max||20)),a&&a[k]>=(max||20)?'já no máximo':'']);
 const toolOpts=(grp,have)=>String(grp).split('|').flatMap(x=>TOOLS[x]||[]).map(([en])=>[en,CR.toolN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já tem':'']);
-const langOpts=have=>LANGS.filter(([en])=>en!=='Common').map(([en])=>[en,CR.langN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já fala':'']);
+const langOpts=have=>LANGS.filter(([en])=>en!=='Common'&&en!=='Druidic').map(([en])=>[en,CR.langN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já fala':'']);
 const lvTxt=n=>n===0?'Truque':n+'º círculo';
 const mt=n=>String(n).replace('.',',')+' m';
 const srcTxt=s=>/Eberron/.test(s||'')?'Eberron':"Player's Handbook";

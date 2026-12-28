@@ -305,7 +305,7 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  if(bg.tool)addT(bg.tool);(bc.tools||[]).forEach(addT);(rc.tools||[]).forEach(addT);
  for(const fo of featsOf(b))(fo.f.tools||[]).forEach(addT);
  const langs=[];const addL=l=>{if(l&&!langs.includes(l))langs.push(l)};((r&&r.lang)||[]).forEach(addL);natLangs(b).forEach(addL);(rc.lang||[]).forEach(addL);for(const[,l]of lcs)(l.langs||[]).forEach(addL);
- if(m.druid)addL('Druidic');if(m.rogue)addL("Thieves' Cant");
+ if(m.druid)addL('Druidic');else if(langs.includes('Druidic'))langs.splice(langs.indexOf('Druidic'),1);/* Druídico só para druidas */if(m.rogue)addL("Thieves' Cant");
  return{sk,src,ex,sv,arm,wpn,tools,langs}}
 CR.profs=profs;
 /* o módulo Idiomas usa "Elven/Dwarven/Gnome"; a lista de reserva usa "Elvish/Dwarvish/Gnomish" */
