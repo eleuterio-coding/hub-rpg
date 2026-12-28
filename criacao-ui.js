@@ -185,7 +185,7 @@ const WG={simples:'Armas simples',marciais:'Armas marciais','marciais-leves':'Ar
 function wpnTxt(w){return(w||[]).map(x=>WG[x]||x).join(', ')||'Nenhuma'}
 CR.armTxt=armTxt;CR.wpnTxt=wpnTxt;
 PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);const c0=ord[0];
- if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${az(Object.keys(C).filter(k=>cl[k]),k=>nm(C[k])).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}${c.src==='E'?' · Eberron':''}</small></button>`}).join('')}</div>`;
+ if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${az(Object.keys(C).filter(k=>cl[k]),k=>nm(C[k])).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}</small></button>`}).join('')}</div>`;
  const c=C[c0];const x=cl[c0]||{};const cc=(b.cc||{})[c0]||{};
  let h=`<h2>Classe</h2><div class="cw-pick"><div><b>${esc(nm(c))}</b><small>Dado de vida d${c.hd} · Salvaguardas: ${c.sv.map(CR.abN).join(' e ')}</small></div><button class="sm" data-cr="repick" data-v="cls">Trocar classe</button></div>${txt(x.md,x.lib)}`;
  h+=box('Proficiências',`<dl class="cw-dl"><dt>Armaduras</dt><dd>${esc(armTxt(c.arm))}</dd><dt>Armas</dt><dd>${esc(wpnTxt(c.wpn))}</dd><dt>Ferramentas</dt><dd>${esc((c.tools||[]).map(CR.toolN).join(', ')||'Nenhuma')}</dd></dl>`);
@@ -272,7 +272,7 @@ PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c)
 function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.abAt(b,t.i);const an=CR.annex();const all=k=>Object.entries(b.lc||{}).filter(([j])=>+j!==t.i).flatMap(([,v])=>v[k]||[]);const P=CR.profs(b);
  const list=(k,items,n,label,extra)=>{const chosen=(l[k]||[]).map(id=>items.find(v=>v.id===id)).filter(Boolean);return box(label,chips(`${p}.${k}`,items.map(v=>extra?extra(v):[v.id,v.n,all(k).includes(v.id)&&!v.repeat,'já escolhida']),n)+chosen.map(v=>txt(v.md,v.lib,'Ler: '+v.n)).join(''))};
  switch(x.t){
- case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name+(/Eberron/.test(y.src)?' (Eberron)':'')]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
+ case'sub':{const l2=CR.subclasses(t.c);const cur=CR.subOf(b,t.c);const sx=l2.find(y=>y.id===cur);return box('Subclasse',`${sel(`cc.${t.c}.sub`,l2.map(y=>[y.id,y.name]),'Escolha…')}${sx?txt(sx.md,sx.lib):''}`)}
  case'feat':return box('Talento (progressão universal)',featPick(p+'.feat',t.i,{}));
  case'plus':return box('+1 em um atributo (progressão universal)',one(p+'.plus',abOpts(AB,ab)));
  case'asi':{const m=(l.asi||{}).mode||'asi';return box('Melhoria de atributo (extra da classe)',`${one(p+'.asi.mode',[['asi','+2 em um ou +1 em dois'],['feat','Talento']])}${m!=='feat'?`<div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.asi.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`:featPick(p+'.asi.f',t.i,{})}`)}
