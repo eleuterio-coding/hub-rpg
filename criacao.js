@@ -38,14 +38,14 @@ const ITEMPT={};
 /* ---------- carregamento: tudo vem da Biblioteca (itens importados, Firestore hub_pub) e dos módulos do repositório ----------
    Os leitores de regras usam o texto em inglês (formato estável); a tela mostra o idioma escolhido. */
 const CATS={species:'Raças',classes:'Classes',subclasses:'Subclasses',backgrounds:'Antecedentes',feats:'Talentos',spells:'Magias',weapons:'Armas',armors:'Armaduras',advgear:'Equipamentos de Aventura',tools:'Ferramentas',poisons:'Venenos',mounts:'Montarias e Veículos'};
-const FILES={house:'regras-da-casa',rgear:'equipamentos-de-aventura',rtools:'ferramentas',rlang:'idiomas'};
+const FILES={house:'regras-da-casa',rgear:['equipamentos-de-aventura','adventuring-gear'],rtools:['ferramentas','tools'],rlang:['idiomas','languages']};
 const MODS={all:[...Object.keys(CATS),...Object.keys(FILES)]};
 CR.MODS=MODS;
 const RAW={},ST={},X={};
 CR.onload=null;
 function lib_(cat){return firebase.firestore().collection('hub_pub').where('cat','==',cat).get().then(s=>{const docs=[];s.forEach(d=>docs.push(d.data()));docs.sort((a,b)=>(a.i||0)-(b.i||0));
  const out=[],seen=new Set();for(const d of docs)for(const x of JSON.parse(d.data||'[]'))if(!seen.has(x.k)){seen.add(x.k);out.push(x)}return out})}
-const both=f=>Promise.all(['pt','en'].map(l=>fetch(`regras/${l}/${f}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))).then(([pt,en])=>({pt,en}));
+const both=f=>Promise.all(['pt','en'].map((l,i)=>fetch(`regras/${l}/${f[i]}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))).then(([pt,en])=>({pt,en}));
 function load(f){return CATS[f]?lib_(CATS[f]):f==='house'?I18N.json(FILES[f]):both(FILES[f])}
 CR.need=fs=>{let ok=true;for(const f of fs){if(RAW[f])continue;ok=false;if(ST[f])continue;ST[f]='load';
  load(f).then(j=>{RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k];if(MODS.all.every(k=>RAW[k]))catalogs()})
