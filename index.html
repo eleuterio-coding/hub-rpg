@@ -2292,7 +2292,7 @@ document.addEventListener('click',async ev=>{const g=ev.target.closest('#gsign')
   if(/popup-blocked|operation-not-supported|web-storage/.test(c)){
    /* o redirecionamento só funciona quando o hub está no mesmo endereço do login do Firebase */
    if(location.hostname===CFG.firebase.authDomain){try{await A.signInWithRedirect(pr);return}catch(e2){}}
-   else if(!inApp()&&!CFG.emulator){location.href='https://'+CFG.firebase.authDomain+'/#entrar-google';return}
+   else if(!inApp()&&!CFG.emulator&&location.hostname!=='eleuterio-coding.github.io'){location.href='https://'+CFG.firebase.authDomain+'/#entrar-google';return}
    return authForm('signup','O navegador bloqueou a janela do Google. Não use esse botão: crie a conta aqui, com seu nome, e-mail e uma senha nova. Se você já criou conta assim, toque em “Já tenho conta”. (código: '+c+')')}
   authForm(mode,c==='auth/operation-not-allowed'?'O login com Google ainda não foi ativado no Firebase.':c==='auth/unauthorized-domain'?'Este endereço ainda não está autorizado no Firebase para o login com Google.':c==='auth/account-exists-with-different-credential'?'Esse e-mail já tem conta com senha. Entre com e-mail e senha.':/network/.test(c)?'Sem conexão. Tente de novo.':'Não deu certo entrar com o Google. Tente de novo. (código: '+(c||e.message||'?')+')')}});
 document.addEventListener('submit',async ev=>{
