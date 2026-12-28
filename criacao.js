@@ -189,7 +189,7 @@ const lcAll=b=>Object.entries(b.lc||{}).sort((a,c)=>+a[0]-+c[0]).map(([j,l])=>[+
 /* talentos escolhidos, com o nível total em que vieram */
 function featsOf(b){const o=[];const bc=b.bc||{},rc=b.rc||{};
  if(bc.feat&&bc.feat.id)o.push({tl:0,src:'Antecedente (talento de origem)',f:bc.feat,path:'bc.feat'});
- if(rc.feat&&rc.feat.id)o.push({tl:0,src:'Espécie (talento de origem)',f:rc.feat,path:'rc.feat'});
+ if(rc.feat&&rc.feat.id)o.push({tl:0,src:'Raça (talento de origem)',f:rc.feat,path:'rc.feat'});
  for(const[j,l]of lcAll(b)){if(j>=(b.levels||[]).length)continue;
   if(l.style&&!String(l.style).startsWith('_'))o.push({tl:j+1,src:'Estilo de luta',f:{id:l.style},path:`lc.${j}.style`,style:1});
   if(l.feat&&l.feat.id)o.push({tl:j+1,src:'Progressão universal',f:l.feat,path:`lc.${j}.feat`});
@@ -284,7 +284,7 @@ CR.levelChoices=levelChoices;
 const ORD={protector:{arm:'H',wpn:['marciais']},warden:{arm:'M',wpn:['marciais']}};
 function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);const bg=CR.bg(b.bg)||{};const bc=b.bc||{},rc=b.rc||{},cc=b.cc||{};const FS=RAW.feats?CR.feats():{};
  const sk={},src={};const addS=(k,w)=>{if(SK[k]&&!sk[k]){sk[k]=1;src[k]=w}};
- for(const k of[...((r&&r.sk)||[]),...((r&&r.skPick&&rc.sk)||[])])addS(k,'Espécie');
+ for(const k of[...((r&&r.sk)||[]),...((r&&r.skPick&&rc.sk)||[])])addS(k,'Raça');
  if(c0)for(const k of(cc[c0]||{}).sk||[])addS(k,'Classe');
  const rep=new Set(CR.bgOverlap(b));for(const k of bg.sk||[])if(!rep.has(k))addS(k,'Antecedente');for(const k of bc.rep||[])addS(k,'Antecedente');
  for(const fo of featsOf(b))for(const k of fo.f.sk||[])addS(k,'Talento');
@@ -296,7 +296,7 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  for(const fo of featsOf(b)){if(fo.f.ex)ex[fo.f.ex]=1;const f=FS[fo.f.id]||{};if(f.expertOpt&&fo.f.obs){if(sk[fo.f.obs])ex[fo.f.obs]=1;else addS(fo.f.obs,'Talento')}}
  const sv=new Set(c0?C[c0].sv:[]);for(const fo of featsOf(b)){const f=FS[fo.f.id]||{};if(f.save&&fo.f.a)sv.add(fo.f.a)}
  const arm=new Set(String(c0?C[c0].arm:'').split(''));for(const c of ord.slice(1))for(const x of(C[c].mc.arm||''))arm.add(x);
- for(const x of(r&&r.arm)||'')arm.add(x);/* treino com armadura que vem da espécie (anão da montanha) */
+ for(const x of(r&&r.arm)||'')arm.add(x);/* treino com armadura que vem da raça (anão da montanha) */
  const wpn=new Set(c0?C[c0].wpn:[]);for(const c of ord.slice(1))for(const x of C[c].mc.wpn||[])wpn.add(x);
  for(const c of ord){const sx=SUBX[subOf(b,c)];if(sx&&sx.arm)for(const x of sx.arm)arm.add(x);if(sx&&sx.wpn)sx.wpn.forEach(x=>wpn.add(x))}
  for(const[,l]of lcs){const o=ORD[l.order];if(o){for(const x of o.arm)arm.add(x);o.wpn.forEach(x=>wpn.add(x))}}
@@ -383,15 +383,15 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
 /* pendências: o que falta em cada passo */
 CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg);const d=CR.derive(b);const{r,s}=race(b);const bg=CR.bg(b.bg);const{ord}=clsMap(b);const cc=b.cc||{},rc=b.rc||{},bc=b.bc||{};
  if(!b.g)add('inicio','Escolha o gênero.');
- if(!r)add('raca','Escolha a espécie.');else{
+ if(!r)add('raca','Escolha a raça.');else{
   if(r.sub&&!s)add('raca',`Escolha: ${r.subN}.`);
-  if(r.skPick&&(rc.sk||[]).length<r.skPick[0])add('raca',`Escolha ${r.skPick[0]} ${pl(r.skPick[0],'perícia','perícias')} da espécie.`);
+  if(r.skPick&&(rc.sk||[]).length<r.skPick[0])add('raca',`Escolha ${r.skPick[0]} ${pl(r.skPick[0],'perícia','perícias')} da raça.`);
   if(r.langPick&&(rc.lang||[]).length<r.langPick)add('raca',`Escolha ${r.langPick} ${pl(r.langPick,'idioma','idiomas')}.`);
-  if(r.toolPick&&(rc.tools||[]).length<r.toolPick[0])add('raca','Escolha a ferramenta da espécie.');
+  if(r.toolPick&&(rc.tools||[]).length<r.toolPick[0])add('raca','Escolha a ferramenta da raça.');
   if(r.dragon&&rc.dragon==null)add('raca','Escolha o ancestral dracônico.');
-  if(r.spAbPick&&!rc.spAb)add('raca','Escolha o atributo de conjuração das magias da espécie.');
+  if(r.spAbPick&&!rc.spAb)add('raca','Escolha o atributo de conjuração das magias da raça.');
   if(r.sz==='MP'&&!rc.size)add('raca','Escolha o tamanho.');
-  if(r.feat&&!(rc.feat&&rc.feat.id))add('raca','Escolha o talento de origem da espécie.')}
+  if(r.feat&&!(rc.feat&&rc.feat.id))add('raca','Escolha o talento de origem da raça.')}
  const c0=ord[0];if(!c0)add('classe','Escolha a classe.');else{const cs=cc[c0]||{};const c=C[c0];
   if((cs.sk||[]).length<c.sk[0])add('classe',`Escolha ${c.sk[0]} ${pl(c.sk[0],'perícia','perícias')} da classe.`);
   if(c.toolPick&&(cs.tools||[]).length<c.toolPick[0])add('classe',`Escolha ${c.toolPick[0]} ${pl(c.toolPick[0],'ferramenta ou instrumento','ferramentas ou instrumentos')}.`);
@@ -416,7 +416,7 @@ CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg
 CR.mcBlock=(b,t)=>{const a=abAt(b,t.i);const ok=c=>{const mc=C[c].mc;const all=l=>l.every(([k,v])=>a[k]>=v);return all(mc.req)||(mc.alt&&all(mc.alt))};
  const before=new Set(timeline(b).filter(x=>x.i<t.i&&x.c).map(x=>x.c));const bad=[t.c,...before].filter(c=>!ok(c));
  return bad.length?`a multiclasse pede ${bad.map(c=>CR.nm(C[c],b.g)+' ('+C[c].mc.req.map(([k,v])=>CR.abN(k)+' '+v).join(' e ')+(C[c].mc.alt?' ou '+C[c].mc.alt.map(([k,v])=>CR.abN(k)+' '+v).join(' e '):'')+')').join(', ')}.`:''};
-/* perícias de fonte obrigatória, sem escolha: antecedente, espécie e subclasse */
+/* perícias de fonte obrigatória, sem escolha: antecedente, raça e subclasse */
 function fixedSk(b){const{ord}=clsMap(b);return{sp:(race(b).r||{}).sk||[],sub:ord.flatMap(c=>(SUBX[subOf(b,c)]||{}).sk||[])}}
 /* o que se repete entre duas fontes obrigatórias: o jogador escolhe outra no lugar (regra de 2014; a de 2024 não trata disso) */
 CR.bgOverlap=b=>{const bg=CR.bg(b.bg);if(!bg)return[];const f=fixedSk(b),have=new Set([...f.sp,...f.sub]);return(bg.sk||[]).filter(k=>have.has(k))};
@@ -460,7 +460,7 @@ CR.featBlock=(b,id,i,path)=>{const f=CR.feats()[id];if(!f)return'não está nas 
  if(P.style&&!style&&!levelChoices(b).some(t=>t.tl<=tl&&t.L.some(x=>x.t==='style')))return'pede a característica Estilo de Luta.';
  const others=featsOf(b).filter(x=>x.path!==path);
  if(P.featId&&!others.some(x=>x.f.id===P.featId))return`pede o talento ${(CR.feats()[P.featId]||{}).name||P.feat}.`;
- if(P.race||P.small){const r=R[b.race];const okR=(P.race||[]).includes(b.race)||(P.small&&r&&(r.sz==='P'||(b.rc||{}).size==='P'));if(!okR)return'é um talento racial de outra espécie.'}
+ if(P.race||P.small){const r=R[b.race];const okR=(P.race||[]).includes(b.race)||(P.small&&r&&(r.sz==='P'||(b.rc||{}).size==='P'));if(!okR)return'é um talento racial de outra raça.'}
  const baseMark=g=>g&&g.cat==='Dragonmark'&&!g.P.featId;
  if(baseMark(f)&&others.some(x=>baseMark(CR.feats()[x.f.id])))return'só pode ter um talento de marca do dragão.';
  if(!f.repeat&&others.some(x=>x.f.id===id))return'já foi escolhido.';
@@ -491,7 +491,7 @@ CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;sw
 CR.diff=function(oldC,newC){const out=[];const o=oldC||{},n=newC||{};const ob=o.b&&o.b.v===2?o.b:null,nb=n.b&&n.b.v===2?n.b:null;
  const f=(l,a,c)=>{a=a??'';c=c??'';if(String(a)!==String(c))out.push(`${l}: ${a===''?'—':a} → ${c===''?'—':c}`)};
  f('Nome',o.name,n.name);if(o.img!==n.img)out.push(n.img?'Trocou o retrato':'Removeu o retrato');
- f('Espécie',o.race,n.race);f('Classe',o.cls,n.cls);f('Nível',o.level,n.level);f('Antecedente',o.bgN,n.bgN);
+ f('Raça',o.race,n.race);f('Classe',o.cls,n.cls);f('Nível',o.level,n.level);f('Antecedente',o.bgN,n.bgN);
  for(const k of AB)f(k,o[k],n[k]);f('PV máximos',o.hpMax,n.hpMax);f('PV atuais',o.hp,n.hp);f('CA',o.ca,n.ca);
  f('Perícias',o.skills,n.skills);f('Status',o.status,n.status);
  if(ob||nb){const have=!!RAW.feats;const ls=x=>{x=x||{};const t=[];if(!have)return t;const an=CR.annex();const nmA=(k,v)=>((an[k]||[]).find(y=>y.id===v)||{}).n||v;

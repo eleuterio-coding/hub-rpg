@@ -4,7 +4,7 @@
 'use strict';
 const CR=window.CR,D=window.CRD;const{esc,norm,sg,pl}=CR;const{AB,SK,ALLSK,C,R,B,HOUSE,DRAGONS,TOOLS,LANGS,SPAB}=D;
 const md=t=>window.RG?RG.md(t):`<p>${esc(t)}</p>`;
-const STEPS=[['inicio','Início'],['classe','Classe'],['antecedente','Antecedente'],['raca','Espécie'],['atributos','Atributos'],['evolucao','Evolução por nível'],['magias','Magias'],['equipamento','Equipamento'],['detalhes','Detalhes'],['resumo','Resumo']];
+const STEPS=[['inicio','Início'],['classe','Classe'],['antecedente','Antecedente'],['raca','Raça'],['atributos','Atributos'],['evolucao','Evolução por nível'],['magias','Magias'],['equipamento','Equipamento'],['detalhes','Detalhes'],['resumo','Resumo']];
 CR.STEPS=STEPS;
 let st=null,host=null;
 CR.st=()=>st;
@@ -32,7 +32,7 @@ CR.dropDraft=key=>{try{localStorage.removeItem('rpg.cr.'+key)}catch(e){}};
 function visible(d){const hasSp=(d.spells||[]).length||d.raceSp.length||d.spc.length;return STEPS.filter(([k])=>k!=='magias'||hasSp)}
 /* ficha antiga (regras de 2014): oferece refazer em 2024 guardando nome, detalhes e vínculos */
 function oldHtml(){const o=st.old;return`<div class="cw"><div class="cw-top"><div><h1>${st.ctx.kind==='npc'?'Editar NPC':'Editar personagem'}</h1></div></div>
- ${'<div class="cw-box"><h3>Ficha nas regras antigas</h3><p>Esta ficha foi feita com as regras de 2014, que a criação não usa mais. Para continuar no passo a passo, refaça a ficha nas regras de 2024. O nome, o gênero, o retrato, os detalhes e os vínculos continuam; espécie, classe, antecedente, atributos, talentos, magias e equipamento são escolhidos de novo.</p><div class="row"><button class="p" data-cr="redo">Refazer nas regras de 2024</button><button class="s" data-cr="cancel">Cancelar</button></div></div>'}</div>`.replace('{o}',esc(o.name||''))}
+ ${'<div class="cw-box"><h3>Ficha nas regras antigas</h3><p>Esta ficha foi feita com as regras de 2014, que a criação não usa mais. Para continuar no passo a passo, refaça a ficha nas regras de 2024. O nome, o gênero, o retrato, os detalhes e os vínculos continuam; raça, classe, antecedente, atributos, talentos, magias e equipamento são escolhidos de novo.</p><div class="row"><button class="p" data-cr="redo">Refazer nas regras de 2024</button><button class="s" data-cr="cancel">Cancelar</button></div></div>'}</div>`.replace('{o}',esc(o.name||''))}
 function draw(){if(!host)return;
  if(!st.b){host.innerHTML=oldHtml();if(window.CRhydrate)CRhydrate(host);return}
  const need=[...CR.MODS.base,...CR.MODS.gear,...CR.MODS.house];const ok=CR.need(need);CR.need(CR.MODS.spells);
@@ -80,14 +80,14 @@ const WHY=[
  [/^Avatar/,'A imagem que representa o personagem na ficha e na mesa.'],
  [/^Na mesa/,'Onde o NPC aparece na campanha e o que os jogadores podem saber dele.'],
  [/^Vínculo/,'Liga o personagem à campanha e diz se ele ainda está em jogo.'],
- [/^(Tipo de anão|Linhagem|Elemento|Povo|Ancestralidade|Legado)/,'É o ramo da sua espécie e muda alguns dos poderes que ela dá.'],
+ [/^(Tipo de anão|Linhagem|Elemento|Povo|Ancestralidade|Legado)/,'É o ramo da sua raça e muda alguns dos poderes que ela dá.'],
  [/^Tamanho/,'Seu porte no mundo, que afeta o espaço que ocupa e o que consegue carregar ou montar.'],
- [/^Perícias da espécie/,'Perícia é algo em que você é treinado: nos testes dela, soma o bônus de proficiência.'],
+ [/^Perícias da raça/,'Perícia é algo em que você é treinado: nos testes dela, soma o bônus de proficiência.'],
  [/^Idiomas/,'Definem com quem o personagem consegue conversar e o que consegue ler.'],
  [/^Ferramentas? (ou instrumentos|\(|da multiclasse)|^Ferramenta$/,'Saber usar uma ferramenta deixa você somar o bônus de proficiência ao trabalhar com ela.'],
- [/^Armaduras da espécie/,'Armaduras que você sabe vestir sem penalidade graças à sua espécie.'],
+ [/^Armaduras da raça/,'Armaduras que você sabe vestir sem penalidade graças à sua raça.'],
  [/^Ancestral dracônico/,'O dragão de quem você descende define o dano do seu sopro e a sua resistência.'],
- [/^Magias da espécie/,'Magias que você ganha só por ser dessa espécie, sem depender da classe.'],
+ [/^Magias da raça/,'Magias que você ganha só por ser dessa raça, sem depender da classe.'],
  [/^Talento de origem/,'Talento é uma habilidade especial; o de origem mostra o que você aprendeu antes de se aventurar.'],
  [/^Proficiências/,'É o que a sua classe sabe usar sem penalidade: armaduras, armas e ferramentas.'],
  [/^Perícias da classe|^Perícia da multiclasse/,'São as áreas em que o treino da classe faz você somar o bônus de proficiência.'],
@@ -120,7 +120,7 @@ const WHY=[
  [/^Aparência/,'Ajuda a mesa a imaginar o personagem; não muda nenhuma regra.'],
  [/^Personalidade/,'Serve de guia para interpretar as decisões do personagem.'],
  [/^História/,'Dá ao mestre ganchos para envolver o personagem na aventura.']];
-const STEPWHY={inicio:'Comece pelo básico: quem é o personagem.',classe:'A classe é o que o personagem faz numa aventura: lutar, conjurar, se esgueirar.',antecedente:'O antecedente é a vida que o personagem levava antes de se aventurar.',raca:'A espécie é o povo do personagem e traz traços naturais dele.',atributos:'Os seis atributos medem o corpo e a mente e entram em quase toda rolagem.',evolucao:'Aqui você faz as escolhas que aparecem a cada nível ganho.',magias:'Escolha as magias que o personagem sabe ou deixa preparadas.',equipamento:'Aqui você define o que o personagem carrega e usa.',detalhes:'Nada aqui muda as regras, mas dá vida ao personagem.',resumo:'Confira a ficha antes de salvar.'};
+const STEPWHY={inicio:'Comece pelo básico: quem é o personagem.',classe:'A classe é o que o personagem faz numa aventura: lutar, conjurar, se esgueirar.',antecedente:'O antecedente é a vida que o personagem levava antes de se aventurar.',raca:'A raça é o povo do personagem e traz traços naturais dele.',atributos:'Os seis atributos medem o corpo e a mente e entram em quase toda rolagem.',evolucao:'Aqui você faz as escolhas que aparecem a cada nível ganho.',magias:'Escolha as magias que o personagem sabe ou deixa preparadas.',equipamento:'Aqui você define o que o personagem carrega e usa.',detalhes:'Nada aqui muda as regras, mas dá vida ao personagem.',resumo:'Confira a ficha antes de salvar.'};
 const why=h=>{const t=String(h).replace(/<[^>]*>/g,'').trim();const w=WHY.find(x=>x[0].test(t));return w?`<p class="cw-why">${w[1]}</p>`:''};
 const box=(h,body,cls)=>`<div class="cw-box${cls?' '+cls:''}">${h?`<h3>${h}</h3>${why(h)}`:''}${body}</div>`;
 const sel=(p,opts,ph)=>{opts=azOpts(opts);const v=get(st.b,p)??'';return`<select data-f="${p}" data-redraw="1">${ph!=null?`<option value="">${esc(ph)}</option>`:''}${opts.map(([k,l,dis])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}${dis?' disabled':''}>${esc(l)}</option>`).join('')}</select>`};
@@ -165,19 +165,19 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
 
 PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=CR.race(b).r;
  if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=spSrc(x.id);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Espécie</h2><p class="cw-hint">Em 2024 a espécie não dá aumento de atributo: os bônus vêm do antecedente.</p>${az([...grp],e=>e[0]).map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
+  return`<h2>Raça</h2><p class="cw-hint">Em 2024 a raça não dá aumento de atributo: os bônus vêm do antecedente.</p>${az([...grp],e=>e[0]).map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
  const x=CR.speciesOf(b);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
- let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',r.fly?'voo '+mt(r.fly):'',r.swim?'natação '+mt(r.swim):'',r.climb?'escalada '+mt(r.climb):'',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
+ let h=`<h2>Raça</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',r.fly?'voo '+mt(r.fly):'',r.swim?'natação '+mt(r.swim):'',r.climb?'escalada '+mt(r.climb):'',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar raça</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
- if(r.arm)h+=box('Armaduras da espécie',`<p>${esc(armTxt(r.arm))}</p>`);
- if(r.sk)h+=box('Perícias da espécie',`<p>${r.sk.map(k=>`<span class="pill">${esc(CR.skN(k))}</span>`).join(' ')}</p>`);
- if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,skChips('rc.sk',r.skPick[1],r.skPick[0]));
+ if(r.arm)h+=box('Armaduras da raça',`<p>${esc(armTxt(r.arm))}</p>`);
+ if(r.sk)h+=box('Perícias da raça',`<p>${r.sk.map(k=>`<span class="pill">${esc(CR.skN(k))}</span>`).join(' ')}</p>`);
+ if(r.skPick)h+=box(`Perícias da raça (escolha ${r.skPick[0]})`,skChips('rc.sk',r.skPick[1],r.skPick[0]));
  if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(CR.natLangs(b)),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));
  if(r.dragon)h+=box('Ancestral dracônico',sel('rc.dragon',DRAGONS.map(([en,pt,de,dp],i)=>[i,CR.EN()?`${en} (${de})`:`${pt} (dano de ${dp})`]),'Escolha'));
- const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.raw('spells')?CR.spells().o:{};h+=box('Magias da espécie',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}
- if(r.feat)h+=box('Talento de origem da espécie',featPick('rc.feat',0,{origin:1}));
+ const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.raw('spells')?CR.spells().o:{};h+=box('Magias da raça',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}
+ if(r.feat)h+=box('Talento de origem da raça',featPick('rc.feat',0,{origin:1}));
  return h};
 
 function armTxt(a){a=String([...(a||'')].join(''));if(!a)return'Nenhuma';const m={L:'leves',M:'médias',H:'pesadas'};const l=[...a].filter(x=>m[x]).map(x=>m[x]);return(l.length?'Armaduras '+l.join(', '):'')+(a.includes('S')?(l.length?' e escudos':'Escudos'):'')}
@@ -298,7 +298,7 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
 PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div class="rgload"><span class="rgspin"></span>Carregando as magias…</div>';const O=CR.spells().o;
  let h=`<h2>Magias</h2>`;
  if(d.spc.length)h+=`<div class="cw-sl">${d.spc.map(s=>`<div><small>${esc(s.n)}</small><b>CD ${s.dc}</b><span>Ataque ${sg(s.atk)} · ${esc(CR.abN(s.ab))}</span></div>`).join('')}${d.slots.sl.length?`<div><small>Espaços de magia</small><b>${d.slots.sl.map((n,i)=>`${i+1}º: ${n}`).join(' · ')}</b></div>`:''}${d.slots.pact?`<div><small>Magia de pacto</small><b>${d.slots.pact.n} ${pl(d.slots.pact.n,'espaço','espaços')} de ${d.slots.pact.c}º círculo</b></div>`:''}</div>`;
- if(d.raceSp.length)h+=box('Magias da espécie',`<ul class="cw-ul">${d.raceSp.map(x=>`<li>${spLink(x.id)}</li>`).join('')}</ul>`);
+ if(d.raceSp.length)h+=box('Magias da raça',`<ul class="cw-ul">${d.raceSp.map(x=>`<li>${spLink(x.id)}</li>`).join('')}</ul>`);
  if(!d.spells.length)return h+(d.raceSp.length?'':'<div class="empty">Este personagem não tem escolhas de magia.</div>');
  h+=`<p class="cw-hint">Escolha na ordem dos níveis. O próximo grupo só libera quando o anterior está completo, e cada grupo só mostra magias que você pode preparar naquele nível. Em 2024 você pode trocar as magias preparadas conforme as regras da sua classe.</p>`;
  for(const g of d.spells){const lock=!g.open;const P1=g.need===1;const lab=g.type==='cant'?(P1?'truque':'truques'):g.type==='book'?(P1?'magia para o grimório':'magias para o grimório'):g.type==='prep'?(P1?'magia preparada':'magias preparadas'):(P1?'magia':'magias');

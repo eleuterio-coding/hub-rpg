@@ -125,7 +125,7 @@ const SUBX={
 };
 const MASTERY={Cleave:'Trespassar',Graze:'Raspar',Nick:'Ágil',Push:'Empurrar',Sap:'Debilitar',Slow:'Reduzir',Topple:'Derrubar',Vex:'Atormentar'};
 
-/* ---------- espécies ---------- */
+/* ---------- raças ---------- */
 const SPAB=['INT','SAB','CAR'];
 const R={
  aasimar:{n:['Aasimar','Aasimar','Aasimar'],en:'Aasimar',sz:'MP',sp:9,dv:18,spells:[[1,'light','',0]],spAb:'CAR'},

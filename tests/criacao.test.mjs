@@ -15,7 +15,7 @@ const[p,ctx]=await page('Rafael','mestre@c.com','pt','#claim');
 await p.goto(U+'#personagens/criar');await p.waitForSelector('#crw .cw-nav');
 ok((await p.$$eval('#crw .cw-st',e=>e.map(x=>x.dataset.v))).join()===ST.join(),'os dez passos continuam, na mesma ordem');
 await p.type('#crw [data-f=name]','Lyra Vensari');await p.click('#crw [data-p=g][data-v=f]');await w(150);await p.select('#crw [data-f=_lvl]','3');await w(150);
-for(const[s,re]of[['raca',/não há espécies/],['classe',/não há classes/],['antecedente',/não há antecedentes/],['evolucao',/quando houver classes/],['magias',/não há magias/],['equipamento',/não há armas/]]){await step(p,s);ok(re.test(await txt(p)),'passo '+s+' avisa que ainda não há regras');if(s==='classe')await shot(p,'criacao-classe')}
+for(const[s,re]of[['raca',/não há raças/],['classe',/não há classes/],['antecedente',/não há antecedentes/],['evolucao',/quando houver classes/],['magias',/não há magias/],['equipamento',/não há armas/]]){await step(p,s);ok(re.test(await txt(p)),'passo '+s+' avisa que ainda não há regras');if(s==='classe')await shot(p,'criacao-classe')}
 ok(!(await p.$('#crw .cw-st.ok[data-v=classe]')),'passo sem regras não aparece como completo');
 await step(p,'atributos');ok(/Regra da Casa 06/.test(await txt(p)),'Regra da Casa 06 continua nos atributos');await shot(p,'criacao-atributos');
 await p.click('#crw [data-cr=base][data-k=FOR][data-v="1"]');await w(150);await step(p,'resumo');ok(await p.$('#crw [data-cr=save][disabled]'),'soma errada dos atributos impede salvar');

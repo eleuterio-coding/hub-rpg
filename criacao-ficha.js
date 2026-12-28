@@ -12,7 +12,7 @@ function spellBook(b,d){if(!CR.raw('spells'))return[];const O=CR.spells().o;cons
  const books=new Set();for(const g of d.spells||[])if(g.type==='book')g.picks.forEach(i=>books.add(i));
  for(const g of d.spells||[]){if(g.type==='needlist')continue;const who=g.who.replace(/ \d+$/,'');for(const id of[...(g.fixedList||[]),...g.picks]){if(g.type==='book')continue;add(id,who,g.type==='prep'?(g.book?'grimório, preparada':'preparada'):TAGN[g.tag]||'')}}
  for(const id of books)if(!out.some(x=>x.id===id))add(id,CR.nm(C.wizard,b.g),'grimório');
- for(const x of d.raceSp)add(x.id,CR.EN()?'Species':'Espécie','');
+ for(const x of d.raceSp)add(x.id,CR.EN()?'Species':'Raça','');
  return out.sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n))}
 CR.spellBook=spellBook;
 function choicesTxt(b){const an=CR.annex();const out=[];const nm=(l,id)=>((an[l]||[]).find(x=>x.id===id)||{}).n||id;const fs=CR.feats();const g=b.g;
@@ -51,7 +51,7 @@ CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const
  const feats=CR.featsOf(b).map(fo=>{const f=CR.feats()[fo.f.id];return f?`<details><summary><span class="ntag">${fo.tl?'Nível '+fo.tl:'Origem'}</span> <b>${esc(f.name)}</b> <small>${esc(fo.src)}${fo.f.a?' · +1 '+ABN[fo.f.a]:''}${fo.f.list?' · '+esc(CR.listN(fo.f.list)):''}</small></summary><div class="rgmd">${md(f.md)}</div>${lk(f.lib)}</details>`:''}).join('');
  const rc=CR.speciesOf(b);const bgM=CR.bg(b.bg);
  const ch=choicesTxt(b);
- const traits=`<section class="ngrp"><h2>Características e talentos</h2><div class="box"><div class="cw-feats">${rc?`<details><summary><span class="ntag">Espécie</span> <b>${esc(d.raceN)}</b> <small>traços da espécie</small></summary><div class="rgmd">${md(rc.md)}</div>${lk(rc.lib)}</details>`:''}${bgM?`<details><summary><span class="ntag">Antecedente</span> <b>${esc(d.bgN)}</b> <small>antecedente</small></summary><div class="rgmd">${md(bgM.md)}</div>${lk(bgM.lib)}</details>`:''}${feats}</div>
+ const traits=`<section class="ngrp"><h2>Características e talentos</h2><div class="box"><div class="cw-feats">${rc?`<details><summary><span class="ntag">Raça</span> <b>${esc(d.raceN)}</b> <small>traços da raça</small></summary><div class="rgmd">${md(rc.md)}</div>${lk(rc.lib)}</details>`:''}${bgM?`<details><summary><span class="ntag">Antecedente</span> <b>${esc(d.bgN)}</b> <small>antecedente</small></summary><div class="rgmd">${md(bgM.md)}</div>${lk(bgM.lib)}</details>`:''}${feats}</div>
   ${ch.length?`<div class="cs-ch">${ch.map(([tl,k,v])=>`<div><small>Nível ${tl} · ${esc(k)}</small><span>${esc(v)}</span></div>`).join('')}</div>`:''}${CR.featList(b)}</div></section>`;
  const prof=dl([['Armaduras',esc(armTxt(P.arm))],['Armas',esc(wpnTxt([...P.wpn]))],['Ferramentas',esc(P.tools.map(CR.toolN).join('; ')||'Nenhuma')],['Idiomas',esc(P.langs.map(CR.langN).join(', ')||'—')]]);
  const eq=eqList(b,d);const inv=`${eq.length?`<ul class="cw-ul">${eq.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${det.inv?`<p class="cs-pre">${esc(det.inv)}</p>`:''}<p><b>Ouro:</b> ${esc(CR.fmtPO(d.gold.total))}</p>`;

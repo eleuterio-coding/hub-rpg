@@ -87,7 +87,7 @@ test('mestre mostra ou esconde cards, sem perder quem via', () => {
   assert.ok(rd('index.html').includes('!f.on||e.cbHide'));
 });
 
-test('espécie dá o idioma nativo sem gastar as duas escolhas', () => {
+test('raça dá o idioma nativo sem gastar as duas escolhas', () => {
   const d = rd('criacao-dados.js'), src = rd('criacao.js').match(/function natLangs[\s\S]*?\n return[^\n]*/)[0];
   const w = { window: {} }; runInContext(d, createContext(w));
   const { R, LANGS, RARE } = w.window.CRD;
@@ -103,7 +103,7 @@ test('espécie dá o idioma nativo sem gastar as duas escolhas', () => {
   assert.equal(j({ race: 'owlin' }), '["Sylvan"]');
 });
 
-test('a lista de idiomas recebe uma lista (um Set travava o passo Espécie)', () => {
+test('a lista de idiomas recebe uma lista (um Set travava o passo Raça)', () => {
   assert.ok(!/langOpts\(new Set/.test(rd('criacao-ui.js')));
   const src = rd('criacao-ui.js').match(/const langOpts=[^\n]*/)[0];
   const f = runInContext(src + ';langOpts', createContext({ LANGS: [['Common'], ['Elven'], ['Druidic'], ['Orc']], CR: { langN: x => x } }));

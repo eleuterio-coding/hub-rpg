@@ -1029,11 +1029,11 @@
    "modulos_hub_relacionados": [
     "Classes"
    ],
-   "texto_original_integral": "### Pontos de Vida no máximo\n\n- Os Pontos de Vida do personagem são sempre o máximo possível.\n- Em todo nível, vale o maior resultado do Dado de Vida da classe mais o modificador de Constituição. Exemplo: uma classe de d10 recebe 10 + modificador de Constituição.\n- Não se rola o dado nem se usa a média.\n- Os demais bônus (espécie, talentos) continuam somando normalmente.",
+   "texto_original_integral": "### Pontos de Vida no máximo\n\n- Os Pontos de Vida do personagem são sempre o máximo possível.\n- Em todo nível, vale o maior resultado do Dado de Vida da classe mais o modificador de Constituição. Exemplo: uma classe de d10 recebe 10 + modificador de Constituição.\n- Não se rola o dado nem se usa a média.\n- Os demais bônus (raça, talentos) continuam somando normalmente.",
    "subtopicos": [
     {
      "titulo": "Pontos de Vida no máximo",
-     "conteudo_original_integral": "- Os Pontos de Vida do personagem são sempre o máximo possível.\n- Em todo nível, vale o maior resultado do Dado de Vida da classe mais o modificador de Constituição. Exemplo: uma classe de d10 recebe 10 + modificador de Constituição.\n- Não se rola o dado nem se usa a média.\n- Os demais bônus (espécie, talentos) continuam somando normalmente."
+     "conteudo_original_integral": "- Os Pontos de Vida do personagem são sempre o máximo possível.\n- Em todo nível, vale o maior resultado do Dado de Vida da classe mais o modificador de Constituição. Exemplo: uma classe de d10 recebe 10 + modificador de Constituição.\n- Não se rola o dado nem se usa a média.\n- Os demais bônus (raça, talentos) continuam somando normalmente."
     }
    ],
    "resumo": "Os Pontos de Vida do personagem são sempre o máximo que as regras permitem."
