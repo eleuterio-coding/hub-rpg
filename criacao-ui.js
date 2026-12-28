@@ -46,7 +46,7 @@ function draw(){if(!host)return;
  const sum=`<div class="cw-sum">${st.prev||st.ctx.img?`<div class="cw-av">${st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}</div>`:''}<div><b>${esc(b.name||'Sem nome')}</b><small>${esc([d.raceN,d.clsTxt,d.bgN].filter(Boolean).join(' · ')||'Comece pelo Início')}${d.lvl?` · Nível ${d.lvl}`:''}</small></div></div>`;
  host.innerHTML=`<div class="cw"><div class="cw-top"><div><h1>${title}</h1><p>Regras de 2024: Player's Handbook e o Artífice de Eberron. As Regras da Casa valem acima de tudo.</p></div>${sum}</div>
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
- <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend)}</section>
+ <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend).replace('</h2>',()=>`</h2><p class="cw-why">${STEPWHY[st.step]||''}</p>`)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <div class="cw-foot">${i>0?`<button data-cr="step" data-v="${vis[i-1][0]}">‹ ${vis[i-1][1]}</button>`:'<span></span>'}<button class="s" data-cr="cancel">Cancelar</button>${i<vis.length-1?`<button class="p" data-cr="step" data-v="${vis[i+1][0]}">${vis[i+1][1]} ›</button>`:''}</div></div></div></div>`;
  if(window.CRhydrate)CRhydrate(host);
@@ -74,7 +74,55 @@ function chips(p,opts,max,o){o=o||{};opts=azOpts(opts);const cur=o.single?[get(s
 const one=(p,opts,o)=>chips(p,opts,1,{...(o||{}),single:1});
 const libA=l=>l?`<a href="${l}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a>`:'';
 const txt=(t,lib,label)=>t?`<details class="cw-txt"><summary>${label||'Ler o texto das regras'}</summary><div class="rgmd">${md(t)}</div>${libA(lib)}</details>`:'';
-const box=(h,body,cls)=>`<div class="cw-box${cls?' '+cls:''}">${h?`<h3>${h}</h3>`:''}${body}</div>`;
+/* uma frase simples em cada escolha, para o jogador entender o porquê (pedido do Rafael, 2026-12-28) */
+const WHY=[
+ [/^Quem é/,'O nome, o gênero e o nível definem quem é o personagem e quanta experiência ele já tem.'],
+ [/^Avatar/,'A imagem que representa o personagem na ficha e na mesa.'],
+ [/^Na mesa/,'Onde o NPC aparece na campanha e o que os jogadores podem saber dele.'],
+ [/^Vínculo/,'Liga o personagem à campanha e diz se ele ainda está em jogo.'],
+ [/^(Tipo de anão|Linhagem|Elemento|Povo|Ancestralidade|Legado)/,'É o ramo da sua espécie e muda alguns dos poderes que ela dá.'],
+ [/^Tamanho/,'Seu porte no mundo, que afeta o espaço que ocupa e o que consegue carregar ou montar.'],
+ [/^Perícias da espécie/,'Perícia é algo em que você é treinado: nos testes dela, soma o bônus de proficiência.'],
+ [/^Idiomas/,'Definem com quem o personagem consegue conversar e o que consegue ler.'],
+ [/^Ferramentas? (ou instrumentos|\(|da multiclasse)|^Ferramenta$/,'Saber usar uma ferramenta deixa você somar o bônus de proficiência ao trabalhar com ela.'],
+ [/^Armaduras da espécie/,'Armaduras que você sabe vestir sem penalidade graças à sua espécie.'],
+ [/^Ancestral dracônico/,'O dragão de quem você descende define o dano do seu sopro e a sua resistência.'],
+ [/^Magias da espécie/,'Magias que você ganha só por ser dessa espécie, sem depender da classe.'],
+ [/^Talento de origem/,'Talento é uma habilidade especial; o de origem mostra o que você aprendeu antes de se aventurar.'],
+ [/^Proficiências/,'É o que a sua classe sabe usar sem penalidade: armaduras, armas e ferramentas.'],
+ [/^Perícias da classe|^Perícia da multiclasse/,'São as áreas em que o treino da classe faz você somar o bônus de proficiência.'],
+ [/^Multiclasse$/,'Dividir os níveis entre classes dá mais variedade, em troca de avançar mais devagar em cada uma.'],
+ [/\(multiclasse\)$/,'Ao entrar numa segunda classe você recebe só parte das proficiências dela.'],
+ [/^Características por nível/,'São os poderes que a classe entrega a cada nível.'],
+ [/^Perícias$/,'O que o personagem aprendeu a fazer com a vida que levava antes.'],
+ [/^Aumento de atributos/,'Os atributos (Força, Destreza e os demais) pesam em quase toda rolagem, e aqui você melhora os que sua história treinou.'],
+ [/^Subclasse/,'É a especialização da sua classe e define o seu estilo de jogo daqui em diante.'],
+ [/^Talento/,'Talento é uma habilidade especial que diferencia o seu personagem dos outros da mesma classe.'],
+ [/^\+1 em um atributo/,'Um ponto a mais no atributo que você quer fortalecer.'],
+ [/^Melhoria de atributo/,'Suba seus atributos ou troque a melhoria por um talento.'],
+ [/^(Estilo de luta)/,'O jeito de combater em que você treinou, com um bônus permanente.'],
+ [/^(Ordem Divina|Ordem Primal|Divine Order|Primal Order)/,'Escolhe se o seu chamado puxa mais para o combate ou para a magia.'],
+ [/^(Golpes Abençoados|Fúria Elemental|Blessed Strikes|Elemental Fury)/,'Escolhe se o reforço vai para os ataques com arma ou para os truques.'],
+ [/^Maestria com armas/,'Maestria libera um efeito extra, como empurrar ou derrubar, nas armas escolhidas.'],
+ [/^Especialização/,'Especialização dobra o bônus de proficiência nas perícias escolhidas: são aquelas em que você é excepcional.'],
+ [/^Metamagia/,'Metamagia são truques do feiticeiro para mudar como uma magia funciona, como alcance ou duração.'],
+ [/^Invocações/,'Invocações são dons do seu patrono que dão novos poderes ao bruxo.'],
+ [/^Planos de itens/,'São os itens mágicos que o artífice sabe criar.'],
+ [/^Manobras/,'Manobras são golpes táticos, como desarmar ou aparar, que gastam dados de superioridade.'],
+ [/^Perícias \(escolha/,'Novas áreas em que você passa a somar o bônus de proficiência.'],
+ [/^Pontos de vida/,'É quanto dano o personagem aguenta antes de cair.'],
+ [/^Classe:/,'O kit inicial da classe: pegue os itens prontos ou o ouro para comprar.'],
+ [/^Antecedente:/,'O que você traz da vida anterior: os itens ou o valor em ouro.'],
+ [/^Ouro/,'O dinheiro que sobra para o personagem começar o jogo.'],
+ [/^Comprar itens/,'Gaste o ouro no que falta para a aventura.'],
+ [/^Em uso/,'O que está vestido e empunhado define sua Classe de Armadura e seus ataques.'],
+ [/^Outros itens/,'Um espaço livre para o que não está nas regras.'],
+ [/^Aparência/,'Ajuda a mesa a imaginar o personagem; não muda nenhuma regra.'],
+ [/^Personalidade/,'Serve de guia para interpretar as decisões do personagem.'],
+ [/^História/,'Dá ao mestre ganchos para envolver o personagem na aventura.']];
+const STEPWHY={inicio:'Comece pelo básico: quem é o personagem.',classe:'A classe é o que o personagem faz numa aventura: lutar, conjurar, se esgueirar.',antecedente:'O antecedente é a vida que o personagem levava antes de se aventurar.',raca:'A espécie é o povo do personagem e traz traços naturais dele.',atributos:'Os seis atributos medem o corpo e a mente e entram em quase toda rolagem.',evolucao:'Aqui você faz as escolhas que aparecem a cada nível ganho.',magias:'Escolha as magias que o personagem sabe ou deixa preparadas.',equipamento:'Aqui você define o que o personagem carrega e usa.',detalhes:'Nada aqui muda as regras, mas dá vida ao personagem.',resumo:'Confira a ficha antes de salvar.'};
+const why=h=>{const t=String(h).replace(/<[^>]*>/g,'').trim();const w=WHY.find(x=>x[0].test(t));return w?`<p class="cw-why">${w[1]}</p>`:''};
+const box=(h,body,cls)=>`<div class="cw-box${cls?' '+cls:''}">${h?`<h3>${h}</h3>${why(h)}`:''}${body}</div>`;
 const sel=(p,opts,ph)=>{opts=azOpts(opts);const v=get(st.b,p)??'';return`<select data-f="${p}" data-redraw="1">${ph!=null?`<option value="">${esc(ph)}</option>`:''}${opts.map(([k,l,dis])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}${dis?' disabled':''}>${esc(l)}</option>`).join('')}</select>`};
 const inp=(p,ph,type)=>`<input data-f="${p}" value="${esc(get(st.b,p)??'')}"${ph?` placeholder="${esc(ph)}"`:''}${type?` type="${type}"`:''}${type==='number'?' data-redraw="1"':''}>`;
 const area=(p,ph)=>`<textarea data-f="${p}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(get(st.b,p)??'')}</textarea>`;
@@ -122,6 +170,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=CR.race(b).r;
  let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',r.fly?'voo '+mt(r.fly):'',r.swim?'natação '+mt(r.swim):'',r.climb?'escalada '+mt(r.climb):'',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
+ if(r.arm)h+=box('Armaduras da espécie',`<p>${esc(armTxt(r.arm))}</p>`);
  if(r.sk)h+=box('Perícias da espécie',`<p>${r.sk.map(k=>`<span class="pill">${esc(CR.skN(k))}</span>`).join(' ')}</p>`);
  if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,skChips('rc.sk',r.skPick[1],r.skPick[0]));
  if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(CR.natLangs(b)),r.langPick));
