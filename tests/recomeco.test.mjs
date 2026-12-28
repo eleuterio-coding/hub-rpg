@@ -118,3 +118,12 @@ test('Raças: página de wiki com abas por livro é uma raça só', () => {
   assert.ok(r.items[0].text.includes('## Livro A') && r.items[0].text.includes('## Livro B'));
   assert.ok(r.items[0].text.includes('1,5 and 1,8 m') && !r.items[0].text.includes('Table of Contents'));
 });
+
+test('criação: perícia obrigatória tira a escolha repetida dos outros passos',()=>{
+ const bg=CR.bg;CR.bg=()=>({sk:['perc','atle'],n:['X'],at:[]});
+ const b={v:CR.V,bg:'x',race:'elf',sub:'drow',levels:[{c:'fighter'}],cc:{fighter:{sk:['atle','intu']}},rc:{sk:['perc']},lc:{},bc:{}};
+ CR.applyMandatory(b);
+ assert.deepEqual(Array.from(b.cc.fighter.sk),['intu']);assert.deepEqual(Array.from(b.rc.sk),[]);assert.deepEqual(Array.from(b.moved['cc.fighter.sk']),['atle']);
+ assert.equal(CR.bgOverlap(b).length,0);assert.equal(CR.bgOverlap({...b,race:'tabaxi',sub:''}).length,1);
+ CR.bg=bg;
+});

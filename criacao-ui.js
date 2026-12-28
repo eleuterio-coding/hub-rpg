@@ -55,7 +55,7 @@ CR.redraw=draw;
 
 /* remove escolhas que deixaram de valer (outra classe, outro nível…) */
 const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
-function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
+function clean(){const b=st.b;b.lc=b.lc||{};if(CR.raw('backgrounds'))CR.applyMandatory(b);const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
  const ro=(R[b.race]||{});if(ro.opt&&!(ro.sub||[]).some(y=>y.k===b.sub))b.sub=ro.sub[0].k;
  const rr=CR.race(b).r;if(rr&&!rr.skPick&&b.rc)delete b.rc.sk;
@@ -90,8 +90,9 @@ function skSuggest(list,own,picked,n){const b=st.b;const{ord}=CR.clsMap(b);const
 function skChips(path,list,n){const own=skOwned(path);const picked=get(st.b,path)||[];const has=list.filter(k=>own[k]);
  const rep=picked.filter(k=>own[k]&&!(CR.bgOverlap(st.b).includes(k)&&((st.b.bc||{}).rep||[]).length>=CR.bgOverlap(st.b).length));
  const opts=list.map(k=>[k,CR.skN(k),!!own[k],own[k]?`já tem (${own[k]})`:'']);
- const left=n-picked.filter(k=>!own[k]).length;const sug=has.length&&left>0?skSuggest(list,own,picked,left):[];
+ const left=n-picked.filter(k=>!own[k]).length;const mv=left>0?((st.b.moved||{})[path]||[]).filter(k=>own[k]):[];const sug=has.length&&left>0?skSuggest(list,own,picked,left):[];
  return(rep.length?`<p class="cw-hint cw-bad">${esc(rep.map(CR.skN).join(', '))} ${rep.length===1?'está repetida':'estão repetidas'} (${esc([...new Set(rep.map(k=>own[k]))].join(', '))}). Desmarque e escolha outra.</p>`:'')
+  +(mv.length?`<p class="cw-hint cw-bad">${esc(mv.map(k=>`${CR.skN(k)} (${own[k]})`).join(', '))} ${mv.length===1?'saiu':'saíram'} desta escolha porque já ${mv.length===1?'vem':'vêm'} de uma fonte obrigatória. Escolha ${left} no lugar.</p>`:'')
   +(sug.length?`<p class="cw-hint">Já vem de outro passo: ${esc(has.map(k=>`${CR.skN(k)} (${own[k]})`).join(', '))}. Sugestão: <b>${esc(sug.map(CR.skN).join(', '))}</b>, que combinam com a classe e os atributos.</p>`:'')
   +chips(path,opts,n)}
 const abOpts=(list,a,max)=>(list||AB).map(k=>[k,CR.abN(k)+(a?` (${a[k]})`:''),!!(a&&a[k]>=(max||20)),a&&a[k]>=(max||20)?'já no máximo':'']);
@@ -162,7 +163,8 @@ PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
   return`<h2>Antecedente</h2><div class="ntool"><label class="srch"><input data-q="bgq" value="${esc(st.q.bgq||'')}" placeholder="Buscar antecedente…" aria-label="Buscar antecedente"></label></div>${az([...grp],e=>e[0]).map(([k,l2])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l2,y=>CR.bgName(y.id,g())).map(y=>`<button class="cw-card${b.bg===y.id?' on':''}" data-cr="bg" data-v="${esc(y.id)}"><b>${esc(CR.bgName(y.id,g()))}</b><small>${esc(az(y.sk.map(CR.skN),n=>n).join(', '))}</small><small class="cw-mod">${esc(y.at.map(CR.abN).join(', '))}</small></button>`).join('')}</div>`).join('')||'<p class="cw-hint">Nada encontrado.</p>'}`}
  const bc=b.bc||{};const H=CR.house();const rep=CR.bgOverlap(b);
  let h=`<h2>Antecedente</h2><div class="cw-pick"><div><b>${esc(d.bgN)}</b><small>Faixa econômica: ${esc(bg.band)}</small></div><button class="sm" data-cr="repick" data-v="bg">Trocar antecedente</button></div>${txt(bg.md,bg.lib)}`;
- h+=box('Perícias',`<p>${az(bg.sk,CR.skN).map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
+ const mv=[...new Set(Object.values(b.moved||{}).flat())].filter(k=>bg.sk.includes(k));
+ h+=box('Perícias',`${mv.length?`<p class="cw-hint">${esc(mv.map(CR.skN).join(' e '))} agora ${mv.length===1?'vem':'vêm'} do antecedente e ${mv.length===1?'saiu':'saíram'} da escolha anterior. Volte lá e escolha no lugar.</p>`:''}<p>${az(bg.sk,CR.skN).map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
   ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(CR.skN).join(' e ')} por outra escolha. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar. Sugestão: <b>${skSuggest(ALLSK,CR.profs({...b,bc:{...bc,rep:[]}}).src,bc.rep||[],rep.length).map(CR.skN).join(', ')}</b>.</p>${chips('bc.rep',skOpts(ALLSK,new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
  h+=box('Ferramenta',bg.tool?`<p>${esc(CR.toolN(bg.tool))}</p>`:bg.toolPick?chips('bc.tools',toolOpts(bg.toolPick[1]),bg.toolPick[0]):'<p>Nenhuma</p>');
  const at=bg.at;const mode=bc.asiMode||'21';

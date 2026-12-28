@@ -409,7 +409,19 @@ CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg
 CR.mcBlock=(b,t)=>{const a=abAt(b,t.i);const ok=c=>{const mc=C[c].mc;const all=l=>l.every(([k,v])=>a[k]>=v);return all(mc.req)||(mc.alt&&all(mc.alt))};
  const before=new Set(timeline(b).filter(x=>x.i<t.i&&x.c).map(x=>x.c));const bad=[t.c,...before].filter(c=>!ok(c));
  return bad.length?`a multiclasse pede ${bad.map(c=>CR.nm(C[c],b.g)+' ('+C[c].mc.req.map(([k,v])=>CR.abN(k)+' '+v).join(' e ')+(C[c].mc.alt?' ou '+C[c].mc.alt.map(([k,v])=>CR.abN(k)+' '+v).join(' e '):'')+')').join(', ')}.`:''};
-CR.bgOverlap=b=>{const bg=CR.bg(b.bg);if(!bg)return[];const{ord}=clsMap(b);const have=new Set([...((race(b).r||{}).sk||[]),...((b.rc||{}).sk||[]),...(ord[0]?(((b.cc||{})[ord[0]]||{}).sk||[]):[])]);return(bg.sk||[]).filter(k=>have.has(k))};
+/* perícias de fonte obrigatória, sem escolha: antecedente, espécie e subclasse */
+function fixedSk(b){const{ord}=clsMap(b);return{sp:(race(b).r||{}).sk||[],sub:ord.flatMap(c=>(SUBX[subOf(b,c)]||{}).sk||[])}}
+/* o que se repete entre duas fontes obrigatórias: o jogador escolhe outra no lugar (regra de 2014; a de 2024 não trata disso) */
+CR.bgOverlap=b=>{const bg=CR.bg(b.bg);if(!bg)return[];const f=fixedSk(b),have=new Set([...f.sp,...f.sub]);return(bg.sk||[]).filter(k=>have.has(k))};
+/* a fonte obrigatória é soberana: tira a perícia das escolhas de qualquer passo, para o jogador escolher outra ali (pedido do Rafael, 2026-12-28) */
+CR.applyMandatory=b=>{const bg=CR.bg(b.bg)||{},f=fixedSk(b),man=new Set([...(bg.sk||[]),...f.sp,...f.sub]),moved={};
+ for(const[p,ks]of Object.entries(b.moved||{})){const l=ks.filter(k=>man.has(k));if(l.length)moved[p]=l}
+ const tira=(o,campo,p)=>{if(!o||!o[campo])return;const out=o[campo].filter(k=>man.has(k));if(!out.length)return;o[campo]=o[campo].filter(k=>!man.has(k));moved[p]=[...new Set([...(moved[p]||[]),...out])]};
+ tira(b.rc,'sk','rc.sk');for(const[c,o]of Object.entries(b.cc||{}))tira(o,'sk',`cc.${c}.sk`);
+ for(const[j,o]of Object.entries(b.lc||{})){tira(o,'mcsk',`lc.${j}.mcsk`);tira(o,'skillpick',`lc.${j}.skillpick`)}
+ for(const fo of featsOf(b))tira(fo.f,'sk',fo.path+'.sk');
+ if(b.bc&&b.bc.rep){const n=CR.bgOverlap(b).length;b.bc.rep=b.bc.rep.filter(k=>!man.has(k)).slice(0,n);if(!b.bc.rep.length)delete b.bc.rep}
+ b.moved=moved};
 CR.baseCheck=base=>{base=base||{};const v=AB.map(k=>+base[k]||10);if(v.some(x=>x>HOUSE.base.max))return`Nenhum valor-base passa de ${HOUSE.base.max}.`;
  const n9=v.filter(x=>x===9).length,n8=v.filter(x=>x===8).length;if(v.some(x=>x<8))return'Nenhum valor-base fica abaixo de 8.';
  if(n8>1)return'Só um atributo pode ficar em 8.';if(n8&&n9)return'Não dá para ter um atributo em 8 e outro em 9.';if(n9>2)return'No máximo dois atributos em 9.';
