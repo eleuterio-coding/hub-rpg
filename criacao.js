@@ -268,6 +268,27 @@ function subSpells(b,c,k){const tag=SUBTAG[c],sid=subOf(b,c);if(!tag||!sid||!RAW
 CR.subSpells=subSpells;
 const FIXSP={paladin:[[2,"Paladin's Smite",['Divine Smite']],[5,'Faithful Steed',['Find Steed']]],ranger:[[1,'Favored Enemy',["Hunter's Mark"]]],druid:[[1,'Druidic',['Speak with Animals']]],
  warlock:[[9,'Contact Patron',['Contact Other Plane']]],bard:[[20,'Words of Creation',['Power Word Heal','Power Word Kill']]]};
+/* ----- magias que o personagem já ganha: saem de todas as listas de escolha (pedido do Rafael, 2026-12-28) ----- */
+/* talentos e invocações cujo texto dá magias de um jeito que a leitura automática não pega */
+const FEATSP={'drow-high-magic':['detect-magic','levitate','dispel-magic'],'wood-elf-magic':['longstrider','pass-without-trace'],telekinetic:['mage-hand'],telepathic:['detect-thoughts'],
+ 'fey-teleportation':['misty-step'],'svirfneblin-magic':['nondetection','blindness-deafness','blur','disguise-self']};
+const INVSP={'armor-of-shadows':'mage-armor','fiendish-vigor':'false-life','mask-of-many-faces':'disguise-self','misty-visions':'silent-image','otherworldly-leap':'jump','ascendant-step':'levitate','master-of-myriad-forms':'alter-self',
+ 'one-with-shadows':'invisibility','visions-of-distant-realms':'arcane-eye','whispers-of-the-grave':'speak-with-dead','pact-of-the-chain':'find-familiar','gift-of-the-depths':'water-breathing'};
+const spIds=()=>memo('spslug',()=>{const m={};for(const x of items('spells')){m[slug(enName(x))]=x.k;m[x.k]=x.k}return m});
+/* "You learn the X and Y spells", "You always have the X spell prepared" */
+function textSpells(t){const out=[],ids=spIds(),re=/you (?:also )?(?:learn|know|always have) the ([^.;:]{2,120}?) (?:spells?|cantrips?)\b/gi;let m;const s=String(t||'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_]/g,'');
+ while((m=re.exec(s)))for(const n of m[1].split(/,\s*(?:and\s+)?|\s+and\s+/)){const id=ids[slug(n)];if(id)out.push(id)}
+ return out}
+function ownSpells(b,groups){const own=new Set(),ids=spIds(),lvl=(b.levels||[]).length;const add=n=>{const id=ids[n];if(id)own.add(id)};
+ const{r,s}=race(b);for(const[l,n]of[...((r&&r.spells)||[]),...((s&&s.spells)||[])])if(l<=lvl)add(n);
+ for(const fo of featsOf(b)){const id=fo.f.id;for(const n of FEATSP[id]||[])add(n);for(const n of((F[id]||{}).spells||{}).fixed||[])add(n);const x=items('feats').find(y=>y.k===id);if(x)textSpells(enText(x)).forEach(i=>own.add(i))}
+ for(const[,l]of lcAll(b))for(const i of l.invoc||[])if(INVSP[i])add(INVSP[i]);
+ for(const g of groups)for(const f of g.fixed||[])own.add(ids[f]||f);
+ return own}
+/* o grimório e as magias preparadas a partir dele, da mesma classe, não se excluem */
+const bookPair=(g,h)=>g.src===h.src&&((g.type==='book'&&h.type==='prep'&&h.book)||(h.type==='book'&&g.type==='prep'&&g.book));
+/* tudo o que não pode ser escolhido num grupo: o que o personagem já ganha e o que foi escolhido nos outros */
+CR.spellTaken=(states,g)=>{const out=new Set(g.own||[]);for(const h of states)if(h.key!==g.key&&!bookPair(g,h))for(const id of h.picks)out.add(id);return out};
 /* grupos de escolha de magia, em ordem de nível total; cada um só libera quando os anteriores estão completos */
 function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
  for(const fo of featsOf(b)){const f=FS[fo.f.id];if(!f||!f.spells)continue;const sp=f.spells;const t0=Math.max(1,fo.tl);const who=(EN()?'Feat: ':'Talento: ')+f.name;
@@ -305,14 +326,13 @@ function spellOk(b,grp,id){const{o,lists}=CR.spells();const x=o[id];if(!x)return
  if(grp.ritual&&!x.ritual)return false;
  return true}
 CR.spellOk=spellOk;
-function spellState(b){const gs=spellGroups(b);const sp=b.sp||{};const out=[];let blockTl=null;const seen={};const auto={};for(const g of gs)if(g.type==='auto')for(const id of g.fixed)(auto[g.src]=auto[g.src]||new Set()).add(id);
+function spellState(b){const gs=spellGroups(b);const sp=b.sp||{};const out=[];let blockTl=null;const own=ownSpells(b,gs);
  for(const g of gs){const open=blockTl==null||g.tl<=blockTl;
-  let picks=(sp[g.key]||[]).filter(id=>spellOk(b,g,id)&&!(auto[g.src]&&auto[g.src].has(id)));
-  const sk=g.src+':'+(g.type==='book'?'book':g.type==='prep'&&g.book?'prep':'k');seen[sk]=seen[sk]||new Set();
-  picks=picks.filter(id=>{if(seen[sk].has(id))return false;seen[sk].add(id);return true});
-  const fixed=(g.fixed||[]).filter(f=>!picks.includes(f));picks=picks.slice(0,g.n-(g.type==='cant'?fixed.length:0));
+  const taken=CR.spellTaken(out,{...g,own});
+  const picks0=[...new Set(sp[g.key]||[])].filter(id=>spellOk(b,g,id)&&!taken.has(id));
+  const fixed=(g.fixed||[]).filter(f=>!picks0.includes(f));const picks=picks0.slice(0,g.n-(g.type==='cant'?fixed.length:0));
   const need=g.type==='needlist'?1:g.n-(g.type==='cant'?fixed.length:0);const done=g.type==='needlist'?false:picks.length>=need;
-  out.push({...g,picks,fixedList:fixed,need,done,open});
+  out.push({...g,own,picks,fixedList:fixed,need,done,open});
   if(!done&&blockTl==null)blockTl=g.tl}
  return out}
 CR.spellState=spellState;

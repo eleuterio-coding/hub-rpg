@@ -325,7 +325,7 @@ const schN=s=>CR.EN()?s:SCH[String(s).toLowerCase()]||s;
 CR.schN=schN;
 function spLink(id){const x=CR.spells().o[id];return x?(x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)):esc(id)}
 function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]||'');const fc=st.q['sc:'+g.key]||'';
- const sk=k=>k.src+':'+(k.type==='book'?'book':k.type==='prep'&&k.book?'prep':'k');const taken=new Set();for(const x of d.spells)if(x.key!==g.key&&sk(x)===sk(g))x.picks.forEach(i=>taken.add(i));for(const x of d.spells)if(x.type==='auto'&&x.src===g.src)x.fixedList.forEach(i=>taken.add(i));
+ const taken=CR.spellTaken(d.spells,g);
  let ids=Object.keys(o).filter(id=>!g.picks.includes(id)&&!taken.has(id)&&CR.spellOk(b,g,id));
  const circles=[...new Set(ids.map(id=>o[id].c))].sort((a,c)=>a-c);
  let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+schN(x.school)).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);
