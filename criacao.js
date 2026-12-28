@@ -512,5 +512,25 @@ CR.diff=function(oldC,newC){const out=[];const o=oldC||{},n=newC||{};const ob=o.
   for(const k of Object.keys(DL)){const a=((ob||{}).det||{})[k]||'',c=((nb||{}).det||{})[k]||'';if(a!==c)out.push(`${DL[k]}: ${a.length>60||c.length>60?'texto alterado':`${a||'—'} → ${c||'—'}`}`)}
   const GN={m:'Homem',f:'Mulher',n:'Outro'};f('Gênero',GN[(ob||{}).g]||'',GN[(nb||{}).g]||'')}
  else{f('Itens',o.inv,n.inv);f('Anotações',o.notes,n.notes);f('Conceito',o.concept,n.concept)}
+ playDiff(o.play,n.play,nb,f,out);
  return out.slice(0,200)};
+/* ficha de mesa: o que o jogador gastou, ganhou ou anotou durante o jogo */
+function playDiff(a,z,b,f,out){if(!a||!z)return;
+ let res=[];try{if(b)res=CR.resources(b,CR.derive(b))}catch(e){}
+ const nres=k=>(res.find(r=>r.k===k)||{}).n||k;const keys=(x,y)=>[...new Set([...Object.keys(x||{}),...Object.keys(y||{})])];
+ f('PV temporários',+a.temp||0,+z.temp||0);f('Exaustão',+a.exh||0,+z.exh||0);f('Inspiração heroica',a.insp?'sim':'não',z.insp?'sim':'não');
+ for(const k of keys(a.used,z.used))f(nres(k)+' (usos gastos)',(a.used||{})[k]||0,(z.used||{})[k]||0);
+ for(const k of keys(a.slots,z.slots))f(k==='pact'?'Espaços de pacto gastos':`Espaços de ${k}º círculo gastos`,(a.slots||{})[k]||0,(z.slots||{})[k]||0);
+ for(const k of keys(a.hdUsed,z.hdUsed))f('Dados de vida gastos'+(C[k]?` (${C[k].n&&C[k].n[0]||k})`:''),(a.hdUsed||{})[k]||0,(z.hdUsed||{})[k]||0);
+ const lists=(x,y,add,del)=>{const r=[...(x||[])];for(const v of y||[]){const i=r.indexOf(v);if(i<0)out.push(`${add}: ${v}`);else r.splice(i,1)}for(const v of r)out.push(`${del}: ${v}`)};
+ lists(a.cond,z.cond,'Ganhou a condição','Removeu a condição');
+ let sp={};try{sp=CR.spells().o}catch(e){}const sn=l=>(l||[]).map(id=>(sp[id]||{}).n||id);
+ lists(sn(a.conc),sn(z.conc),'Começou a concentrar em','Encerrou a concentração em');
+ for(const[k,n]of[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']])f(n,(a.coins||{})[k]||0,(z.coins||{})[k]||0);
+ for(const k of keys(a.body,z.body))f('Item mágico ('+((CR.bodyName&&CR.bodyName(k))||k)+')',(a.body||{})[k]||'',(z.body||{})[k]||'');
+ const nm=l=>(l||[]).map(i=>i.n);lists(nm(a.items),nm(z.items),'Adicionou ao inventário','Removeu do inventário');
+ const eq=l=>(l||[]).filter(i=>i.eq).map(i=>i.n);const A=eq(a.items),Z=eq(z.items),has=nm(z.items);
+ lists(A.filter(x=>has.includes(x)),Z.filter(x=>nm(a.items).includes(x)),'Equipou','Guardou');
+ const ds=p=>p.ds&&(p.ds.s||p.ds.f)?`${p.ds.s||0} sucesso(s), ${p.ds.f||0} falha(s)`:'';f('Testes contra a morte',ds(a),ds(z));
+ if((a.notes||'')!==(z.notes||''))out.push('Anotações da mesa: texto alterado')}
 })();

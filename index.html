@@ -673,23 +673,24 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .fmind .fnode.l1{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}.fmind .fnode.l2{background:var(--s1);padding:6px 10px}.fmind .fnode.l2 b{font-size:13px}
 .fvt button{display:inline-flex;align-items:center;gap:6px;width:auto!important;padding:0 12px}
 
+.nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=de8f42b5a4"></script>
-<script src="i18n.js?v=de8f42b5a4"></script>
-<script src="qrcode.js?v=de8f42b5a4"></script>
-<script src="regras.js?v=de8f42b5a4"></script>
-<script src="importar.js?v=de8f42b5a4"></script>
-<script src="criacao-dados.js?v=de8f42b5a4"></script>
-<script src="criacao.js?v=de8f42b5a4"></script>
-<script src="criacao-ui.js?v=de8f42b5a4"></script>
-<script src="criacao-ficha.js?v=de8f42b5a4"></script>
-<script src="criacao-mesa.js?v=de8f42b5a4"></script>
+<script src="i18n-en.js?v=eb8150c0bb"></script>
+<script src="i18n.js?v=eb8150c0bb"></script>
+<script src="qrcode.js?v=eb8150c0bb"></script>
+<script src="regras.js?v=eb8150c0bb"></script>
+<script src="importar.js?v=eb8150c0bb"></script>
+<script src="criacao-dados.js?v=eb8150c0bb"></script>
+<script src="criacao.js?v=eb8150c0bb"></script>
+<script src="criacao-ui.js?v=eb8150c0bb"></script>
+<script src="criacao-ficha.js?v=eb8150c0bb"></script>
+<script src="criacao-mesa.js?v=eb8150c0bb"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=de8f42b5a4"></script>
-<script src="config.js?v=de8f42b5a4"></script>
+<script src="forja-encontros.js?v=eb8150c0bb"></script>
+<script src="config.js?v=eb8150c0bb"></script>
 </head>
 <body>
 <div class="app">
@@ -980,7 +981,7 @@ function renderNow(){
  const tabs=TABS.filter(t=>!GMONLY.includes(t[0])||asGM());
  const lg=layImg('logo');$('#logoimg').innerHTML=lg?imgEl(lg):'';$('#logoimg').hidden=!lg;
  const sa=layImg('side');$('#sideart').innerHTML=sa?imgEl(sa):'';
- $('#nav').innerHTML=tabs.map(([k,n,i])=>(k==='jogadores'?'<div class="nlab">Administração</div>':(k==='ajuda'?'<div class="nlab">Suporte</div>':''))+`<a href="#${k}" title="${n}" class="${S.tab===k?'on'+(k==='personagens'?' gold':''):''}">${ic(i)}<span>${n}</span></a>`).join('');
+ $('#nav').innerHTML=tabs.map(([k,n,i])=>(k==='jogadores'?'<div class="nlab">Administração</div>':(k==='ajuda'?'<div class="nlab">Suporte</div>':''))+`<a href="#${k}" title="${n}" class="${S.tab===k?'on'+(k==='personagens'?' gold':''):''}">${ic(i)}<span>${n}</span>${k==='personagens'&&clogNew().length?`<em class="nbdg" title="Alterações dos jogadores para ver">${clogNew().length}</em>`:''}</a>`).join('');
  const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#crumb').innerHTML=S.tab==='visao'?'<b>Início</b>':S.did&&['personagens','npcs'].includes(S.tab)?lobbyCrumb(t):S.did&&S.tab==='biblioteca'&&S.did.includes('/')?libCrumb(t):S.did?`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} <b>${h(S.tab==='biblioteca'?catN(S.did):S.tab==='jogadores'?(S.access[S.did]?nm(S.did):'Não encontrado'):((items()[S.did]||{}).name||'Não encontrado'))}</b>`:`<a href="#visao">Início</a> ${ic('chev')} <b>${t[1]}</b>`;
  aba();
  $('#role').textContent=!S.ok||S.gm?'':'Jogador';$('#role').hidden=!S.ok||S.gm;
@@ -1438,7 +1439,7 @@ function nInicio(){
  <div class="n2">${blk('Resumo da última sessão',rec)}${blk('Recado do mestre',msg)}</div></div>`}
 /* Ante-salas */
 function libCrumb(t){const i=S.did.indexOf('/'),c=S.did.slice(0,i);return`<a href="#visao">Início</a> ${ic('chev')} <a href="#biblioteca">${t[1]}</a> ${ic('chev')} <a href="#biblioteca/${encodeURIComponent(c)}">${h(catN(c))}</a> ${ic('chev')} <b>${h(window.RG?RG.entryName(c,S.did.slice(i+1)):'')}</b>`}
-function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='criar'?(S.tab==='personagens'?(parts[1]?'Editar personagem':'Criar Personagem'):(parts[1]?'Editar NPC':'Criar NPC')):parts[0]==='editar'?nm2[0]:nm2[1];
+function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='criar'?(S.tab==='personagens'?(parts[1]?'Editar personagem':'Criar Personagem'):(parts[1]?'Editar NPC':'Criar NPC')):parts[0]==='editar'?nm2[0]:parts[0]==='alteracoes'?'Alterações dos jogadores':nm2[1];
  if(parts[0]==='criar'){const b0=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;if(!parts[1])return b0+`<b>${lab}</b>`;const n0=S.tab==='personagens'?(findChar(parts[1])||{}).name:(items()[parts[1]]||{}).name;return b0+`<a href="#${S.tab}/ver/${h(parts[1])}">${h(n0||'Não encontrado')}</a> ${ic('chev')} <b>${lab}</b>`}
  const base=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;
  if(parts.length<2)return base+`<b>${lab}</b>`;
@@ -1452,7 +1453,7 @@ function linkGroups(arr,row){const g=new Map();
 const findChar=k=>{const[o,id]=String(k).split('~');const c=((S.chars[o]||{}).list||[]).find(x=>x.id===id);return c?{...c,owner:o}:null};
 function charsVisible(){const gm=asGM();return allChars().filter(c=>gm||c.owner===S.me||(c.campaign&&items()[c.campaign])||(c.adventure&&items()[c.adventure])||(c.session&&items()[c.session]))}
 const canEditC=c=>asGM()||(c.owner===S.me&&S.canW);
-function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner)].filter(Boolean).join(' · ');
+function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner),clogNew().some(x=>x.owner===c.owner&&x.cid===c.id)&&'● Alterado'].filter(Boolean).join(' · ');
  const act=mode==='editar'?`data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}"`:`data-a="nopen" data-h="#personagens/ver/${h(c.owner)}~${h(c.id)}"`;
  return`<div class="nrow" role="link" tabindex="0" ${act}><div class="ncov th">${hasImg(c)?imgEl(c):`<div class="ph-img">${h((c.name||'?')[0].toUpperCase())}</div>`}</div><div class="nbody"><h3>${h(c.name||'Sem nome')}</h3><div class="nsub">${h(sub)}</div></div><div class="nright"><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span>${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
 function nPersonagens(){
@@ -1460,8 +1461,9 @@ function nPersonagens(){
  if(!d)return`<div class="vstack npg">${nHead('Personagens','Crie, edite e consulte os personagens da mesa')}${lobby([
   ...(w?[['user','Criar Personagem','Criação completa, passo a passo, com as regras dos módulos','href="#personagens/criar"'],['bolt','Criar Personagem Rápido','Só o essencial: nome, raça, classe, nível e vínculo','data-a="cquick"']]:[]),
   ['pencil','Editar Personagens',asGM()?'Todos os personagens da mesa':'Os seus personagens','href="#personagens/editar"'],
-  ['eye','Visualizar Personagens',asGM()?'Todos os personagens da mesa':'Os personagens que você pode ver','href="#personagens/ver"']])}</div>`;
+  ['eye','Visualizar Personagens',asGM()?'Todos os personagens da mesa':'Os personagens que você pode ver','href="#personagens/ver"'],...(asGM()?[['cal','Alterações dos jogadores',clogNew().length?`${clogNew().length} para ver`:'Nenhuma novidade','href="#personagens/alteracoes"']]:[])])}</div>`;
  const [mode,key]=d.split('/');
+ if(mode==='alteracoes'&&asGM())return nClog();
  if(key){const c=findChar(key);if(!c||!charsVisible().some(x=>x.owner===c.owner&&x.id===c.id))return'<div class="empty">Personagem não encontrado ou sem acesso. <a href="#personagens/ver">Voltar</a></div>';
   const meta=[['castle','Campanha',c.campaign&&items()[c.campaign]?`<a href="#campanhas/${h(c.campaign)}">${h(campName(c.campaign))}</a>`:'Nenhuma'],['map','Aventura',c.adventure&&items()[c.adventure]?`<a href="#aventuras/${h(c.adventure)}">${h(advName(c.adventure))}</a>`:'Nenhuma'],['cal','Sessão',c.session&&items()[c.session]?`<a href="#sessoes/${h(c.session)}">${h(advName(c.session))}</a>`:'Nenhuma'],['user','Jogador',h(c.owner===S.gmUid?'Mestre':nm(c.owner))]];
   const kv=a=>a.filter(([,v])=>v!==''&&v!=null).map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('');
@@ -1482,7 +1484,7 @@ function quickChar(){const camps=list('campaign');S.cform={owner:S.me,cid:null,q
  <div class="row"><button class="p" data-a="cqsave">Criar</button><button data-a="close">Cancelar</button></div>`)}
 function saveQuickChar(){const fm=$('#chq');const name=fm.elements.name.value.trim();if(!name){toast('Dê um nome ao personagem.');return}
  const c={id:uid(),name,race:fm.elements.race.value,cls:fm.elements.cls.value,level:+fm.elements.level.value||1,...linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),null),status:'Ativo',hp:10,hpMax:10,ca:10,initB:0,concept:'',skills:'',inv:'',notes:'',star:false,upd:Date.now()};for(const a of ATTR)c[a]=10;
- const cur=((S.chars[S.me]||{}).list||[]).slice();const d={list:[...cur,c]};S.chars[S.me]=d;put('hub_chars/'+S.me,d);close();toast('Personagem criado.');location.hash='#personagens/ver/'+S.me+'~'+c.id;render()}
+ const cur=((S.chars[S.me]||{}).list||[]).slice();const d={list:[...cur,c]};S.chars[S.me]=d;put('hub_chars/'+S.me,d);logChange(S.me,null,c);close();toast('Personagem criado.');location.hash='#personagens/ver/'+S.me+'~'+c.id;render()}
 /* NPCs (só o mestre) */
 function npcRow(n,mode){const r=ROLES.find(x=>x[0]===(n.role||'Neutro'));const act=mode==='editar'?`data-a="edit" data-id="${h(n.id)}"`:`data-a="nopen" data-h="#npcs/ver/${h(n.id)}"`;
  return`<div class="nrow" role="link" tabindex="0" ${act}>${nCov(n,'th')}<div class="nbody"><h3>${h(n.name||'Sem nome')}</h3><div class="nsub">${h([n.race,n.faction].filter(Boolean).join(' · ')||'—')}</div></div><div class="nright"><span class="ntag" style="color:${r?r[1]:'inherit'}">${h(n.role||'Neutro')}</span>${visTag(n)}${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
@@ -1561,17 +1563,45 @@ function crPlay(c){if(!window.CR||!CR.playHtml)return crSheet(c.b,'pc');const fu
  if(CR.failed(need)||!CR.need(need))return full;
  try{const own=(((S.chars[c.owner]||{}).list)||[]).find(x=>x.id===c.id)||c;const ro=!canEditC(c);
   return`<div data-play="${h(c.owner+'~'+c.id)}">${CR.playHtml(ro?JSON.parse(JSON.stringify(own)):own,{ro,full})}</div>`}catch(e){console.error(e);return full}}
-if(window.CR)CR.playHost={get:(o,id)=>{const char=(((S.chars[o]||{}).list)||[]).find(c=>c.id===id);return char&&{char,ro:!canEditC({...char,owner:o})}},
- save:(o,c)=>{c.upd=c.upd||0;put('hub_chars/'+o,{list:S.chars[o].list})},roll:(e,l,n)=>doRoll(e,l,n),say:t=>toast(t),redraw:()=>renderNow()};
+if(window.CR)CR.playHost={get:(o,id)=>{const char=(((S.chars[o]||{}).list)||[]).find(c=>c.id===id);if(char)S.pre={o,c:copy(char)};return char&&{char,ro:!canEditC({...char,owner:o})}},
+ save:(o,c)=>{c.upd=c.upd||0;put('hub_chars/'+o,{list:S.chars[o].list});if(S.pre&&S.pre.o===o&&S.pre.c.id===c.id){logChange(o,S.pre.c,c);S.pre=null}},roll:(e,l,n)=>doRoll(e,l,n),say:t=>toast(t),redraw:()=>renderNow()};
 function toJpeg(url){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=Math.min(400,s);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=()=>ok(null);im.src=url})}
 async function crPdf(el){const x=el.dataset.o?findChar(el.dataset.o+'~'+el.dataset.id):items()[el.dataset.id];if(!x||!x.b)return;
  el.disabled=true;toast('Gerando o PDF…');let url=null;if(hasImg(x))try{url=await toJpeg(await loadImg(x.img,x.imgN))}catch(e){}
  try{await CR.pdf({...x.b,name:x.name||x.b.name},url,CR.lookOf&&CR.lookOf(x))}catch(e){console.error(e);toast('Não foi possível gerar o PDF.')}el.disabled=false}
 /* Registro do que cada jogador mudou na própria ficha (só o mestre lê) */
-function logChange(owner,old,c){if(S.gm||!window.CR)return;const ch=!c?['Excluiu o personagem']:old?CR.diff(old,c):['Criou o personagem'];if(!ch.length)return;
- S.db.collection('hub_charlog').add({by:S.me,owner,cid:(c||old).id,name:(c||old).name||'Sem nome',at:Date.now(),ch:ch.slice(0,200).map(x=>String(x).slice(0,300))}).catch(()=>{})}
-function clogHtml(c){const l=(S.clog||[]).filter(x=>x.owner===c.owner&&x.cid===c.id);
- return`<section class="ngrp"><h2>Alterações feitas pelo jogador <span class="cnt2">(${l.length})</span></h2><div class="box clog">${l.length?l.map(x=>`<div class="clog-i"><div class="clog-h"><b>${h(nm(x.by))}</b><small>${h(fmtWhen(x.at))}</small></div><ul>${(x.ch||[]).map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>`).join(''):`<p class="note" style="margin:0">${c.owner===S.gmUid?'Personagem do mestre: não há registro.':'Nenhuma alteração do jogador registrada ainda.'}</p>`}</div></section>`}
+/* mudanças seguidas viram um registro só (1 min sem mexer, ou ao sair da página). Nada aparece para o jogador.
+   Fica guardado no aparelho até o banco confirmar, para não se perder se a aba for fechada. */
+const CLOGK=()=>'rpg.clog:'+S.me,CLOGWAIT=60000;let clogT=0;
+const clogLoad=()=>{try{return JSON.parse(localStorage.getItem(CLOGK()))||{}}catch(e){return{}}};
+const clogSave=q=>{try{localStorage.setItem(CLOGK(),JSON.stringify(q))}catch(e){}};
+const copy=x=>x?JSON.parse(JSON.stringify(x)):x;
+function logChange(owner,old,c){if(S.gm||!window.CR)return;const q=clogLoad(),p=q.open||(q.open={}),id=(c||old).id;
+ /* se outra pessoa (o mestre) mexeu no meio, fecha o grupo anterior antes de abrir outro */
+ if(p[id]&&old&&CR.diff(p[id].new,old).length)clogClose(q,id);
+ if(!c){clogClose(q,id);clogQueue(q,owner,old,['Excluiu o personagem'],Date.now())}
+ else{if(!p[id])p[id]={owner,old:copy(old),at:Date.now()};p[id].new=copy(c);p[id].at=Date.now()}
+ clogSave(q);clearTimeout(clogT);if(c)clogT=setTimeout(clogFlush,CLOGWAIT);else clogSend()}
+function clogQueue(q,owner,c,ch,at){(q.out||(q.out={}))[`${owner}_${c.id}_${at}`]={by:S.me,owner,cid:c.id,name:c.name||'Sem nome',at,ch:ch.slice(0,200).map(x=>String(x).slice(0,300))}}
+function clogClose(q,id){const g=(q.open||{})[id];if(!g)return;delete q.open[id];const ch=g.old?CR.diff(g.old,g.new):['Criou o personagem'];if(ch.length)clogQueue(q,g.owner,g.new,ch,g.at)}
+function clogFlush(){if(!S.me||S.gm||!S.db||!window.CR)return;clearTimeout(clogT);const q=clogLoad();for(const id of Object.keys(q.open||{}))clogClose(q,id);clogSave(q);clogSend()}
+function clogSend(){const q=clogLoad();const done=k=>{const n=clogLoad();if(n.out){delete n.out[k];clogSave(n)}};
+ for(const[k,v]of Object.entries(q.out||{}))S.db.collection('hub_charlog').doc(k).set(v).then(()=>done(k)).catch(e=>{if(e&&e.code==='permission-denied')done(k)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clogFlush()});addEventListener('pagehide',clogFlush);
+/* avisos do mestre: o que chegou depois do último "marcar como visto" (guardado em hub_gm, só o mestre lê) */
+const clogKey=x=>x.owner+'~'+x.cid;
+const clogSeen=()=>((S.gmI||{})._vistos||{}).seen||{};
+const clogNew=()=>asGM()?(S.clog||[]).filter(x=>x.at>(clogSeen()[clogKey(x)]||0)):[];
+function clogMark(key){const seen={...clogSeen()};for(const x of S.clog||[])if(!key||clogKey(x)===key)seen[clogKey(x)]=Math.max(seen[clogKey(x)]||0,x.at);
+ const d={type:'vistos',seen,upd:Date.now()};S.gmI._vistos=d;put('hub_gm/_vistos',d);renderNow()}
+const clogItem=(x,seen)=>`<div class="clog-i"><div class="clog-h"><b>${h(nm(x.by))}</b><small>${h(fmtWhen(x.at))}</small>${x.at>seen?'<span class="ntag on">Novo</span>':''}</div><ul>${(x.ch||[]).map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>`;
+function clogHtml(c){const l=(S.clog||[]).filter(x=>x.owner===c.owner&&x.cid===c.id),key=c.owner+'~'+c.id,seen=clogSeen()[key]||0,n=l.filter(x=>x.at>seen).length;
+ return`<section class="ngrp"><h2>Alterações feitas pelo jogador <span class="cnt2">(${l.length})</span></h2>${n?`<div class="row"><button class="sm p" data-a="clogseen" data-v="${h(key)}">Marcar como visto (${n})</button></div>`:''}<div class="box clog">${l.length?l.map(x=>clogItem(x,seen)).join(''):`<p class="note" style="margin:0">${c.owner===S.gmUid?'Personagem do mestre: não há registro.':'Nenhuma alteração do jogador registrada ainda.'}</p>`}</div></section>`}
+/* todas as mudanças num lugar só, inclusive de personagens que o jogador excluiu */
+function nClog(){const g=new Map();for(const x of S.clog||[]){const k=clogKey(x);if(!g.has(k))g.set(k,[]);g.get(k).push(x)}const seen=clogSeen();
+ const rows=[...g].map(([k,l])=>({k,l,n:l.filter(x=>x.at>(seen[k]||0)).length})).sort((a,b)=>(b.n>0)-(a.n>0)||b.l[0].at-a.l[0].at);
+ const total=rows.reduce((a,r)=>a+r.n,0);
+ return`<div class="vstack npg">${nHead('Alterações dos jogadores',total?`${total} ${total===1?'novidade':'novidades'} desde a última vez que você marcou como visto.`:'Nenhuma novidade.')}${total?'<div class="row"><button class="p" data-a="clogseen" data-v="">Marcar tudo como visto</button></div>':''}${rows.length?rows.map(r=>{const c=findChar(r.k);return`<section class="ngrp"><h2>${c?`<a href="#personagens/ver/${h(r.k)}">${h(c.name||'Sem nome')}</a>`:`${h(r.l[0].name)} <small>(excluído)</small>`} <span class="cnt2">(${r.n?r.n+' novas':'visto'})</span></h2>${r.n?`<div class="row"><button class="sm" data-a="clogseen" data-v="${h(r.k)}">Marcar como visto</button></div>`:''}<div class="box clog">${r.l.slice(0,r.n?Math.max(r.n,3):1).map(x=>clogItem(x,seen[r.k]||0)).join('')}</div></section>`}).join(''):'<div class="empty">Nenhuma alteração registrada ainda.</div>'}</div>`}
 function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString(I18N.loc,{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString(I18N.loc,{hour:'2-digit',minute:'2-digit'})}
 
 /* ===== v10: locais, facções, NPCs da aventura, cenas, inimigos ===== */
@@ -1823,7 +1853,7 @@ async function saveChar(del){
  else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','race','cls','status'])c[k]=fm.elements[k].value;Object.assign(c,linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),oldC));c.star=fm.elements.star.checked;c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
   lst=cid?cur.map(x=>x.id===cid?c:x):[...cur,c]}
  const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);if(!del){const nc=lst.find(x=>x.id===(cid||lst[lst.length-1].id));logChange(owner,cid?oldC:null,nc)}else if(cid)logChange(owner,oldC,null);close();render()}
-function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});render()}
+function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const was=d.list.find(c=>c.id===cid);const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});if(was)logChange(owner,was,lst.find(c=>c.id===cid));render()}
 
 /* ---------- combate ---------- */
 function saveEnc(id,e){S.gmI[id]=e;put('hub_gm/'+id,e);if(e.active)pushLive(id,e);render()}
@@ -2102,6 +2132,7 @@ document.addEventListener('click',ev=>{
  else if(a==='newc')charForm(S.me);
  else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
+ else if(a==='clogseen')clogMark(el.dataset.v);
  else if(a==='delv'){const{o,id}=el.dataset;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return}const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const[old]=lst.splice(i,1);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});logChange(o,old,null);toast('Personagem excluído.');location.hash='#personagens'}
  else if(a==='delc'){if(!S.cform.del){S.cform.del=true;el.textContent='Confirmar exclusão';return}saveChar(true)}
  else if(a==='hp')setCharHp(el.dataset.o,el.dataset.id,(hp,max)=>Math.min(max,hp+(+el.dataset.v)));

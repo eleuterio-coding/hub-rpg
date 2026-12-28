@@ -50,6 +50,7 @@ const BODY=[['head','Cabeça'],['face','Rosto'],['neck','Garganta'],['shoulders'
 const LOOKS=[['arcano','Arcano','Escuro e moderno','#2f8ff5'],['grimorio','Grimório','Pergaminho e serifa','#8a2b1f'],['cristal','Cristal','Claro, bom para imprimir','#2f8ff5']];
 const COLORS=[['#2f8ff5','Azul'],['#8b6cf0','Violeta'],['#d6457a','Rosa'],['#b8322f','Vermelho'],['#d9771f','Laranja'],['#b8901c','Dourado'],['#2f9e6b','Verde'],['#0f93ad','Ciano']];
 CR.LOOKS=LOOKS;CR.COLORS=COLORS;
+CR.bodyName=k=>(BODY.find(x=>x[0]===k)||[])[1];
 CR.lookOf=c=>{const l=((c||{}).play||{}).look||{};const t=LOOKS.find(x=>x[0]===l.theme)||LOOKS[0];return{theme:t[0],color:/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:t[3]}};
 const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([k,n,t])=>`<button class="pm-look pm-look-${k}${look.theme===k?' on':''}" data-m="look" data-arg="${k}" aria-pressed="${look.theme===k}" title="${t}"><i></i>${n}</button>`).join('')}<span>Cor</span>${COLORS.map(([v,n])=>`<button class="pm-sw${look.color===v?' on':''}" data-m="color" data-arg="${v}" style="--sw:${v}" aria-label="Cor ${n}" title="${n}" aria-pressed="${look.color===v}"></button>`).join('')}<input type="color" class="pm-pick" value="${look.color}" data-mc="color" aria-label="Outra cor" title="Outra cor"></div>`;
 
