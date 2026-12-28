@@ -429,7 +429,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const goldC=opt?opt.gp:0;const band=(bg&&bg.band)||'Regular';const bp=(b.bc||{}).pack;const goldB=bg?(bp==='A'?bg.goldA:bp==='B'?HOUSE.bgGold:0):0;
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
  const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
- const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,total:Math.round((goldC+goldB+extraW-spent)*100)/100};
+ const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.round((goldC+goldB+extraW-spent+(+eq.goldAdj||0))*100)/100};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
  return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:(s&&s.dv)||(r&&r.dv)||0,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 

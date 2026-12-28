@@ -676,21 +676,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=df3874b0f0"></script>
-<script src="i18n.js?v=df3874b0f0"></script>
-<script src="qrcode.js?v=df3874b0f0"></script>
-<script src="regras.js?v=df3874b0f0"></script>
-<script src="importar.js?v=df3874b0f0"></script>
-<script src="criacao-dados.js?v=df3874b0f0"></script>
-<script src="criacao.js?v=df3874b0f0"></script>
-<script src="criacao-ui.js?v=df3874b0f0"></script>
-<script src="criacao-ficha.js?v=df3874b0f0"></script>
-<script src="criacao-mesa.js?v=df3874b0f0"></script>
+<script src="i18n-en.js?v=491a0500e3"></script>
+<script src="i18n.js?v=491a0500e3"></script>
+<script src="qrcode.js?v=491a0500e3"></script>
+<script src="regras.js?v=491a0500e3"></script>
+<script src="importar.js?v=491a0500e3"></script>
+<script src="criacao-dados.js?v=491a0500e3"></script>
+<script src="criacao.js?v=491a0500e3"></script>
+<script src="criacao-ui.js?v=491a0500e3"></script>
+<script src="criacao-ficha.js?v=491a0500e3"></script>
+<script src="criacao-mesa.js?v=491a0500e3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=df3874b0f0"></script>
-<script src="config.js?v=df3874b0f0"></script>
+<script src="forja-encontros.js?v=491a0500e3"></script>
+<script src="config.js?v=491a0500e3"></script>
 </head>
 <body>
 <div class="app">
@@ -1468,6 +1468,7 @@ function nPersonagens(){
   const meta=[['castle','Campanha',c.campaign&&items()[c.campaign]?`<a href="#campanhas/${h(c.campaign)}">${h(campName(c.campaign))}</a>`:'Nenhuma'],['map','Aventura',c.adventure&&items()[c.adventure]?`<a href="#aventuras/${h(c.adventure)}">${h(advName(c.adventure))}</a>`:'Nenhuma'],['cal','Sessão',c.session&&items()[c.session]?`<a href="#sessoes/${h(c.session)}">${h(advName(c.session))}</a>`:'Nenhuma'],['user','Jogador',h(c.owner===S.gmUid?'Mestre':nm(c.owner))]];
   const kv=a=>a.filter(([,v])=>v!==''&&v!=null).map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('');
   return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),lvTxt(c)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row">${canEditC(c)?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button>${isV2(c)?'':`<button data-a="nopen" data-h="#personagens/criar/${h(c.owner)}~${h(c.id)}">${ic('user')}${c.b?'Refazer no passo a passo':'Completar no passo a passo'}</button>`}`:''}${isV2(c)?`<button data-a="crpdf" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('download')}Exportar PDF</button>${canEditC(c)?`<button class="s" data-a="delv" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('x')}Excluir</button>`:''}`:''}</div></div></div>
+  ${gmGold(c)}
   ${isV2(c)?askPdf(c.owner+'~'+c.id,`data-o="${h(c.owner)}" data-id="${h(c.id)}"`)+crPlay(c)+(asGM()?clogHtml(c):''):`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${kv([['PV',`${c.hp??''} / ${c.hpMax??''}`],['CA',c.ca],...ATTR.map(a=>[a,`${c[a]??10} (${sg(mod(c[a]))})`])])}</div></section>${asGM()?clogHtml(c):''}`}
   ${isV2(c)?'':c.skills||c.inv?`<section class="ngrp"><h2>Perícias e itens</h2><div class="box nkvs">${kv([['Perícias e proficiências',c.skills],['Itens e equipamento',c.inv]])}</div></section>`:''}
   ${!isV2(c)&&(c.concept||c.notes)?`<section class="ngrp"><h2>História</h2><div class="box ntxt">${h([c.concept,c.notes].filter(Boolean).join('\n\n'))}</div></section>`:''}</div>`}
@@ -1557,6 +1558,17 @@ function crSheet(b,kind){if(!window.CR||!CR.sheetHtml)return'';const need=CR.MOD
  if(!CR.need(need))return'<div class="rgload"><span class="rgspin"></span>Montando a ficha…</div>';
  try{return CR.sheetHtml({...b,kind},null,{nohead:1})}catch(e){console.error(e);return'<div class="empty">Não consegui montar esta ficha.</div>'}}
 /* ficha de mesa (criacao-mesa.js): o dono e o mestre mexem; os outros só leem */
+/* o mestre define o ouro do personagem quando quiser (pedido do Rafael, 2026-12-28) */
+function goldOf(c){const k=(c.play||{}).coins;if(k)return Math.round(((+k.pl||0)*10+(+k.po||0)+(+k.pp||0)/10+(+k.pc||0)/100)*100)/100;
+ if(!isV2(c))return+c.gold||0;const need=window.CR&&CR.MODS.all;if(!need||CR.failed(need)||!CR.need(need))return null;try{return CR.derive(c.b).gold.total}catch(e){console.error(e);return null}}
+function gmGold(c){if(!asGM())return'';const v=goldOf(c);if(v==null)return'';
+ return`<section class="ngrp"><h2>Ouro</h2><div class="box"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><input id="gmg" type="number" min="0" step="0.01" value="${v}" aria-label="Ouro em PO" style="width:160px"><span>PO</span><button class="p" data-a="setgold" data-o="${h(c.owner)}" data-id="${h(c.id)}">Definir ouro</button></div><p class="note" style="margin:6px 0 0">Só o mestre vê este campo.</p></div></section>`}
+function gmSetGold(el){if(!asGM())return;const{o,id}=el.dataset;const raw=$('#gmg').value;const v=Math.round(+raw*100)/100;if(raw===''||!(v>=0))return toast('Informe um valor de ouro.');
+ const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const c=copy(lst[i]);
+ if(isV2(c)){if(goldOf({...c,play:null})==null)return toast('Aguarde as regras carregarem.');const g=CR.derive(c.b).gold;c.b.eq=c.b.eq||{};c.b.eq.goldAdj=Math.round((v-(g.total-g.adj))*100)/100;
+  const cents=Math.round(v*100);c.play={...(c.play||{}),coins:{pl:0,po:Math.floor(cents/100),pp:Math.floor(cents%100/10),pc:cents%10}}}
+ else c.gold=v;
+ c.upd=Date.now();lst[i]=c;S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});toast('Ouro atualizado.');renderNow()}
 /* logo depois de salvar, pede para baixar a ficha em PDF */
 function askPdf(key,data){return S.askPdf===key?`<div class="cw-note" role="status" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 240px">Ficha salva. Baixe a ficha em PDF para guardar.</b><button class="p" data-a="crpdf" ${data}>${ic('download')}Baixar PDF</button><button data-a="nopdf">Agora não</button></div>`:''}
 function crPlay(c){if(!window.CR||!CR.playHtml)return crSheet(c.b,'pc');const full=crSheet(c.b,'pc');const need=CR.MODS.all;
@@ -2133,6 +2145,7 @@ document.addEventListener('click',ev=>{
  else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
  else if(a==='clogseen')clogMark(el.dataset.v);
+ else if(a==='setgold')gmSetGold(el);
  else if(a==='delv'){const{o,id}=el.dataset;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return}const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const[old]=lst.splice(i,1);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});logChange(o,old,null);toast('Personagem excluído.');location.hash='#personagens'}
  else if(a==='delc'){if(!S.cform.del){S.cform.del=true;el.textContent='Confirmar exclusão';return}saveChar(true)}
  else if(a==='hp')setCharHp(el.dataset.o,el.dataset.id,(hp,max)=>Math.min(max,hp+(+el.dataset.v)));
