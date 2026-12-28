@@ -79,6 +79,19 @@ const area=(p,ph)=>`<textarea data-f="${p}"${ph?` placeholder="${esc(ph)}"`:''}>
 const g=()=>st.b.g||'m';
 const nm=x=>CR.nm(x,g());
 const skOpts=(list,have)=>list.map(k=>[k,CR.skN(k),!!(have&&have.has(k)),have&&have.has(k)?'já tem':'']);
+/* de onde vem cada perícia que o personagem já tem fora desta escolha */
+function skOwned(path){const c=JSON.parse(JSON.stringify(st.b));set(c,path,[]);return CR.profs(c).src}
+function skSuggest(list,own,picked,n){const b=st.b;const{ord}=CR.clsMap(b);const c=C[ord[0]];const bg=CR.bg(b.bg);const d=CR.derive(b);
+ const score=k=>d.M[SK[k][1]]*2+(c&&c.prim===SK[k][1]?2:0)+(bg&&(bg.at||[]).includes(SK[k][1])?1:0)+(k==='perc'?.5:0);
+ return list.filter(k=>!own[k]&&!picked.includes(k)).sort((a,z)=>score(z)-score(a)||CR.skN(a).localeCompare(CR.skN(z),'pt')).slice(0,Math.max(2,n))}
+/* caixa de escolha de perícias: marca as que já vieram de outro passo e sugere outras */
+function skChips(path,list,n){const own=skOwned(path);const picked=get(st.b,path)||[];const has=list.filter(k=>own[k]);
+ const rep=picked.filter(k=>own[k]&&!(CR.bgOverlap(st.b).includes(k)&&((st.b.bc||{}).rep||[]).length>=CR.bgOverlap(st.b).length));
+ const opts=list.map(k=>[k,CR.skN(k),!!own[k],own[k]?`já tem (${own[k]})`:'']);
+ const left=n-picked.filter(k=>!own[k]).length;const sug=has.length&&left>0?skSuggest(list,own,picked,left):[];
+ return(rep.length?`<p class="cw-hint cw-bad">${esc(rep.map(CR.skN).join(', '))} ${rep.length===1?'está repetida':'estão repetidas'} (${esc([...new Set(rep.map(k=>own[k]))].join(', '))}). Desmarque e escolha outra.</p>`:'')
+  +(sug.length?`<p class="cw-hint">Já vem de outro passo: ${esc(has.map(k=>`${CR.skN(k)} (${own[k]})`).join(', '))}. Sugestão: <b>${esc(sug.map(CR.skN).join(', '))}</b>, que combinam com a classe e os atributos.</p>`:'')
+  +chips(path,opts,n)}
 const abOpts=(list,a,max)=>(list||AB).map(k=>[k,CR.abN(k)+(a?` (${a[k]})`:''),!!(a&&a[k]>=(max||20)),a&&a[k]>=(max||20)?'já no máximo':'']);
 const toolOpts=(grp,have)=>String(grp).split('|').flatMap(x=>TOOLS[x]||[]).map(([en])=>[en,CR.toolN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já tem':'']);
 const langOpts=have=>LANGS.filter(([en])=>en!=='Common'&&en!=='Druidic').map(([en])=>[en,CR.langN(en),!!(have&&have.includes(en)),have&&have.includes(en)?'já fala':'']);
@@ -105,7 +118,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
  let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
- if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,chips('rc.sk',skOpts(r.skPick[1]),r.skPick[0]));
+ if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,skChips('rc.sk',r.skPick[1],r.skPick[0]));
  if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(CR.natLangs(b)),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));
  if(r.dragon)h+=box('Ancestral dracônico',sel('rc.dragon',DRAGONS.map(([en,pt,de,dp],i)=>[i,CR.EN()?`${en} (${de})`:`${pt} (dano de ${dp})`]),'Escolha'));
@@ -122,8 +135,7 @@ PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);con
  const c=C[c0];const x=cl[c0]||{};const cc=(b.cc||{})[c0]||{};
  let h=`<h2>Classe</h2><div class="cw-pick"><div><b>${esc(nm(c))}</b><small>Dado de vida d${c.hd} · Salvaguardas: ${c.sv.map(CR.abN).join(' e ')}</small></div><button class="sm" data-cr="repick" data-v="cls">Trocar classe</button></div>${txt(x.md,x.lib)}`;
  h+=box('Proficiências',`<dl class="cw-dl"><dt>Armaduras</dt><dd>${esc(armTxt(c.arm))}</dd><dt>Armas</dt><dd>${esc(wpnTxt(c.wpn))}</dd><dt>Ferramentas</dt><dd>${esc((c.tools||[]).map(CR.toolN).join(', ')||'Nenhuma')}</dd></dl>`);
- const have=new Set((b.rc||{}).sk||[]);
- h+=box(`Perícias da classe (escolha ${c.sk[0]})`,chips(`cc.${c0}.sk`,skOpts(c.sk[1],have),c.sk[0]));
+ h+=box(`Perícias da classe (escolha ${c.sk[0]})`,skChips(`cc.${c0}.sk`,c.sk[1],c.sk[0]));
  if(c.toolPick)h+=box('Ferramentas ou instrumentos',chips(`cc.${c0}.tools`,toolOpts(c.toolPick[1],c.tools),c.toolPick[0]));
  const lv=b.levels.length;
  h+=box('Multiclasse',lv<2?'<p class="cw-hint">Com nível 2 ou mais você pode dividir os níveis entre classes. Ajuste o nível no passo Início.</p>':`<p class="cw-hint">Escolha a classe de cada nível, na ordem em que ele foi ganho. Para entrar numa nova classe é preciso ter 13 no atributo principal dela e no da classe atual naquele momento.</p>
@@ -147,7 +159,7 @@ PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  const bc=b.bc||{};const H=CR.house();const rep=CR.bgOverlap(b);
  let h=`<h2>Antecedente</h2><div class="cw-pick"><div><b>${esc(d.bgN)}</b><small>Faixa econômica: ${esc(bg.band)}</small></div><button class="sm" data-cr="repick" data-v="bg">Trocar antecedente</button></div>${txt(bg.md,bg.lib)}`;
  h+=box('Perícias',`<p>${az(bg.sk,CR.skN).map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
-  ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(CR.skN).join(' e ')} por outra escolha. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar:</p>${chips('bc.rep',skOpts(ALLSK,new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
+  ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(CR.skN).join(' e ')} por outra escolha. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar. Sugestão: <b>${skSuggest(ALLSK,CR.profs({...b,bc:{...bc,rep:[]}}).src,bc.rep||[],rep.length).map(CR.skN).join(', ')}</b>.</p>${chips('bc.rep',skOpts(ALLSK,new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
  h+=box('Ferramenta',bg.tool?`<p>${esc(CR.toolN(bg.tool))}</p>`:bg.toolPick?chips('bc.tools',toolOpts(bg.toolPick[1]),bg.toolPick[0]):'<p>Nenhuma</p>');
  const at=bg.at;const mode=bc.asiMode||'21';
  h+=box('Aumento de atributos (Regra da Casa 03)',`<p class="cw-hint">Em +2 e +1, quaisquer dois atributos; em +1, +1 e +1, os três deste antecedente: <b>${at.map(CR.abN).join(', ')}</b>. Nenhum atributo passa de 20 por esta escolha. ${H['03']?`<a href="${H['03'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}</p>
@@ -171,9 +183,9 @@ function featSub(p,f,cur,i){const b=st.b;let h='';if(f.pre)h+=`<p class="cw-hint
  if(f.asi2)h+=`<label>Aumento de atributo: +2 em um ou +1 em dois</label><div class="cw-row">${['A','B'].map(k=>`<label>${k==='A'?'Primeiro atributo':'Segundo (deixe igual para +2)'}${sel(`${p}.p${k}`,AB.map(z=>[z,CR.abN(z)+` (${ab[z]})`]),'Escolha')}</label>`).join('')}</div>`;
  else if(f.asi&&f.asi.length>1)h+=`<label>Atributo +1${f.save?' (e proficiência na salvaguarda dele)':''}</label>${one(p+'.a',abOpts(f.save?f.asi.filter(k=>!P.sv.has(k)||cur.a===k):f.asi,ab,f.asiMax))}`;
  else if(f.asi&&f.asi.length===1)h+=`<p class="cw-hint">+1 em ${esc(CR.abN(f.asi[0]))}.</p>`;
- if(f.skPick)h+=`<label>Perícias do talento</label>${chips(p+'.sk',skOpts(ALLSK,new Set(Object.keys(P.sk).filter(k=>!(cur.sk||[]).includes(k)))),f.skPick)}`;
+ if(f.skPick)h+=`<label>Perícias do talento</label>${skChips(p+'.sk',ALLSK,f.skPick)}`;
  if(f.expert)h+=`<label>Especialização em uma perícia</label>${one(p+'.ex',Object.keys(P.sk).map(k=>[k,CR.skN(k)]))}`;
- if(f.expertOpt)h+=`<label>Perícia (se já tiver, vira especialização)</label>${one(p+'.obs',f.expertOpt.map(k=>[k,CR.skN(k)]))}`;
+ if(f.expertOpt)h+=`<label>Perícia (se já tiver, vira especialização)</label>${one(p+'.obs',f.expertOpt.map(k=>[k,CR.skN(k)+(skOwned(p+'.obs')[k]?' (já tem: vira especialização)':'')]))}`;
  if(f.tools)h+=`<label>Ferramentas do talento</label>${chips(p+'.tools',toolOpts(f.tools[1],P.tools.filter(t=>!(cur.tools||[]).includes(t))),f.tools[0])}`;
  if(f.spells&&f.spells.lists)h+=`<label>Lista de magias${sel(p+'.list',f.spells.lists.map(l=>[l,CR.listN(l)]),'Escolha')}</label>`;
  if(f.spAbPick)h+=`<label>Atributo de conjuração${sel(p+'.spAb',f.spAbPick.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`;
@@ -220,10 +232,10 @@ function choiceHtml(b,t,x,l,d){const p=`lc.${t.i}`;const c=C[t.c];const ab=CR.ab
   return list('invoc',an.invocations,x.n,`Invocações místicas (escolha ${x.n})`,v=>{let why='';if(v.lv>wl)why=`pede nível ${v.lv} de ${nm(C.warlock)}`;else if(v.inv&&!known.has(v.inv))why='pede outra invocação';else if(v.dmg&&!dmg)why='pede um truque de dano';else if(all('invoc').includes(v.id)&&!v.repeat)why='já escolhida';return[v.id,v.n,!!why,why]})}
  case'plans':{const al=x.lv;return list('plans',an.plans,x.n,`Planos de itens mágicos (escolha ${x.n})`,v=>[v.id,v.n+(v.att?' ·A':''),v.lv>al||all('plans').includes(v.id),v.lv>al?`pede nível ${v.lv}`:'já conhecido'])+''}
  case'maneuver':return list('maneuver',an.maneuvers,x.n,`Manobras (escolha ${x.n})`);
- case'mcskill':return box('Perícia da multiclasse',chips(p+'.mcsk',skOpts(x.from,new Set(Object.keys(P.sk).filter(k=>!(l.mcsk||[]).includes(k)))),x.n));
+ case'mcskill':return box('Perícia da multiclasse',skChips(p+'.mcsk',x.from,x.n));
  case'toolpick':return box(x.mc?'Ferramenta da multiclasse':`Ferramenta (escolha ${x.n})`,chips(p+'.tools',toolOpts(x.grp,P.tools.filter(z=>!(l.tools||[]).includes(z))),x.n));
- case'skillpick':return box(`Perícias (escolha ${x.n})`,chips(p+'.skillpick',skOpts(x.from,new Set(Object.keys(P.sk).filter(k=>!(l.skillpick||[]).includes(k)))),x.n));
- case'hp':{const hd=c.hd;const L=b.levels[t.i]||{};const avg=hd/2+1;return box(`Pontos de vida (d${hd})`,`${one(`levels.${t.i}.hpMode`,[['avg',`Média (${avg})`],['roll','Rolar o dado']])}${L.hpMode==='roll'?`<div class="cw-row"><button class="sm" data-cr="rollhp" data-i="${t.i}" data-d="${hd}">${L.hp!=null?'Rolar de novo':'Rolar 1d'+hd}</button>${L.hp!=null?`<span class="pill on">Resultado: ${L.hp}</span>`:''}</div>`:''}<p class="cw-hint">Mais o modificador de Constituição (${sg(d.M.CON)}) em cada nível.</p>`)}
+ case'skillpick':return box(`Perícias (escolha ${x.n})`,skChips(p+'.skillpick',x.from,x.n));
+ case'hp':{const hd=c.hd;if(b.kind!=='npc'){const h9=CR.house()['09'];return box(`Pontos de vida (d${hd})`,`<p><b>${Math.max(1,hd+d.M.CON)}</b> neste nível: o máximo do dado (${hd}) ${sg(d.M.CON)} de Constituição.</p>${h9?`<a href="${h9.lib}" target="_blank" rel="noopener">Regra da Casa 09 ↗</a>`:''}`)}const L=b.levels[t.i]||{};const avg=hd/2+1;return box(`Pontos de vida (d${hd})`,`${one(`levels.${t.i}.hpMode`,[['avg',`Média (${avg})`],['roll','Rolar o dado']])}${L.hpMode==='roll'?`<div class="cw-row"><button class="sm" data-cr="rollhp" data-i="${t.i}" data-d="${hd}">${L.hp!=null?'Rolar de novo':'Rolar 1d'+hd}</button>${L.hp!=null?`<span class="pill on">Resultado: ${L.hp}</span>`:''}</div>`:''}<p class="cw-hint">Mais o modificador de Constituição (${sg(d.M.CON)}) em cada nível.</p>`)}
  }return''}
 
 PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div class="rgload"><span class="rgspin"></span>Carregando as magias…</div>';const O=CR.spells().o;

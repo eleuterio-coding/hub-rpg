@@ -324,7 +324,8 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const bgN=bg?CR.bgName(b.bg,g):'';
  /* PV */
  let hp=0;const hpRows=[];
- timeline(b).forEach(t=>{if(!t.c)return;const hd=C[t.c].hd;const L=b.levels[t.i]||{};const v=t.i===0?hd:(L.hpMode==='roll'&&L.hp!=null?+L.hp:hd/2+1);hp+=Math.max(1,v+M.CON);hpRows.push({tl:t.tl,c:t.c,v,con:M.CON})});
+ timeline(b).forEach(t=>{if(!t.c)return;const hd=C[t.c].hd;const L=b.levels[t.i]||{};/* Regra da Casa 09: PV de personagem sempre no máximo; NPC segue média ou rolagem */
+  const v=t.i===0||b.kind!=='npc'?hd:(L.hpMode==='roll'&&L.hp!=null?+L.hp:hd/2+1);hp+=Math.max(1,v+M.CON);hpRows.push({tl:t.tl,c:t.c,v,con:M.CON})});
  const extra=[];
  if(r&&r.hpPer){hp+=lvl*r.hpPer;extra.push(`+${lvl} (${CR.nm(r,g)})`)}
  if(has('tough')){hp+=2*lvl;extra.push(`+${2*lvl} (${featName('tough')})`)}
@@ -457,7 +458,7 @@ CR.choiceMissing=(b,t,x,l)=>{const n=x.n||1;const has=k=>(l[k]||[]).length>=n;sw
  case'mcskill':return(l.mcsk||[]).length>=n?'':'escolha a perícia da multiclasse.';
  case'toolpick':return has('tools')?'':`escolha ${n} ${pl(n,'ferramenta','ferramentas')}.`;
  case'skillpick':return has('skillpick')?'':`escolha ${n} ${pl(n,'perícia','perícias')}.`;
- case'hp':{const L=b.levels[t.i]||{};return L.hpMode&&(L.hpMode!=='roll'||L.hp!=null)?'':'escolha como somar os pontos de vida.'}
+ case'hp':{const L=b.levels[t.i]||{};return b.kind!=='npc'||L.hpMode&&(L.hpMode!=='roll'||L.hp!=null)?'':'escolha como somar os pontos de vida.'}
  default:return''}};
 
 /* diferenças entre duas versões da ficha (para o histórico do mestre) */

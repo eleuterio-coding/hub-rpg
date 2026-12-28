@@ -17,7 +17,7 @@ test('só há os arquivos dos sete módulos com conteúdo',()=>{
  assert.deepEqual(readdirSync(new URL('regras/',root)).sort(),['README.md','en','pt']);
 });
 test('Regras da Casa abre em português e em inglês',()=>{
- for(const[a,f,n]of[['regras-da-casa','pt/regras-da-casa',8],['regras-da-casa','en/house-rules',8]])assert.equal(RG._A[a](json(rd(`regras/${f}.json`))).entries.length,n,f);
+ for(const[a,f,n]of[['regras-da-casa','pt/regras-da-casa',9],['regras-da-casa','en/house-rules',9]])assert.equal(RG._A[a](json(rd(`regras/${f}.json`))).entries.length,n,f);
 });
 test('Equipamentos de Aventura: mesmo texto em inglês nas duas versões, em metros',()=>{
  const c=createContext({window:{},localStorage:{getItem:()=>'pt'}});runInContext(rd('i18n.js'),c);
@@ -37,7 +37,7 @@ test('a criação tem as tabelas de números; os textos vêm da Biblioteca',()=>
 });
 test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
  const b={v:CR.V,g:'m',levels:Array.from({length:5},()=>({c:'fighter',hpMode:'avg'})),cc:{},lc:{},base:{FOR:14,DES:12,CON:14,INT:10,SAB:12,CAR:10}};
- const d=CR.derive(b);assert.equal(d.lvl,5);assert.equal(d.hp,12+4*8);assert.equal(d.pb,3);
+ const d=CR.derive(b);assert.equal(d.lvl,5);assert.equal(d.hp,5*12);assert.equal(d.pb,3);
  assert.ok(CR.pending({...b,base:{...b.base,FOR:19}}).atributos,'a Regra da Casa 06 continua valendo');
 });
 
@@ -97,4 +97,9 @@ test('a lista de idiomas recebe uma lista (um Set travava o passo Espécie)', ()
   const src = rd('criacao-ui.js').match(/const langOpts=[^\n]*/)[0];
   const f = runInContext(src + ';langOpts', createContext({ LANGS: [['Common'], ['Elven'], ['Druidic'], ['Orc']], CR: { langN: x => x } }));
   assert.equal(JSON.stringify(f(['Elven']).map(o => [o[0], o[2]])), '[["Elven",true],["Orc",false]]');
+});
+
+test('PV de personagem sempre no máximo (Regra da Casa 09)', () => {
+  const src = rd('criacao.js');
+  assert.ok(src.includes("t.i===0||b.kind!=='npc'?hd:"));
 });

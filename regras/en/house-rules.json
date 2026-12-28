@@ -1022,6 +1022,21 @@
     }
    ],
    "resumo": "Journeys across hexagons: roles, events, pace, Fatigue, perilous areas, and XP."
+  },
+  {
+   "numero": "09",
+   "nome_original": "Hit Points",
+   "modulos_hub_relacionados": [
+    "Classes"
+   ],
+   "texto_original_integral": "### Maximum Hit Points\n\n- A character's Hit Points are always the maximum possible.\n- At every level, count the highest result of the class Hit Die plus the Constitution modifier. Example: a d10 class gets 10 + Constitution modifier.\n- Do not roll and do not use the average.\n- Other bonuses (species, feats) still add normally.",
+   "subtopicos": [
+    {
+     "titulo": "Maximum Hit Points",
+     "conteudo_original_integral": "- A character's Hit Points are always the maximum possible.\n- At every level, count the highest result of the class Hit Die plus the Constitution modifier. Example: a d10 class gets 10 + Constitution modifier.\n- Do not roll and do not use the average.\n- Other bonuses (species, feats) still add normally."
+    }
+   ],
+   "resumo": "A character's Hit Points are always the maximum the rules allow."
   }
  ],
  "anexos": []

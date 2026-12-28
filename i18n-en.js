@@ -1356,3 +1356,13 @@ window.I18N_EN_P=(window.I18N_EN_P||[]);window.I18N_EN_P.unshift([/^Buscar em (.
 (()=>{const t=s=>(window.I18N&&window.I18N.tr(s))||s,P=window.I18N_EN_P;
 P.unshift([/^(\d+) (?:item importado|itens importados): (?:(\d+) ocultos? dos jogadores|todos liberados para algum jogador)\.$/,(m,a,b)=>a+' imported '+(a==='1'?'item':'items')+': '+(b?b+' hidden from players':'all shared with at least one player')+'.'],
 [/^Buscar em (.+)…$/,(m,a)=>'Search '+t(a)+'…'],[/^(.+): todos$/,(m,a)=>t(a)+': all'],[/^Importar itens: (.+)$/,(m,a)=>'Import items: '+t(a)],[/^Itens importados: (.+)$/,(m,a)=>'Imported items: '+t(a)])})();
+
+/* perícias repetidas e PV no máximo */
+(()=>{const t=s=>(window.I18N&&window.I18N.tr(s))||s,l=s=>s.split(', ').map(x=>x.replace(/^(.+) \((.+)\)$/,(m,a,b)=>t(a)+' ('+t(b)+')').replace(/^[^(]+$/,t)).join(', ');
+window.I18N_EN_P.unshift([/^já tem \((.+)\)$/,(m,a)=>'already have ('+t(a)+')'],
+[/^(.+) \(já tem: vira especialização\)$/,(m,a)=>t(a)+' (already have: becomes expertise)'],
+[/^Já vem de outro passo: (.+)\. Sugestão:$/,(m,a)=>'Already granted by another step: '+l(a)+'. Suggestion:'],
+[/^, que combinam com a classe e os atributos\.$/,', which fit your class and ability scores.'],
+[/^(.+) (?:está repetida|estão repetidas) \((.+)\)\. Desmarque e escolha outra\.$/,(m,a,b)=>l(a)+' is duplicated ('+l(b)+'). Unselect it and choose another.'],
+[/^Você já tem (.+) por outra escolha\. Escolha (outra perícia|outras perícias) no lugar\. Sugestão:$/,(m,a,k)=>'You already have '+a.split(' e ').map(t).join(' and ')+' from another choice. Choose '+(k==='outra perícia'?'another skill':'other skills')+' instead. Suggestion:'],
+[/^neste nível: o máximo do dado \((\d+)\) (.+) de Constituição\.$/,(m,d,c)=>'at this level: the highest die result ('+d+') '+c+' Constitution.'])})();

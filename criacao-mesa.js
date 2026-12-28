@@ -57,7 +57,8 @@ const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([
 function state(c,d){const p=c.play=c.play||{};p.used=p.used||{};p.slots=p.slots||{};p.hdUsed=p.hdUsed||{};p.cond=p.cond||[];p.conc=p.conc||[];p.ds=p.ds||{s:0,f:0};p.body=p.body||{};p.temp=+p.temp||0;p.exh=+p.exh||0;
  if(!p.coins)p.coins={pl:0,po:Math.floor(d.gold.total),pp:Math.round(d.gold.total*10)%10,pc:Math.round(d.gold.total*100)%10};
  if(!p.items)p.items=CR.eqList(c.b,d).map(n=>({n,eq:false}));
- c.hpMax=d.hp;if(c.hp==null||c.hp==='')c.hp=d.hp;c.hp=Math.max(0,Math.min(d.hp,+c.hp||0));
+ /* quem estava com a vida cheia continua cheio quando o máximo muda */
+ const full=c.hp!=null&&c.hp!==''&&+c.hpMax>0&&+c.hp>=+c.hpMax;c.hpMax=d.hp;if(full||c.hp==null||c.hp==='')c.hp=d.hp;c.hp=Math.max(0,Math.min(d.hp,+c.hp||0));
  return p}
 /* aplica uma ação da ficha; devolve texto para avisar (ou '') */
 CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.resources(b,d);const num=Math.max(0,Math.floor(+val||0));
