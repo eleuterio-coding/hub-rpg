@@ -24,6 +24,8 @@ CR.mount=function(el,ctx){host=el;const key=ctx.key;
   st={key,ctx,b:old?null:b||blank(ctx.kind),old,step:'inicio',file:null,prev:'',q:{},restored:!!(draft&&draft.b&&draft.b===b&&ctx.b!==b)}}
  else st.ctx=ctx;
  if(st.b&&(!st.b.levels||!st.b.levels.length))st.b.levels=[{c:''}];
+ /* sem isto a lista em ordem alfabética mostraria "Aposentado" num personagem novo */
+ if(st.b&&st.ctx.kind!=='npc'){st.b.link=st.b.link||{};st.b.link.status=st.b.link.status||'Ativo'}
  draw()};
 CR.onload=()=>{if(host&&document.body.contains(host))draw();if(CR.onSheet)CR.onSheet()};
 function saveDraft(){try{localStorage.setItem('rpg.cr.'+st.key,JSON.stringify({at:Date.now(),b:st.b}))}catch(e){}}
