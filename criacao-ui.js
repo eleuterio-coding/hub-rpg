@@ -62,13 +62,16 @@ function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  const P=CR.profs(b);for(const l of Object.values(b.lc))if(l.expert)l.expert=l.expert.filter(k=>P.sk[k])}
 
 /* ---------- peças de interface ---------- */
-function chips(p,opts,max,o){o=o||{};const cur=o.single?[get(st.b,p)].filter(x=>x!=null&&x!==''):arr(p);const full=!o.single&&cur.length>=max;
+/* tudo em ordem alfabética na criação (pedido do Rafael, 2026-12-28); só os atributos mantêm a ordem de sempre (FOR, DES, CON…) */
+const az=(a,f)=>a.slice().sort((x,y)=>String(f(x)).localeCompare(String(f(y)),'pt',{numeric:true}));
+const azOpts=opts=>opts.length&&opts.every(o=>AB.includes(o[0]))?opts:az(opts,o=>o[1]);
+function chips(p,opts,max,o){o=o||{};opts=azOpts(opts);const cur=o.single?[get(st.b,p)].filter(x=>x!=null&&x!==''):arr(p);const full=!o.single&&cur.length>=max;
  return`<div class="cw-chips${o.cls?' '+o.cls:''}">${opts.map(([v,l,dis,tip])=>{const on=cur.map(String).includes(String(v));const off=!on&&(dis||full&&max>1);return`<button type="button" class="cw-chip${on?' on':''}" data-cr="${o.single?'one':'pick'}" data-p="${p}" data-v="${esc(v)}" data-max="${max||1}"${off?' disabled':''} aria-pressed="${on}"${tip?` title="${esc(tip)}"`:''}>${esc(l)}${dis&&tip&&!on?`<small>${esc(tip)}</small>`:''}</button>`}).join('')}</div>${!o.single&&max>1?`<div class="cw-cnt">${cur.length} de ${max}</div>`:''}`}
 const one=(p,opts,o)=>chips(p,opts,1,{...(o||{}),single:1});
 const libA=l=>l?`<a href="${l}" target="_blank" rel="noopener">Abrir na Biblioteca ↗</a>`:'';
 const txt=(t,lib,label)=>t?`<details class="cw-txt"><summary>${label||'Ler o texto das regras'}</summary><div class="rgmd">${md(t)}</div>${libA(lib)}</details>`:'';
 const box=(h,body,cls)=>`<div class="cw-box${cls?' '+cls:''}">${h?`<h3>${h}</h3>`:''}${body}</div>`;
-const sel=(p,opts,ph)=>{const v=get(st.b,p)??'';return`<select data-f="${p}" data-redraw="1">${ph!=null?`<option value="">${esc(ph)}</option>`:''}${opts.map(([k,l,dis])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}${dis?' disabled':''}>${esc(l)}</option>`).join('')}</select>`};
+const sel=(p,opts,ph)=>{opts=azOpts(opts);const v=get(st.b,p)??'';return`<select data-f="${p}" data-redraw="1">${ph!=null?`<option value="">${esc(ph)}</option>`:''}${opts.map(([k,l,dis])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}${dis?' disabled':''}>${esc(l)}</option>`).join('')}</select>`};
 const inp=(p,ph,type)=>`<input data-f="${p}" value="${esc(get(st.b,p)??'')}"${ph?` placeholder="${esc(ph)}"`:''}${type?` type="${type}"`:''}${type==='number'?' data-redraw="1"':''}>`;
 const area=(p,ph)=>`<textarea data-f="${p}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(get(st.b,p)??'')}</textarea>`;
 const g=()=>st.b.g||'m';
@@ -95,7 +98,7 @@ PANE.inicio=d=>{const b=st.b,npc=st.ctx.kind==='npc';const x=st.ctx;
 
 PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
  if(!r||st.q.pickRace){const grp=new Map();for(const x of rs){const k=srcTxt(x.src);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Espécie</h2><p class="cw-hint">Em 2024 a espécie não dá aumento de atributo: os bônus vêm do antecedente.</p>${[...grp].map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l.map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
+  return`<h2>Espécie</h2><p class="cw-hint">Em 2024 a espécie não dá aumento de atributo: os bônus vêm do antecedente.</p>${az([...grp],e=>e[0]).map(([k,l])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l,x=>nm(R[x.id])).map(x=>{const rr=R[x.id];return`<button class="cw-card${b.race===x.id?' on':''}" data-cr="race" data-v="${esc(x.id)}"><b>${esc(nm(rr))}</b><small>${esc([{M:'Médio',P:'Pequeno',MP:'Médio ou Pequeno'}[rr.sz],mt(rr.sp),rr.dv?'visão no escuro '+mt(rr.dv):''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`).join('')}`}
  const x=rs.find(y=>y.id===b.race);const s=(r.sub||[]).find(y=>y.k===b.sub);const rc=b.rc||{};
  let h=`<h2>Espécie</h2><div class="cw-pick"><div><b>${esc(d.raceN||nm(r))}</b><small>${esc([d.size,mt((s&&s.sp)||r.sp)+' de deslocamento',d.dv?`visão no escuro ${mt(d.dv)}`:''].filter(Boolean).join(' · '))}</small></div><button class="sm" data-cr="repick" data-v="race">Trocar espécie</button></div>${txt(x&&x.md,x&&x.lib)}`;
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
@@ -113,7 +116,7 @@ const WG={simples:'Armas simples',marciais:'Armas marciais','marciais-leves':'Ar
 function wpnTxt(w){return(w||[]).map(x=>WG[x]||x).join(', ')||'Nenhuma'}
 CR.armTxt=armTxt;CR.wpnTxt=wpnTxt;
 PANE.classe=d=>{const b=st.b;const cl=CR.classes();const{m,ord}=CR.clsMap(b);const c0=ord[0];
- if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${Object.keys(C).filter(k=>cl[k]).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}${c.src==='E'?' · Eberron':''}</small></button>`}).join('')}</div>`;
+ if(!c0||st.q.pickClass)return`<h2>Classe</h2><p class="cw-hint">Escolha a classe principal (a do 1º nível). Multiclasse vem logo depois.</p><div class="cw-cards">${az(Object.keys(C).filter(k=>cl[k]),k=>nm(C[k])).map(k=>{const c=C[k];return`<button class="cw-card${c0===k?' on':''}" data-cr="cls0" data-v="${k}"><b>${esc(nm(c))}</b><small>d${c.hd} · ${CR.abN(c.prim)}${c.src==='E'?' · Eberron':''}</small></button>`}).join('')}</div>`;
  const c=C[c0];const x=cl[c0]||{};const cc=(b.cc||{})[c0]||{};
  let h=`<h2>Classe</h2><div class="cw-pick"><div><b>${esc(nm(c))}</b><small>Dado de vida d${c.hd} · Salvaguardas: ${c.sv.map(CR.abN).join(' e ')}</small></div><button class="sm" data-cr="repick" data-v="cls">Trocar classe</button></div>${txt(x.md,x.lib)}`;
  h+=box('Proficiências',`<dl class="cw-dl"><dt>Armaduras</dt><dd>${esc(armTxt(c.arm))}</dd><dt>Armas</dt><dd>${esc(wpnTxt(c.wpn))}</dd><dt>Ferramentas</dt><dd>${esc((c.tools||[]).map(CR.toolN).join(', ')||'Nenhuma')}</dd></dl>`);
@@ -138,10 +141,10 @@ CR.featList=featList;
 
 PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
  if(!bg||st.q.pickBg){const q=norm(st.q.bgq||'');const l=bgs.filter(x=>!q||norm(CR.gname(x.n,g())+' '+x.name).includes(q));const grp=new Map();for(const x of l){const k=srcTxt(x.src);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
-  return`<h2>Antecedente</h2><div class="ntool"><label class="srch"><input data-q="bgq" value="${esc(st.q.bgq||'')}" placeholder="Buscar antecedente…" aria-label="Buscar antecedente"></label></div>${[...grp].map(([k,l2])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${l2.map(y=>`<button class="cw-card${b.bg===y.id?' on':''}" data-cr="bg" data-v="${esc(y.id)}"><b>${esc(CR.bgName(y.id,g()))}</b><small>${esc(y.sk.map(CR.skN).join(', '))}</small><small class="cw-mod">${esc(y.at.map(CR.abN).join(', '))}</small></button>`).join('')}</div>`).join('')||'<p class="cw-hint">Nada encontrado.</p>'}`}
+  return`<h2>Antecedente</h2><div class="ntool"><label class="srch"><input data-q="bgq" value="${esc(st.q.bgq||'')}" placeholder="Buscar antecedente…" aria-label="Buscar antecedente"></label></div>${az([...grp],e=>e[0]).map(([k,l2])=>`<h3 class="cw-gh">${esc(k)}</h3><div class="cw-cards">${az(l2,y=>CR.bgName(y.id,g())).map(y=>`<button class="cw-card${b.bg===y.id?' on':''}" data-cr="bg" data-v="${esc(y.id)}"><b>${esc(CR.bgName(y.id,g()))}</b><small>${esc(az(y.sk.map(CR.skN),n=>n).join(', '))}</small><small class="cw-mod">${esc(y.at.map(CR.abN).join(', '))}</small></button>`).join('')}</div>`).join('')||'<p class="cw-hint">Nada encontrado.</p>'}`}
  const bc=b.bc||{};const H=CR.house();const rep=CR.bgOverlap(b);
  let h=`<h2>Antecedente</h2><div class="cw-pick"><div><b>${esc(d.bgN)}</b><small>Faixa econômica: ${esc(bg.band)}</small></div><button class="sm" data-cr="repick" data-v="bg">Trocar antecedente</button></div>${txt(bg.md,bg.lib)}`;
- h+=box('Perícias',`<p>${bg.sk.map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
+ h+=box('Perícias',`<p>${az(bg.sk,CR.skN).map(k=>`<span class="pill${rep.includes(k)?' cw-dup':''}">${esc(CR.skN(k))}</span>`).join(' ')}</p>
   ${rep.length?`<p class="cw-hint">Você já tem ${rep.map(CR.skN).join(' e ')} por outra escolha. Escolha ${rep.length===1?'outra perícia':'outras perícias'} no lugar:</p>${chips('bc.rep',skOpts(ALLSK,new Set(Object.keys(CR.profs({...b,bc:{...bc,rep:[]}}).sk))),rep.length)}`:''}`);
  h+=box('Ferramenta',bg.tool?`<p>${esc(CR.toolN(bg.tool))}</p>`:bg.toolPick?chips('bc.tools',toolOpts(bg.toolPick[1]),bg.toolPick[0]):'<p>Nenhuma</p>');
  const at=bg.at;const mode=bc.asiMode||'21';
@@ -156,8 +159,8 @@ PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
 const CATN={Origin:'Origem',General:'Gerais','Fighting Style':'Estilos de luta','Epic Boon':'Dádivas épicas',Dragonmark:'Marcas do dragão',Racial:'Raciais'};
 function featPick(p,i,o){const b=st.b;const fs=CR.feats();const cur=get(b,p)||{};
  let ids=Object.keys(fs);if(o.origin)ids=ids.filter(id=>['Origin','Dragonmark'].includes(fs[id].cat));else ids=ids.filter(id=>fs[id].cat!=='Fighting Style'||!o.noStyle);
- const opts=ids.map(id=>{const bad=CR.featBlock(b,id,i,p);return[id,fs[id].name,!!bad&&id!==cur.id,bad,fs[id].cat]}).sort((a,c)=>a[2]-c[2]||a[1].localeCompare(c[1]));
- const cats=[...new Set(opts.map(x=>x[4]))];
+ const opts=ids.map(id=>{const bad=CR.featBlock(b,id,i,p);return[id,fs[id].name,!!bad&&id!==cur.id,bad,fs[id].cat]}).sort((a,c)=>a[1].localeCompare(c[1],'pt'));
+ const cats=az([...new Set(opts.map(x=>x[4]))],k=>CR.EN()?k:CATN[k]||k);
  let h=`<select data-f="${p}.id" data-redraw="1" data-reset="${p}"><option value="">Escolha um talento…</option>${cats.map(k=>`<optgroup label="${esc(CR.EN()?k:CATN[k]||k)}">${opts.filter(x=>x[4]===k).map(([id,n,dis,why])=>`<option value="${esc(id)}"${id===cur.id?' selected':''}${dis?' disabled':''}>${esc(n)}${dis?' · '+esc(why):''}</option>`).join('')}</optgroup>`).join('')}</select>`;
  const f=fs[cur.id];if(f)h+=featSub(p,f,cur,i);
  return h}
@@ -235,7 +238,7 @@ PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div cla
   if(g.type==='needlist'){h+=`<p class="cw-hint">Escolha a lista de magias do talento no passo em que ele foi escolhido.</p></section>`;continue}
   h+=`<p>Escolha <b>${g.need}</b> ${lab}${lim}${g.type==='prep'&&g.book?' do seu grimório':from}${g.school?` (${g.school.join(' ou ')})`:''}${g.ritual?' com a etiqueta Ritual':''}.</p>`;
   if(g.fixedList&&g.fixedList.length)h+=`<p class="cw-hint">Já vem: ${g.fixedList.map(spLink).join(', ')}</p>`;
-  h+=`<div class="cw-chips">${g.picks.map(id=>`<button class="cw-chip on cw-spk" data-cr="sprm" data-g="${esc(g.key)}" data-v="${esc(id)}" title="Remover" aria-label="Remover ${esc((O[id]||{}).n||id)}"><span>${esc((O[id]||{}).n||id)}<small>${lvTxt((O[id]||{}).c)}</small></span><i aria-hidden="true">×</i></button>`).join('')||'<span class="cw-hint">Nenhuma escolhida ainda.</span>'}</div>`;
+  h+=`<div class="cw-chips">${az(g.picks,id=>(O[id]||{}).n||id).map(id=>`<button class="cw-chip on cw-spk" data-cr="sprm" data-g="${esc(g.key)}" data-v="${esc(id)}" title="Remover" aria-label="Remover ${esc((O[id]||{}).n||id)}"><span>${esc((O[id]||{}).n||id)}<small>${lvTxt((O[id]||{}).c)}</small></span><i aria-hidden="true">×</i></button>`).join('')||'<span class="cw-hint">Nenhuma escolhida ainda.</span>'}</div>`;
   if(!g.done)h+=spellPicker(b,g,d);
   h+='</section>'}
  return h};
@@ -250,16 +253,16 @@ function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]|
 
 const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+' PO'};
 CR.fmtPO=fmtPO;
-const eqItems=o=>(o.items||[]).map(s=>CR.itemN(s.replace(/[’]/g,"'")));
+const eqItems=o=>az((o.items||[]).map(s=>CR.itemN(s.replace(/[’]/g,"'"))),n=>n.replace(/^[\d×x ]+/,''));
 PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const bg=CR.bg(b.bg);const H=CR.house();let h='<h2>Equipamento</h2>';
  if(c0){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqAShow||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));
  const gd=d.gold;h+=box('Ouro (Regra da Casa 07)',`<dl class="cw-dl"><dt>Ouro da classe</dt><dd>${fmtPO(gd.cls)}</dd><dt>Ouro do antecedente</dt><dd>${fmtPO(gd.bg)}</dd><dt>Riqueza adicional do nível ${d.lvl}</dt><dd>${d.lvl>=2?`${fmtPO(HOUSE.wealth[d.lvl])} × ${HOUSE.bands[gd.band].toFixed(2).replace('.',',')} (faixa ${esc(gd.band)}) = ${fmtPO(gd.extra)}`:'Nenhuma no nível 1'}</dd><dt>Compras</dt><dd>− ${fmtPO(gd.spent)}</dd><dt>Saldo</dt><dd><b class="${gd.total<0?'cw-bad':''}">${fmtPO(gd.total)}</b></dd></dl>${H['07']?`<a href="${H['07'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}`);
  const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
- const found=q?cat.filter(x=>norm(x.n+' '+x.grp).includes(q)).slice(0,40):[];
+ const found=q?az(cat.filter(x=>norm(x.n+' '+x.grp).includes(q)),x=>x.n).slice(0,40):[];
  h+=box('Comprar itens',`<div class="cw-spf"><input data-q="buyq" value="${esc(st.q.buyq||'')}" placeholder="Buscar arma, armadura ou equipamento…" aria-label="Buscar item para comprar"></div>
   ${found.length?`<div class="cw-spl">${found.map(x=>`<div class="cw-spr"><button class="sm" data-cr="buy" data-v="${esc(x.k)}"${x.cost>gd.total?' disabled':''} aria-label="Comprar ${esc(x.n)}">+</button><span>${esc(x.n)}</span><small>${esc(x.grp)} · ${fmtPO(x.cost)}</small></div>`).join('')}</div>`:q?'<p class="cw-hint">Nada encontrado.</p>':''}
-  ${(b.eq.buy||[]).length?`<h4>Comprados</h4><div class="cw-spl">${b.eq.buy.map((x,i)=>`<div class="cw-spr"><button class="sm" data-cr="unbuy" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO(x.cost*(x.q||1))}</small></div>`).join('')}</div>`:''}`);
+  ${(b.eq.buy||[]).length?`<h4>Comprados</h4><div class="cw-spl">${az(b.eq.buy.map((x,i)=>[x,i]),e=>e[0].n).map(([x,i])=>`<div class="cw-spr"><button class="sm" data-cr="unbuy" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO(x.cost*(x.q||1))}</small></div>`).join('')}</div>`:''}`);
  const P=d.P;const ms=CR.masteries(b);
  h+=box('Em uso',`<div class="fields"><label>Armadura vestida${sel('eq.armor',CR.armors().filter(a=>a.k!=='S').map(a=>[a.id,`${a.n} (${{L:'leve',M:'média',H:'pesada'}[a.k]}, CA ${a.ac}${a.k==='L'?' + Des':a.k==='M'?' + Des máx. 2':''})${P.arm.has(a.k)?'':' · sem treino'}`]),'Nenhuma')}</label><label>Escudo${P.arm.has('S')?'':' (sem treino)'}${sel('eq.shield',CR.armors().filter(a=>a.k==='S').map(a=>[a.id,`${a.n} (+${a.ac} CA)`]),'Nenhum')}</label></div>
   <label>Armas que o personagem usa (aparecem como ataques)</label>${chips('eq.weapons',CR.weapons().map(w=>[w.id,w.n+(CR.wProf(P,w)?'':' (sem prof.)')+(ms.has(w.id)?' ★':'')]),12)}
