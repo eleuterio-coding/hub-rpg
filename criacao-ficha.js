@@ -119,7 +119,7 @@ CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;
  const it=[];for(const fo of CR.featsOf(b)){const f=CR.feats()[fo.f.id];if(f)it.push([`${f.name} (${fo.src}${fo.tl?', nível '+fo.tl:''})`,plain(f.md).slice(0,1400)])}
  for(const[tl,k,v]of choicesTxt(b))it.push([`${k} (nível ${tl})`,v]);
  const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of(x.secs||[]).filter(f=>f.lv===t.k&&!/^(Ability Score Improvement|Epic Boon)$|Subclass( Feature)?$/.test(f.n)))it.push([`${CR.featureN(f.n)} (${CR.nm(C[t.c],b.g)} Lv. ${t.k})`,plain(f.md).slice(0,900)]);
-  const sub=CR.subOf(b,t.c);const sxx=sub&&CR.subclasses(t.c).find(z=>z.id===sub);if(sxx)for(const f of sxx.secs.filter(f=>f.lv===t.k))it.push([`${f.n} (${sxx.name})`,plain(f.md).slice(0,900)])}
+  const sub=CR.subOf(b,t.c);const sxx=sub&&CR.subclasses(t.c).find(z=>z.id===sub);if(sxx)for(const f of sxx.secs.filter(f=>f.lv===t.k))it.push([`${CR.featureN(f.n)} (${sxx.name})`,plain(f.md).slice(0,900)])}
  y=flow(it,y);
  /* magias */
  const sb=spellBook(b,d);if(sb.length||d.spc.length){y=newPage('Magias');let line2=d.spc.map(s=>`${s.n}: CD ${s.dc}, ataque ${sg(s.atk)} (${ABN[s.ab]})`).join('   ');T(line2,M,y,{s:9,w:W-2*M});y+=6;

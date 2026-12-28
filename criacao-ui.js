@@ -203,7 +203,7 @@ function featList(b){const cl=CR.classes();const rows=[];
  for(const t of CR.timeline(b)){if(!t.c)continue;const c=C[t.c];const x=cl[t.c]||{};const secs=(x.secs||[]).filter(s=>s.lv===t.k);
   const list=secs.length?secs.map(s=>[s.n,s.md]):c.f.filter(f=>f[0]===t.k).map(f=>[f[1],'']);
   for(const[n,t2]of list){if(HOUSEF.test(n)||/Subclass Feature$/.test(n))continue;rows.push([t.tl,CR.nm(c,b.g)+' Lv. '+t.k,/ Subclass$/.test(n)?'Subclasse':CR.featureN(n),t2,x.lib])}
-  const sub=CR.subOf(b,t.c);if(sub){const sx=CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))rows.push([t.tl,sx.name,f.n,f.md,sx.lib])}}
+  const sub=CR.subOf(b,t.c);if(sub){const sx=CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))rows.push([t.tl,sx.name,CR.featureN(f.n),f.md,sx.lib])}}
  return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${libA(l)}</details>`).join('')}</div><p class="cw-hint">As melhorias de atributo e a dádiva épica das classes se somam aos talentos das Regras da Casa.</p>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
 CR.featList=featList;
 
@@ -261,7 +261,7 @@ PANE.evolucao=d=>{const b=st.b;const lcs=CR.levelChoices(b);if(!lcs.some(t=>t.c)
   h+=box('Pontos de vida',`<p>Máximo atual: <b>${d.hp}</b> = ${dados} de dados de vida e Constituição${d.hpExtra.map(esc).map(x=>' '+x).join('')}.</p>${r1?`<p class="cw-hint">Nível 1: o máximo do dado (${r1.v}) ${sg(r1.con)} de Constituição${r1.bon.map(([n,v])=>` +${v} de ${esc(n)}`).join('')}.</p>`:''}`)}
  for(const t of lcs){if(!t.c)continue;const c=C[t.c];const l=(b.lc||{})[t.i]||{};const miss=t.L.map(x=>CR.choiceMissing(b,t,x,l)).filter(Boolean);
   const secs=((cl[t.c]||{}).secs||[]).filter(s=>s.lv===t.k).map(s=>s.n);const feats=(secs.length?secs:c.f.filter(f=>f[0]===t.k).map(f=>f[1])).filter(n=>!HOUSEF.test(n)&&!/Subclass Feature$/.test(n)).map(n=>/ Subclass$/.test(n)?'Subclasse':CR.featureN(n));
-  const sub=CR.subOf(b,t.c);const sx=sub&&CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))feats.push(f.n);
+  const sub=CR.subOf(b,t.c);const sx=sub&&CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))feats.push(CR.featureN(f.n));
   if(t.i>0&&t.k===1&&CR.mcBlock(b,t))miss.push('mc');
   h+=`<section class="cw-lv${open?'':' lock'}${miss.length?'':' done'}"><header><b>Nível ${t.tl}</b><span>${esc(nm(c))} Lv. ${t.k}</span>${miss.length?'':'<span class="ntag on">Completo</span>'}</header>${feats.length?`<p class="cw-gain">Ganha: ${feats.map(esc).join(', ')}</p>`:''}`;
   if(!open){h+=`<p class="cw-hint">Complete o nível ${t.tl-1} para liberar este.</p></section>`;continue}
