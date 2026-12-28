@@ -89,7 +89,7 @@ function catalogs(){
  Object.keys(TOOLPT).forEach(k=>delete TOOLPT[k]);Object.assign(TOOLPT,Object.fromEntries(Object.values(TOOLS).flat()));
  for(const r of[RAW.rgear,RAW.rtools])if(r)for(const e of r.en.items||[]){const p=(r.pt.items||[]).find(y=>y.id===e.id);if(p)ITEMPT[norm(e.item)]=p.item}
  for(const k of['advgear','armors'])for(const x of items(k))ITEMPT[norm(enName(x))]=x.name;
- const L=RAW.rlang;if(L){const all=(L.en.items||[]).map(e=>[e.item,((L.pt.items||[]).find(p=>p.id===e.id)||e).item]);if(all.length){LANGS.length=0;LANGS.push(...all);RARE.length=0;Object.keys(LANGPT).forEach(k=>delete LANGPT[k]);Object.assign(LANGPT,Object.fromEntries(all))}}
+ const L=RAW.rlang;if(L){const all=(L.en.items||[]).map(e=>[e.item,((L.pt.items||[]).find(p=>p.id===(e.id||e.item.toLowerCase().replace(/\s+/g,'-')))||e).item]);if(all.length){LANGS.length=0;LANGS.push(...all);RARE.length=0;Object.assign(LANGPT,Object.fromEntries(all))}}
 }
 /* seções "### Level N: Nome": o nome em inglês identifica a característica; o texto e o título saem no idioma escolhido */
 function lvSecs(md){const out=[];String(md||'').split(/\n(?=#{2,4} )/).forEach(p=>{const m=p.match(/^#{2,4} (?:Level|N[ií]vel) (\d+):\s*([^\n]+)/);if(m)out.push({lv:+m[1],n:m[2].trim(),md:p.replace(/^#{2,4} [^\n]*\n?/,'').trim()})});return out}
