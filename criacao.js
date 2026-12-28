@@ -129,7 +129,7 @@ const RACES=[[/half-?elf/i,'khoravar'],[/half-?orc/i,'orc'],[/elf|drow/i,'elf'],
 function parsePre(t){t=String(t||'').replace(/[’]/g,"'");const P={};if(!t||t==='—')return P;
  const lv=t.match(/Level (\d+)\+/);if(lv)P.lv=+lv[1];
  const ab=t.match(new RegExp('('+ABRE+'(?:,? (?:or )?'+ABRE+')*) (?:(\\d+)\\+|score of (\\d+) or higher)'))||t.match(new RegExp('('+ABRE+'(?:,? (?:or )?'+ABRE+')*) (\\d+) or higher'));if(ab){P.ab=ab[1].split(/,\s*|\s+or\s+/).map(abByEn).filter(Boolean);P.abv=+(ab[2]||ab[3])}
- if(/Spellcasting or Pact Magic|ability to cast/i.test(t))P.cast=1;
+ if(/Spellcasting or Pact Magic|Spellcasting Feature|ability to cast/i.test(t))P.cast=1;
  const ar=t.match(/(Light|Medium|Heavy) Armor Training/i);if(ar)P.arm={light:'L',medium:'M',heavy:'H'}[ar[1].toLowerCase()];
  if(/Shield Training/i.test(t))P.arm='S';
  if(/Fighting Style Feature/i.test(t))P.style=1;
