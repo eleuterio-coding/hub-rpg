@@ -266,6 +266,8 @@ function subSpells(b,c,k){const tag=SUBTAG[c],sid=subOf(b,c);if(!tag||!sid||!RAW
  const first=k===C[c].sub;if(!ids.length&&!(ask&&first))return null;
  return{fixed:ids,tag,ask:first?ask:null,name:x.name}}
 CR.subSpells=subSpells;
+const FIXSP={paladin:[[2,"Paladin's Smite",['Divine Smite']],[5,'Faithful Steed',['Find Steed']]],ranger:[[1,'Favored Enemy',["Hunter's Mark"]]],druid:[[1,'Druidic',['Speak with Animals']]],
+ warlock:[[9,'Contact Patron',['Contact Other Plane']]],bard:[[20,'Words of Creation',['Power Word Heal','Power Word Kill']]]};
 /* grupos de escolha de magia, em ordem de nível total; cada um só libera quando os anteriores estão completos */
 function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
  for(const fo of featsOf(b)){const f=FS[fo.f.id];if(!f||!f.spells)continue;const sp=f.spells;const t0=Math.max(1,fo.tl);const who=(EN()?'Feat: ':'Talento: ')+f.name;
@@ -287,8 +289,9 @@ function spellGroups(b){const g=[];const tl=timeline(b);const FS=CR.feats();
    if(x.t==='arcanum')g.push({key:`${t.c}:${t.tl}:arcanum`,tl:t.tl,who,type:'known',n:1,list:[cl.cast.list],exactC:x.c,maxC:x.c,src:t.c,tag:'arcanum'})}
   if((l.invoc||[]).includes('pact-of-the-tome')){g.push({key:`${t.c}:${t.tl}:tomec`,tl:t.tl,who:who+' (Pact of the Tome)',type:'cant',n:3,list:null,src:'tome'});g.push({key:`${t.c}:${t.tl}:tomer`,tl:t.tl,who:who+' (Pact of the Tome)',type:'known',n:2,list:null,exactC:1,maxC:1,ritual:1,src:'tome'})}}
  for(const t of tl){if(!t.c)continue;const s=subSpells(b,t.c,t.k);if(s)g.push({key:`${t.c}:${t.tl}:sub`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:s.tag,fixed:s.fixed,ask:s.ask,subName:s.name})}
- /* Destruição do Paladino (regra base): Destruição Divina sempre preparada a partir do nível 2 */
- for(const t of tl){if(t.c!=='paladin'||t.k!==2)continue;const id=memo('spid:divine-smite',()=>(items('spells').find(s=>slug(enName(s))==='divine-smite')||{}).k);if(id)g.push({key:`${t.c}:${t.tl}:cls`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:'classe',fixed:[id],subName:CR.featureN("Paladin's Smite")})}
+ /* magias que a própria classe dá, sempre preparadas (regras base): [nível de classe, característica, magias] */
+ for(const t of tl){for(const[lv,feat,names]of FIXSP[t.c]||[]){if(t.k!==lv)continue;const ids=names.map(n=>memo('spid:'+n,()=>(items('spells').find(s=>slug(enName(s))===slug(n))||{}).k)).filter(Boolean);
+  if(ids.length)g.push({key:`${t.c}:${t.tl}:cls`,tl:t.tl,who:clsWho(b,t.c,t.k),type:'auto',n:0,list:null,src:t.c,tag:'classe',fixed:ids,subName:CR.featureN(feat)})}}
  void invOf;
  return g.sort((a,c)=>a.tl-c.tl)}
 CR.spellGroups=spellGroups;
