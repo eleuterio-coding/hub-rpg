@@ -676,21 +676,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=601378de44"></script>
-<script src="i18n.js?v=601378de44"></script>
-<script src="qrcode.js?v=601378de44"></script>
-<script src="regras.js?v=601378de44"></script>
-<script src="importar.js?v=601378de44"></script>
-<script src="criacao-dados.js?v=601378de44"></script>
-<script src="criacao.js?v=601378de44"></script>
-<script src="criacao-ui.js?v=601378de44"></script>
-<script src="criacao-ficha.js?v=601378de44"></script>
-<script src="criacao-mesa.js?v=601378de44"></script>
+<script src="i18n-en.js?v=31bd692d88"></script>
+<script src="i18n.js?v=31bd692d88"></script>
+<script src="qrcode.js?v=31bd692d88"></script>
+<script src="regras.js?v=31bd692d88"></script>
+<script src="importar.js?v=31bd692d88"></script>
+<script src="criacao-dados.js?v=31bd692d88"></script>
+<script src="criacao.js?v=31bd692d88"></script>
+<script src="criacao-ui.js?v=31bd692d88"></script>
+<script src="criacao-ficha.js?v=31bd692d88"></script>
+<script src="criacao-mesa.js?v=31bd692d88"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=601378de44"></script>
-<script src="config.js?v=601378de44"></script>
+<script src="forja-encontros.js?v=31bd692d88"></script>
+<script src="config.js?v=31bd692d88"></script>
 </head>
 <body>
 <div class="app">
@@ -2037,7 +2037,7 @@ const siteUrl=()=>location.origin+location.pathname;
 function qrSvg(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){return''}}
 function inviteHtml(){const o=S.signup!==false;
  return`<section class="ngrp"><h2>Convidar jogadores</h2><div class="box uinv"><div class="uqr">${qrSvg(siteUrl())}</div><div class="uinvt"><h3>Aponte a câmera do celular para o QR</h3>
- <p>O hub abre no celular. A pessoa entra com o Google ou cria uma conta com e-mail e senha, pede para entrar e aparece em "Pedidos para entrar", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.</p>
+ <p>O hub abre no celular. A pessoa cria uma conta com e-mail e senha, pede para entrar e aparece em "Pedidos para entrar", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.</p>
  <div class="uurl">${h(siteUrl())}</div>
  <div class="row"><button class="sm" data-a="copylink">Copiar link</button><span class="ntag ${o?'on':'cancel'}">${o?'Cadastros abertos':'Cadastros fechados'}</span><button class="sm" data-a="signup" data-v="${o?'0':'1'}">${o?'Fechar cadastros':'Abrir cadastros'}</button></div>
  ${o?'':'<p class="nsub">Com os cadastros fechados, quem ler o QR não consegue pedir para entrar.</p>'}</div></div></section>`}

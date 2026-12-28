@@ -719,7 +719,7 @@ window.I18N_EN={
 "Nível {n}": "Level {n}",
 "O combate da mesa, em tempo real": "The table's combat, in real time",
 "O espaço entre os cards e o tamanho das imagens.": "The space between cards and the size of images.",
-"O hub abre no celular. A pessoa entra com o Google ou cria uma conta com e-mail e senha, pede para entrar e aparece em \"Pedidos para entrar\", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.": "The hub opens on the phone. The person signs in with Google or creates an account with email and password, asks to join and shows up in \"Requests to join\", here on this page, for you to approve. Nobody sees anything of the table before that.",
+"O hub abre no celular. A pessoa cria uma conta com e-mail e senha, pede para entrar e aparece em \"Pedidos para entrar\", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.": "The hub opens on the phone. The person an account with email and password, asks to join and shows up in \"Requests to join\", here on this page, for you to approve. Nobody sees anything of the table before that.",
 "O jogador não consegue mudar o próprio nome. O avatar ele pode trocar no perfil dele.": "Players can't change their own name. They can change the avatar in their profile.",
 "O login com Google ainda não foi ativado no Firebase.": "Google sign-in hasn't been enabled in Firebase yet.",
 "O mestre ainda não liberou nenhuma campanha para você.": "The GM hasn't revealed any campaign to you yet.",
