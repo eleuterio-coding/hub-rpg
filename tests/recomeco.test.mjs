@@ -40,3 +40,11 @@ test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
  const d=CR.derive(b);assert.equal(d.lvl,5);assert.equal(d.hp,12+4*8);assert.equal(d.pb,3);
  assert.ok(CR.pending({...b,base:{...b.base,FOR:19}}).atributos,'a Regra da Casa 06 continua valendo');
 });
+
+test('criação: o motor oferece tudo o que as telas chamam', () => {
+  const src = ['index.html', 'criacao-ui.js', 'criacao-ficha.js'].map(f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n');
+  const all = src + readFileSync(new URL('../criacao.js', import.meta.url), 'utf8');
+  const used = new Set([...all.matchAll(/\bCR\.([A-Za-z_]\w*)/g)].map(m => m[1]));
+  for (const n of used) assert.ok(new RegExp(`CR\\.${n}\\s*=(?!=)|[{,]\\s*${n}\\s*[:,}]`).test(all), 'CR.' + n + ' não está definido');
+  for (const m of all.matchAll(/CR\.MODS\.(\w+)/g)) assert.ok(m[1] === 'all' || all.includes('MODS.' + m[1] + '='), 'MODS.' + m[1]);
+});

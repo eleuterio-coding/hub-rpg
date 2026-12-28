@@ -40,6 +40,8 @@ const ITEMPT={};
 const CATS={species:'Raças',classes:'Classes',subclasses:'Subclasses',backgrounds:'Antecedentes',feats:'Talentos',spells:'Magias',weapons:'Armas',armors:'Armaduras',advgear:'Equipamentos de Aventura',tools:'Ferramentas',poisons:'Venenos',mounts:'Montarias e Veículos'};
 const FILES={house:'regras-da-casa',rgear:['equipamentos-de-aventura','adventuring-gear'],rtools:['ferramentas','tools'],rlang:['idiomas','languages']};
 const MODS={all:[...Object.keys(CATS),...Object.keys(FILES)]};
+/* o assistente só desenha com tudo carregado (catalogs() monta armas, armaduras e idiomas) */
+MODS.base=MODS.all;MODS.spells=['spells'];MODS.gear=[];MODS.house=[];
 CR.MODS=MODS;
 const RAW={},ST={},X={};
 CR.onload=null;
@@ -55,6 +57,8 @@ CR.need=fs=>{let ok=true;for(const f of fs){if(RAW[f])continue;ok=false;if(ST[f]
 CR.failed=fs=>{for(const f of fs)if(['deny','err'].includes(ST[f]))return ST[f];return''};
 CR.failMsg=w=>w==='deny'?'Só quem entrou na mesa pode ler as regras.':'Não consegui abrir as regras. Recarregue a página.';
 CR.raw=f=>RAW[f];
+/* as regras estão carregadas? (senão, PV e CA da ficha não são recalculados) */
+CR.has=()=>MODS.all.every(f=>RAW[f]);
 const memo=(k,fn)=>X[k]||(X[k]=fn());
 const lib=(cat,k)=>`#biblioteca/${encodeURIComponent(cat)}/${encodeURIComponent('_imp~imp-'+k)}`;
 CR.lib=lib;
