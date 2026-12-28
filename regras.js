@@ -78,6 +78,7 @@ A['equipamentos-de-aventura']=d=>({attribution:d.attribution,
  facts:x=>x.facts||[['Peso',x.weight],['Custo',x.cost]],list:{cls:'gear',cols:[['weight','Peso'],['cost','Custo'],['fn','Função']]}});
 /* regras do SRD 5.2.1 (CC BY 4.0) e as importadas, numa tabela só, agrupadas por assunto (pedido do Rafael, 2026-12-27) */
 const RGROUPS=[
+ ['sidekick','Sidekicks','Sidekicks',''],
  ['base','Fundamentos do Jogo','Game Basics','rhythm-of-play the-six-abilities d20-tests proficiency glossary-conventions ability-check ability-score-and-modifier advantage adventure campaign d20-test difficulty-class disadvantage expertise heroic-inspiration passive-perception per-day round-down save saving-throw skill simultaneous-effects'],
  ['pers','Criação e Evolução de Personagem','Character Creation and Advancement','choose-a-character-sheet create-your-character level-advancement starting-at-higher-levels multiclassing creating-a-background character-sheet experience-points player-character alignment'],
  ['acoes','Ações','Actions','actions action bonus-action opportunity-attacks reaction'],
@@ -93,7 +94,7 @@ const RGROUPS=[
 const TAGPT={Action:'Ação','Area of Effect':'Área de Efeito',Attitude:'Atitude',Condition:'Condição',Hazard:'Perigo'};
 const TAGG={Action:'acoes','Area of Effect':'magia',Attitude:'social',Condition:'cond',Hazard:'perigo'};
 /* id sem o sufixo do glossário → grupo; "reach" e "spellcasting" importados são de equipamento, não os do glossário */
-function rgroup(id,tag,imp){const k=id.replace(/-glossary$/,'');if(tag&&TAGG[tag])return TAGG[tag];
+function rgroup(id,tag,imp){const k=id.replace(/-glossary$/,'');if(/sidekick/i.test(k))return'sidekick';if(tag&&TAGG[tag])return TAGG[tag];
  const l=RGROUPS.filter(g=>g[3].split(' ').includes(k));const g=imp?l[l.length-1]:l[0];return g?g[0]:'base'}
 const gname=k=>{const g=RGROUPS.find(q=>q[0]===k);return EN()?g[2]:g[1]};
 const gsort=(a,b)=>RGROUPS.findIndex(g=>g[0]===a.gk)-RGROUPS.findIndex(g=>g[0]===b.gk)||a.name.localeCompare(b.name,EN()?'en':'pt');

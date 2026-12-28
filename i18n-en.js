@@ -1,6 +1,32 @@
 /* Dicionário português -> inglês das telas do hub (o código está em português; inglês é o idioma padrão).
    {n} = qualquer número; {s} = "s" quando o número não é 1. Gerado a partir das telas; para corrigir uma tradução, edite aqui. */
 window.I18N_EN={
+"Criar Sidekick": "Create Sidekick",
+"Editar Sidekick": "Edit Sidekick",
+"Criatura de ND até ½ com classe de sidekick": "Creature of CR ½ or lower with a sidekick class",
+"Sidekicks dos Personagens": "Character Sidekicks",
+"Atrele cada sidekick a um personagem jogador": "Link each sidekick to a player character",
+"Escolha, em cada sidekick, o personagem jogador a que ele fica atrelado.": "For each sidekick, choose the player character it is linked to.",
+"Criatura (ND até ½)": "Creature (CR ½ or lower)",
+"Papel do Conjurador": "Spellcaster role",
+"Personagem jogador": "Player character",
+"Nenhum (fica com o mestre)": "None (stays with the GM)",
+"Especialista": "Expert",
+"Conjurador": "Spellcaster",
+"Combatente": "Warrior",
+"Curandeiro": "Healer",
+"Prodígio": "Prodigy",
+"Sem personagem": "No character",
+"Nenhum sidekick criado.": "No sidekicks yet.",
+"Sidekick criado.": "Sidekick created.",
+"Sidekick salvo.": "Sidekick saved.",
+"Sidekick excluído.": "Sidekick deleted.",
+"Sidekick vinculado.": "Sidekick linked.",
+"Vínculo retirado.": "Link removed.",
+"Escolha a criatura.": "Choose the creature.",
+"Especialista e Conjurador precisam falar um idioma.": "Expert and Spellcaster must be able to speak a language.",
+"Nenhum monstro de ND até ½ na Biblioteca. Abra a Biblioteca uma vez e tente de novo.": "No monster of CR ½ or lower in the Library. Open the Library once and try again.",
+"O texto das regras de sidekick ainda não foi importado na Biblioteca.": "The sidekick rules text has not been imported into the Library yet.",
 "(ainda não liberada no seu nível)": "(not unlocked at your level yet)",
 "+ Encontro nesta sessão": "+ Encounter in this session",
 "+1 em cada um dos três": "+1 to each of the three",
@@ -2106,3 +2132,9 @@ window.I18N_EN_P.unshift([/^(.+) Lv\. (\d+)( \(.+\))?$/,(m,a,n,s)=>(window.I18N.
 [/^(Diminuir|Aumentar) exaustão$/,(m,a)=>(a==='Diminuir'?'Decrease':'Increase')+' exhaustion'],
 [/^Slot spent of (\d+)º círculo (\d+)$/,'Level $1 slot spent $2'],[/^Espaço gasto de (\d+)º círculo (\d+)$/,'Level $1 slot spent $2'],
 [/^\+1 em (.+)$/,(m,a)=>'+1 to '+(window.I18N.tr(a)||a).trim()]);
+
+/* sidekicks: trechos variáveis */
+(()=>{const t=s=>(window.I18N&&window.I18N.tr(s))||s;(window.I18N_EN_P=window.I18N_EN_P||[]).unshift(
+[/^PV (\d+) · Bônus de Proficiência \+(\d+)(?: · (Esta criatura não fala: só pode ser Combatente\.))?$/,(m,a,b,c)=>'HP '+a+' · Proficiency Bonus +'+b+(c?' · This creature cannot speak: Warrior only.':'')],
+[/^Características de (.+)$/,(m,a)=>t(a.replace(/ \(.*\)$/,''))+' features'],[/^Criatura: (.+)$/,'Creature: $1'],
+[/^Conjurador \((Mago|Curandeiro|Prodígio)\)( Lv\. \d+)?$/,(m,a,l)=>'Spellcaster ('+t(a)+')'+(l||'')])})();

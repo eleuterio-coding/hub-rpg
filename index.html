@@ -676,21 +676,22 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=55b05a6d8f"></script>
-<script src="i18n.js?v=55b05a6d8f"></script>
-<script src="qrcode.js?v=55b05a6d8f"></script>
-<script src="regras.js?v=55b05a6d8f"></script>
-<script src="importar.js?v=55b05a6d8f"></script>
-<script src="criacao-dados.js?v=55b05a6d8f"></script>
-<script src="criacao.js?v=55b05a6d8f"></script>
-<script src="criacao-ui.js?v=55b05a6d8f"></script>
-<script src="criacao-ficha.js?v=55b05a6d8f"></script>
-<script src="criacao-mesa.js?v=55b05a6d8f"></script>
+<script src="i18n-en.js?v=7a774446a8"></script>
+<script src="i18n.js?v=7a774446a8"></script>
+<script src="qrcode.js?v=7a774446a8"></script>
+<script src="regras.js?v=7a774446a8"></script>
+<script src="importar.js?v=7a774446a8"></script>
+<script src="criacao-dados.js?v=7a774446a8"></script>
+<script src="criacao.js?v=7a774446a8"></script>
+<script src="criacao-ui.js?v=7a774446a8"></script>
+<script src="criacao-ficha.js?v=7a774446a8"></script>
+<script src="criacao-mesa.js?v=7a774446a8"></script>
+<script src="sidekick.js?v=7a774446a8"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=55b05a6d8f"></script>
-<script src="config.js?v=55b05a6d8f"></script>
+<script src="forja-encontros.js?v=7a774446a8"></script>
+<script src="config.js?v=7a774446a8"></script>
 </head>
 <body>
 <div class="app">
@@ -1439,7 +1440,7 @@ function nInicio(){
  <div class="n2">${blk('Resumo da última sessão',rec)}${blk('Recado do mestre',msg)}</div></div>`}
 /* Ante-salas */
 function libCrumb(t){const i=S.did.indexOf('/'),c=S.did.slice(0,i);return`<a href="#visao">Início</a> ${ic('chev')} <a href="#biblioteca">${t[1]}</a> ${ic('chev')} <a href="#biblioteca/${encodeURIComponent(c)}">${h(catN(c))}</a> ${ic('chev')} <b>${h(window.RG?RG.entryName(c,S.did.slice(i+1)):'')}</b>`}
-function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='criar'?(S.tab==='personagens'?(parts[1]?'Editar personagem':'Criar Personagem'):(parts[1]?'Editar NPC':'Criar NPC')):parts[0]==='editar'?nm2[0]:parts[0]==='alteracoes'?'Alterações dos jogadores':nm2[1];
+function lobbyCrumb(t){const parts=String(S.did).split('/');const nm2=S.tab==='personagens'?['Editar Personagens','Visualizar Personagens']:['Editar NPCs','Visualizar NPCs'];const lab=parts[0]==='criar'?(S.tab==='personagens'?(parts[1]?'Editar personagem':'Criar Personagem'):(parts[1]?'Editar NPC':'Criar NPC')):parts[0]==='editar'?nm2[0]:parts[0]==='alteracoes'?'Alterações dos jogadores':parts[0]==='sidekicks'?'Sidekicks dos Personagens':nm2[1];
  if(parts[0]==='criar'){const b0=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;if(!parts[1])return b0+`<b>${lab}</b>`;const n0=S.tab==='personagens'?(findChar(parts[1])||{}).name:(items()[parts[1]]||{}).name;return b0+`<a href="#${S.tab}/ver/${h(parts[1])}">${h(n0||'Não encontrado')}</a> ${ic('chev')} <b>${lab}</b>`}
  const base=`<a href="#visao">Início</a> ${ic('chev')} <a href="#${S.tab}">${t[1]}</a> ${ic('chev')} `;
  if(parts.length<2)return base+`<b>${lab}</b>`;
@@ -1453,22 +1454,24 @@ function linkGroups(arr,row){const g=new Map();
 const findChar=k=>{const[o,id]=String(k).split('~');const c=((S.chars[o]||{}).list||[]).find(x=>x.id===id);return c?{...c,owner:o}:null};
 function charsVisible(){const gm=asGM();return allChars().filter(c=>gm||c.owner===S.me||(c.campaign&&items()[c.campaign])||(c.adventure&&items()[c.adventure])||(c.session&&items()[c.session]))}
 const canEditC=c=>asGM()||(c.owner===S.me&&S.canW);
-function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner),clogNew().some(x=>x.owner===c.owner&&x.cid===c.id)&&'● Alterado'].filter(Boolean).join(' · ');
+function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner),c.sk&&'Sidekick',clogNew().some(x=>x.owner===c.owner&&x.cid===c.id)&&'● Alterado'].filter(Boolean).join(' · ');
  const act=mode==='editar'?`data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}"`:`data-a="nopen" data-h="#personagens/ver/${h(c.owner)}~${h(c.id)}"`;
  return`<div class="nrow" role="link" tabindex="0" ${act}><div class="ncov th">${hasImg(c)?imgEl(c):`<div class="ph-img">${h((c.name||'?')[0].toUpperCase())}</div>`}</div><div class="nbody"><h3>${h(c.name||'Sem nome')}</h3><div class="nsub">${h(sub)}</div></div><div class="nright"><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span>${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
 function nPersonagens(){
  const w=S.canW||asGM();const d=String(S.did||'');
  if(!d)return`<div class="vstack npg">${nHead('Personagens','Crie, edite e consulte os personagens da mesa')}${lobby([
-  ...(w?[['user','Criar Personagem','Criação completa, passo a passo, com as regras dos módulos','href="#personagens/criar"'],['bolt','Criar Personagem Rápido','Só o essencial: nome, raça, classe, nível e vínculo','data-a="cquick"']]:[]),
+  ...(w?[['user','Criar Personagem','Criação completa, passo a passo, com as regras dos módulos','href="#personagens/criar"'],['bolt','Criar Personagem Rápido','Só o essencial: nome, raça, classe, nível e vínculo','data-a="cquick"']]:[]),...(asGM()?[['mask','Criar Sidekick','Criatura de ND até ½ com classe de sidekick','data-a="skopen"'],['user','Sidekicks dos Personagens','Atrele cada sidekick a um personagem jogador','href="#personagens/sidekicks"']]:[]),
   ['pencil','Editar Personagens',asGM()?'Todos os personagens da mesa':'Os seus personagens','href="#personagens/editar"'],
   ['eye','Visualizar Personagens',asGM()?'Todos os personagens da mesa':'Os personagens que você pode ver','href="#personagens/ver"'],...(asGM()?[['cal','Alterações dos jogadores',clogNew().length?`${clogNew().length} para ver`:'Nenhuma novidade','href="#personagens/alteracoes"']]:[])])}</div>`;
  const [mode,key]=d.split('/');
  if(mode==='alteracoes'&&asGM())return nClog();
+ if(mode==='sidekicks'&&asGM())return window.skPage?skPage():'';
  if(key){const c=findChar(key);if(!c||!charsVisible().some(x=>x.owner===c.owner&&x.id===c.id))return'<div class="empty">Personagem não encontrado ou sem acesso. <a href="#personagens/ver">Voltar</a></div>';
   const meta=[['castle','Campanha',c.campaign&&items()[c.campaign]?`<a href="#campanhas/${h(c.campaign)}">${h(campName(c.campaign))}</a>`:'Nenhuma'],['map','Aventura',c.adventure&&items()[c.adventure]?`<a href="#aventuras/${h(c.adventure)}">${h(advName(c.adventure))}</a>`:'Nenhuma'],['cal','Sessão',c.session&&items()[c.session]?`<a href="#sessoes/${h(c.session)}">${h(advName(c.session))}</a>`:'Nenhuma'],['user','Jogador',h(c.owner===S.gmUid?'Mestre':nm(c.owner))]];
   const kv=a=>a.filter(([,v])=>v!==''&&v!=null).map(([l,v])=>`<div class="nkv"><small>${l}</small><span>${h(v)}</span></div>`).join('');
   return`<div class="vstack npg"><div class="nfeat ndet">${`<div class="ncov big">${hasImg(c)?imgEl(c,1):'<div class="ph-img">'+ic('img')+'<span>Retrato</span></div>'}</div>`}<div class="nbody"><div class="nlab">Personagem</div><h1>${h(c.name||'Sem nome')}</h1><div><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span></div><div class="nsub">${h([subOf(c),lvTxt(c)].filter(Boolean).join(' · '))}</div><div class="nmetas">${meta.map(([i,l,v])=>`<div>${ic(i)}<small>${l}</small><span>${v}</span></div>`).join('')}</div><div class="row">${canEditC(c)?`<button class="p" data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('pencil')}Editar</button>${isV2(c)?'':`<button data-a="nopen" data-h="#personagens/criar/${h(c.owner)}~${h(c.id)}">${ic('user')}${c.b?'Refazer no passo a passo':'Completar no passo a passo'}</button>`}`:''}${isV2(c)?`<button data-a="crpdf" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('download')}Exportar PDF</button>${canEditC(c)?`<button class="s" data-a="delv" data-o="${h(c.owner)}" data-id="${h(c.id)}">${ic('x')}Excluir</button>`:''}`:''}</div></div></div>
   ${gmGold(c)}
+  ${window.skSheet?skSheet(c):''}
   ${isV2(c)?askPdf(c.owner+'~'+c.id,`data-o="${h(c.owner)}" data-id="${h(c.id)}"`)+crPlay(c)+(asGM()?clogHtml(c):''):`<section class="ngrp"><h2>Ficha</h2><div class="box nkvs">${kv([['PV',`${c.hp??''} / ${c.hpMax??''}`],['CA',c.ca],...ATTR.map(a=>[a,`${c[a]??10} (${sg(mod(c[a]))})`])])}</div></section>${asGM()?clogHtml(c):''}`}
   ${isV2(c)?'':c.skills||c.inv?`<section class="ngrp"><h2>Perícias e itens</h2><div class="box nkvs">${kv([['Perícias e proficiências',c.skills],['Itens e equipamento',c.inv]])}</div></section>`:''}
   ${!isV2(c)&&(c.concept||c.notes)?`<section class="ngrp"><h2>História</h2><div class="box ntxt">${h([c.concept,c.notes].filter(Boolean).join('\n\n'))}</div></section>`:''}</div>`}
@@ -1551,7 +1554,7 @@ async function crSaveNpc(cur,{b,d,file,imgDel}){
  const im=await crImg(old,file,imgDel,imgAllow(it),S.me,1600);
  if(im.img){it.img=im.img;it.imgN=im.imgN;if(im.img!==old.img)it.imgAllow=imgAllow(it)}else{delete it.img;delete it.imgN;delete it.imgAllow}
  S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();S.askPdf=id;toast(cur?'NPC salvo.':'NPC criado.');location.hash='#npcs/ver/'+id}
-function editChar(o,id){const c=findChar(o+'~'+id);if(c&&c.b)location.hash='#personagens/criar/'+o+'~'+id;else charForm(o,id)}
+function editChar(o,id){const c=findChar(o+'~'+id);if(c&&c.sk&&asGM()&&window.skForm){skForm(o+'~'+id);return}if(c&&c.b)location.hash='#personagens/criar/'+o+'~'+id;else charForm(o,id)}
 const isV2=x=>!!(x&&x.b&&window.CR&&x.b.v===CR.V);
 function crSheet(b,kind){if(!window.CR||!CR.sheetHtml)return'';const need=CR.MODS.all;
  {const f=CR.failed(need);if(f)return`<div class="empty">${h(CR.failMsg(f))}</div>`}
@@ -1862,7 +1865,7 @@ async function saveChar(del){
  const{owner,cid}=S.cform;const cur=((S.chars[owner]||{}).list||[]).slice();let lst;
  const oldC=cur.find(x=>x.id===cid)||{};
  if(del){lst=cur.filter(x=>x.id!==cid);if(oldC.img)delImg(oldC.img,oldC.imgN)}
- else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','race','cls','status'])c[k]=fm.elements[k].value;Object.assign(c,linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),oldC));c.star=fm.elements.star.checked;c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
+ else{const im=await takeImg(oldC,'all',owner,800);if(!im)return;const fm=$('#chf'),c={id:cid||uid()};if(im.img){c.img=im.img;c.imgN=im.imgN}for(const k of['name','concept','skills','inv','notes','race','cls','status'])c[k]=fm.elements[k].value;Object.assign(c,linksFor(Object.fromEntries(LINKS.map(k=>[k,(fm.elements[k]||{}).value])),oldC));c.star=fm.elements.star.checked;if(oldC.sk){c.sk=oldC.sk;c.pc=oldC.pc}c.upd=Date.now();for(const k of['level','hp','hpMax','ca','initB',...ATTR])c[k]=+fm.elements[k].value||0;
   lst=cid?cur.map(x=>x.id===cid?c:x):[...cur,c]}
  const d={list:lst};S.chars[owner]=d;put('hub_chars/'+owner,d);if(!del){const nc=lst.find(x=>x.id===(cid||lst[lst.length-1].id));logChange(owner,cid?oldC:null,nc)}else if(cid)logChange(owner,oldC,null);close();render()}
 function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const was=d.list.find(c=>c.id===cid);const lst=d.list.map(c=>c.id===cid?{...c,hp:fn(+c.hp||0,+c.hpMax||0)}:c);S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});if(was)logChange(owner,was,lst.find(c=>c.id===cid));render()}
