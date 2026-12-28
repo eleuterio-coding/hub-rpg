@@ -676,21 +676,21 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=84bbe77306"></script>
-<script src="i18n.js?v=84bbe77306"></script>
-<script src="qrcode.js?v=84bbe77306"></script>
-<script src="regras.js?v=84bbe77306"></script>
-<script src="importar.js?v=84bbe77306"></script>
-<script src="criacao-dados.js?v=84bbe77306"></script>
-<script src="criacao.js?v=84bbe77306"></script>
-<script src="criacao-ui.js?v=84bbe77306"></script>
-<script src="criacao-ficha.js?v=84bbe77306"></script>
-<script src="criacao-mesa.js?v=84bbe77306"></script>
+<script src="i18n-en.js?v=3d16424311"></script>
+<script src="i18n.js?v=3d16424311"></script>
+<script src="qrcode.js?v=3d16424311"></script>
+<script src="regras.js?v=3d16424311"></script>
+<script src="importar.js?v=3d16424311"></script>
+<script src="criacao-dados.js?v=3d16424311"></script>
+<script src="criacao.js?v=3d16424311"></script>
+<script src="criacao-ui.js?v=3d16424311"></script>
+<script src="criacao-ficha.js?v=3d16424311"></script>
+<script src="criacao-mesa.js?v=3d16424311"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=84bbe77306"></script>
-<script src="config.js?v=84bbe77306"></script>
+<script src="forja-encontros.js?v=3d16424311"></script>
+<script src="config.js?v=3d16424311"></script>
 </head>
 <body>
 <div class="app">
@@ -1758,7 +1758,7 @@ function vJogadores(){
  ${ms.map(id=>{const cs=allChars().filter(c=>c.owner===id);const n=Object.values(S.gmI).filter(i=>Array.isArray(i.reveal)&&i.reveal.includes(id)).length;
   return`<tr><td><b>${h(nm(id))}</b></td><td><span class="pill next">Jogador</span></td><td>${h(cs.map(c=>c.name).join(', ')||'—')}</td><td>${n}</td><td><button class="sm d" data-a="kick" data-id="${h(id)}">Remover da mesa</button></td></tr>`}).join('')}
  </tbody></table></div></div><p class="note">Remover da mesa corta o acesso na hora e desfaz as liberações individuais. As fichas da pessoa continuam guardadas.</p></div>
- <div class="rcol">${signupPanel()}<div class="pn"><h3>${ic('link')}Convidar jogadores</h3><p style="margin:0 0 10px;color:var(--ink2)">Mande o endereço deste site. A pessoa cria uma conta, pede para entrar e aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.${S.signup===false?' <b>Abra os cadastros antes de mandar o link.</b>':''}</p><button class="sm" data-a="copylink">Copiar link do site</button></div></div></div></div>`}
+ <div class="rcol">${signupPanel()}<div class="pn"><h3>${ic('link')}Convidar jogadores</h3><p style="margin:0 0 10px;color:var(--ink2)">Mande o endereço deste site. A pessoa cria uma conta, o pedido é enviado sozinho e ela aparece aqui para você aprovar. Ninguém vê nada da mesa antes da sua aprovação.${S.signup===false?' <b>Abra os cadastros antes de mandar o link.</b>':''}</p><button class="sm" data-a="copylink">Copiar link do site</button></div></div></div></div>`}
 /* ----- Configurações ----- */
 function slotRow(key,label,hint){const v=layImg(key);return`<div class="slot"><div class="pv">${v?imgEl(v,1):'Sem imagem'}</div><div><b>${h(label)}</b><small class="note">${h(hint||'')}</small></div><label class="sm" style="margin:0"><span class="pill" style="cursor:pointer;padding:6px 12px">${v?'Trocar':'Enviar'}</span><input type="file" accept="image/*" data-slot="${h(key)}" hidden></label>${v?`<button class="sm s" data-a="slotdel" data-v="${h(key)}">Remover</button>`:''}</div>`}
 function vConfig(){
@@ -1768,7 +1768,7 @@ function vConfig(){
  <div class="pn"><h3>${ic('img')}Categorias da Biblioteca</h3>${libCats(libItems()).map(([k])=>slotRow('cat.'+k,catN(k))).join('')}</div>
  </div><div class="rcol"><div class="pn"><h3>${ic('help')}Como funciona</h3><p style="margin:0;color:var(--ink2)">As imagens são reduzidas e comprimidas no navegador e ficam guardadas dentro da mesa, sem custo. Todos os jogadores aprovados veem as imagens do layout.</p></div></div></div></div>`}
 function vAjuda(){
- const q=[['Como convido jogadores?','Mande o endereço do site. A pessoa cria conta e pede para entrar; você aprova em Usuários.'],['Como libero algo para os jogadores?','Tudo nasce oculto. Em cada item, use Liberar a todos, ou edite e escolha Jogadores escolhidos.'],['As notas do mestre aparecem para alguém?','Nunca. Elas ficam só na sua cópia e as regras do banco bloqueiam a leitura pelos jogadores.'],['Como coloco as imagens do layout?','Em Configurações, envie o logotipo, a ilustração do menu, os cabeçalhos das páginas e as imagens das categorias.'],['Como funciona o combate?','Todo encontro pertence a uma sessão. Em Sessões ou Encontros, crie o encontro, prepare o combate, adicione NPCs e personagens, role a iniciativa e clique em Iniciar. Os jogadores acompanham ao vivo.'],['Quanto custa?','Nada. O site fica no GitHub Pages e os dados no plano gratuito do Firebase.']];
+ const q=[['Como convido jogadores?','Mande o endereço do site. A pessoa cria conta e o pedido é enviado sozinho; você aprova em Usuários.'],['Como libero algo para os jogadores?','Tudo nasce oculto. Em cada item, use Liberar a todos, ou edite e escolha Jogadores escolhidos.'],['As notas do mestre aparecem para alguém?','Nunca. Elas ficam só na sua cópia e as regras do banco bloqueiam a leitura pelos jogadores.'],['Como coloco as imagens do layout?','Em Configurações, envie o logotipo, a ilustração do menu, os cabeçalhos das páginas e as imagens das categorias.'],['Como funciona o combate?','Todo encontro pertence a uma sessão. Em Sessões ou Encontros, crie o encontro, prepare o combate, adicione NPCs e personagens, role a iniciativa e clique em Iniciar. Os jogadores acompanham ao vivo.'],['Quanto custa?','Nada. O site fica no GitHub Pages e os dados no plano gratuito do Firebase.']];
  return`<div class="vstack">${pageHead('Ajuda','Respostas rápidas sobre o uso da mesa.','help')}<div class="with"><div class="vstack" style="gap:12px">${q.map(([a,b])=>`<div class="pn"><h3>${ic('help')}${a}</h3><p style="margin:0;color:var(--ink2)">${b}</p></div>`).join('')}</div><div class="rcol"><div class="pn"><h3>${ic('dice')}Sistema de regras</h3><p style="margin:0;color:var(--ink2)">Provisório: d20 genérico. Atributo de 3 a 20, modificador = (valor − 10) ÷ 2. Teste: 1d20 + modificador contra a dificuldade do mestre. Natural 20 é crítico; natural 1 é falha.</p></div></div></div></div>`}
 
 function charSheet(owner,id){const c={...((S.chars[owner]||{}).list||[]).find(x=>x.id===id),owner};if(!c.id)return;const ed=(c.owner===S.me||asGM())&&S.canW;
@@ -2037,7 +2037,7 @@ const siteUrl=()=>location.origin+location.pathname;
 function qrSvg(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){return''}}
 function inviteHtml(){const o=S.signup!==false;
  return`<section class="ngrp"><h2>Convidar jogadores</h2><div class="box uinv"><div class="uqr">${qrSvg(siteUrl())}</div><div class="uinvt"><h3>Aponte a câmera do celular para o QR</h3>
- <p>O hub abre no celular. A pessoa cria uma conta com e-mail e senha, pede para entrar e aparece em "Pedidos para entrar", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.</p>
+ <p>O hub abre no celular. A pessoa cria uma conta com e-mail e senha, o pedido é enviado sozinho e ela aparece em "Pedidos para entrar", aqui nesta página, para você aprovar. Ninguém vê nada da mesa antes disso.</p>
  <div class="uurl">${h(siteUrl())}</div>
  <div class="row"><button class="sm" data-a="copylink">Copiar link</button><span class="ntag ${o?'on':'cancel'}">${o?'Cadastros abertos':'Cadastros fechados'}</span><button class="sm" data-a="signup" data-v="${o?'0':'1'}">${o?'Fechar cadastros':'Abrir cadastros'}</button></div>
  ${o?'':'<p class="nsub">Com os cadastros fechados, quem ler o QR não consegue pedir para entrar.</p>'}</div></div></section>`}
@@ -2314,7 +2314,12 @@ async function start(user){
  if(!S.gm){let first=true;db.doc('hub_access/'+S.me).onSnapshot(s=>{if(!first&&s.exists!==S.canW)location.reload();first=false},()=>{})}
  if(!S.canW){
   try{const sg=await db.doc('hub_config/signup').get();S.signup=!sg.exists||sg.data().open!==false}catch(e){}
-  db.doc('hub_members/'+S.me).onSnapshot(s=>gate(s.exists?`<div style="display:flex;flex-direction:column;gap:12px"><h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p></div>`:`<div style="display:flex;flex-direction:column;gap:12px"><h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p>${S.signup===false?'<div class="msg">O mestre fechou os cadastros no momento. Peça a ele para abrir e recarregue a página.</div>':'<button class="p" id="join">Pedir para entrar na mesa</button>'}</div>`),e=>gate(`<div class="empty">Não foi possível abrir a mesa. (código: ${h(e.code||e.message||'?')})</div>`));
+  // conta recém-criada: o pedido segue sozinho; o botão fica para enviar de novo
+  let novo=false;try{novo=sessionStorage.getItem('rpg.novo')==='1'}catch(e){}
+  const telaPedido=sent=>gate(`<div style="display:flex;flex-direction:column;gap:12px">${sent?`<h2>Aguardando o mestre</h2><p>Seu pedido foi enviado. Esta página abre sozinha quando o mestre aprovar.</p>`:`<h2>Bem-vindo, ${h(myName)}</h2><p>Peça para entrar na mesa. Depois que o mestre aprovar, você vê o que ele liberar, cria seu personagem e rola dados.</p>`}${S.signup===false?'<div class="msg">O mestre fechou os cadastros no momento. Peça a ele para abrir e recarregue a página.</div>':`<button class="p" id="join">${sent?'Enviar pedido novamente':'Pedir para entrar na mesa'}</button>`}</div>`);
+  db.doc('hub_members/'+S.me).onSnapshot(s=>{
+   if(novo&&!s.metadata.fromCache){novo=false;try{sessionStorage.removeItem('rpg.novo')}catch(e){}if(!s.exists&&S.signup!==false)sendJoin()}
+   telaPedido(s.exists)},e=>gate(`<div class="empty">Não foi possível abrir a mesa. (código: ${h(e.code||e.message||'?')})</div>`));
   return}
  S.ok=true;S.lt=setTimeout(()=>toast('Os dados da mesa ainda não responderam. Verifique sua conexão.'),10000);
  db.collection('hub_names').onSnapshot(s=>{S.hubNames={};S.avs={};for(const d of s.docs){const v=d.data();S.hubNames[d.id]=v.name||'';if(v.av&&v.avN)S.avs[d.id]={img:v.av,imgN:v.avN}}
@@ -2338,8 +2343,12 @@ async function start(user){
 document.addEventListener('click',async ev=>{
  const db=S.db;if(!db)return;
  if(ev.target.id==='claim'){ev.target.disabled=true;try{await db.doc('hub_config/main').set({gm:S.me});location.reload()}catch(e){toast('Outra pessoa já assumiu a mesa.');setTimeout(()=>location.reload(),1500)}}
- if(ev.target.id==='join'){ev.target.disabled=true;try{await db.doc('hub_members/'+S.me).set({name:S.names[S.me]||'',joined:Date.now()})}catch(e){toast('Não foi possível enviar o pedido.');ev.target.disabled=false}}
+ if(ev.target.id==='join'){const b=ev.target;b.disabled=true;if(await sendJoin())toast('Pedido enviado.');b.disabled=false}
 });
+/* as regras só deixam criar o pedido, não alterar: para reenviar, apaga e cria de novo */
+async function sendJoin(){const ref=S.db.doc('hub_members/'+S.me);
+ try{const sg=await S.db.doc('hub_config/signup').get();if(sg.exists&&sg.data().open===false){toast('Cadastros fechados. Ninguém novo consegue pedir para entrar.');return false}
+  await ref.delete();await ref.set({name:(S.names[S.me]||'').slice(0,80),joined:Date.now()});return true}catch(e){toast('Não foi possível enviar o pedido.');return false}}
 async function setAccess(id,on){try{on?await S.db.doc('hub_access/'+id).set({role:'player'}):await S.db.doc('hub_access/'+id).delete()}catch(e){toast('Não foi possível mudar o acesso desse jogador.')}}
 (()=>{
  if(!window.firebase||!CFG.firebase||!CFG.firebase.apiKey)return gate('<div class="empty">Falta configurar o Firebase no arquivo <b>config.js</b>. Veja o README do repositório.</div>');
@@ -2348,7 +2357,7 @@ async function setAccess(id,on){try{on?await S.db.doc('hub_access/'+id).set({rol
  if(CFG.emulator){firebase.auth().useEmulator('http://127.0.0.1:9099');firebase.firestore().useEmulator('127.0.0.1',8085)}
  firebase.auth().getRedirectResult().catch(e=>{if(!started)authForm('login','Não deu certo entrar com o Google. Tente de novo. (código: '+(e.code||e.message||'?')+')')});
  firebase.firestore().doc('hub_config/signup').get().then(s=>{S.signup=!s.exists||s.data().open!==false;if(!started&&S.authMode&&!(S.signup===false&&document.activeElement&&document.activeElement.closest('#auth'))&&!(S.signup&&document.querySelector('#auth')))authForm(S.authMode==='signup'&&!S.signup?'login':S.authMode)}).catch(()=>{});
- firebase.auth().onAuthStateChanged(u=>{let novo;try{novo=sessionStorage.getItem('rpg.novo');sessionStorage.removeItem('rpg.novo')}catch(e){}if(u)start(u);else if(started)location.reload();else if(location.hash==='#entrar-google'&&location.hostname===CFG.firebase.authDomain){history.replaceState(null,'',location.pathname);firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(()=>authForm('login'))}else authForm('login',novo?'A conta foi criada, mas este navegador não guardou o login. Abra o link no Chrome ou no Safari, fora do modo anônimo, e entre com o mesmo e-mail e senha.':undefined)});
+ firebase.auth().onAuthStateChanged(u=>{let novo;try{novo=sessionStorage.getItem('rpg.novo');if(!u)sessionStorage.removeItem('rpg.novo')}catch(e){}if(u)start(u);else if(started)location.reload();else if(location.hash==='#entrar-google'&&location.hostname===CFG.firebase.authDomain){history.replaceState(null,'',location.pathname);firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(()=>authForm('login'))}else authForm('login',novo?'A conta foi criada, mas este navegador não guardou o login. Abra o link no Chrome ou no Safari, fora do modo anônimo, e entre com o mesmo e-mail e senha.':undefined)});
 })();
 }
 </script>
