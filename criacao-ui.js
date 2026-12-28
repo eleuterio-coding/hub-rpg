@@ -204,7 +204,7 @@ function featList(b){const cl=CR.classes();const rows=[];
   const list=secs.length?secs.map(s=>[s.n,s.md]):c.f.filter(f=>f[0]===t.k).map(f=>[f[1],'']);
   for(const[n,t2]of list){if(HOUSEF.test(n)||/Subclass Feature$/.test(n))continue;rows.push([t.tl,CR.nm(c,b.g)+' Lv. '+t.k,/ Subclass$/.test(n)?'Subclasse':CR.featureN(n),t2,x.lib])}
   const sub=CR.subOf(b,t.c);if(sub){const sx=CR.subclasses(t.c).find(y=>y.id===sub);if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))rows.push([t.tl,sx.name,f.n,f.md,sx.lib])}}
- return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${libA(l)}</details>`).join('')}</div><p class="cw-hint">As melhorias de atributo e a dádiva épica das classes são trocadas pela progressão universal das Regras da Casa.</p>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
+ return rows.length?`<div class="cw-feats">${rows.map(([tl,w,n,t,l])=>`<details><summary><span class="ntag">Nível ${tl}</span> <b>${esc(n)}</b> <small>${esc(w)}</small></summary>${t?`<div class="rgmd">${md(t)}</div>`:''}${libA(l)}</details>`).join('')}</div><p class="cw-hint">As melhorias de atributo e a dádiva épica das classes se somam aos talentos das Regras da Casa.</p>`:'<p class="cw-hint">Escolha a classe primeiro.</p>'}
 CR.featList=featList;
 
 PANE.antecedente=d=>{const b=st.b;const bgs=CR.bgs();const bg=CR.bg(b.bg);
@@ -315,20 +315,23 @@ PANE.magias=d=>{const b=st.b;if(!CR.raw('spells'))return'<h2>Magias</h2><div cla
   h+=`<section class="cw-lv${lock?' lock':''}${g.done?' done':''}"><header><b>Nível ${Math.floor(g.tl)}</b><span>${esc(g.who)}</span>${g.done?'<span class="ntag on">Completo</span>':''}</header>`;
   if(lock){h+='<p class="cw-hint">Complete o grupo anterior para liberar este.</p></section>';continue}
   if(g.type==='needlist'){h+=`<p class="cw-hint">Escolha a lista de magias do talento no passo em que ele foi escolhido.</p></section>`;continue}
-  h+=`<p>Escolha <b>${g.need}</b> ${lab}${lim}${g.type==='prep'&&g.book?' do seu grimório':from}${g.school?` (${g.school.join(' ou ')})`:''}${g.ritual?' com a etiqueta Ritual':''}.</p>`;
+  h+=`<p>Escolha <b>${g.need}</b> ${lab}${lim}${g.type==='prep'&&g.book?' do seu grimório':from}${g.school?` (${g.school.map(schN).join(' ou ')})`:''}${g.ritual?' com a etiqueta Ritual':''}.</p>`;
   if(g.fixedList&&g.fixedList.length)h+=`<p class="cw-hint">Já vem: ${g.fixedList.map(spLink).join(', ')}</p>`;
   h+=`<div class="cw-chips">${az(g.picks,id=>(O[id]||{}).n||id).map(id=>`<button class="cw-chip on cw-spk" data-cr="sprm" data-g="${esc(g.key)}" data-v="${esc(id)}" title="Remover" aria-label="Remover ${esc((O[id]||{}).n||id)}"><span>${esc((O[id]||{}).n||id)}<small>${lvTxt((O[id]||{}).c)}</small></span><i aria-hidden="true">×</i></button>`).join('')||'<span class="cw-hint">Nenhuma escolhida ainda.</span>'}</div>`;
   if(!g.done)h+=spellPicker(b,g,d);
   h+='</section>'}
  return h};
+const SCH={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};
+const schN=s=>CR.EN()?s:SCH[String(s).toLowerCase()]||s;
+CR.schN=schN;
 function spLink(id){const x=CR.spells().o[id];return x?(x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)):esc(id)}
 function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]||'');const fc=st.q['sc:'+g.key]||'';
  const sk=k=>k.src+':'+(k.type==='book'?'book':k.type==='prep'&&k.book?'prep':'k');const taken=new Set();for(const x of d.spells)if(x.key!==g.key&&sk(x)===sk(g))x.picks.forEach(i=>taken.add(i));for(const x of d.spells)if(x.type==='auto'&&x.src===g.src)x.fixedList.forEach(i=>taken.add(i));
  let ids=Object.keys(o).filter(id=>!g.picks.includes(id)&&!taken.has(id)&&CR.spellOk(b,g,id));
  const circles=[...new Set(ids.map(id=>o[id].c))].sort((a,c)=>a-c);
- let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+x.school).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);
+ let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+schN(x.school)).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);
  return`<div class="cw-spf"><input data-q="sq:${esc(g.key)}" value="${esc(st.q['sq:'+g.key]||'')}" placeholder="Buscar magia…" aria-label="Buscar magia">${circles.length>1?`<select data-q="sc:${esc(g.key)}" data-redraw="1" aria-label="Círculo"><option value="">Todos os círculos</option>${circles.map(c=>`<option value="${c}"${String(c)===fc?' selected':''}>${lvTxt(c)}</option>`).join('')}</select>`:''}</div>
- <div class="cw-spl">${l.map(x=>`<div class="cw-spr"><button class="sm" data-cr="spadd" data-g="${esc(g.key)}" data-v="${esc(x.id)}" aria-label="Escolher ${esc(x.n)}">+</button>${x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}<small>${lvTxt(x.c)} · ${esc(x.school)}</small></div>`).join('')||'<p class="cw-hint">Nenhuma magia encontrada.</p>'}${tot>120?`<p class="cw-hint">Mostrando 120 de ${tot}. Use a busca para achar outras.</p>`:''}</div>`}
+ <div class="cw-spl">${l.map(x=>`<div class="cw-spr"><button class="sm" data-cr="spadd" data-g="${esc(g.key)}" data-v="${esc(x.id)}" aria-label="Escolher ${esc(x.n)}">+</button>${x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}<small>${lvTxt(x.c)} · ${esc(schN(x.school))}</small></div>`).join('')||'<p class="cw-hint">Nenhuma magia encontrada.</p>'}${tot>120?`<p class="cw-hint">Mostrando 120 de ${tot}. Use a busca para achar outras.</p>`:''}</div>`}
 
 const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+' PO'};
 CR.fmtPO=fmtPO;

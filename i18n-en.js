@@ -1295,7 +1295,7 @@ Object.assign(window.I18N_EN,{
 "Escolha {n} perícia da classe.":"Choose {n} class skill.","Escolha {n} perícias da classe.":"Choose {n} class skills.","Escolha {n} ferramenta ou instrumento.":"Choose {n} tool or instrument.","Escolha {n} ferramentas ou instrumentos.":"Choose {n} tools or instruments.",
 "Escolha a ferramenta do antecedente.":"Choose the background tool.","Escolha {n} perícia no lugar das repetidas.":"Choose {n} skill to replace the repeated one.","Escolha {n} perícias no lugar das repetidas.":"Choose {n} skills to replace the repeated ones.",
 "Escolha os atributos que recebem +2 e +1.":"Choose the abilities that get +2 and +1.","Escolha o talento de origem.":"Choose the origin feat.",
-"As melhorias de atributo e a dádiva épica das classes são trocadas pela progressão universal das Regras da Casa.":"Class Ability Score Improvements and the Epic Boon are replaced by the House Rules universal progression.",
+"As melhorias de atributo e a dádiva épica das classes se somam aos talentos das Regras da Casa.":"Class Ability Score Improvements and the Epic Boon stack with the House Rules feats.",
 "Os bônus vão só para os três atributos deste antecedente:":"The bonuses go only to this background's three abilities:","Nenhum atributo passa de 20 por esta escolha.":"No ability goes above 20 from this choice.",
 "Qualquer talento de origem, desde que faça sentido com a história do personagem.":"Any origin feat, as long as it fits the character's story.",
 "Qualquer talento de origem, desde que faça sentido com a história do personagem. O antecedente sugere":"Any origin feat, as long as it fits the character's story. The background suggests",
