@@ -66,27 +66,31 @@ const armTxt=set=>CR.armTxt([...set].join(''));const wpnTxt=w=>CR.wpnTxt(w);
 
 /* ---------- PDF (inspirado na ficha oficial: atributos à esquerda, combate no centro, ataques à direita) ---------- */
 function loadPdfLib(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='jspdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-CR.pdf=async function(b,imgData){await loadPdfLib();const need=CR.MODS.all;if(!CR.need(need))await new Promise(r=>{const t=setInterval(()=>{if(CR.need(need)||CR.failed(need)){clearInterval(t);r()}},150)});
+CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;if(!CR.need(need))await new Promise(r=>{const t=setInterval(()=>{if(CR.need(need)||CR.failed(need)){clearInterval(t);r()}},150)});
  const d=CR.derive(b);const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297,M=10;const det=b.det||{};
- const ink=[24,28,36],mute=[105,112,124],line=[170,178,190],acc=[37,120,210];
- const T=(t,x,y,o)=>{o=o||{};doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(...(o.c||ink));doc.text(Array.isArray(t)?t.map(v=>I18N.t(String(v))):I18N.t(String(t??'')),x,y,{align:o.a||'left',maxWidth:o.w})};
+ /* o PDF segue o visual e a cor escolhidos na ficha */
+ look=look||{theme:'cristal',color:'#2578d2'};const th=look.theme;const hx2=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));const mix=(a,c,t)=>a.map((v,i)=>Math.round(v*t+c[i]*(1-t)));
+ const PAL={arcano:{bg:[14,19,30],ink:[238,241,246],mute:[150,161,178],line:[62,76,100],font:'helvetica'},grimorio:{bg:[244,233,205],ink:[43,33,22],mute:[118,97,63],line:[166,138,90],font:'times'},cristal:{bg:[255,255,255],ink:[24,28,36],mute:[95,104,118],line:[196,205,218],font:'helvetica'}}[th]||{bg:[255,255,255],ink:[24,28,36],mute:[105,112,124],line:[170,178,190],font:'helvetica'};
+ const{bg:paper,ink,mute,line,font}=PAL;const acc=hx2(look.color);const title=th==='arcano'?mix(acc,[255,255,255],.65):mix(acc,[0,0,0],.75);const tint=mix(acc,paper,.18);
+ const T=(t,x,y,o)=>{o=o||{};doc.setFont(font,o.b?'bold':'normal');doc.setFontSize(o.s||9);doc.setTextColor(...(o.c||ink));doc.text(Array.isArray(t)?t.map(v=>I18N.t(String(v))):I18N.t(String(t??'')),x,y,{align:o.a||'left',maxWidth:o.w})};
  const boxR=(x,y,w,h,label)=>{doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.6,1.6);if(label)T(I18N.t(label).toUpperCase(),x+w/2,y+h-1.8,{s:5.8,c:mute,a:'center',b:1})};
- const wrap=(t,w,s)=>{doc.setFontSize(s||8.5);return doc.splitTextToSize(I18N.t(String(t||'')),w)};
+ const wrap=(t,w,s)=>{doc.setFont(font,'normal');doc.setFontSize(s||8.5);return doc.splitTextToSize(I18N.t(String(t||'')),w)};
  let page=1;const foot=()=>{T(`${b.name||'Personagem'} · Hub de RPG`,M,H-5,{s:6.5,c:mute});T(String(page),W-M,H-5,{s:6.5,c:mute,a:'right'})};
+ const paint=()=>{doc.setFillColor(...paper);doc.rect(0,0,W,H,'F');doc.setFillColor(...acc);doc.rect(0,0,W,2.2,'F');if(th==='grimorio'){doc.setDrawColor(...mix(acc,line,.6));doc.setLineWidth(.6);doc.rect(4,4,W-8,H-8);doc.setLineWidth(.2);doc.rect(5.2,5.2,W-10.4,H-10.4)}};
  /* cabeçalho */
- doc.setFillColor(...acc);doc.rect(0,0,W,2.2,'F');
+ paint();if(th==='cristal'){doc.setFillColor(...mix(acc,[0,0,0],.82));doc.rect(0,0,W,35,'F')}const hc=th==='cristal'?[255,255,255]:title;const hm=th==='cristal'?[232,238,248]:mute;
  const hasImg=imgData&&/^data:image\/(png|jpe?g|webp)/.test(imgData);let hx=M;
  if(hasImg){try{const fmt=/png/.test(imgData)?'PNG':/webp/.test(imgData)?'WEBP':'JPEG';doc.addImage(imgData,fmt,M,6,28,28,undefined,'FAST');doc.setDrawColor(...line);doc.rect(M,6,28,28);hx=M+32}catch(e){hx=M}}
- T(b.name||'Sem nome',hx,15,{s:20,b:1});
- T([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / ')].filter(Boolean).join(' · '),hx,22,{s:10.5,w:W-hx-M});
- T([d.bgN&&'Antecedente: '+d.bgN,'Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '),hx,28,{s:9,c:mute,w:W-hx-M});
+ T(b.name||'Sem nome',hx,15,{s:20,b:1,c:hc});
+ T([d.raceN,d.clsN.map(x=>x.n+' '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / ')].filter(Boolean).join(' · '),hx,22,{s:10.5,w:W-hx-M,c:th==='cristal'?[255,255,255]:ink});
+ T([d.bgN&&'Antecedente: '+d.bgN,'Nível '+d.lvl,det.align,{f:'Mulher',m:'Homem',n:'Outro'}[b.g]].filter(Boolean).join(' · '),hx,28,{s:9,c:hm,w:W-hx-M});
  let y=38;
  /* coluna esquerda: atributos */
  const cx=M,cw=28;AB.forEach((k,i)=>{const yy=y+i*25;boxR(cx,yy,cw,23,ABN[k]);T(sg(d.M[k]),cx+cw/2,yy+11,{s:17,b:1,a:'center'});doc.setDrawColor(...line);doc.roundedRect(cx+cw/2-6,yy+13.5,12,5.6,2.6,2.6);T(d.ab[k],cx+cw/2,yy+17.6,{s:9,b:1,a:'center'})});
  /* salvaguardas */
- const sx=M+cw+3,sw=46;boxR(sx,y,sw,44,'Salvaguardas');d.saves.forEach((s,i)=>{const yy=y+5+i*6.2;doc.setDrawColor(...ink);s.p?doc.setFillColor(...ink):doc.setFillColor(255,255,255);doc.circle(sx+4,yy-1,1.2,s.p?'FD':'S');T(sg(s.v),sx+9,yy,{s:8.5,b:1});T(ABN[s.k],sx+17,yy,{s:8.5})});
+ const sx=M+cw+3,sw=46;boxR(sx,y,sw,44,'Salvaguardas');d.saves.forEach((s,i)=>{const yy=y+5+i*6.2;doc.setDrawColor(...ink);s.p?doc.setFillColor(...ink):doc.setFillColor(...paper);doc.circle(sx+4,yy-1,1.2,s.p?'FD':'S');T(sg(s.v),sx+9,yy,{s:8.5,b:1});T(ABN[s.k],sx+17,yy,{s:8.5})});
  /* perícias */
- const ky=y+46;boxR(sx,ky,sw,104,'Perícias');d.skills.forEach((s,i)=>{const yy=ky+5+i*5.4;doc.setDrawColor(...ink);(s.p||s.e)?doc.setFillColor(...ink):doc.setFillColor(255,255,255);doc.circle(sx+4,yy-1,1.1,(s.p||s.e)?'FD':'S');if(s.e)doc.circle(sx+4,yy-1,1.9,'S');T(sg(s.v),sx+8,yy,{s:8,b:1});T(`${s.n} (${abS(s.a)})`,sx+15,yy,{s:8})});
+ const ky=y+46;boxR(sx,ky,sw,104,'Perícias');d.skills.forEach((s,i)=>{const yy=ky+5+i*5.4;doc.setDrawColor(...ink);(s.p||s.e)?doc.setFillColor(...ink):doc.setFillColor(...paper);doc.circle(sx+4,yy-1,1.1,(s.p||s.e)?'FD':'S');if(s.e)doc.circle(sx+4,yy-1,1.9,'S');T(sg(s.v),sx+8,yy,{s:8,b:1});T(`${s.n} (${abS(s.a)})`,sx+15,yy,{s:8})});
  boxR(cx,y+152,cw+3+sw,10,'Percepção passiva');T(d.passive,cx+(cw+3+sw)/2,y+158,{s:11,b:1,a:'center'});
  /* centro: combate */
  const mx=sx+sw+3,mw=56;const st3=[['CA',d.ac],['Iniciativa',sg(d.init)],['Deslocamento',String(d.sp).replace('.',',')+' m']];st3.forEach(([k,v],i)=>{const w=(mw-4)/3;boxR(mx+i*(w+2),y,w,17,k);T(v,mx+i*(w+2)+w/2,y+9,{s:13,b:1,a:'center'})});
@@ -107,7 +111,7 @@ CR.pdf=async function(b,imgData){await loadPdfLib();const need=CR.MODS.all;if(!C
  for(const x of fl){const l=wrap('• '+x,rw-4,7);if(fy+l.length*2.8>y+156){T('… continua na página 2',rx+2,fy,{s:7,c:mute});break}T(l,rx+2,fy,{s:7});fy+=l.length*2.8+.5}
  foot();
  /* página 2: características completas */
- const newPage=t=>{doc.addPage();page++;doc.setFillColor(...acc);doc.rect(0,0,W,2.2,'F');T(t,M,12,{s:14,b:1});foot();return 20};
+ const newPage=t=>{doc.addPage();page++;paint();T(t,M,12,{s:14,b:1,c:title});foot();return 20};
  const flow=(items,y0)=>{let yy=y0;for(const[t,body]of items){const l=wrap(body,W-2*M,8.3);const need=5+l.length*3.4;if(yy+Math.min(need,30)>H-12){yy=newPage('Continuação')}T(t,M,yy,{s:9.5,b:1});yy+=4.4;for(const ln of l){if(yy>H-12)yy=newPage('Continuação');T(ln,M,yy,{s:8.3});yy+=3.4}yy+=2.5}return yy};
  const plain=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#]+/g,'').replace(/\s+/g,' ').trim();
  y=newPage('Características e talentos');
@@ -121,7 +125,7 @@ CR.pdf=async function(b,imgData){await loadPdfLib();const need=CR.MODS.all;if(!C
   if(d.slots.sl.length){T('Espaços de magia: '+d.slots.sl.map((n,i)=>`${i+1}º ${n}`).join(' · '),M,y,{s:9});y+=5}if(d.slots.pact){T(`Magia de pacto: ${d.slots.pact.n} ${d.slots.pact.n===1?'espaço':'espaços'} de ${d.slots.pact.c}º círculo`,M,y,{s:9});y+=5}
   y+=2;const colW=(W-2*M-6)/3;let col=0,cy=y;const by={};for(const x of sb)(by[x.c]=by[x.c]||[]).push(x);
   for(const c of Object.keys(by).sort((a,c2)=>a-c2)){const l=by[c];const h=6+l.reduce((t,x)=>t+4.2+(wrap(x.n+(x.tag?` (${x.tag})`:''),colW-3,7.8).length-1)*3.2,0);if(cy+h>H-14){col++;cy=y;if(col>2){y=newPage('Magias (continuação)');col=0;cy=y}}
-   const x0=M+col*(colW+3);doc.setFillColor(232,238,246);doc.rect(x0,cy-3.6,colW,5,'F');T(lvTxt(+c)+(+c>0&&d.slots.sl[c-1]?` · ${d.slots.sl[c-1]} ${d.slots.sl[c-1]===1?'espaço':'espaços'}`:''),x0+1.5,cy,{s:8.5,b:1});cy+=5;
+   const x0=M+col*(colW+3);doc.setFillColor(...tint);doc.rect(x0,cy-3.6,colW,5,'F');T(lvTxt(+c)+(+c>0&&d.slots.sl[c-1]?` · ${d.slots.sl[c-1]} ${d.slots.sl[c-1]===1?'espaço':'espaços'}`:''),x0+1.5,cy,{s:8.5,b:1});cy+=5;
    for(const x of l){const ln=wrap(x.n+(x.tag?` (${x.tag})`:''),colW-3,7.8);T(ln,x0+1.5,cy,{s:7.8});cy+=4.2+(ln.length-1)*3.2}cy+=3}}
  /* detalhes */
  const di=[['Aparência',[det.age&&'Idade: '+det.age,det.height&&'Altura: '+det.height,det.weight&&'Peso: '+det.weight,det.eyes&&'Olhos: '+det.eyes,det.hair&&'Cabelo: '+det.hair,det.skin&&'Pele: '+det.skin].filter(Boolean).join(' · ')+(det.looks?'\n'+det.looks:'')],['Fé',det.faith],['Traços de personalidade',det.pers],['Ideais',det.ideal],['Vínculos',det.bond],['Defeitos',det.flaw],['História',det.story]].filter(x=>x[1]);
