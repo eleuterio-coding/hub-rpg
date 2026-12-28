@@ -57,6 +57,7 @@ CR.redraw=draw;
 const KEYS={feat:['feat'],plus:['plus'],asi:['asi'],style:['style'],order:['order'],opt:['opt'],mastery:['mastery'],expert:['expert'],langs:['langs'],meta:['meta'],invoc:['invoc'],plans:['plans'],maneuver:['maneuver'],mcskill:['mcsk'],toolpick:['tools'],skillpick:['skillpick']};
 function clean(){const b=st.b;b.lc=b.lc||{};const lcs=CR.levelChoices(b);
  for(const k of Object.keys(b.lc)){const t=lcs[+k];if(!t){delete b.lc[k];continue}const keep=new Set(t.L.flatMap(x=>KEYS[x.t]||[]));for(const f of Object.keys(b.lc[k]))if(!keep.has(f))delete b.lc[k][f]}
+ const nat=CR.natLangs(b);if(b.rc&&b.rc.lang)b.rc.lang=b.rc.lang.filter(l=>!nat.includes(l));
  const{ord}=CR.clsMap(b);for(const c of Object.keys(b.cc||{}))if(!ord.includes(c))delete b.cc[c];
  if(CR.raw('spells')){const keys=new Set(CR.spellGroups(b).map(g=>g.key));for(const k of Object.keys(b.sp||{}))if(!keys.has(k))delete b.sp[k]}
  const P=CR.profs(b);for(const l of Object.values(b.lc))if(l.expert)l.expert=l.expert.filter(k=>P.sk[k])}
@@ -104,7 +105,7 @@ PANE.raca=d=>{const b=st.b;const rs=CR.species();const r=R[b.race];
  if(r.sub)h+=box(esc(r.subN),one('sub',r.sub.map(y=>[y.k,r.subName===0&&!CR.EN()?y.en:nm(y)])));
  if(r.sz==='MP')h+=box('Tamanho',one('rc.size',[['M','Médio'],['P','Pequeno']]));
  if(r.skPick)h+=box(`Perícias da espécie (escolha ${r.skPick[0]})`,chips('rc.sk',skOpts(r.skPick[1]),r.skPick[0]));
- if(r.langPick)h+=box(`Idiomas: ${CR.langN('Common')} e mais ${r.langPick}`,chips('rc.lang',langOpts(),r.langPick));
+ if(r.langPick)h+=box(`Idiomas: ${['Common',...CR.natLangs(b)].map(CR.langN).join(', ')} (automáticos) e mais ${r.langPick}`,chips('rc.lang',langOpts(new Set(CR.natLangs(b))),r.langPick));
  if(r.toolPick)h+=box('Ferramenta',chips('rc.tools',toolOpts(r.toolPick[1]),r.toolPick[0]));
  if(r.dragon)h+=box('Ancestral dracônico',sel('rc.dragon',DRAGONS.map(([en,pt,de,dp],i)=>[i,CR.EN()?`${en} (${de})`:`${pt} (dano de ${dp})`]),'Escolha'));
  const sps=[...(r.spells||[]),...((s&&s.spells)||[])];if(sps.length){const O=CR.raw('spells')?CR.spells().o:{};h+=box('Magias da espécie',`<ul class="cw-ul">${sps.map(([l,id])=>`<li><b>${esc((O[id]||{}).n||id)}</b> ${l>1?`<span class="ntag">a partir do nível ${l}</span>`:''}${d.lvl<l?' <small>(ainda não liberada no seu nível)</small>':''}</li>`).join('')}</ul>${r.spAbPick?`<label>Atributo de conjuração${sel('rc.spAb',SPAB.map(k=>[k,CR.abN(k)]),'Escolha')}</label>`:''}`)}

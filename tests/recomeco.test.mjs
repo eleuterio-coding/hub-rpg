@@ -79,3 +79,15 @@ test('mestre mostra ou esconde cards, sem perder quem via', () => {
   assert.equal(r, JSON.stringify(['none', ['p1'], false, 'all', 'none']));
   assert.ok(rd('index.html').includes('!f.on||e.cbHide'));
 });
+
+test('espécie dá o idioma nativo sem gastar as duas escolhas', () => {
+  const d = rd('criacao-dados.js'), src = rd('criacao.js').match(/function natLangs[\s\S]*?\n return[^\n]*/)[0];
+  const w = { window: {} }; runInContext(d, createContext(w));
+  const { R, LANGS, RARE } = w.window.CRD;
+  const f = runInContext(src + ';natLangs', createContext({ R, LANGS, RARE }));
+  const j = b => JSON.stringify(f(b));
+  assert.equal(j({ race: 'elf', sub: 'high' }), '["Elvish"]');
+  assert.equal(j({ race: 'elf', sub: 'drow' }), '["Elvish","Undercommon"]');
+  assert.equal(j({ race: 'human' }), '[]');
+  assert.equal(j({ race: 'tiefling', sub: 'infernal' }), '["Infernal"]');
+});

@@ -154,6 +154,11 @@ const R={
  warforged:{n:['Forjado Bélico','Forjada Bélica','Forjade Bélique'],en:'Warforged',src:'E',sz:'MP',sp:9,acBonus:1,skPick:[1,ALLSK],toolPick:[1,'art|mus|jog|out']}
 };
 for(const k in R){R[k].lang=['Common'];R[k].langPick=2}
+/* idiomas nativos (Regras da Casa: automáticos, não gastam as duas escolhas). Nomes como no módulo Idiomas. */
+const NAT={aasimar:['Celestial'],dragonborn:['Draconic'],dwarf:['Dwarven'],elf:['Elven'],gnome:['Gnome'],goliath:['Giant'],halfling:['Halfling'],orc:['Orc'],khoravar:['Elven']};
+for(const k in NAT)R[k].nat=NAT[k];
+const NATSUB={elf:{drow:['Undercommon']},tiefling:{abyssal:['Abyssal'],chthonic:['Infernal'],infernal:['Infernal']}};
+for(const k in NATSUB)for(const s of R[k].sub)if(NATSUB[k][s.k])s.nat=NATSUB[k][s.k];
 const DRAGONS=[['Black','Preto','Acid','ácido'],['Blue','Azul','Lightning','elétrico'],['Brass','Latão','Fire','fogo'],['Bronze','Bronze','Lightning','elétrico'],['Copper','Cobre','Acid','ácido'],['Gold','Ouro','Fire','fogo'],['Green','Verde','Poison','veneno'],['Red','Vermelho','Fire','fogo'],['Silver','Prata','Cold','frio'],['White','Branco','Cold','frio']];
 
 /* ---------- antecedentes: nome em português e faixa econômica (Regra da Casa 07); o resto vem do módulo ---------- */

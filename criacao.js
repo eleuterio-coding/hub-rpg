@@ -304,10 +304,14 @@ function profs(b){const{m,ord}=clsMap(b);const c0=ord[0];const{r,s}=race(b);cons
  for(const[,l]of lcs)(l.tools||[]).forEach(addT);
  if(bg.tool)addT(bg.tool);(bc.tools||[]).forEach(addT);(rc.tools||[]).forEach(addT);
  for(const fo of featsOf(b))(fo.f.tools||[]).forEach(addT);
- const langs=[];const addL=l=>{if(l&&!langs.includes(l))langs.push(l)};((r&&r.lang)||[]).forEach(addL);(rc.lang||[]).forEach(addL);for(const[,l]of lcs)(l.langs||[]).forEach(addL);
+ const langs=[];const addL=l=>{if(l&&!langs.includes(l))langs.push(l)};((r&&r.lang)||[]).forEach(addL);natLangs(b).forEach(addL);(rc.lang||[]).forEach(addL);for(const[,l]of lcs)(l.langs||[]).forEach(addL);
  if(m.druid)addL('Druidic');if(m.rogue)addL("Thieves' Cant");
  return{sk,src,ex,sv,arm,wpn,tools,langs}}
 CR.profs=profs;
+/* o módulo Idiomas usa "Elven/Dwarven/Gnome"; a lista de reserva usa "Elvish/Dwarvish/Gnomish" */
+function natLangs(b){const r=R[b.race];if(!r)return[];const s=(r.sub||[]).find(y=>y.k===b.sub);const alt={Elven:'Elvish',Dwarven:'Dwarvish',Gnome:'Gnomish'};
+ return[...(r.nat||[]),...((s&&s.nat)||[])].map(n=>[...LANGS,...RARE].some(([en])=>en===n)?n:alt[n]||n)}
+CR.natLangs=natLangs;
 const wProf=(P,w)=>P.wpn.has(w.cat)||P.wpn.has(w.id)||(w.cat==='marciais'&&((P.wpn.has('marciais-leves')&&/\bLight\b/.test(w.props))||(P.wpn.has('marciais-fin')&&/\b(Finesse|Light)\b/.test(w.props))));
 CR.wProf=wProf;
 CR.masteries=b=>{const s=new Set();for(const[j,l]of lcAll(b))if(j<(b.levels||[]).length)(l.mastery||[]).forEach(x=>s.add(x));return s};

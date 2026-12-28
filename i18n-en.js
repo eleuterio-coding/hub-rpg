@@ -1343,6 +1343,7 @@ P.unshift(
  [/^pede o talento (.+)\.$/,'requires the $1 feat.'],
  [/^pede nível (\d+) de (.+)$/,'requires $2 level $1'],
  [/^\((A|B|C)\) (.+)$/,(m,k,x)=>`(${k}) ${x.replace(/ PO\b/g,' GP')}`],
+ [/^Idiomas: (.+) \(automáticos\) e mais (\d+)$/,'Languages: $1 (automatic) plus $2 more'],
  [/^Idiomas: (.+) e mais (\d+)$/,'Languages: $1 plus $2 more'],
  [/^\+1 em (.+)\.$/,(m,x)=>`+1 to ${T(x)||x}.`],
  [/^Ler: (.+)$/,'Read: $1']);})();
