@@ -57,7 +57,7 @@ test('Despesas do SRD: quatro páginas e preços conferidos nas duas línguas',(
  /* mesmos números, na mesma ordem (o separador de milhar e o decimal mudam de vírgula para ponto e vice-versa) */
  const nums=s=>(s.match(/\d[\d.,]*\d|\d/g)||[]).map(x=>x.replace(/[.,]/g,''));i.forEach((x,k)=>assert.deepEqual(nums(p[k].text),nums(x.text),x.item))});
 test('Ferramentas do SRD em português e libras fracionadas',()=>{
- const i=JSON.parse(rd('regras/pt/ferramentas.json')).items,e=JSON.parse(rd('regras/en/tools.json')).items;assert.equal(i.length,25);assert.equal(e.length,25);const t=i.find(x=>x.item==='Ferramentas de Ladrão');assert.equal(t.weight,'0,5 kg');assert.equal(t.cost,'25 PO');
+ const i=JSON.parse(rd('regras/pt/ferramentas.json')).items,e=JSON.parse(rd('regras/en/tools.json')).items;assert.equal(i.length,35);assert.equal(e.length,35);const t=i.find(x=>x.item==='Ferramentas de Ladrão');assert.equal(t.weight,'0,5 kg');assert.equal(t.cost,'25 PO');
  for(const g of["Artisan's Tools",'Other Tools']){const n=i.filter(x=>x.group===g).map(x=>x.item);assert.deepEqual(n,[...n].sort((a,b)=>a.localeCompare(b,'pt')));assert.equal(n.length,e.filter(x=>x.group===g).length)}
  assert.equal(ctx.window.I18N.metric('1 1/2 lb.'),'0.7 kg');assert.equal(IMP.loc({k:'a',name:'A',text:'| 1 0.227 kg |',f:[['Peso','1 1/2 lb.']]}).text,'| 0.7 kg |')});
 test('scripts do index.html com a versão atual (senão: node tests/versao.mjs)',async()=>{
