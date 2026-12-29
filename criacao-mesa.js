@@ -43,6 +43,7 @@ CR.resources=(b,d)=>{const out=[];const{m}=CR.clsMap(b);const M=d.M,pb=d.pb;cons
  /* traços com usos das linhagens e raças (pedido do Rafael, 2026-12-29); o nome é o do traço, para a descrição acompanhar */
  const racial={'elf:eladrin':['feystep','Passo Feérico'],'elf:shadar':['raven','Bênção da Rainha Corvo'],'genasi:earth':['stonemerge','Fundir-se à Pedra'],'firbolg:':['hidden','Passo Oculto'],'harengon:':['hop','Salto de Coelho'],'shifter:':['shift','Transmutação']}[r+':'+((r==='elf'||r==='genasi')?b.sub||'':'')];
  if(racial)add(racial[0],racial[1],pb,0,'B');
+ if(r==='gnome'&&b.sub==='forest')add('speak','Falar com Animais (sem espaço)',pb,0,'A');
  if(CR.featsOf(b).some(f=>f.f.id==='lucky'))add('lucky','Pontos de sorte',pb,0,'');
  return out};
 const FREE={rogue:[[2,'B','Ação ardilosa (Disparada, Desengajar ou Esconder-se)'],[3,'B','Mira firme'],[5,'R','Esquiva sobrenatural']],monk:[[1,'B','Golpe desarmado (Artes marciais)'],[3,'R','Desviar ataques'],[4,'R','Queda lenta']],fighter:[],barbarian:[],ranger:[],paladin:[],bard:[[7,'R','Contraencanto']]};
