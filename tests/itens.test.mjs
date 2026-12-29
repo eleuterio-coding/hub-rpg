@@ -26,3 +26,9 @@ test('restrição de classe: item que o personagem não pode usar não conta',()
  assert.equal(C.magicPode({cl:['fighter'],eq:{}},{id:'x',res:'Conjurador',kind:''}),false);
  assert.equal(C.magicPode({cl:['fighter'],eq:{}},{id:'shield-of-the-cavalier',kind:'a'}),false);
  assert.equal(C.magicPode({cl:['fighter'],race:'dwarf',eq:{}},{id:'whelm',res:'Anão ou criatura que use um Cinturão do Povo Anão',kind:'w'}),true)});
+test('item apagado e recomprado na criação volta ao inventário',()=>{
+ const w={CR:{eqList:b=>b.eq.buy.map(x=>x.n),derive:()=>({})}};const src=readFileSync(new URL('../criacao-mesa.js',import.meta.url),'utf8');
+ const sinc=src.match(/function sincroniza\(c\)\{.*\}/)[0],fn=src.match(/CR\.acertaMochila=function[\s\S]*?sincroniza\(c\)\};/)[0];
+ vm.runInContext(sinc+';'+fn,vm.createContext({CR:w.CR}));
+ const c={b:{eq:{buy:[{n:'Mochila'}]}},play:{items:[],seen:['Mochila']}};
+ w.CR.acertaMochila(c,{eq:{buy:[]}});assert.equal(c.play.items.map(i=>i.n).join(),'Mochila')});

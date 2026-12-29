@@ -679,25 +679,25 @@ button[data-cr="save"],button[data-a="sksave"],button[data-a="cbeditgo"],button[
 button[data-cr="save"]:hover,button[data-a="sksave"]:hover,button[data-a="cbeditgo"]:hover,button[data-a="scsave"]:hover,button[data-a="saveit"]:hover,button[data-a="savec"]:hover,button[data-a="pname"]:hover,button[data-a="saveav"]:hover,button[data-a="savename"]:hover{background:#2ea56a!important;border-color:#2ea56a!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=8628137564"></script>
-<script src="i18n.js?v=8628137564"></script>
-<script src="qrcode.js?v=8628137564"></script>
-<script src="regras.js?v=8628137564"></script>
-<script src="importar.js?v=8628137564"></script>
-<script src="criacao-dados.js?v=8628137564"></script>
-<script src="criacao.js?v=8628137564"></script>
-<script src="itens.js?v=8628137564"></script>
-<script src="criacao-ui.js?v=8628137564"></script>
-<script src="criacao-ficha.js?v=8628137564"></script>
-<script src="ataques.js?v=8628137564"></script>
-<script src="criacao-mesa.js?v=8628137564"></script>
-<script src="wiki.js?v=8628137564"></script>
-<script src="sidekick.js?v=8628137564"></script>
+<script src="i18n-en.js?v=e890b4039a"></script>
+<script src="i18n.js?v=e890b4039a"></script>
+<script src="qrcode.js?v=e890b4039a"></script>
+<script src="regras.js?v=e890b4039a"></script>
+<script src="importar.js?v=e890b4039a"></script>
+<script src="criacao-dados.js?v=e890b4039a"></script>
+<script src="criacao.js?v=e890b4039a"></script>
+<script src="itens.js?v=e890b4039a"></script>
+<script src="criacao-ui.js?v=e890b4039a"></script>
+<script src="criacao-ficha.js?v=e890b4039a"></script>
+<script src="ataques.js?v=e890b4039a"></script>
+<script src="criacao-mesa.js?v=e890b4039a"></script>
+<script src="wiki.js?v=e890b4039a"></script>
+<script src="sidekick.js?v=e890b4039a"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=8628137564"></script>
-<script src="config.js?v=8628137564"></script>
+<script src="forja-encontros.js?v=e890b4039a"></script>
+<script src="config.js?v=e890b4039a"></script>
 </head>
 <body>
 <div class="app">
@@ -1549,6 +1549,7 @@ async function crSavePc(cur,{b,d,file,imgDel}){
   skills:d.skills.filter(s=>s.p||s.e).map(s=>s.n+' '+sg(s.v)).join(', '),inv:[...CR.eqList(b,d),det.inv||''].filter(Boolean).join('\n'),concept:d.bgN||'',notes:det.story||'',pend:Object.values(CR.pending(b)).flat().length,
   ...linksFor(L,old),status:L.status||'Ativo',star:!!old.star,b,upd:Date.now()});
  for(const a of ATTR)c[a]=d.ab[a];
+ if(c.play&&CR.acertaMochila){c.play=copy(c.play);CR.acertaMochila(c,old.b)}
  if(im.img){c.img=im.img;c.imgN=im.imgN}else{delete c.img;delete c.imgN}
  const i=lst.findIndex(x=>x.id===c.id);if(i>=0)lst[i]=c;else lst.push(c);
  S.chars[owner]={list:lst};put('hub_chars/'+owner,{list:lst});logChange(owner,old.id?old:null,c);

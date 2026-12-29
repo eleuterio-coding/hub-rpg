@@ -73,7 +73,7 @@ function extras(b,d,book){const{m}=CR.clsMap(b);const tem=id=>CR.featsOf(b).some
 
 /* armas da ficha, mais o ataque extra das armas leves (sem o modificador no dano) */
 function armas(b,d){const all=CR.weapons();const o=[];for(const a of d.atk){const w=all.find(x=>x.id===a.id);if(!w)continue;const m=a.dmg.match(/^(\d+)d(\d+)([+-]\d+)?$/)||a.dmg.match(/^()()(\d+)$/);if(!m)continue;
-  const item={k:a.id,id:a.id,n:a.n,bonus:a.bonus,dice:m[1]?[{n:+m[1],f:+m[2],weapon:1}]:[],flat:+(m[3]||0),rng:!!w.rng,raw:w.props,mastery:a.mastery,ty:a.ty};
+  const item={k:a.id,id:a.id,n:a.n,bonus:a.bonus,dice:m[1]?[{n:+m[1],f:+m[2],weapon:1}]:[],flat:+(m[3]||0),rng:!!w.rng,raw:w.props,mastery:a.mastery,maestria:w.mastery?CR.mastN(w.mastery)+(a.mastery?'':' (sem maestria nesta arma)'):'—',ty:a.ty};
   o.push(item);if(!w.rng&&/\bLight\b/.test(w.props)&&d.atk.length>1)o.push({...item,k:a.id+':2',n:a.n+' (ataque extra leve)',flat:Math.min(0,item.flat),segundo:1,nick:w.mastery==='Nick'&&!!a.mastery})}
  const u=1+d.M.FOR;o.push({k:'desarmado',n:'Golpe desarmado',bonus:d.M.FOR+d.pb,dice:[],flat:Math.max(1,u),rng:false,raw:'',ty:'concussão'});return o}
 
@@ -113,7 +113,7 @@ CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;const novas=armasDaMochila
   <div><small>Média esperada</small><b>${num(r.esp)}</b></div></div>`;
  /* combinações prontas: vai somando uma opção de cada vez */
  const ordem=['marca','hex','golpe','colosso','furtivo','furia','duelismo','pesada','radiantes','saraivada','destruicao'];const acc=[];
- const linha=list=>{const c=calcular(w,list,sc,d,feats);return`<tr><td>${E(list.length?'+ '+list.map(e=>e.n).join(' + '):w.n)}</td><td>${sg(c.bonus)}</td><td>${E(rot(c.dice,c.flat)||String(c.flat))}${c.area.length?' + área '+rot(c.area,0):''}${c.turno.length?' + '+rot(c.turno,0)+' por turno do alvo':''}</td><td>${num(c.normal)}</td><td>${num(c.esp)}</td><td>${c.max}</td><td>${c.maxCrit}</td></tr>`};
+ const linha=list=>{const c=calcular(w,list,sc,d,feats);return`<tr><td>${E(list.length?'+ '+list.map(e=>e.n).join(' + '):w.n)}</td><td>${sg(c.bonus)}</td><td>${E(w.maestria)}</td><td>${E(rot(c.dice,c.flat)||String(c.flat))}${c.area.length?' + área '+rot(c.area,0):''}${c.turno.length?' + '+rot(c.turno,0)+' por turno do alvo':''}</td><td>${num(c.normal)}</td><td>${num(c.esp)}</td><td>${c.max}</td><td>${c.maxCrit}</td></tr>`};
  let rows=linha([]);for(const k of ordem){const e=X.find(x=>x.k===k);if(e){acc.push(e);rows+=linha(acc.slice())}}
  /* alternativas: cada magia de golpe no lugar da Marca e da Saraivada */
  const fixos=['golpe','colosso','furtivo','furia','duelismo','pesada','radiantes'].map(k=>X.find(x=>x.k===k)).filter(Boolean);
@@ -133,7 +133,7 @@ CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;const novas=armasDaMochila
    <div class="pm-filter">${chip(st.adv===1,'atkadv','1','Vantagem')}${chip(st.adv===-1,'atkadv','-1','Desvantagem')}${chip(st.crit,'atkcrit','1','Crítico')}</div>
    <div class="pm-atkin"><label>CA do alvo<input type="number" data-mc="atkv" data-arg="ca" value="${E(st.ca||15)}"></label><label>Bônus extra no acerto<input type="number" data-mc="atkv" data-arg="hit" value="${E(st.hit||0)}"></label><label>Bônus extra no dano<input type="number" data-mc="atkv" data-arg="dmg" value="${E(st.dmg||0)}"></label>${maxSlot>1?`<label>Círculo do espaço<input type="number" min="1" max="${maxSlot}" data-mc="atkv" data-arg="slot" value="${slot}"></label>`:''}</div>
    ${res}${on.length?`<p class="pm-hint">${on.map(e=>E(e.n+': '+e.custo)).join(' · ')}</p>`:''}${avisos.map(a=>`<div class="pm-warn">${E(a)}</div>`).join('')}`)
-  +box('Combinações',tb(['Combinação','Acerto','Dano','Média','Esperado','Máximo','Máx. crítico'],rows))
+  +box('Combinações',tb(['Combinação','Acerto','Maestria','Dano','Média','Esperado','Máximo','Máx. crítico'],rows))
   +box('Magias de dano',mag?tb(['Magia','Como acerta','Dano','Média','Máximo'],mag):'<p class="pm-hint">Nenhuma magia de dano.</p>')};
 
 /* cliques e campos da aba; devolve true se tratou */

@@ -111,6 +111,11 @@ const timeKind=t=>/b[ôo]nus|bonus/i.test(t)?'B':/rea[çc][ãa]o|reaction/i.test
 /* opts: {ro, full(html), rolls} */
 /* o que a ficha muda (espaços e inventário) entra na conta do personagem */
 function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n);if(p.seen)b.eq.seen=p.seen.slice()}
+/* ao salvar na criação: o que foi comprado entra no inventário e o que foi devolvido sai, mesmo que a ficha não tenha sido aberta */
+CR.acertaMochila=function(c,antigo){const p=c.play;if(!p||!p.items)return;const lista=CR.eqList(c.b,CR.derive(c.b));const antes=antigo?CR.eqList(antigo,CR.derive(antigo)):p.seen||[];
+ p.items=p.items.filter(i=>!(antes.includes(i.n)&&!lista.includes(i.n)));const tem=new Set(p.items.map(i=>i.n));
+ for(const n of lista)if(!antes.includes(n)&&!tem.has(n))p.items.push({n,eq:false});
+ p.seen=lista.slice();sincroniza(c)};
 CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.derive(b),p=state(c,d),ro=!!opts.ro;sincroniza(c);d=CR.derive(b);p=state(c,d);c.ca=d.ac;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
  const pen=-2*p.exh;const sp=Math.max(0,d.sp-1.5*p.exh);const lvC=CR.casterLevel(b);const SP=CR.spells().o;const book=CR.spellBook(b,d);
  const dis=ro?' disabled':'';
