@@ -356,9 +356,10 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
  h+=box('Itens mágicos',mag.length?`<label>Todos os itens, por raridade<select data-f="eq.magSel" data-redraw="1"><option value="">Escolha um item…</option>${[...new Set(mag.map(x=>x.rar))].map(r=>`<optgroup label="${esc(r)}">${mag.filter(x=>x.rar===r).map(x=>`<option value="${esc(x.id)}"${x.id===b.eq.magSel?' selected':''}>${esc(x.n)} · ${esc(x.tipo+(x.base?' ('+x.base+')':''))}${x.opts.length===1?' · '+fmtPO(x.opts[0].cost):''}${x.res?' · '+esc(x.res):''}</option>`).join('')}</optgroup>`).join('')}</select></label>${buyM}
   ${(b.eq.magic||[]).length?`<h4>Comprados</h4><div class="cw-spl">${b.eq.magic.map((x,i)=>`<div class="cw-spr"><button class="sm" data-cr="magrm" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO((x.cost||0)*(x.q||1))}</small></div>`).join('')}</div>`:''}`:'<p class="cw-hint">Não há itens mágicos na Biblioteca.</p>');
  const P=d.P;const ms=CR.masteries(b);
- h+=box('Em uso',`<div class="fields"><label>Armadura vestida${sel('eq.armor',CR.armors().filter(a=>a.k!=='S').map(a=>[a.id,`${a.n} (${{L:'leve',M:'média',H:'pesada'}[a.k]}, CA ${a.ac}${a.k==='L'?' + Des':a.k==='M'?' + Des máx. 2':''})${P.arm.has(a.k)?'':' · sem treino'}`]),'Nenhuma')}</label><label>Escudo${P.arm.has('S')?'':' (sem treino)'}${sel('eq.shield',CR.armors().filter(a=>a.k==='S').map(a=>[a.id,`${a.n} (+${a.ac} CA)`]),'Nenhum')}</label></div>
-  <label>Armas que o personagem usa (aparecem como ataques)</label>${chips('eq.weapons',CR.weapons().map(w=>[w.id,w.n+(CR.wProf(P,w)?'':' (sem prof.)')+(ms.has(w.id)?' ★':'')]),12)}
-  <p class="cw-hint">★ = arma com maestria. CA atual: <b>${d.ac}</b> (${esc(d.acW)}).</p>`);
+ const pos=st.ctx.kind!=='npc'&&CR.posse?CR.posse(b):null;const semA=id=>!!pos&&!pos.a.has(id),semW=id=>!!pos&&!pos.w.has(id);
+ h+=box('Em uso',`<div class="fields"><label>Armadura vestida${sel('eq.armor',CR.armors().filter(a=>a.k!=='S').map(a=>[a.id,`${a.n} (${{L:'leve',M:'média',H:'pesada'}[a.k]}, CA ${a.ac}${a.k==='L'?' + Des':a.k==='M'?' + Des máx. 2':''})${P.arm.has(a.k)?'':' · sem treino'}`,semA(a.id)]),'Nenhuma')}</label><label>Escudo${P.arm.has('S')?'':' (sem treino)'}${sel('eq.shield',CR.armors().filter(a=>a.k==='S').map(a=>[a.id,`${a.n} (+${a.ac} CA)`,semA(a.id)&&semA('escudo-padrao')]),'Nenhum')}</label></div>
+  <label>Armas que o personagem usa (aparecem como ataques)</label>${chips('eq.weapons',CR.weapons().map(w=>[w.id,w.n+(CR.wProf(P,w)?'':' (sem prof.)')+(ms.has(w.id)?' ★':''),semW(w.id)]),12)}
+  <p class="cw-hint">Só dá para escolher o que o personagem tem (kit inicial ou compra). ★ = arma com maestria. CA atual: <b>${d.ac}</b> (${esc(d.acW)}).</p>`);
  h+=box('Outros itens',area('det.inv','Itens que não estão nas regras, presentes, tesouros…'));
  return h};
 
@@ -375,7 +376,8 @@ PANE.resumo=(d,pend)=>{const all=Object.entries(pend).filter(([,v])=>v.length);c
 
 /* ---------- eventos ---------- */
 function after(redraw){saveDraft();if(redraw!==false)draw()}
-function fillEq(c,k){const b=st.b;const o=(C[c].eq||{})[k];b.eq=b.eq||{};if(!o)return;if(o.armor&&!b.eq.armor)b.eq.armor=o.armor;if(o.shield&&!b.eq.shield)b.eq.shield='escudo-padrao';if(o.wpn&&!(b.eq.weapons||[]).length)b.eq.weapons=o.wpn.slice()}
+function fillEq(c,k){const b=st.b;const o=(C[c].eq||{})[k];b.eq=b.eq||{};if(!o)return;const pos=CR.posse?CR.posse(b):null;if(pos){if(b.eq.armor&&!pos.a.has(b.eq.armor))delete b.eq.armor;if(b.eq.shield&&!pos.a.has(b.eq.shield)&&!pos.a.has('escudo-padrao'))delete b.eq.shield;b.eq.weapons=(b.eq.weapons||[]).filter(id=>pos.w.has(id))}
+ if(o.armor&&!b.eq.armor)b.eq.armor=o.armor;if(o.shield&&!b.eq.shield)b.eq.shield='escudo-padrao';if(o.wpn&&!(b.eq.weapons||[]).length)b.eq.weapons=o.wpn.slice()}
 document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target))return;const el=ev.target.closest('[data-cr]');if(!el)return;const a=el.dataset.cr,v=el.dataset.v,p=el.dataset.p;
  if(a==='cancel'){if(st.ctx.cancel)st.ctx.cancel();return}
  if(a==='redo'){const o=st.old;const nb=blank(st.ctx.kind);for(const k of['name','g','det','npc','link'])if(o[k]!=null)nb[k]=JSON.parse(JSON.stringify(o[k]));st.b=nb;st.old=null;return after()}
@@ -392,7 +394,9 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
  if(a==='rollhp'){const i=+el.dataset.i,dd=+el.dataset.d;b.levels[i].hp=1+Math.floor(rand()*dd);return after()}
  if(a==='spadd'){const g2=el.dataset.g;const l=(b.sp=b.sp||{})[g2]=b.sp[g2]||[];if(!l.includes(v))l.push(v);return after()}
  if(a==='sprm'){const g2=el.dataset.g;b.sp[g2]=(b.sp[g2]||[]).filter(x=>x!==v);return after()}
- if(a==='buy'){const[k,id]=v.split(/:(.*)/);const x=k==='w'?CR.weapons().find(y=>y.id===id):k==='a'?CR.armors().find(y=>y.id===id):CR.gear().find(y=>y.id===id);if(!x)return;b.eq.buy=b.eq.buy||[];const ex=b.eq.buy.find(y=>y.k===v);if(ex)ex.q=(ex.q||1)+1;else b.eq.buy.push({k:v,n:x.n,cost:x.cost,q:1});if(k==='w'&&!(b.eq.weapons||[]).includes(id))b.eq.weapons=[...(b.eq.weapons||[]),id];return after()}
+ if(a==='buy'){const[k,id]=v.split(/:(.*)/);const x=k==='w'?CR.weapons().find(y=>y.id===id):k==='a'?CR.armors().find(y=>y.id===id):CR.gear().find(y=>y.id===id);if(!x)return;b.eq.buy=b.eq.buy||[];const ex=b.eq.buy.find(y=>y.k===v);if(ex)ex.q=(ex.q||1)+1;else b.eq.buy.push({k:v,n:x.n,cost:x.cost,q:1});if(k==='w'&&!(b.eq.weapons||[]).includes(id))b.eq.weapons=[...(b.eq.weapons||[]),id];
+  /* armadura ou escudo comprado já vai para o uso, se o espaço estiver livre */
+  if(k==='a'){if(x.k==='S'){if(!b.eq.shield)b.eq.shield=id}else if(!b.eq.armor)b.eq.armor=id}return after()}
  if(a==='unbuy'){const i=+el.dataset.i;const x=b.eq.buy[i];if(x.q>1)x.q--;else b.eq.buy.splice(i,1);return after()}
  if(a==='magadd'){const x=CR.magic().find(y=>y.id===b.eq.magSel);if(!x)return;const r=+el.dataset.r,base=el.dataset.base||'',cost=+el.dataset.cost;const o=x.opts.find(y=>y.r===r);if(!o||cost>CR.derive(b).gold.total)return;
   const bn=base?((x.kind==='w'?CR.weapons():CR.armors()).find(y=>y.id===base)||{}).n:'';const n=x.n+(bn||x.opts.length>1?' ('+[bn,x.opts.length>1?o.rar:''].filter(Boolean).join(', ')+')':'');

@@ -425,11 +425,14 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
   if(row.c==='sorcerer'){nsor++;if(drac)soma(row,CR.subName('sorcerer','sorcerer-draconic-sorcery'),nsor===3?3:nsor>3?1:0)}}
  for(const[n,v]of tot)extra.push(`+${v} (${n})`);
  /* CA */
- const eq=b.eq||{};let worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');
+ const eq=b.eq||{};
+ /* só conta o que o personagem tem consigo (NPC é livre, o mestre monta como quiser) */
+ const pos=b.kind!=='npc'&&CR.posse?CR.posse(b):null;const tenhoW=id=>!pos||pos.w.has(id),tenhoA=id=>!pos||pos.a.has(id);
+ let worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S'&&tenhoA(a.id));
  /* armadura e escudo mágicos possuídos: usa a melhor combinação */
  let mArm=null;for(const x of mfx.armaduras){const base=CR.armors().find(a=>a.id===x.base&&a.k!=='S')||worn;if(!base)continue;const val=a=>a.ac+(a.dex===99?M.DES:Math.min(M.DES,a.dex));if(!worn||val(base)+x.bonus>val(worn)+(mArm?mArm.bonus:0)){worn=base;mArm=x}}
  const mSh=mfx.escudos.slice().sort((a,c)=>c.bonus-a.bonus)[0];
- const shield=!!eq.shield||!!mSh;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
+ const shield=!!(eq.shield&&(tenhoA(eq.shield)||tenhoA('escudo-padrao')))||!!mSh;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
  const opts=[];
  if(worn)opts.push([worn.ac+(worn.dex===99?M.DES:Math.min(M.DES,worn.dex)),worn.n]);
  else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);if(m.barbarian)opts.push([10+M.DES+M.CON,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.barbarian,g)+')']);if(m.monk&&!shield)opts.push([10+M.DES+M.SAB,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.monk,g)+')']);
@@ -458,7 +461,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  /* ataques */
  const ms=CR.masteries(b);
  const armasM=new Map(mfx.armas.map(x=>[x.base,x]));
- const atk=[...new Set([...(eq.weapons||[]),...armasM.keys()])].map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
+ const atk=[...new Set([...(eq.weapons||[]).filter(tenhoW),...armasM.keys()])].map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
   const mg=armasM.get(w.id),mb=mg?mg.bonus:0,dano=am+mb+(w.rng&&/^(longbow|shortbow)$/.test(w.id)?mfx.arcoDano:0);
   /* estilo Arqueria: +2 no ataque com arma à distância */
   return{n:mg?mg.n:w.n,id:w.id,bonus:am+(prof?pb:0)+(w.rng&&has('archery')?2:0)+mb,prof,dmg:`${w.dmg}${dano?sg(dano):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});

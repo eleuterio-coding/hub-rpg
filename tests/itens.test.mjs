@@ -11,3 +11,12 @@ test('espaço deixado vazio pelo jogador não conta',()=>{const e=fx({eq:{body:{
 test('item escrito no inventário e força fixa',()=>{const e=fx({eq:{inv:['Manoplas de Força do Ogro','Corda','Anel de Proteção']}});assert.equal(e.fixa.FOR,19);assert.equal(e.espacos.ring1,'Anel de Proteção');assert.equal(e.lista.length,2)});
 test('arma e escudo mágicos pela raridade',()=>{const e=fx({eq:{magic:[{k:'shield-1-2-or-3',n:'Escudo +1, +2 ou +3 (Muito Raro)'},{k:'wand-of-the-war-mage-1-2-or-3',n:'Varinha (Raro)'}]}});assert.equal(e.escudos[0].bonus,3);assert.equal(e.magiaAtk,2)});
 test('itens.js carrega depois de criacao.js (que recria window.CR)',()=>{const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.ok(h.indexOf('src="itens.js')>h.indexOf('src="criacao.js'))});
+test('só conta o que o personagem tem consigo',()=>{
+ window.CR.weapons=()=>[{id:'longsword',n:'Espada Longa',pt:'Espada Longa',en:'Longsword'},{id:'javelin',n:'Azagaia',pt:'Azagaia',en:'Javelin'}];
+ window.CR.armors=()=>[{id:'splint',n:'Cota de Talas',pt:'Cota de Talas',en:'Splint Armor'}];
+ window.CR.eqList=b=>[...((b.eq||{}).buy||[]),...((b.eq||{}).magic||[])].map(x=>x.n);
+ const b={eq:{weapons:['longsword'],buy:[{n:'Cota de Talas'}],magic:[{k:'cloak-of-protection',n:'Manto de Proteção'}]}};
+ let p=window.CR.posse(b);assert.ok(p.a.has('splint'));assert.ok(!p.w.has('longsword'));
+ /* removido do inventário deixa de contar; achado na aventura passa a contar */
+ b.eq.seen=['Cota de Talas','Manto de Proteção'];b.eq.inv=['Azagaia ×6'];
+ p=window.CR.posse(b);assert.ok(!p.a.has('splint'));assert.ok(p.w.has('javelin'));assert.equal(fx(b).ac.length,0)});

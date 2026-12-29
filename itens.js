@@ -29,11 +29,28 @@ function espaco(k,kind){
  if(/^bracers/.test(k))return'arms';if(/^belt/.test(k))return'waist';if(/^(goggles|eyes|lenses|mask)/.test(k))return'face';if(/^(headband|helm|hat|circlet|crown|cap-)/.test(k))return'head';
  return kind==='a'?'torso':''}
 
-/* o que o personagem possui: comprados (eq.magic) e nomes de itens mágicos escritos no inventário (eq.inv) */
+/* o que o personagem tem consigo: kit inicial, compras e o que está no inventário da ficha.
+   eq.inv = inventário da mesa; eq.seen = o que veio da criação (o que sumiu do inventário foi removido). */
+const semQtd=n=>String(n||'').replace(/\s*×\s*\d+\s*$/,'').trim();
+function consigo(b){const eq=b.eq||{};const criacao=CR.eqList?CR.eqList(b):[...(eq.buy||[]),...(eq.magic||[])].map(x=>x.n);
+ const inv=(eq.inv||null),seen=eq.seen||[];const tem=new Set((inv||[]).map(n=>norm(semQtd(n))));
+ const removido=new Set(seen.filter(n=>!tem.has(norm(semQtd(n)))).map(n=>norm(semQtd(n))));if(!inv)removido.clear();
+ const daCriacao=new Set(seen.map(n=>norm(semQtd(n))));
+ return[...criacao.filter(n=>!removido.has(norm(semQtd(n)))),...(inv||[]).filter(n=>!daCriacao.has(norm(semQtd(n))))]}
+const chave=n=>norm(semQtd(n).replace(/\([^)]*\)/g,'').replace(/\s\+\d+$/,'').replace(/^\d+\s*[x×]?\s+/,''));
+const singular=k=>k.split(' ').map(p=>p.replace(/s$/,'')).join(' ');
+function posse(b){const nomes=consigo(b);const w=new Set(),a=new Set();
+ const mapa=lista=>{const m=new Map();for(const x of lista||[])for(const t of[x.n,x.pt,x.en])if(t)m.set(norm(t),x.id);return m};
+ const W=mapa(CR.weapons&&CR.weapons()),A=mapa(CR.armors&&CR.armors());for(const t of['escudo','shield'])A.set(t,'escudo-padrao');
+ for(const n of nomes){const k=chave(n);const s=singular(k);const wi=W.get(k)||W.get(s);if(wi)w.add(wi);const ai=A.get(k)||A.get(s);if(ai)a.add(ai)}
+ return{w,a,nomes}}
+CR.posse=posse;
+/* os itens mágicos possuídos */
 function possuidos(b){const eq=b.eq||{};const lib=(CR.magic?CR.magic():[])||[];const porNome=new Map(lib.map(m=>[norm(m.n),m]));const porK=new Map(lib.map(m=>[m.id,m]));
  const out=[];const add=(k,n)=>{if(out.some(x=>norm(x.n)===norm(n)))return;const m=porK.get(k)||{};const fx=FX[k]||{};const kind=fx.armaRar?'w':fx.armadura||fx.armaduraRar?'a':m.kind||'';out.push({k,n,m,fx,kind,slot:espaco(k,kind)})};
- for(const x of eq.magic||[])add(x.k,x.n);
- for(const n of eq.inv||[]){const m=porNome.get(norm(n))||porNome.get(semSufixo(n));if(m)add(m.id,n)}
+ const nomes=consigo(b);const tem=new Set(nomes.map(n=>norm(semQtd(n))));
+ for(const x of eq.magic||[])if(tem.has(norm(semQtd(x.n))))add(x.k,x.n);
+ for(const n of nomes){const q=semQtd(n);const m=porNome.get(norm(q))||porNome.get(semSufixo(q));if(m)add(m.id,q)}
  return out}
 
 /* espaço → nome do item. body[s] '' = o jogador deixou vazio; sem valor = veste sozinho o que couber */
@@ -60,5 +77,5 @@ function efeitos(b){const lista=possuidos(b),S=vestidos(b,lista);const usando=Ob
   if(f.escudo||f.escudoRar)e.escudos.push({n:x.n,bonus:f.escudo||f.escudoRar[r]});
   if(Object.keys(f).length)e.nomes.push(x.n)}
  return e}
-CR.magicFx=efeitos;
+CR.magicFx=efeitos;CR.magicSlot=espaco;
 })();

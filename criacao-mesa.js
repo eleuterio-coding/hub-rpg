@@ -57,7 +57,12 @@ const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([
 /* ---------- estado ---------- */
 function state(c,d){const p=c.play=c.play||{};p.used=p.used||{};p.slots=p.slots||{};p.hdUsed=p.hdUsed||{};p.cond=p.cond||[];p.conc=p.conc||[];p.ds=p.ds||{s:0,f:0};p.body=p.body||{};p.temp=+p.temp||0;p.exh=+p.exh||0;
  if(!p.coins)p.coins={pl:0,po:Math.floor(d.gold.total),pp:Math.round(d.gold.total*10)%10,pc:Math.round(d.gold.total*100)%10};
- if(!p.items)p.items=CR.eqList(c.b,d).map(n=>({n,eq:false}));
+ const lista=CR.eqList(c.b,d);
+ if(!p.items){p.items=lista.map(n=>({n,eq:false}));p.seen=lista.slice()}
+ /* compras e devoluções feitas depois na criação entram e saem do inventário */
+ else{const antes=p.seen||[];const tem=new Set(p.items.map(i=>i.n));
+  for(const n of lista)if(!antes.includes(n)&&!tem.has(n))p.items.push({n,eq:false});
+  p.items=p.items.filter(i=>!(antes.includes(i.n)&&!lista.includes(i.n)));p.seen=lista.slice()}
  /* quem estava com a vida cheia continua cheio quando o máximo muda */
  const full=c.hp!=null&&c.hp!==''&&+c.hpMax>0&&+c.hp>=+c.hpMax;c.hpMax=d.hp;if(full||c.hp==null||c.hp==='')c.hp=d.hp;c.hp=Math.max(0,Math.min(d.hp,+c.hp||0));
  return p}
@@ -105,7 +110,7 @@ const timeKind=t=>/b[ôo]nus|bonus/i.test(t)?'B':/rea[çc][ãa]o|reaction/i.test
 
 /* opts: {ro, full(html), rolls} */
 /* o que a ficha muda (espaços e inventário) entra na conta do personagem */
-function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n)}
+function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n);if(p.seen)b.eq.seen=p.seen.slice()}
 CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.derive(b),p=state(c,d),ro=!!opts.ro;sincroniza(c);d=CR.derive(b);p=state(c,d);c.ca=d.ac;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
  const pen=-2*p.exh;const sp=Math.max(0,d.sp-1.5*p.exh);const lvC=CR.casterLevel(b);const SP=CR.spells().o;const book=CR.spellBook(b,d);
  const dis=ro?' disabled':'';
@@ -148,7 +153,9 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
  else if(tab==='inventario'){
   const coins=[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']].map(([k,n])=>`<label>${n}<input type="number" min="0" value="${p.coins[k]||0}" data-mc="coin" data-arg="${k}"${dis}></label>`).join('');
   const li=eq=>p.items.map((it,i)=>({it,i})).filter(x=>!!x.it.eq===eq).map(({it,i})=>`<div class="pm-item"><span>${esc(it.n)}</span>${ro?'':`<button class="sm" data-m="itemeq" data-arg="${i}">${eq?'Guardar':'Equipar'}</button><button class="sm s" data-m="itemdel" data-arg="${i}" aria-label="Remover ${esc(it.n)}">✕</button>`}</div>`).join('')||'<p class="pm-hint">Nada aqui.</p>';
-  body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização. A lista só tem os itens do personagem.</p><div class="pm-body">${BODY.map(([k,n])=>{const cur=d.magic.espacos[k]||'';const op=d.magic.lista.filter(x=>x.slot&&(x.slot==='ring'?/^ring/.test(k):x.slot===k));return`<label>${n}<select data-mc="body" data-arg="${k}"${dis||(!op.length?' disabled':'')}><option value="">—</option>${op.map(x=>`<option value="${esc(x.n)}"${x.n===cur?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`}).join('')}</div>${d.magic.nomes.length?`<p class="pm-hint">Já somados na ficha: ${d.magic.nomes.map(esc).join(', ')}.</p>`:''}`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
+  body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização. Só dá para escolher o que o personagem tem.</p><div class="pm-body">${BODY.map(([k,n])=>{const cur=d.magic.espacos[k]||'';const cabe=sl=>sl&&(sl==='ring'?/^ring/.test(k):sl===k);const op=d.magic.lista.filter(x=>cabe(x.slot));
+    const tenho=new Set(op.map(x=>x.m.id));const falta=((CR.magic&&CR.magic())||[]).filter(x=>!tenho.has(x.id)&&cabe(CR.magicSlot(x.id,x.kind))).sort((a,c)=>a.n.localeCompare(c.n));
+    return`<label>${n}<select data-mc="body" data-arg="${k}"${dis}><option value="">—</option>${op.map(x=>`<option value="${esc(x.n)}"${x.n===cur?' selected':''}>${esc(x.n)}</option>`).join('')}${falta.length?`<optgroup label="Não possui">${falta.map(x=>`<option disabled>${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select></label>`}).join('')}</div>${d.magic.nomes.length?`<p class="pm-hint">Já somados na ficha: ${d.magic.nomes.map(esc).join(', ')}.</p>`:''}`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
  else if(tab==='caracteristicas'){body=opts.full||'<p class="pm-hint">Nada aqui.</p>'}
  else{
   body=box('Notas',`<textarea rows="12" data-mc="notes"${dis} aria-label="Notas">${esc(p.notes||'')}</textarea>`)}
