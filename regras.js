@@ -120,7 +120,9 @@ const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','i
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';
-const extra=cat=>window.RGextra?round(window.RGextra(cat)):[];
+/* "Conteúdo de": texto importado que completa uma ferramenta (vem do banco, não do repositório) */
+const CONT='Conteúdo de',todos=cat=>window.RGextra?round(window.RGextra(cat)):[],deCont=x=>(x.f.find(p=>p[0]===CONT)||[])[1];
+const extra=cat=>todos(cat).filter(x=>!deCont(x));
 const fids=cat=>{const l=files(cat).map(x=>x[0]);if(extra(cat).length&&!l.some(f=>MERGE.includes(f)))l.push(IMPF);return l};
 /* raça mãe de cada subtipo, e as mães que não têm item próprio: [nome, texto em português, texto em inglês] */
 const SPPAI={duergar:'dwarf','hill-dwarf':'dwarf','mountain-dwarf':'dwarf','deep-gnome':'gnome',eladrin:'elf','sea-elf':'elf','shadar-kai':'elf','genasi-air':'genasi','genasi-earth':'genasi','genasi-fire':'genasi','genasi-water':'genasi',githyanki:'gith',githzerai:'gith'};
@@ -229,7 +231,9 @@ function get(cat,file){
   if(cat==='Magias'){const ce=x=>(x.f.find(p=>p[0]==='Concentração Expandida')||[])[1]||'';
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.ce=ce(x);return e}).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:[...use.filter(c=>norm(c[1])!=='concentracao expandida'),['ce','CE']],paged:true,groupSpells:true,filters:[['ce','CE',['CM','CI','CZ','CL']]]}}}
   const R={entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}if(sb){const p=x.f.find(q=>q[0]==='Classe');e.classe=p?p[1]:'';if(!x.text)e.vazio=true}return e}).sort((a,b)=>mix&&a.rule-b.rule||dc&&ord.get(a.id)-ord.get(b.id)||sb&&(a.classe||'~').localeCompare(b.classe||'~','en')||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,paged:!dc&&!sb,...(cat==='Magias'?{groupSpells:true}:{}),...(cls.length>1?{filters:[['classe','Classe',cls]]}:{}),...(sb?{cards:true,group:x=>x.classe||'Sem classe'}:mix?{cards:true,group:x=>x.rule?'Regras':'Itens'}:{})}};if(fc){R.list.filters=[[fc[0],'Categoria',[...new Set(R.entries.map(x=>x[fc[0]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}return R}
- const m=DATA[file];if(!MERGE.includes(file)||!m)return m;const ex=extra(cat);if(!ex.length)return m;
+ const m=DATA[file];
+ if(file==='ferramentas'&&m){const c=Object.fromEntries(todos(cat).filter(deCont).map(x=>[deCont(x),x.text]));return Object.keys(c).length?{...m,entries:m.entries.map(e=>c[e.id]?{...e,md:[e.md,c[e.id]].filter(Boolean).join('\n\n')}:e)}:m}
+ if(!MERGE.includes(file)||!m)return m;const ex=extra(cat);if(!ex.length)return m;
  if(file==='regras-srd'){const entries=m.entries.concat(ex.map(x=>{const e=impEntry(x),gk=rgroup(x.k,'',true);return{...e,rule:false,gk,grupo:gname(gk),tp:EN()?'Rule':'Regra'}}));return{...m,entries,list:rglist(entries)}}
  return{...m,entries:m.entries.concat(ex.map(impEntry)).sort((a,b)=>a.name.localeCompare(b.name,'pt'))}}
 
