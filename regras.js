@@ -321,7 +321,8 @@ function split(name,text){const groups=[],rest=[],ls=String(text||'').split('\n'
   rest.push(l)}
  return{groups,rest:rest.join('\n').replace(/\n{3,}/g,'\n\n').trim()}}
 function oneView(cat,fs,f){const q=norm(f.q),rows=[],notes=[];
- for(const file of fs){for(const x of get(cat,file).entries||[]){const s=split(x.name,x.md),link=href(cat,file,x.id);for(const g of s.groups)rows.push({g:g.g,link,rows:g.rows});if(s.rest)notes.push([x.name,s.rest,link])}}
+ for(const file of fs){for(const x of get(cat,file).entries||[]){const s=split(x.name,x.md),link=href(cat,file,x.id);/* só existe PO (Regra da Casa 11): o quadro de valores das moedas sai */
+ for(const g of s.groups)if(!/(valor(es)? das moedas|coin values?|^moedas$|^coins$)/i.test(g.g))rows.push({g:g.g,link,rows:g.rows});if(s.rest)notes.push([x.name,s.rest,link])}}
  const az=(a,b)=>a.localeCompare(b,'pt',{numeric:true});const gs=[...new Set(rows.map(r=>r.g))].sort(az).map(g=>{const l=rows.filter(r=>r.g===g);return{g,link:l[0].link,rows:l.flatMap(r=>r.rows.map(c=>Object.assign(c.slice(),{link:r.link}))).sort((a,b)=>az(a[0],b[0]))}});notes.sort((a,b)=>az(a[0],b[0]));
  let n=0;const body=gs.map(g=>{const a=g.rows.filter(r=>!q||norm(r.join(' ')+' '+g.g).includes(q));n+=a.length;return a.length?`<tr class="rggr"><th colspan="3" style="text-align:left;padding-top:18px">${esc(g.g)}</th></tr>`+a.map(r=>`<tr><td>${inl(r[0])}</td><td style="white-space:nowrap">${inl(r[1])}</td><td>${inl(r[2]||'—')}</td></tr>`).join(''):''}).join('');
  const tab=n?`<div class="rgtw"><table class="rgt sheet"><thead><tr><th>${esc('Nome')}</th><th>${esc('Custo')}</th><th>${esc('Detalhes')}</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">Nada encontrado com esses filtros.</div>';
