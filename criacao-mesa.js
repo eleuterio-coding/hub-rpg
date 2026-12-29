@@ -38,8 +38,11 @@ CR.resources=(b,d)=>{const out=[];const{m}=CR.clsMap(b);const M=d.M,pb=d.pb;cons
  if(r==='aasimar'){add('heal','Mãos curativas',1,0,'A');if(lv>=3)add('celest','Revelação celestial',1,0,'B')}
  if(r==='dragonborn'){add('breath','Arma de sopro',pb,0,'A');if(lv>=5)add('flight','Voo dracônico',1,0,'B')}
  if(r==='dwarf')add('stone','Astúcia de pedra',pb,0,'B');
- if(r==='goliath'){add('giant','Ancestralidade gigante',pb,0,'');if(lv>=5)add('large','Forma grande',1,0,'B')}
+ if(r==='goliath'){add('giant','Ancestralidade gigante',pb,0,{cloud:'B',stone:'R',storm:'R'}[b.sub]||'');if(lv>=5)add('large','Forma grande',1,0,'B')}
  if(r==='orc'){add('rush','Surto de adrenalina',pb,'all','B');add('relent','Resistência implacável',1,0,'')}
+ /* traços com usos das linhagens e raças (pedido do Rafael, 2026-12-29); o nome é o do traço, para a descrição acompanhar */
+ const racial={'elf:eladrin':['feystep','Passo Feérico'],'elf:shadar':['raven','Bênção da Rainha Corvo'],'genasi:earth':['stonemerge','Fundir-se à Pedra'],'firbolg:':['hidden','Passo Oculto'],'harengon:':['hop','Salto de Coelho'],'shifter:':['shift','Transmutação']}[r+':'+((r==='elf'||r==='genasi')?b.sub||'':'')];
+ if(racial)add(racial[0],racial[1],pb,0,'B');
  if(CR.featsOf(b).some(f=>f.f.id==='lucky'))add('lucky','Pontos de sorte',pb,0,'');
  return out};
 const FREE={rogue:[[2,'B','Ação ardilosa (Disparada, Desengajar ou Esconder-se)'],[3,'B','Mira firme'],[5,'R','Esquiva sobrenatural']],monk:[[1,'B','Golpe desarmado (Artes marciais)'],[3,'R','Desviar ataques'],[4,'R','Queda lenta']],fighter:[],barbarian:[],ranger:[],paladin:[],bard:[[7,'R','Contraencanto']]};
@@ -193,7 +196,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
    const lis=free.map(x=>{const y=ac.find(a=>x.startsWith(a.n));if(y)usado.add(y.n);const fixo=DESC[x];return item(x,'',fixo||(y&&y.d)||'')});
    for(const x of ac)if(!usado.has(x.n)&&!rs.some(r=>r.n===x.n))lis.push(item(x.n,x.de,x.d));
    /* recursos com usos e magias dessa ação também explicados */
-   const recD=k==='R'?rs.map(r=>{const y=ac.find(a=>a.n===r.n);return y?item(r.n,'',y.d):''}).join(''):'';
+   const recD=rs.map(r=>{const y=ac.find(a=>a.n===r.n);return y?item(r.n,'',y.d):''}).join('');
    const magia=x=>{const md=(SP[x.id]||{}).md;return k==='R'&&md&&CR.acoes?`<p class="pm-desc">${esc(CR.acoes.limpa(String(md).split(/\n\n+/).filter(p=>!/^\*[^*]+\*$/.test(p.trim())&&!/^\*\*(Tempo|Alcance|Componentes|Duração|Casting|Range|Components|Duration)/.test(p.trim())).join('\n')))}</p>`:''};
    return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(lis.length||recD?`<ul class="pm-ul">${lis.join('')}${recD}</ul>`:'')+(sps.length?sps.map(x=>spRow(x)+magia(x)).join(''):''))};
   const other=res.filter(r=>!r.act);

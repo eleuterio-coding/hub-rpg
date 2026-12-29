@@ -92,7 +92,7 @@ function vestidos(b,lista){const body=(b.eq||{}).body||{};const S={};const tem=n
 
 function efeitos(b){const lista=possuidos(b),S=vestidos(b,lista);const usando=Object.values(S).map(norm);
  const ativos=lista.filter(x=>(!x.slot||usando.includes(norm(x.n)))&&CR.magicPode(b,x.m));
- const e={lista,espacos:S,ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,voo:false,natacao:0,escalada:false,arcoDano:0,nomes:[]};
+ const e={lista,ativos,espacos:S,ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,voo:false,natacao:0,escalada:false,arcoDano:0,nomes:[]};
  const max=(o,k,v)=>{o[k]=Math.max(o[k]||0,v)};
  for(const x of ativos){const f=x.fx,r=x.r;
   if(f.ac)e.ac.push([f.ac,x.n]);if(f.acSemArmadura)e.acSemArmadura.push([f.acSemArmadura,x.n]);

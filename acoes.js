@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const CR=window.CR;
-const USO='(?:como|com|usar?|use|usa|gast[a-z]+|realiz[a-z]+|as|take|takes|using|expend)\\s+(?:um |uma |sua |seu |a |an |your )?';
+const USO='(?:como|com|usar?|use|usa|gast[a-z]+|realiz[a-z]+|as|take|takes|using|expend|with|by using|via|usando|utilizando|utiliz[a-z]+|por)\\s+(?:um |uma |sua |seu |a |an |your )?';
 const RE={R:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:rea[çc][ãa]o|reaction)(?!\\p{L})','iu'),
  B:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:a[çc][ãa]o b[ôo]nus|bonus action)(?!\\p{L})','iu'),
  A:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:a[çc][ãa]o m[áa]gica|ação de magia|magic action)(?!\\p{L})','iu')};
@@ -26,6 +26,8 @@ function acoes(b){const out={A:[],B:[],R:[]};const add=(k,n,de,t)=>{if(!out[k].s
   for(const s of((cl[t.c]||{}).secs||[]).filter(s=>s.lv===t.k))if(!/Subclass|Subclasse|Spellcasting|Conjuração/.test(s.n))ver(CR.featureN(s.n),s.md,'classe');
   const sub=CR.subOf(b,t.c);const sx=sub&&CR.subclasses(t.c).find(y=>y.id===sub);
   if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))ver(CR.featureN(f.n),f.md,sx.name)}
+ /* itens mágicos em uso */
+ const mx=CR.magicFx?CR.magicFx(b):null;for(const x of(mx&&mx.ativos)||[])if(x.m&&x.m.md)ver(x.n,x.m.md,'item mágico');
  const r=CR.speciesOf&&CR.speciesOf(b);if(r)for(const[n,t]of tracos(r.md))ver(n,t,'raça');
  return out}
 CR.acoes=acoes;CR.acoes.descricao=descricao;CR.acoes.limpa=limpa;CR.acoes.tipos=tipos;
