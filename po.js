@@ -17,7 +17,7 @@ function frase(v,en,porque){const{n,p}=lote(r4(v)),u=en?'GP':'PO';
  const nome=porque&&PLURAL[porque[2].toLowerCase()];
  return`${fmt(p,en)} ${u} ${en?'per':'por'} ${fmt(n,en)}${nome?' '+nome:porque?porque[0]:''}`}
 const DICA=/PC|PP|PE|PL|CP|SP|EP|cp|sp|ep|pp|cobre|prata|platin|elec?tro|copper|silver|platinum/;
-const POR='((?:\\s+(?:por|per)\\s+|\\s*\\/\\s*)(dia|noite|semana|mês|milha|refeição|day|night|week|month|mile|meal)(?![a-zà-ú]))?';
+const POR='((?:\\s+(?:por|per)\\s+|\\s*\\/\\s*)([Dd]ia|noite|semana|mês|milha|refeição|[Dd]ay|night|week|month|mile|meal)(?![a-zà-ú]))?';
 const RE={};
 for(const[l,en]of[['pt',false],['en',true]]){const N=en?'\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?':'\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?';
  const U=en?'CP|SP|EP|PP|cp|sp|ep|pp':'PC|PP|PE|PL';
@@ -26,6 +26,8 @@ for(const[l,en]of[['pt',false],['en',true]]){const N=en?'\\d{1,3}(?:,\\d{3})+(?:
 function txt(s,en){if(typeof s!=='string'||!DICA.test(s))return s;if(en===undefined)en=/\d\s?(GP|gp|SP|CP|EP)\b|\b(copper|silver|platinum) (piece|coin)/.test(s);
  const R=RE[en?'en':'pt'],T=en?ENG:PT;
  return s
+  /* preço por distância: o lote cobre o percurso inteiro */
+  .replace(/(\d+)\s?(PC|CP|cp)\s+(a cada|per)\s+1[.,]6 km/g,(m,a,u,k)=>{const l=lote(a*.01);return l.p+(en?' GP':' PO')+' '+k+' '+fmt(Math.round(l.n*16)/10,en)+' km'})
   /* quadros de abreviaturas e de câmbio: as moedas que não existem mais saem */
   .replace(/\b(PC|PE|PL|PP|CP|EP|SP)\s*\|\s*(Peças?\(s\) de (Cobre|Electro|Platina|Prata)|(Copper|Electrum|Platinum|Silver) Piece\(s\))/g,' | ')
   .replace(R.sigla,(m,a,faixa,b,u,pq,pqn)=>{const f=T[u.toLowerCase()],porque=pq?[pq,null,pqn]:null;

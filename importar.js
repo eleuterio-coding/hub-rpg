@@ -164,7 +164,9 @@ function pack(cat,list){const out={};let i=0,cur=[],n=2;const end=()=>{if(cur.le
  for(const x of list){const s=JSON.stringify(x),z=size(s)+1;if(n+z>PACK)end();cur.push(s);n+=z}end();return out}
 const cache=new Map();
 function read(d){let a=cache.get(d.data);if(!a){try{a=JSON.parse(d.data);if(!Array.isArray(a))a=[]}catch(e){a=[]}if(cache.size>400)cache.clear();cache.set(d.data,a)}return a}
-function list(docs,cat){return Object.values(docs).filter(d=>d&&d.type==='pack'&&d.cat===cat).sort((a,b)=>a.i-b.i).flatMap(read)}
+function list(docs,cat){return Object.values(docs).filter(d=>d&&d.type==='pack'&&d.cat===cat).sort((a,b)=>a.i-b.i).flatMap(read).filter(x=>!MOEDA.test(x.name))}
+/* só existe PO (Regra da Casa 11): o quadro de valores das moedas não aparece mais */
+const MOEDA=/^(peça de (cobre|electro|prata|ouro|platina)|(copper|silver|electrum|gold|platinum) piece)\b/i;
 /* o que vai para cada jogador: só os itens liberados, sem a lista de quem pode ver */
 function project(id,d){const all=[],by={};const out=x=>({k:x.k,name:x.name,text:x.text,f:x.f,...(x.en?{en:x.en}:{})});
  for(const x of read(d)){if(x.rv==='all')all.push(out(x));else if(Array.isArray(x.rv))for(const p of x.rv)(by[p]||(by[p]=[])).push(out(x))}
