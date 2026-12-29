@@ -61,7 +61,7 @@ function index(){const s=[H.asGM(),!!(window.I18N&&window.I18N.en),Object.keys(H
  if(cache&&s===sig&&Date.now()-at<15000)return cache;
  const list=[];if(window.RG)for(const e of window.RG.wkList())list.push(e);
  for(const cat of ORDEM){if(!H.asGM()&&cat==='Maldições')continue;for(const x of window.IMP.list(H.items(),cat)){const l=window.IMP.loc(x);const href=window.RG&&window.RG.wkHref(cat,x.k);if(href&&l.name)list.push({name:l.name,cat,href,auto:cat!=='Monstros'&&cat!=='Regras'})}}
- for(const e of list){if(e.term&&TERMOS.test(decodeURIComponent(e.href))){e.ficha=true;if(/~utilize-glossary$/.test(e.href))list.push({...e,name:window.I18N&&window.I18N.en?'Use an Object':'Usar objeto'})}}
+ for(const e of list.slice()){/* cópia: o laço acrescenta nomes à lista */if(e.term&&TERMOS.test(decodeURIComponent(e.href))){e.ficha=true;if(/~utilize-glossary$/.test(e.href))list.push({...e,name:window.I18N&&window.I18N.en?'Use an Object':'Usar objeto'})}}
  base=list;
  sig=s;at=Date.now();return cache=buildIndex(list)}
 /* índice da ficha: o índice geral mais as características do personagem aberto */

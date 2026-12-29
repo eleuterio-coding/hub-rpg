@@ -14,3 +14,10 @@ test('leitura de magias de dano',()=>{
  assert.equal(hail.save,'DES');assert.ok(hail.metade);assert.equal(A.dadosMagia(hail,1,3,9).n,3);
  const bolt=A.lerMagia('Make a ranged spell attack. On a hit, the target takes 1d10 Fire damage.\n**Cantrip Upgrade.** The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).');
  assert.ok(bolt.ataque);assert.equal(A.dadosMagia(bolt,0,1,11).n,3);assert.equal(A.lerMagia('You restore 2d8 Hit Points.'),null)});
+
+test('wiki da ficha: trechos da classe e laço dos termos sobre cópia',()=>{const src=readFileSync(new URL('../wiki.js',import.meta.url),'utf8');
+ assert.ok(src.includes('for(const e of list.slice())'));
+ const module={exports:{}};vm.runInContext(src,vm.createContext({module,window:{},console}));const{partes,buildIndex,find}=module.exports;
+ const p=partes('Classes','Patrulheiro','#c','### Nível 1: Inimigo Favorito\ntexto\n\n***Golpe Terrível.*** x');const nomes=p.map(x=>x.name);
+ for(const n of['Patrulheiro','Patrulheira','Inimigo Favorito','Golpe Terrível'])assert.ok(nomes.includes(n),n);
+ assert.equal(find('Inimigo favorito',buildIndex(p),true,true)[0].e.href,'#c§Inimigo%20Favorito')});
