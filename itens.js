@@ -7,6 +7,12 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').repl
 const semSufixo=n=>norm(String(n||'').replace(/\s*\([^)]*\)\s*$/,''));
 const RARO=n=>{const t=norm((String(n).match(/\(([^)]*)\)\s*$/)||[])[1]||'');return/lendario|legendary/.test(t)?4:/muito raro|very rare/.test(t)?3:/incomum|uncommon/.test(t)?1:/raro|rare/.test(t)?2:0};
 
+/* "Arco Longo +1", "Cota de Malha +2", "Escudo +3": o nome é só o da peça (pedido do Rafael, 2026-12-29) */
+const maisN=n=>{const m=String(n||'').replace(/\s*×\s*\d+\s*$/,'').trim().match(/^(.+?) \+([123])$/);if(!m)return null;const k=norm(m[1]),b=+m[2];const igual=y=>[y.n,y.pt,y.en].some(t=>t&&norm(t)===k);
+ if(/^(escudo|shield)$/.test(k))return{k:'shield-1-2-or-3',base:'',r:b};
+ const w=((CR.weapons&&CR.weapons())||[]).find(igual);if(w)return{k:'weapon-1-2-or-3',base:w.id,r:b};
+ const a=((CR.armors&&CR.armors())||[]).find(igual);return a&&a.k!=='S'?{k:'armor-1-2-or-3',base:a.id,r:b+1}:null};
+
 /* números que entram sozinhos na ficha; o resto continua sendo lido na página do item */
 const FX={
  'cloak-of-protection':{ac:1,save:1},'ring-of-protection':{ac:1,save:1},'rod-of-alertness':{ac:1,save:1},'scarab-of-protection':{ac:1},
@@ -70,10 +76,10 @@ function podeUsar(m,q,temCinturao){if(!m)return true;const r=norm(m.res);
 CR.magicPode=(b,m)=>podeUsar(m,quem(b),consigo(b).some(n=>/cinturao do povo anao|belt of dwarvenkind/.test(norm(n))));
 /* os itens mágicos possuídos */
 function possuidos(b){const eq=b.eq||{};const lib=(CR.magic?CR.magic():[])||[];const porNome=new Map(lib.map(m=>[norm(m.n),m]));const porK=new Map(lib.map(m=>[m.id,m]));
- const out=[];const add=(k,n)=>{if(out.some(x=>norm(x.n)===norm(n)))return;const m=porK.get(k)||{};const fx=FX[k]||{};const kind=fx.armaRar?'w':fx.armadura||fx.armaduraRar?'a':m.kind||'';out.push({k,n,m,fx,kind,slot:espaco(k,kind)})};
+ const out=[];const add=(k,n)=>{if(out.some(x=>norm(x.n)===norm(n)))return;const m=porK.get(k)||{};const fx=FX[k]||{};const kind=fx.armaRar?'w':fx.armadura||fx.armaduraRar?'a':m.kind||'';const p=maisN(n);out.push({k,n,m,fx,kind,slot:espaco(k,kind),r:p?p.r:RARO(n),base:p?p.base:''})};
  const nomes=consigo(b);const tem=new Set(nomes.map(n=>norm(semQtd(n))));
  for(const x of eq.magic||[])if(tem.has(norm(semQtd(x.n))))add(x.k,x.n);
- for(const n of nomes){const q=semQtd(n);const m=porNome.get(norm(q))||porNome.get(semSufixo(q));if(m)add(m.id,q)}
+ for(const n of nomes){const q=semQtd(n);const m=porNome.get(norm(q))||porNome.get(semSufixo(q));if(m)add(m.id,q);else{const p=maisN(q);if(p&&porK.has(p.k))add(p.k,q)}}
  return out}
 
 /* espaço → nome do item. body[s] '' = o jogador deixou vazio; sem valor = veste sozinho o que couber */
@@ -88,13 +94,13 @@ function efeitos(b){const lista=possuidos(b),S=vestidos(b,lista);const usando=Ob
  const ativos=lista.filter(x=>(!x.slot||usando.includes(norm(x.n)))&&CR.magicPode(b,x.m));
  const e={lista,espacos:S,ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,voo:false,natacao:0,escalada:false,arcoDano:0,nomes:[]};
  const max=(o,k,v)=>{o[k]=Math.max(o[k]||0,v)};
- for(const x of ativos){const f=x.fx,r=RARO(x.n);
+ for(const x of ativos){const f=x.fx,r=x.r;
   if(f.ac)e.ac.push([f.ac,x.n]);if(f.acSemArmadura)e.acSemArmadura.push([f.acSemArmadura,x.n]);
   e.save+=f.save||0;e.check+=f.check||0;
   for(const k in f.fixa||{})max(e.fixa,k,f.fixa[k]);for(const k in f.fixaRar||{})max(e.fixa,k,f.fixaRar[k][r]);for(const k in f.soma||{})max(e.soma,k,f.soma[k]);
   e.dv+=f.dv||0;e.spMin=Math.max(e.spMin,f.spMin||0);if(f.voo)e.voo=true;if(f.natacao)e.natacao=Math.max(e.natacao,f.natacao);if(f.escalada)e.escalada=true;e.arcoDano=Math.max(e.arcoDano,f.arcoDano||0);
   if(f.magiaAtkRar)e.magiaAtk=Math.max(e.magiaAtk,f.magiaAtkRar[r]);if(f.magiaCdRar)e.magiaCd=Math.max(e.magiaCd,f.magiaCdRar[r]);
-  const base=x.m.fixed||(()=>{const s=norm((String(x.n).match(/\(([^)]*)\)\s*$/)||[])[1]||'').split(',')[0].trim();const p=x.kind==='w'?CR.weapons&&CR.weapons():x.kind==='a'?CR.armors&&CR.armors():[];return((p||[]).find(y=>norm(y.n)===s)||{}).id||''})();
+  const base=x.m.fixed||x.base||(()=>{const s=norm((String(x.n).match(/\(([^)]*)\)\s*$/)||[])[1]||'').split(',')[0].trim();const p=x.kind==='w'?CR.weapons&&CR.weapons():x.kind==='a'?CR.armors&&CR.armors():[];return((p||[]).find(y=>norm(y.n)===s)||{}).id||''})();
   if(x.kind==='w'&&base){const t=String(x.m.md||'').match(/\+\s?([123]) (?:nas jogadas de ataque e de dano|bonus to attack rolls and damage)/i);e.armas.push({base,n:x.n,bonus:f.armaRar?f.armaRar[r]:t?+t[1]:0})}
   if(f.armadura||f.armaduraRar)e.armaduras.push({base,n:x.n,bonus:f.armadura||f.armaduraRar[r]});
   if(f.escudo||f.escudoRar)e.escudos.push({n:x.n,bonus:f.escudo||f.escudoRar[r]});

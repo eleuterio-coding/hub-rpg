@@ -414,7 +414,7 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
   if(k==='a'){if(x.k==='S'){if(!b.eq.shield)b.eq.shield=id}else if(!b.eq.armor)b.eq.armor=id}return after()}
  if(a==='unbuy'){const i=+el.dataset.i;const x=b.eq.buy[i];if(x.q>1)x.q--;else b.eq.buy.splice(i,1);return after()}
  if(a==='magadd'){const x=CR.magic().find(y=>y.id===b.eq.magSel);if(!x)return;const r=+el.dataset.r,base=el.dataset.base||'',cost=+el.dataset.cost;const o=x.opts.find(y=>y.r===r);if(!o||cost>CR.derive(b).gold.total)return;
-  const bn=base?((x.kind==='w'?CR.weapons():CR.armors()).find(y=>y.id===base)||{}).n:'';const n=x.n+(bn||x.opts.length>1?' ('+[bn,x.opts.length>1?o.rar:''].filter(Boolean).join(', ')+')':'');
+  const bn=base?((x.kind==='w'?CR.weapons():CR.armors()).find(y=>y.id===base)||{}).n:'';const n=/-1-2-or-3$/.test(x.id)?(/^(weapon|armor)-/.test(x.id)&&bn?bn:x.n.replace(/\s*\+1, \+2,? (ou|or) \+3/,''))+' +'+(x.id==='armor-1-2-or-3'?r-1:r):x.n+(bn||x.opts.length>1?' ('+[bn,x.opts.length>1?o.rar:''].filter(Boolean).join(', ')+')':'');
   b.eq.magic=b.eq.magic||[];const ex=b.eq.magic.find(y=>y.k===x.id&&y.n===n);if(ex)ex.q=(ex.q||1)+1;else b.eq.magic.push({k:x.id,n,cost,q:1});
   /* a peça de base já entra em uso quando há vaga */
   const bid=base||x.fixed;if(bid&&x.kind==='w'){if(!(b.eq.weapons||[]).includes(bid))b.eq.weapons=[...(b.eq.weapons||[]),bid]}else if(bid&&x.kind==='a'){const a=CR.armors().find(y=>y.id===bid);const vaga=a&&a.k==='S'?'shield':'armor';if(a&&!b.eq[vaga])b.eq[vaga]=bid}
