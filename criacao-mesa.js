@@ -105,7 +105,7 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  if(act==='color'){const v=String(arg||val||'');if(/^#[0-9a-f]{6}$/i.test(v))p.look={...(p.look||{}),color:v.toLowerCase()};return''}
  if(act==='concdel'){p.conc=p.conc.filter(x=>x!==arg);return''}
  /* moeda mexida na mesa vira ajuste do saldo, para a compra seguinte partir do valor certo */
- if(act==='coin'){const antes=emPC(p.coins);p.coins[arg]=Math.max(0,num);b.eq=b.eq||{};b.eq.goldAdj=Math.round((+b.eq.goldAdj||0)*100+emPC(p.coins)-antes)/100;return''}
+ if(act==='coin'){const antes=emPC(p.coins);p.coins[arg]=Math.max(0,num);b.eq=b.eq||{};b.eq.goldUse=Math.round((+b.eq.goldUse||0)*100+emPC(p.coins)-antes)/100;return''}
  if(act==='body'){const v=String(val||'').slice(0,120);/* o mesmo item não ocupa dois espaços */
   const atual=CR.magicFx(b).espacos;if(v)for(const k in atual)if(k!==arg&&atual[k]===v)p.body[k]='';p.body[arg]=v;sincroniza(c);return''}
  if(act==='itemadd'){const n=String(val||'').trim().slice(0,100);if(n)p.items.push({n,eq:false});return''}

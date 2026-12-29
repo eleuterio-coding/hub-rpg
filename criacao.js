@@ -479,7 +479,9 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const goldC=opt?opt.gp:0;const band=(bg&&bg.band)||'Regular';const bp=(b.bc||{}).pack;const goldB=bg?(bp==='A'?bg.goldA:bp==='B'?HOUSE.bgGold:0):0;
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
  const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
- const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.round((goldC+goldB+extraW-spent+(+eq.goldAdj||0))*100)/100};
+ /* goldSet: saldo definido pelo mestre, vale sobre classe, antecedente e nível; depois dele só contam compras, ajustes do mestre e o que o jogador mexe nas moedas */
+ const gs=eq.goldSet,adj=+eq.goldAdj||0,use=+eq.goldUse||0,desde=gs?spent-(+gs.spent||0):spent;
+ const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj,use,set:gs?+gs.v||0:null,desde,total:Math.round(((gs?+gs.v||0:goldC+goldB+extraW)-desde+adj+use)*100)/100};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
  return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:((s&&s.dv)||(r&&r.dv)||0)+(gloom?60:0)+mfx.dv,magic:mfx,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 
