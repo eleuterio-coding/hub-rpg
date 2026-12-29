@@ -680,26 +680,26 @@ button[data-cr="save"]:hover,button[data-a="sksave"]:hover,button[data-a="cbedit
 .pm-desc{margin:2px 0 8px;font-size:13px;line-height:1.45;color:var(--mute);font-weight:400}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=5a9779248d"></script>
-<script src="i18n.js?v=5a9779248d"></script>
-<script src="qrcode.js?v=5a9779248d"></script>
-<script src="regras.js?v=5a9779248d"></script>
-<script src="importar.js?v=5a9779248d"></script>
-<script src="criacao-dados.js?v=5a9779248d"></script>
-<script src="criacao.js?v=5a9779248d"></script>
-<script src="itens.js?v=5a9779248d"></script>
-<script src="acoes.js?v=5a9779248d"></script>
-<script src="criacao-ui.js?v=5a9779248d"></script>
-<script src="criacao-ficha.js?v=5a9779248d"></script>
-<script src="ataques.js?v=5a9779248d"></script>
-<script src="criacao-mesa.js?v=5a9779248d"></script>
-<script src="wiki.js?v=5a9779248d"></script>
-<script src="sidekick.js?v=5a9779248d"></script>
+<script src="i18n-en.js?v=7a806595fa"></script>
+<script src="i18n.js?v=7a806595fa"></script>
+<script src="qrcode.js?v=7a806595fa"></script>
+<script src="regras.js?v=7a806595fa"></script>
+<script src="importar.js?v=7a806595fa"></script>
+<script src="criacao-dados.js?v=7a806595fa"></script>
+<script src="criacao.js?v=7a806595fa"></script>
+<script src="itens.js?v=7a806595fa"></script>
+<script src="acoes.js?v=7a806595fa"></script>
+<script src="criacao-ui.js?v=7a806595fa"></script>
+<script src="criacao-ficha.js?v=7a806595fa"></script>
+<script src="ataques.js?v=7a806595fa"></script>
+<script src="criacao-mesa.js?v=7a806595fa"></script>
+<script src="wiki.js?v=7a806595fa"></script>
+<script src="sidekick.js?v=7a806595fa"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=5a9779248d"></script>
-<script src="config.js?v=5a9779248d"></script>
+<script src="forja-encontros.js?v=7a806595fa"></script>
+<script src="config.js?v=7a806595fa"></script>
 </head>
 <body>
 <div class="app">
@@ -1606,8 +1606,8 @@ function askPdf(key,data){return S.askPdf===key?`<div class="cw-note" role="stat
 function crPlay(c){if(!window.CR||!CR.playHtml)return crSheet(c.b,'pc');const full=crSheet(c.b,'pc');const need=CR.MODS.all;
  if(CR.failed(need)||!CR.need(need))return full;
  try{const own=(((S.chars[c.owner]||{}).list)||[]).find(x=>x.id===c.id)||c;const ro=!canEditC(c);
-  return`<div data-play="${h(c.owner+'~'+c.id)}">${CR.playHtml(ro?JSON.parse(JSON.stringify(own)):own,{ro,full})}</div>`}catch(e){console.error(e);return full}}
-if(window.CR)CR.playHost={get:(o,id)=>{const char=(((S.chars[o]||{}).list)||[]).find(c=>c.id===id);if(char)S.pre={o,c:copy(char)};return char&&{char,ro:!canEditC({...char,owner:o})}},
+  return`<div data-play="${h(c.owner+'~'+c.id)}">${CR.playHtml(ro?JSON.parse(JSON.stringify(own)):own,{ro,full,gm:asGM()})}</div>`}catch(e){console.error(e);return full}}
+if(window.CR)CR.playHost={get:(o,id)=>{const char=(((S.chars[o]||{}).list)||[]).find(c=>c.id===id);if(char)S.pre={o,c:copy(char)};return char&&{char,ro:!canEditC({...char,owner:o}),gm:asGM()}},
  save:(o,c)=>{c.upd=Date.now();put('hub_chars/'+o,{list:S.chars[o].list});if(S.pre&&S.pre.o===o&&S.pre.c.id===c.id){logChange(o,S.pre.c,c);S.pre=null}},roll:(e,l,n)=>doRoll(e,l,n),say:t=>toast(t),redraw:()=>renderNow(),gold:c=>{const i=$('#gmg'),v=goldOf(c);if(i&&v!=null)i.value=v}};
 function toJpeg(url){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=Math.min(400,s);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=()=>ok(null);im.src=url})}
 async function crPdf(el){const x=el.dataset.o?findChar(el.dataset.o+'~'+el.dataset.id):items()[el.dataset.id];if(!x||!x.b)return;
