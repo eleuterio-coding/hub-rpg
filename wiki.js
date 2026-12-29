@@ -67,11 +67,12 @@ function index(){const s=[H.asGM(),!!(window.I18N&&window.I18N.en),Object.keys(H
 /* índice da ficha: o índice geral mais as características do personagem aberto */
 const fc=new Map();
 function indexFicha(box){const k=box.getAttribute('data-wkc')||'';index();if(!k)return cache;const key=sig+'|'+k;let ix=fc.get(key);if(ix&&ix.base===cache)return ix;
- const extra=[];for(const par of k.split(' ')){const[cat,id]=par.split(':');const x=id&&window.IMP.list(H.items(),cat).find(i=>i.k===id);if(!x)continue;const l=window.IMP.loc(x),href=window.RG.wkHref(cat,id);if(href)extra.push(...partes(cat,l.name,href,l.text||x.text))}
+ const extra=[];for(const par of k.split(' ')){const[cat,id]=par.split(':');/* a subclasse pode vir como "ranger-gloom-stalker" e estar gravada como "gloom-stalker" */
+  const L=id?window.IMP.list(H.items(),cat):[],x=L.find(i=>i.k===id)||L.find(i=>id&&id.endsWith('-'+i.k));if(!x)continue;const l=window.IMP.loc(x),href=window.RG.wkHref(cat,x.k);if(href)extra.push(...partes(cat,l.name,href,l.text||x.text))}
  ix=buildIndex([...extra,...base]);ix.base=cache;fc.set(key,ix);return ix}
 /* endereço com §: rola até o trecho */
 let rolado='';
-function rolar(){const h=location.hash,i=h.indexOf('§');if(i<0){rolado='';return}if(rolado===h)return;const alvo=norm(decodeURIComponent(h.slice(i+1)));
+function rolar(){const h=decodeURIComponent(location.hash),i=h.indexOf('§');if(i<0){rolado='';return}if(rolado===h)return;const alvo=norm(h.slice(i+1));
  const el=[...document.querySelectorAll('.rgent .rgbody h2,.rgent .rgbody h3,.rgent .rgbody h4,.rgent .rgbody h5,.rgent .rgbody b,.rgent .rgbody strong')].find(e=>norm(e.textContent).includes(alvo));if(!el)return;
  rolado=h;for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
  setTimeout(()=>{el.scrollIntoView({block:'center'});el.style.background='rgba(139,124,246,.35)'},350)}
