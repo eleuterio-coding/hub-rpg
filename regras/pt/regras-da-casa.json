@@ -1063,6 +1063,35 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "A partir do nível total 5, os atributos podem passar de 20."
+  },
+  {
+   "numero": "11",
+   "nome_original": "Moeda Única",
+   "modulos_hub_relacionados": [
+    "Comércio e Despesas",
+    "Equipamentos de Aventura"
+   ],
+   "texto_original_integral": "### Só Peça de Ouro\n\n- Não existem peças de cobre, prata, electro ou platina.\n- Todo preço, pagamento, tesouro e saldo é contado em PO, sem frações.\n\n### Venda em lote\n\n- O que valeria menos de 1 PO é vendido em lote: o preço de cada unidade não muda, muda a quantidade.\n- Exemplos: \"1 PO por 100\" (antes, 1 peça de cobre cada), \"1 PO por 10\" (antes, 1 peça de prata cada) e \"3 PO por 2\" (antes, 15 peças de prata cada).\n- Não se compra fração de lote.\n\n### Serviços e despesas\n\n- Quando o preço é por tempo ou distância, o pagamento cobre o período inteiro, como \"1 PO por 10 dias\".\n\n### Saldos e conversões\n\n- Sobras antigas em outras moedas são somadas em PO e arredondadas para cima, a favor do jogador.\n- 1 peça de platina de antes vale 10 PO.",
+   "subtopicos": [
+    {
+     "titulo": "Só Peça de Ouro",
+     "conteudo_original_integral": "- Não existem peças de cobre, prata, electro ou platina.\n- Todo preço, pagamento, tesouro e saldo é contado em PO, sem frações."
+    },
+    {
+     "titulo": "Venda em lote",
+     "conteudo_original_integral": "- O que valeria menos de 1 PO é vendido em lote: o preço de cada unidade não muda, muda a quantidade.\n- Exemplos: \"1 PO por 100\" (antes, 1 peça de cobre cada), \"1 PO por 10\" (antes, 1 peça de prata cada) e \"3 PO por 2\" (antes, 15 peças de prata cada).\n- Não se compra fração de lote."
+    },
+    {
+     "titulo": "Serviços e despesas",
+     "conteudo_original_integral": "- Quando o preço é por tempo ou distância, o pagamento cobre o período inteiro, como \"1 PO por 10 dias\"."
+    },
+    {
+     "titulo": "Saldos e conversões",
+     "conteudo_original_integral": "- Sobras antigas em outras moedas são somadas em PO e arredondadas para cima, a favor do jogador.\n- 1 peça de platina de antes vale 10 PO."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "Só existe a Peça de Ouro (PO), sempre em número inteiro."
   }
  ],
  "anexos": []

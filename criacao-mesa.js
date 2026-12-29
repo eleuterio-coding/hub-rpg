@@ -66,9 +66,9 @@ const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([
 
 /* ---------- estado ---------- */
 /* as moedas da ficha valem sempre o saldo do personagem (ouro inicial, compras, devoluções e ajustes) */
-const emPC=k=>Math.round((+k.pl||0)*1000+(+k.po||0)*100+(+k.pp||0)*10+(+k.pc||0));
-function acertaMoedas(p,total){const alvo=Math.max(0,Math.round(total*100));if(p.coins&&emPC(p.coins)===alvo)return;
- const pl=Math.min(+(p.coins||{}).pl||0,Math.floor(alvo/1000)),r=alvo-pl*1000;p.coins={pl,po:Math.floor(r/100),pp:Math.floor(r%100/10),pc:r%10}}
+/* só PO: sobras antigas em outras moedas entram no total, arredondado a favor do jogador */
+const emPO=k=>Math.ceil((+k.pl||0)*10+(+k.po||0)+(+k.pp||0)/10+(+k.pc||0)/100-1e-6);
+function acertaMoedas(p,total){const po=Math.max(0,Math.ceil(total-1e-6)),k=p.coins;if(k&&k.po===po&&Object.keys(k).length===1)return;p.coins={po}}
 /* nomes que só diferem em maiúsculas são o mesmo item */
 const low=n=>String(n).toLowerCase();
 function mescla(p,lista,antes){const conta=l=>l.reduce((m,n)=>m.set(low(n),(m.get(low(n))||0)+1),new Map());const a=conta(antes),l=conta(lista);
@@ -111,7 +111,7 @@ CR.playApply=function(c,d,act,arg,val,gm){const p=state(c,d),b=c.b;const res=CR.
  if(act==='color'){const v=String(arg||val||'');if(/^#[0-9a-f]{6}$/i.test(v))p.look={...(p.look||{}),color:v.toLowerCase()};return''}
  if(act==='concdel'){p.conc=p.conc.filter(x=>x!==arg);return''}
  /* moeda mexida na mesa vira ajuste do saldo, para a compra seguinte partir do valor certo */
- if(act==='coin'){const antes=emPC(p.coins);p.coins[arg]=Math.max(0,num);b.eq=b.eq||{};b.eq.goldAdj=Math.round((+b.eq.goldAdj||0)*100+emPC(p.coins)-antes)/100;return''}
+ if(act==='coin'){const antes=emPO(p.coins);p.coins={po:Math.max(0,Math.round(num))};b.eq=b.eq||{};b.eq.goldAdj=Math.round((+b.eq.goldAdj||0)*100+(p.coins.po-antes)*100)/100;return''}
  if(act==='body'){const v=String(val||'').slice(0,120);/* o mesmo item não ocupa dois espaços */
   const atual=CR.magicFx(b).espacos;if(v)for(const k in atual)if(k!==arg&&atual[k]===v)p.body[k]='';p.body[arg]=v;sincroniza(c);return''}
  /* só entra em uso o que o jogador comprou ou veio de classe e antecedente; o que ele mesmo põe na mochila espera o Mestre liberar (pedido do Rafael, 2026-12-29) */
@@ -213,7 +213,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
   const sk=d.skills.map(s=>`<div class="pm-sk"><i class="${s.e?'e':s.p?'p':''}" title="${s.e?'Especialização':s.p?'Proficiente':'Sem proficiência'}"></i><span>${esc(s.n)} <small>${esc(CR.abN(s.a))}</small></span>${rollB(s.n,s.v+pen)}</div>`).join('');
   body=box('Atributos e salvaguardas',`<div class="pm-abs">${ab}</div>`)+box('Perícias',`<div class="pm-sks">${sk}</div>`)+box('Proficiências e idiomas',`<p><b>Armaduras:</b> ${esc(CR.armTxt([...d.P.arm].join('')))}</p><p><b>Armas:</b> ${esc(CR.wpnTxt([...d.P.wpn]))}</p><p><b>Ferramentas:</b> ${esc(d.P.tools.map(CR.toolN).join('; ')||'Nenhuma')}</p><p><b>Idiomas:</b> ${esc(d.P.langs.map(CR.langN).join(', '))}</p>`)}
  else if(tab==='inventario'){
-  const coins=[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']].map(([k,n])=>`<label>${n}<input type="number" min="0" value="${p.coins[k]||0}" data-mc="coin" data-arg="${k}"${dis}></label>`).join('');
+  const coins=[['po','PO']].map(([k,n])=>`<label>${n}<input type="number" min="0" value="${p.coins[k]||0}" data-mc="coin" data-arg="${k}"${dis}></label>`).join('');
   const li=eq=>p.items.map((it,i)=>({it,i})).filter(x=>!!x.it.eq===eq).map(({it,i})=>`<div class="pm-item"><span>${esc(it.n)}${it.achado?' <small>(não comprado)</small>':''}</span>${ro?'':`${it.achado&&opts.gm?`<button class="sm" data-m="itemfree" data-arg="${i}">Liberar</button>`:''}${it.achado&&!opts.gm&&!it.eq?'':`<button class="sm" data-m="itemeq" data-arg="${i}">${eq?'Guardar':'Equipar'}</button>`}<button class="sm s" data-m="itemdel" data-arg="${i}" aria-label="Remover ${esc(it.n)}">✕</button>`}</div>`).join('')||'<p class="pm-hint">Nada aqui.</p>';
   body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização. A lista mostra o que o personagem pode usar pela raça e classe; só dá para escolher o que ele tem.</p><div class="pm-body">${BODY.map(([k,n])=>{const cur=d.magic.espacos[k]||'';const cabe=sl=>sl&&(sl==='ring'?/^ring/.test(k):sl===k);const meus=d.magic.lista.filter(x=>cabe(x.slot));const op=meus.filter(x=>CR.magicPode(b,x.m));const proibido=meus.filter(x=>!CR.magicPode(b,x.m));
     const tenho=new Set(meus.map(x=>x.m.id));const falta=((CR.magic&&CR.magic())||[]).filter(x=>!tenho.has(x.id)&&cabe(CR.magicSlot(x.id,x.kind))&&CR.magicPode(b,x)).sort((a,c)=>a.n.localeCompare(c.n));

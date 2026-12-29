@@ -25,7 +25,7 @@ const termo=s=>TERMOS[s.trim().toLowerCase()]||s.replace(/(\d)\s?(PO|PP|PC|PL|PE
 const emPt=s=>/[ãõç]|\b(você|não|uma|umas|dos|das|pela|pelo|escudos?|armaduras?|desvantagem|vantagem|com|quando)\b/i.test(s);
 /* medidas sempre em sistema métrico, nos dois idiomas, inclusive em itens gravados antes de uma conversão nova */
 const LOC=new WeakMap();
-function loc(x){let r=LOC.get(x);if(!r){const y=locId(x);r={...y,name:unlink(y.name),text:tabelas(metric(y.text)),f:y.f.map(([k,v])=>[k,metric(v)])};LOC.set(x,r)}return r}
+function loc(x){let r=LOC.get(x);if(!r){const y=locId(x);const eng=!!(window.I18N&&window.I18N.en),po=s=>window.PO?window.PO.txt(s,eng):s;r={...y,name:unlink(y.name),text:po(tabelas(metric(y.text))),f:y.f.map(([k,v])=>[k,po(metric(v))])};LOC.set(x,r)}return r}
 function locId(x){if(!(window.I18N&&window.I18N.en))return x;const e=x.en||{};return{...x,name:e.name||termo(x.name),text:e.text||x.text,f:e.f||x.f.map(([k,v])=>[k,termo(v)])}}
 const semEn=x=>{const e=x.en||{};return emPt([e.name||termo(x.name),e.text||x.text,...(e.f||x.f).map(q=>termo(q[1]))].join('\n').replace(/^.*\|.*\n(?=\s*\|?\s*:?-{3,})/gm,''))};
 const unlink=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');

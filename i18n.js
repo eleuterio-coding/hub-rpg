@@ -72,7 +72,7 @@ const RX=[
 I.metric=function(s){if(typeof s!=='string')return s;s=s.replace(/\\n/g,'\u0002');for(const[r,f]of RX)s=s.replace(r,f);return s.replace(/\u0002/g,'\\n')};
 /* mesma versão (?v=) dos scripts: arquivo novo nunca fica preso no cache do navegador */
 const VER=typeof document!=='undefined'&&document.currentScript&&(document.currentScript.src.match(/\?v=\w+/)||[''])[0]||'';
-I.json=function(f){return fetch(I.ruleUrl(f)+VER,{cache:VER?'force-cache':'default'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>JSON.parse(I.en?I.metric(t):t))};
+I.json=function(f){return fetch(I.ruleUrl(f)+VER,{cache:VER?'force-cache':'default'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{const j=JSON.parse(I.en?I.metric(t):t);return window.PO?window.PO.deep(j,!!I.en):j})};
 
 /* ---------- tradução das telas ---------- */
 const D=window.I18N_EN||{};const P=window.I18N_EN_P||[];

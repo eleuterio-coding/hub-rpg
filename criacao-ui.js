@@ -336,14 +336,14 @@ function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]|
  return`<div class="cw-spf"><input data-q="sq:${esc(g.key)}" value="${esc(st.q['sq:'+g.key]||'')}" placeholder="Buscar magia…" aria-label="Buscar magia">${circles.length>1?`<select data-q="sc:${esc(g.key)}" data-redraw="1" aria-label="Círculo"><option value="">Todos os círculos</option>${circles.map(c=>`<option value="${c}"${String(c)===fc?' selected':''}>${lvTxt(c)}</option>`).join('')}</select>`:''}</div>
  <div class="cw-spl">${l.map(x=>`<div class="cw-spr"><button class="sm" data-cr="spadd" data-g="${esc(g.key)}" data-v="${esc(x.id)}" aria-label="Escolher ${esc(x.n)}">+</button>${x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}<small>${lvTxt(x.c)} · ${esc(schN(x.school))}</small></div>`).join('')||'<p class="cw-hint">Nenhuma magia encontrada.</p>'}${tot>120?`<p class="cw-hint">Mostrando 120 de ${tot}. Use a busca para achar outras.</p>`:''}</div>`}
 
-const fmtPO=v=>{v=Math.round((+v||0)*100)/100;return v.toLocaleString(I18N.loc)+' PO'};
+const fmtPO=v=>{v=Math.ceil((+v||0)-1e-6);return v.toLocaleString(I18N.loc)+' PO'};
 CR.fmtPO=fmtPO;
 const eqItems=o=>az((o.items||[]).map(s=>CR.itemN(s.replace(/[’]/g,"'"))),n=>n.replace(/^[\d×x ]+/,''));
 PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const bg=CR.bg(b.bg);const H=CR.house();let h='<h2>Equipamento</h2>';
  if(c0){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqAShow||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));
  const gd=d.gold;h+=box('Ouro (Regra da Casa 07)',`<dl class="cw-dl"><dt>Ouro da classe</dt><dd>${fmtPO(gd.cls)}</dd><dt>Ouro do antecedente</dt><dd>${fmtPO(gd.bg)}</dd><dt>Riqueza adicional do nível ${d.lvl}</dt><dd>${d.lvl>=2?`${fmtPO(HOUSE.wealth[d.lvl])} × ${HOUSE.bands[gd.band].toFixed(2).replace('.',',')} (faixa ${esc(gd.band)}) = ${fmtPO(gd.extra)}`:'Nenhuma no nível 1'}</dd><dt>Compras</dt><dd>− ${fmtPO(gd.spent)}</dd>${gd.adj?`<dt>Ajuste do Mestre</dt><dd>${gd.adj<0?'− ':'+ '}${fmtPO(Math.abs(gd.adj))}</dd>`:''}<dt>Saldo</dt><dd><b class="${gd.total<0?'cw-bad':''}">${fmtPO(gd.total)}</b></dd></dl>${H['07']?`<a href="${H['07'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}`);
- const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras e escudos'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
+ const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(CR.lote).map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(CR.lote).map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras e escudos'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
  /* armas e armaduras também vêm na lista geral da loja: cada nome aparece uma vez só (pedido do Rafael) */
  const unicos=[...new Map(cat.slice().reverse().map(x=>[norm(x.n),x])).values()];
  /* loja por categoria, sem precisar buscar (pedido do Rafael) */
@@ -357,7 +357,7 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
  let buyM='';if(sm){const magias=CR.magiasDoItem(sm);const mg=magias.find(y=>y.id===b.eq.magSpell);
   const o=sm.vinc?(mg?sm.opts.find(o=>o.r===CR.raridadeDaMagia(mg.c))||null:null):sm.opts.find(o=>String(o.r)===String(b.eq.magRar))||(sm.opts.length===1?sm.opts[0]:null);
   const circ=c=>c?c+'º círculo':'Truques';
-  const pool=sm.kind==='w'?CR.weapons():sm.kind==='a'?CR.armors():[];const bid=sm.fixed||b.eq.magBase;const base=pool.find(y=>y.id===bid);const needB=pool.length&&!sm.fixed;const cost=o?o.cost+(base?base.cost:0):0;
+  const pool=sm.kind==='w'?CR.weapons():sm.kind==='a'?CR.armors():[];const bid=sm.fixed||b.eq.magBase;const base=pool.find(y=>y.id===bid);const needB=pool.length&&!sm.fixed;const cost=o?Math.ceil(o.cost+(base?base.cost:0)):0;
   buyM=`<p><b>${esc(sm.n)}</b><br><small>${esc(meta(sm))}</small></p>${txt(sm.md,sm.lib,'Ler a descrição')}
   ${sm.vinc?`<label>Magia vinculada<select data-f="eq.magSpell" data-redraw="1"><option value="">Escolha a magia…</option>${[...new Set(magias.map(y=>y.c))].map(c=>`<optgroup label="${circ(c)}">${magias.filter(y=>y.c===c).map(y=>`<option value="${esc(y.id)}"${y.id===b.eq.magSpell?' selected':''}>${esc(y.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><p class="cw-hint">O círculo da magia define a raridade e o preço.</p>${mg&&o?`<p><small>Raridade: ${esc(o.rar)}</small></p>`:''}`
   :sm.opts.length>1?`<label>Versão (raridade)<select data-f="eq.magRar" data-redraw="1"><option value="">Escolha a raridade…</option>${sm.opts.map(y=>`<option value="${y.r}"${o&&y.r===o.r?' selected':''}>${esc(y.rar)} · ${fmtPO(y.cost)}</option>`).join('')}</select></label>`:''}
@@ -412,7 +412,7 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
  if(a==='rollhp'){const i=+el.dataset.i,dd=+el.dataset.d;b.levels[i].hp=1+Math.floor(rand()*dd);return after()}
  if(a==='spadd'){const g2=el.dataset.g;const l=(b.sp=b.sp||{})[g2]=b.sp[g2]||[];if(!l.includes(v))l.push(v);return after()}
  if(a==='sprm'){const g2=el.dataset.g;b.sp[g2]=(b.sp[g2]||[]).filter(x=>x!==v);return after()}
- if(a==='buy'){const[k,id]=v.split(/:(.*)/);const x=k==='w'?CR.weapons().find(y=>y.id===id):k==='a'?CR.armors().find(y=>y.id===id):CR.gear().find(y=>y.id===id);if(!x)return;b.eq.buy=b.eq.buy||[];const ex=b.eq.buy.find(y=>y.k===v);if(ex)ex.q=(ex.q||1)+1;else b.eq.buy.push({k:v,n:x.n,cost:x.cost,q:1});if(k==='w'&&!(b.eq.weapons||[]).includes(id))b.eq.weapons=[...(b.eq.weapons||[]),id];
+ if(a==='buy'){const[k,id]=v.split(/:(.*)/);const x=k==='w'?CR.weapons().find(y=>y.id===id):k==='a'?CR.armors().find(y=>y.id===id):CR.gear().find(y=>y.id===id);if(!x)return;const it=k==='g'?x:CR.lote(x);b.eq.buy=b.eq.buy||[];const ex=b.eq.buy.find(y=>y.k===v);if(ex)ex.q=(ex.q||1)+1;else b.eq.buy.push({k:v,n:it.n,cost:it.cost,q:1});if(k==='w'&&!(b.eq.weapons||[]).includes(id))b.eq.weapons=[...(b.eq.weapons||[]),id];
   /* armadura ou escudo comprado já vai para o uso, se o espaço estiver livre */
   if(k==='a'){if(x.k==='S'){if(!b.eq.shield)b.eq.shield=id}else if(!b.eq.armor)b.eq.armor=id}return after()}
  if(a==='unbuy'){const i=+el.dataset.i;const x=b.eq.buy[i];if(x.q>1)x.q--;else b.eq.buy.splice(i,1);return after()}

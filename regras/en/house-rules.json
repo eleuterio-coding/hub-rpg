@@ -1063,6 +1063,35 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "From total level 5 on, ability scores can go above 20."
+  },
+  {
+   "numero": "11",
+   "nome_original": "Single Currency",
+   "modulos_hub_relacionados": [
+    "Comércio e Despesas",
+    "Equipamentos de Aventura"
+   ],
+   "texto_original_integral": "### Gold Pieces only\n\n- There are no copper, silver, electrum, or platinum pieces.\n- Every price, payment, treasure, and balance is counted in GP, with no fractions.\n\n### Sold in lots\n\n- Anything that would cost less than 1 GP is sold in a lot: the price of each unit stays the same, the quantity changes.\n- Examples: \"1 GP per 100\", \"1 GP per 10\", and \"3 GP per 2\".\n- You can't buy part of a lot.\n\n### Services and expenses\n\n- When the price is by time or distance, the payment covers the whole period, such as \"1 GP per 10 days\".\n\n### Balances and conversions\n\n- Leftovers in the old coins are added up in GP and rounded up, in the player's favor.\n- An old platinum piece is worth 10 GP.",
+   "subtopicos": [
+    {
+     "titulo": "Gold Pieces only",
+     "conteudo_original_integral": "- There are no copper, silver, electrum, or platinum pieces.\n- Every price, payment, treasure, and balance is counted in GP, with no fractions."
+    },
+    {
+     "titulo": "Sold in lots",
+     "conteudo_original_integral": "- Anything that would cost less than 1 GP is sold in a lot: the price of each unit stays the same, the quantity changes.\n- Examples: \"1 GP per 100\", \"1 GP per 10\", and \"3 GP per 2\".\n- You can't buy part of a lot."
+    },
+    {
+     "titulo": "Services and expenses",
+     "conteudo_original_integral": "- When the price is by time or distance, the payment covers the whole period, such as \"1 GP per 10 days\"."
+    },
+    {
+     "titulo": "Balances and conversions",
+     "conteudo_original_integral": "- Leftovers in the old coins are added up in GP and rounded up, in the player's favor.\n- An old platinum piece is worth 10 GP."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "Only the Gold Piece (GP) exists, always in whole numbers."
   }
  ],
  "anexos": []

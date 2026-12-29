@@ -53,7 +53,7 @@ const RAW={},ST={},X={};
 CR.onload=null;
 function lib_(cat){return firebase.firestore().collection('hub_pub').where('cat','==',cat).get().then(s=>{const docs=[];s.forEach(d=>docs.push(d.data()));docs.sort((a,b)=>(a.i||0)-(b.i||0));
  const out=[],seen=new Set();for(const d of docs)for(const x of JSON.parse(d.data||'[]'))if(!seen.has(x.k)){seen.add(x.k);out.push(x)}return out})}
-const both=f=>Promise.all(['pt','en'].map((l,i)=>fetch(`regras/${l}/${f[i]}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))).then(([pt,en])=>({pt,en}));
+const both=f=>Promise.all(['pt','en'].map((l,i)=>fetch(`regras/${l}/${f[i]}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))).then(([pt,en])=>({pt:PO.deep(pt,false),en:PO.deep(en,true)}));
 function load(f){return CATS[f]?lib_(CATS[f]):f==='house'?I18N.json(FILES[f]):both(FILES[f])}
 CR.need=fs=>{let ok=true;for(const f of fs){if(RAW[f])continue;ok=false;if(ST[f])continue;ST[f]='load';
  load(f).then(j=>{RAW[f]=j;ST[f]='ok';for(const k in X)delete X[k];if(MODS.all.every(k=>RAW[k]))catalogs()})
@@ -75,8 +75,9 @@ const enF=(x,l)=>fv((x.en&&x.en.f)||x.f,l);
 const items=f=>RAW[f]||[];
 const entry=(cat,x)=>({id:x.k,name:EN()?enName(x):x.name,md:EN()?enText(x):x.text,en:enText(x),enName:enName(x),src:'',lib:lib(cat,x.k)});
 /* números de uma célula em português ou inglês: "1,4 kg" e "1.4 kg", "1.500 PO" e "1,500 GP" */
-const GOLD=s=>{const m=String(s||'').match(/([\d.,]+)\s*(PO|PP|PC|PE|PL|GP|SP|CP|EP)\b/i);if(!m)return 0;return +m[1].replace(/[.,](?=\d{3}\b)/g,'').replace(',','.')*({po:1,gp:1,sp:.1,pc:.01,cp:.01,pe:.5,ep:.5,pl:10,pp:EN()?10:.1}[m[2].toLowerCase()])};
-const goldEn=s=>{const m=String(s||'').match(/([\d,.]+)\s*(GP|SP|CP|PP|EP)\b/i);return m?+m[1].replace(/,/g,'')*({gp:1,sp:.1,cp:.01,pp:10,ep:.5}[m[2].toLowerCase()]):0};
+/* só PO: "1 PO por 20" vale 0,05 por unidade */
+const GOLD=s=>PO.valor(PO.txt(String(s||'')));
+const goldEn=s=>PO.valor(PO.txt(String(s||''),true));
 CR.gold=goldEn;
 const tables=md=>{const out=[];let cur=null,head='';for(const l of String(md||'').split('\n')){if(/^#{2,4} /.test(l)){head=l.replace(/^#+ /,'');cur=null}else if(l.startsWith('|')){if(!cur){cur={head,rows:[]};out.push(cur)}const c=l.split('|').slice(1,-1).map(s=>s.trim());if(!/^:?-+/.test(c[0]||''))cur.rows.push(c)}else cur=null}return out};
 /* armas, armaduras, ferramentas e idiomas entram nas tabelas que o motor usa */
@@ -167,20 +168,22 @@ CR.annex=()=>memo('annex',()=>{const o={invocations:[],metamagic:[],maneuvers:[]
   en.forEach((s,i)=>{const p=pt.length===en.length?pt[i]:null;o.maneuvers.push({id:slug(s.n),n:EN()||!p?s.n:p.n,md:EN()||!p?s.md:p.md,lib:lib('Subclasses','battle-master')})})}
  const ar=by('classes','artificer');if(ar)enText(ar).replace(/#+ Magic Item Plans \(Artificer Level (\d+)\+\)\s*\n+((?:\|[^\n]*\n?)+)/g,(all,lv,tb)=>{tb.split('\n').filter(l=>l.startsWith('|')).slice(2).forEach(l=>{const c=l.split('|').map(s=>s.trim());if(c[1])o.plans.push({id:slug(c[1]),n:c[1],lv:+lv})});return''});
  return o});
+/* o que custa menos de 1 PO é vendido em lote (Regra da Casa 11) */
+CR.lote=x=>{const l=PO.lote(x.cost);return l.n>1?{...x,n:x.n+' (×'+l.n+')',cost:l.p}:{...x,cost:l.p}};
 CR.weapons=()=>WEAP.map(w=>({...w,n:CR.wN(w)}));
 CR.armors=()=>ARM.map(a=>({...a,n:CR.wN(a)}));
 /* loja: tudo o que tem preço na Biblioteca, agrupado por categoria */
-CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,grp)=>{if(n&&cost&&!seen.has(norm(n))){seen.add(norm(n));out.push({id,n,cost,grp})}};
+CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,grp)=>{if(n&&cost&&!seen.has(norm(n))){seen.add(norm(n));out.push({id,...CR.lote({n,cost}),grp})}};
  const G=(g,pt)=>EN()?g:pt;
  const r=RAW.rgear;if(r)for(const x of (EN()?r.en:r.pt).items||[])add('e-'+eslug(x),x.item,GOLD(x.cost),G('Adventuring gear','Equipamento de aventura'));
  for(const x of items('advgear'))add('e-'+x.k,EN()?enName(x):x.name,goldEn(enF(x,'Custo')),G('Adventuring gear','Equipamento de aventura'));
  /* pedido do Rafael (2026-12-29) */
  add('e-holy-symbol',G('Holy Symbol','Símbolo Sagrado'),5,G('Adventuring gear','Equipamento de aventura'));
  /* munição em categoria própria, vendida no pacote da tabela Ammunition do SRD (pedido do Rafael, 2026-12-29) */
- for(const[id,en,pt,cost]of[['arrows','Arrows (20)','Flechas (20)',1],['bolts','Bolts (20)','Virotes (20)',1],['bullets-firearm','Firearm Bullets (10)','Balas de Arma de Fogo (10)',3],['bullets-sling','Sling Bullets (20)','Balas de Funda (20)',.04],['needles','Needles (50)','Agulhas (50)',1]])add('mu-'+id,G(en,pt),cost,G('Ammunition','Munições'));
+ for(const[id,en,pt,cost]of[['arrows','Arrows (20)','Flechas (20)',1],['bolts','Bolts (20)','Virotes (20)',1],['bullets-firearm','Firearm Bullets (10)','Balas de Arma de Fogo (10)',3],['bullets-sling','Sling Bullets (500)','Balas de Funda (500)',1],['needles','Needles (50)','Agulhas (50)',1]])add('mu-'+id,G(en,pt),cost,G('Ammunition','Munições'));
  const t=RAW.rtools;if(t)for(const x of (EN()?t.en:t.pt).items||[])add('f-'+eslug(x),x.item,GOLD(x.cost),G('Tools','Ferramentas'));
  for(const w of WEAP)add('w-'+w.id,CR.wN(w),w.cost,G('Weapons','Armas'));for(const a of ARM)add('a-'+a.id,CR.wN(a),a.cost,G('Armor and shields','Armaduras e escudos'));
- for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
+ for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)( per [\d,.]+)?$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
  return out});
 /* itens mágicos liberados, por raridade, com os atributos básicos (pedido do Rafael, 2026-12-28) */
 const MPRECO=[100,400,4000,40000,200000];
@@ -486,7 +489,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const goldC=opt?opt.gp:0;const band=(bg&&bg.band)||'Regular';const bp=(b.bc||{}).pack;const goldB=bg?(bp==='A'?bg.goldA:bp==='B'?HOUSE.bgGold:0):0;
  const extraW=lvl>=2?Math.round(HOUSE.wealth[Math.min(20,lvl)]*HOUSE.bands[band]):0;
  const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
- const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.round((goldC+goldB+extraW-spent+(+eq.goldAdj||0))*100)/100};
+ const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.ceil(goldC+goldB+extraW-spent+(+eq.goldAdj||0)-1e-6)};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
  return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:((s&&s.dv)||(r&&r.dv)||0)+(gloom?60:0)+mfx.dv,magic:mfx,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 
@@ -634,7 +637,7 @@ function playDiff(a,z,b,f,out){if(!a||!z)return;
  lists(a.cond,z.cond,'Ganhou a condição','Removeu a condição');
  let sp={};try{sp=CR.spells().o}catch(e){}const sn=l=>(l||[]).map(id=>(sp[id]||{}).n||id);
  lists(sn(a.conc),sn(z.conc),'Começou a concentrar em','Encerrou a concentração em');
- for(const[k,n]of[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']])f(n,(a.coins||{})[k]||0,(z.coins||{})[k]||0);
+ for(const[k,n]of[['po','PO']])f(n,(a.coins||{})[k]||0,(z.coins||{})[k]||0);
  for(const k of keys(a.body,z.body))f('Item mágico ('+((CR.bodyName&&CR.bodyName(k))||k)+')',(a.body||{})[k]||'',(z.body||{})[k]||'');
  const nm=l=>(l||[]).map(i=>i.n);lists(nm(a.items),nm(z.items),'Adicionou ao inventário','Removeu do inventário');
  const eq=l=>(l||[]).filter(i=>i.eq).map(i=>i.n);const A=eq(a.items),Z=eq(z.items),has=nm(z.items);

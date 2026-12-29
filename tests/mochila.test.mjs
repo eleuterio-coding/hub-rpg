@@ -16,10 +16,10 @@ test('item encontrado entra na mochila e soma a quantidade',()=>{
  assert.deepStrictEqual(p.items.map(i=>i.n),['Corda ×3','Espada Longa']);
 });
 test('moedas acompanham o saldo depois de compra e de devolução',()=>{
- const t=src.slice(src.indexOf('const emPC='),src.indexOf('const low='));
+ const t=src.slice(src.indexOf('const emPO='),src.indexOf('const low='));
  const {acertaMoedas}=new Function(t.replace(/\/\*[^]*?\*\//g,'')+';return{acertaMoedas}')();
- const p={coins:{pl:2,po:712,pp:0,pc:0}};acertaMoedas(p,52.5);assert.deepStrictEqual(p.coins,{pl:2,po:32,pp:5,pc:0});
- acertaMoedas(p,-3);assert.deepStrictEqual(p.coins,{pl:0,po:0,pp:0,pc:0});
+ const p={coins:{pl:2,po:712,pp:0,pc:0}};acertaMoedas(p,52.5);assert.deepStrictEqual(p.coins,{po:53});
+ acertaMoedas(p,-3);assert.deepStrictEqual(p.coins,{po:0});
 });
 test('segunda unidade comprada de um item que já veio da classe aparece na mochila',()=>{
  const p={items:[{n:'Lança',eq:true}]};mescla(p,['Lança','Lança'],['Lança']);
