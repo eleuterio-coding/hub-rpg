@@ -20,3 +20,9 @@ test('só conta o que o personagem tem consigo',()=>{
  /* removido do inventário deixa de contar; achado na aventura passa a contar */
  b.eq.seen=['Cota de Talas','Manto de Proteção'];b.eq.inv=['Azagaia ×6'];
  p=window.CR.posse(b);assert.ok(!p.a.has('splint'));assert.ok(p.w.has('javelin'));assert.equal(fx(b).ac.length,0)});
+test('restrição de classe: item que o personagem não pode usar não conta',()=>{
+ const C=window.CR;C.clsMap=b=>({ord:b.cl});C.subOf=()=>'';C.profsOf=()=>({arm:new Set(['L'])});C.eqList=b=>((b.eq||{}).magic||[]).map(x=>x.n);
+ const mago={id:'hat-of-wizardry',res:'Mago',kind:''};assert.equal(C.magicPode({cl:['paladin'],eq:{}},mago),false);assert.equal(C.magicPode({cl:['wizard'],eq:{}},mago),true);
+ assert.equal(C.magicPode({cl:['fighter'],eq:{}},{id:'x',res:'Conjurador',kind:''}),false);
+ assert.equal(C.magicPode({cl:['fighter'],eq:{}},{id:'shield-of-the-cavalier',kind:'a'}),false);
+ assert.equal(C.magicPode({cl:['fighter'],race:'dwarf',eq:{}},{id:'whelm',res:'Anão ou criatura que use um Cinturão do Povo Anão',kind:'w'}),true)});

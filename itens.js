@@ -45,6 +45,21 @@ function posse(b){const nomes=consigo(b);const w=new Set(),a=new Set();
  for(const n of nomes){const k=chave(n);const s=singular(k);const wi=W.get(k)||W.get(s);if(wi)w.add(wi);const ai=A.get(k)||A.get(s);if(ai)a.add(ai)}
  return{w,a,nomes}}
 CR.posse=posse;
+/* regras do próprio personagem: restrição do item (classe, raça, conjurador) e treino com a peça */
+const CLASSES={bard:/bard/,cleric:/cleri/,druid:/drui/,paladin:/paladin/,ranger:/patrulheiro|ranger/,sorcerer:/feiticeiro|sorcerer/,warlock:/bruxo|warlock/,wizard:/\bmago\b|wizard/};
+function quem(b){const ord=(CR.clsMap?CR.clsMap(b).ord:[])||[];const P=CR.profsOf?CR.profsOf(b):null;
+ const sub=ord.map(c=>String(CR.subOf?CR.subOf(b,c)||'':''));
+ const conjura=ord.some(c=>CLASSES[c])||sub.some(s=>/eldritch-knight|arcane-trickster/.test(s))||Object.values(b.sp||{}).some(l=>(l||[]).length);
+ return{cls:ord,race:String(b.race||''),conjura,arm:P?P.arm:null,P}}
+function podeUsar(m,q,temCinturao){if(!m)return true;const r=norm(m.res);
+ if(r&&!/escolhid|chosen|humanoid/.test(r)){
+  if(/anao|dwarf/.test(r)){if(!(/dwarf|duergar|anao/.test(q.race)||temCinturao))return false}
+  else if(/conjurador|spellcaster/.test(r)){if(!q.conjura)return false}
+  else{const pede=Object.keys(CLASSES).filter(c=>CLASSES[c].test(r));if(pede.length&&!pede.some(c=>q.cls.includes(c)))return false}}
+ /* armadura e escudo pedem treino (a cota élfica dispensa) */
+ if(q.arm&&m.kind==='a'&&m.id!=='elven-chain'){if(/shield/.test(m.id))return q.arm.has('S');const base=m.fixed&&(CR.armors?CR.armors():[]).find(a=>a.id===m.fixed);if(base)return q.arm.has(base.k);return['L','M','H'].some(k=>q.arm.has(k))}
+ return true}
+CR.magicPode=(b,m)=>podeUsar(m,quem(b),consigo(b).some(n=>/cinturao do povo anao|belt of dwarvenkind/.test(norm(n))));
 /* os itens mágicos possuídos */
 function possuidos(b){const eq=b.eq||{};const lib=(CR.magic?CR.magic():[])||[];const porNome=new Map(lib.map(m=>[norm(m.n),m]));const porK=new Map(lib.map(m=>[m.id,m]));
  const out=[];const add=(k,n)=>{if(out.some(x=>norm(x.n)===norm(n)))return;const m=porK.get(k)||{};const fx=FX[k]||{};const kind=fx.armaRar?'w':fx.armadura||fx.armaduraRar?'a':m.kind||'';out.push({k,n,m,fx,kind,slot:espaco(k,kind)})};
@@ -56,13 +71,13 @@ function possuidos(b){const eq=b.eq||{};const lib=(CR.magic?CR.magic():[])||[];c
 /* espaço → nome do item. body[s] '' = o jogador deixou vazio; sem valor = veste sozinho o que couber */
 function vestidos(b,lista){const body=(b.eq||{}).body||{};const S={};const tem=n=>lista.find(x=>norm(x.n)===norm(n));
  const SLOTS=['head','face','neck','shoulders','torso','body','arms','hands','ring1','ring2','waist','feet'];
- for(const s of SLOTS)if(body[s]&&tem(body[s]))S[s]=tem(body[s]).n;
- for(const x of lista){if(!x.slot||Object.values(S).some(n=>norm(n)===norm(x.n)))continue;
+ for(const s of SLOTS)if(body[s]&&tem(body[s])&&CR.magicPode(b,tem(body[s]).m))S[s]=tem(body[s]).n;
+ for(const x of lista){if(!x.slot||!CR.magicPode(b,x.m)||Object.values(S).some(n=>norm(n)===norm(x.n)))continue;
   const livre=(x.slot==='ring'?['ring1','ring2']:[x.slot]).find(s=>S[s]==null&&body[s]==null);if(livre)S[livre]=x.n}
  return S}
 
 function efeitos(b){const lista=possuidos(b),S=vestidos(b,lista);const usando=Object.values(S).map(norm);
- const ativos=lista.filter(x=>!x.slot||usando.includes(norm(x.n)));
+ const ativos=lista.filter(x=>(!x.slot||usando.includes(norm(x.n)))&&CR.magicPode(b,x.m));
  const e={lista,espacos:S,ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,voo:false,natacao:0,escalada:false,arcoDano:0,nomes:[]};
  const max=(o,k,v)=>{o[k]=Math.max(o[k]||0,v)};
  for(const x of ativos){const f=x.fx,r=RARO(x.n);

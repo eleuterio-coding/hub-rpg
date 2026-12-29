@@ -400,6 +400,8 @@ const wProf=(P,w)=>P.wpn.has(w.cat)||P.wpn.has(w.id)||(w.cat==='marciais'&&((P.w
 CR.wProf=wProf;
 CR.masteries=b=>{const s=new Set();for(const[j,l]of lcAll(b))if(j<(b.levels||[]).length)(l.mastery||[]).forEach(x=>s.add(x));return s};
 
+CR.profsOf=profs;
+
 /* ficha calculada */
 CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=(b.levels||[]).filter(l=>l&&C[l.c]).length;const{r,s}=race(b);const bg=CR.bg(b.bg);
  const ab=abAt(b,lvl);
