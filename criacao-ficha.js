@@ -30,9 +30,11 @@ function choicesTxt(b){const an=CR.annex();const out=[];const nm=(l,id)=>((an[l]
   if(l.asi&&l.asi.mode!=='feat'&&l.asi.a)out.push([tl,'Melhoria de atributo',Object.entries(l.asi.a).map(([k,v])=>`${CR.abN(k)} +${v}`).join(', ')])});
  void fs;void g;return out}
 CR.choicesTxt=choicesTxt;
+/* "Kit de Jogos (o mesmo acima)" vira a ferramenta escolhida no antecedente */
+function mesmoAcima(x,bg,b){const re=/\s*\((o mesmo acima|a mesma acima|same as above)\)/i;if(!re.test(x))return x;const t=bg.toolPick&&((b.bc||{}).tools||[])[0];return t?CR.toolN(t):x.replace(re,'')}
 function eqList(b,d){const{ord}=CR.clsMap(b);const c0=ord[0];const out=[];const cc=(b.cc||{})[c0]||{};
  const o=c0&&C[c0].eq[cc.pack];if(o)for(const x of o.items||[])out.push(CR.itemN(x));
- const bg=CR.bg(b.bg);if(bg&&(b.bc||{}).pack==='A'&&bg.eqAShow)out.push(...bg.eqAShow.split(/,\s*/).filter(x=>!/^\d[\d,.]*\s*(GP|PO)$/i.test(x)));
+ const bg=CR.bg(b.bg);if(bg&&(b.bc||{}).pack==='A'&&bg.eqAShow)out.push(...bg.eqAShow.split(/,\s*/).filter(x=>!/^\d[\d,.]*\s*(GP|PO)$/i.test(x)).map(x=>mesmoAcima(x,bg,b)));
  for(const x of(b.eq||{}).buy||[])out.push(x.n+(x.q>1?' ×'+x.q:''));
  for(const x of(b.eq||{}).magic||[])out.push(x.n+(x.q>1?' ×'+x.q:''));
  return out}

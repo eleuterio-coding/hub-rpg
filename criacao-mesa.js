@@ -61,14 +61,17 @@ CR.lookOf=c=>{const l=((c||{}).play||{}).look||{};const t=LOOKS.find(x=>x[0]===l
 const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([k,n,t])=>`<button class="pm-look pm-look-${k}${look.theme===k?' on':''}" data-m="look" data-arg="${k}" aria-pressed="${look.theme===k}" title="${t}"><i></i>${n}</button>`).join('')}<span>Cor</span>${COLORS.map(([v,n])=>`<button class="pm-sw${look.color===v?' on':''}" data-m="color" data-arg="${v}" style="--sw:${v}" aria-label="Cor ${n}" title="${n}" aria-pressed="${look.color===v}"></button>`).join('')}<input type="color" class="pm-pick" value="${look.color}" data-mc="color" aria-label="Outra cor" title="Outra cor"></div>`;
 
 /* ---------- estado ---------- */
+/* nomes que só diferem em maiúsculas são o mesmo item */
+const low=n=>String(n).toLowerCase();
+function mescla(p,lista,antes){const a=new Set(antes.map(low)),l=new Set(lista.map(low));
+ p.items=p.items.filter(i=>!(a.has(low(i.n))&&!l.has(low(i.n))));const tem=new Set(p.items.map(i=>low(i.n)));
+ for(const n of lista)if(!a.has(low(n))&&!tem.has(low(n))){p.items.push({n,eq:false});tem.add(low(n))}}
 function state(c,d){const p=c.play=c.play||{};p.used=p.used||{};p.slots=p.slots||{};p.hdUsed=p.hdUsed||{};p.cond=p.cond||[];p.conc=p.conc||[];p.ds=p.ds||{s:0,f:0};p.body=p.body||{};p.temp=+p.temp||0;p.exh=+p.exh||0;
  if(!p.coins)p.coins={pl:0,po:Math.floor(d.gold.total),pp:Math.round(d.gold.total*10)%10,pc:Math.round(d.gold.total*100)%10};
  const lista=CR.eqList(c.b,d);
  if(!p.items){p.items=lista.map(n=>({n,eq:false}));p.seen=lista.slice()}
  /* compras e devoluções feitas depois na criação entram e saem do inventário */
- else{const antes=p.seen||[];const tem=new Set(p.items.map(i=>i.n));
-  for(const n of lista)if(!antes.includes(n)&&!tem.has(n))p.items.push({n,eq:false});
-  p.items=p.items.filter(i=>!(antes.includes(i.n)&&!lista.includes(i.n)));p.seen=lista.slice()}
+ else{mescla(p,lista,p.seen||[]);p.seen=lista.slice()}
  /* quem estava com a vida cheia continua cheio quando o máximo muda */
  const full=c.hp!=null&&c.hp!==''&&+c.hpMax>0&&+c.hp>=+c.hpMax;c.hpMax=d.hp;if(full||c.hp==null||c.hp==='')c.hp=d.hp;c.hp=Math.max(0,Math.min(d.hp,+c.hp||0));
  return p}
@@ -119,11 +122,10 @@ const timeKind=t=>/b[ôo]nus|bonus/i.test(t)?'B':/rea[çc][ãa]o|reaction/i.test
 function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n);if(p.seen)b.eq.seen=p.seen.slice()}
 /* ao salvar na criação: o que foi comprado entra no inventário e o que foi devolvido sai, mesmo que a ficha não tenha sido aberta */
 CR.acertaMochila=function(c,antigo){const p=c.play;if(!p||!p.items)return;const lista=CR.eqList(c.b,CR.derive(c.b));const antes=antigo?CR.eqList(antigo,CR.derive(antigo)):p.seen||[];
- p.items=p.items.filter(i=>!(antes.includes(i.n)&&!lista.includes(i.n)));const tem=new Set(p.items.map(i=>i.n));
- for(const n of lista)if(!antes.includes(n)&&!tem.has(n))p.items.push({n,eq:false});
+ mescla(p,lista,antes);
  /* o que está marcado em Em Uso precisa estar no inventário */
  const pos=CR.posse&&CR.posse(c.b);const eq=c.b.eq||{};const uso=[...(eq.weapons||[]).map(id=>(CR.weapons().find(w=>w.id===id)||{}).n),...[eq.armor,eq.shield].map(id=>id&&(CR.armors().find(a=>a.id===id)||{}).n)].filter(Boolean);
- if(pos)for(const u of uso){const n=lista.find(x=>x.toLowerCase().startsWith(u.toLowerCase()));if(n&&!p.items.some(i=>i.n===n))p.items.push({n,eq:true})}
+ if(pos)for(const u of uso){const n=lista.find(x=>x.toLowerCase().startsWith(u.toLowerCase()));if(n&&!p.items.some(i=>low(i.n)===low(n)))p.items.push({n,eq:true})}
  p.seen=lista.slice();sincroniza(c)};
 CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.derive(b),p=state(c,d),ro=!!opts.ro;sincroniza(c);d=CR.derive(b);p=state(c,d);c.ca=d.ac;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
  const pen=-2*p.exh;const sp=Math.max(0,d.sp-1.5*p.exh);const lvC=CR.casterLevel(b);const SP=CR.spells().o;const book=CR.spellBook(b,d);
