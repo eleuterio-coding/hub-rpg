@@ -64,7 +64,7 @@ function run(){queued=false;if(!H)return;const body=document.body;obs.disconnect
   if(!man.length&&!auto.length&&!fichas.length)return;
   const ix=index();
   for(const n of man){const inA=n.parentElement.closest('a,button,option');swap(n,manual(n.nodeValue,ix).map(p=>typeof p==='string'?p:inA?p.label:link(p.e,p.label)))}
-  const FORA='a,button,textarea,input,select,option,script,style,h1,h2,h3,th,label,[contenteditable],.rgmd,.pm-head .pm-conc';
+  const FORA='a,button,.cs-sk,.pm-sk,textarea,input,select,option,script,style,h1,h2,h3,th,label,[contenteditable],.rgmd,.pm-head .pm-conc';
   for(const box of fichas)for(const n of texts(box,n=>n.nodeValue.trim().length>2&&!n.parentElement.closest(FORA))){const t=n.nodeValue;
    const hits=find(t,ix,true,t.trim().length<=140);if(!hits.length)continue;const parts=[];let pos=0;
    for(const h of hits){const l=link(h.e,t.slice(h.i,h.i+h.len));l.target='_blank';parts.push(t.slice(pos,h.i),l);pos=h.i+h.len}parts.push(t.slice(pos));swap(n,parts)}
