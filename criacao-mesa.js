@@ -236,6 +236,7 @@ function run(el,act,arg,val){const k=ctx(el);if(!k)return;const H=CR.playHost;co
  if(act==='lr'&&!confirm('Fazer um descanso longo?'))return;
  if(act==='itemdel'&&!confirm('Remover este item?'))return;
  const msg=CR.playApply(c,d,act,arg,val);H.save(k.o,c);
+ if(act==='coin'&&H.gold)H.gold(c);
  /* moedas, itens mágicos e anotações não redesenham, para não tirar o cursor do próximo campo */
  if(!['coin','body','notes'].includes(act))H.redraw();if(msg)H.say(msg)}
 if(typeof document!=='undefined'&&document.addEventListener){

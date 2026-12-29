@@ -18,10 +18,12 @@ const arr=p=>{const v=get(st.b,p);return Array.isArray(v)?v:[]};
 
 /* ---------- montagem ---------- */
 CR.mount=function(el,ctx){host=el;const key=ctx.key;
+ /* ficha mexida depois que a edição foi aberta: ouro, compras e equipamento vêm do que está salvo */
+ if(st&&st.key===key&&ctx.b&&(ctx.upd||0)>(st.upd||0)){st.b.eq=JSON.parse(JSON.stringify(ctx.b.eq||{}));st.upd=ctx.upd}
  if(!st||st.key!==key){let b=ctx.b?JSON.parse(JSON.stringify(ctx.b)):null;let draft=null;try{draft=JSON.parse(localStorage.getItem('rpg.cr.'+key)||'null')}catch(e){}
   if(draft&&draft.b&&draft.b.v===CR.V&&(!b||draft.at>(ctx.upd||0)))b=draft.b;
   const old=b&&b.v!==CR.V?b:null;
-  st={key,ctx,b:old?null:b||blank(ctx.kind),old,step:'inicio',file:null,prev:'',q:{},restored:!!(draft&&draft.b&&draft.b===b&&ctx.b!==b)}}
+  st={key,ctx,upd:ctx.upd||0,b:old?null:b||blank(ctx.kind),old,step:'inicio',file:null,prev:'',q:{},restored:!!(draft&&draft.b&&draft.b===b&&ctx.b!==b)}}
  else st.ctx=ctx;
  if(st.b&&(!st.b.levels||!st.b.levels.length))st.b.levels=[{c:''}];
  /* sem isto a lista em ordem alfabética mostraria "Aposentado" num personagem novo */
