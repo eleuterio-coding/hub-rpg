@@ -676,24 +676,24 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=7fb5fcd6ef"></script>
-<script src="i18n.js?v=7fb5fcd6ef"></script>
-<script src="qrcode.js?v=7fb5fcd6ef"></script>
-<script src="regras.js?v=7fb5fcd6ef"></script>
-<script src="importar.js?v=7fb5fcd6ef"></script>
-<script src="criacao-dados.js?v=7fb5fcd6ef"></script>
-<script src="criacao.js?v=7fb5fcd6ef"></script>
-<script src="criacao-ui.js?v=7fb5fcd6ef"></script>
-<script src="criacao-ficha.js?v=7fb5fcd6ef"></script>
-<script src="ataques.js?v=7fb5fcd6ef"></script>
-<script src="criacao-mesa.js?v=7fb5fcd6ef"></script>
-<script src="wiki.js?v=7fb5fcd6ef"></script>
-<script src="sidekick.js?v=7fb5fcd6ef"></script>
+<script src="i18n-en.js?v=fa65390c00"></script>
+<script src="i18n.js?v=fa65390c00"></script>
+<script src="qrcode.js?v=fa65390c00"></script>
+<script src="regras.js?v=fa65390c00"></script>
+<script src="importar.js?v=fa65390c00"></script>
+<script src="criacao-dados.js?v=fa65390c00"></script>
+<script src="criacao.js?v=fa65390c00"></script>
+<script src="criacao-ui.js?v=fa65390c00"></script>
+<script src="criacao-ficha.js?v=fa65390c00"></script>
+<script src="ataques.js?v=fa65390c00"></script>
+<script src="criacao-mesa.js?v=fa65390c00"></script>
+<script src="wiki.js?v=fa65390c00"></script>
+<script src="sidekick.js?v=fa65390c00"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=7fb5fcd6ef"></script>
-<script src="config.js?v=7fb5fcd6ef"></script>
+<script src="forja-encontros.js?v=fa65390c00"></script>
+<script src="config.js?v=fa65390c00"></script>
 </head>
 <body>
 <div class="app">
@@ -1456,7 +1456,7 @@ function linkGroups(arr,row){const g=new Map();
 const findChar=k=>{const[o,id]=String(k).split('~');const c=((S.chars[o]||{}).list||[]).find(x=>x.id===id);return c?{...c,owner:o}:null};
 function charsVisible(){const gm=asGM();return allChars().filter(c=>gm||c.owner===S.me||(c.campaign&&items()[c.campaign])||(c.adventure&&items()[c.adventure])||(c.session&&items()[c.session]))}
 const canEditC=c=>asGM()||(c.owner===S.me&&S.canW);
-function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner),c.sk&&'Sidekick',clogNew().some(x=>x.owner===c.owner&&x.cid===c.id)&&'● Alterado'].filter(Boolean).join(' · ');
+function charRow(c,mode){const sub=[subOf(c),lvTxt(c),c.owner===S.gmUid?'Mestre':'Jogador: '+nm(c.owner),c.sk&&'Sidekick',c.pend&&`⚠ ${c.pend} ${c.pend===1?'pendência':'pendências'}`,clogNew().some(x=>x.owner===c.owner&&x.cid===c.id)&&'● Alterado'].filter(Boolean).join(' · ');
  const act=mode==='editar'?`data-a="editc" data-o="${h(c.owner)}" data-id="${h(c.id)}"`:`data-a="nopen" data-h="#personagens/ver/${h(c.owner)}~${h(c.id)}"`;
  return`<div class="nrow" role="link" tabindex="0" ${act}><div class="ncov th">${hasImg(c)?imgEl(c):`<div class="ph-img">${h((c.name||'?')[0].toUpperCase())}</div>`}</div><div class="nbody"><h3>${h(c.name||'Sem nome')}</h3><div class="nsub">${h(sub)}</div></div><div class="nright"><span class="ntag ${c.status&&c.status!=='Ativo'?'done':'on'}">${h(c.status||'Ativo')}</span>${mode==='editar'?ic('pencil','class="nedi"'):''}</div></div>`}
 function nPersonagens(){
@@ -1542,7 +1542,7 @@ async function crSavePc(cur,{b,d,file,imgDel}){
  const L=b.link||{},det=b.det||{};const c={...old,id:old.id||uid()};delete c.owner;
  Object.assign(c,{name:b.name||'Sem nome',race:d.raceN||old.race||'',cls:d.clsTxt||old.cls||'',bgN:d.bgN||'',level:d.lvl||1,ca:CR.has(CRD.C)?d.ac:+old.ca||d.ac,initB:d.init-mod(d.ab.DES),hpMax,
   hp:old.id?Math.max(0,Math.min(hpMax,(+old.hp||0)+(hpMax-(+old.hpMax||0)))):hpMax,
-  skills:d.skills.filter(s=>s.p||s.e).map(s=>s.n+' '+sg(s.v)).join(', '),inv:[...CR.eqList(b,d),det.inv||''].filter(Boolean).join('\n'),concept:d.bgN||'',notes:det.story||'',
+  skills:d.skills.filter(s=>s.p||s.e).map(s=>s.n+' '+sg(s.v)).join(', '),inv:[...CR.eqList(b,d),det.inv||''].filter(Boolean).join('\n'),concept:d.bgN||'',notes:det.story||'',pend:Object.values(CR.pending(b)).flat().length,
   ...linksFor(L,old),status:L.status||'Ativo',star:!!old.star,b,upd:Date.now()});
  for(const a of ATTR)c[a]=d.ab[a];
  if(im.img){c.img=im.img;c.imgN=im.imgN}else{delete c.img;delete c.imgN}

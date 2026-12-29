@@ -150,7 +150,9 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
  else{
   body=box('Notas',`<textarea rows="12" data-mc="notes"${dis} aria-label="Notas">${esc(p.notes||'')}</textarea>`)}
  const look=CR.lookOf(c);const title=`<div class="pm-title"><h2>${esc(c.name||b.name||'Sem nome')}</h2><p>${esc([d.raceN,d.clsN.map(x=>x.n+' Lv. '+x.lv+(x.sub?` (${x.sub})`:'')).join(' / '),d.bgN,d.clsN.length!==1&&'Nível '+d.lvl].filter(Boolean).join(' · '))}</p></div>`;
- return`${ro?'':lookBar(look)}<div class="pm" data-wkc="${esc([...ord.map(x=>'Classes:'+x),...ord.map(x=>CR.subOf(b,x)).filter(Boolean).map(x=>'Subclasses:'+x),b.race?'Raças:'+b.race:''].filter(Boolean).join(' '))}" data-look="${look.theme}" style="--acc:${look.color}">${title}${head}${tabs}<div class="pm-pane">${body}</div></div>`};
+ /* sempre apontar o que ainda falta (pedido do Rafael, 2026-12-28) */
+ const falta=Object.values(CR.pending(b)).flat();const aviso=falta.length?`<details class="pm-warn pm-pend" open><summary><b>⚠ ${falta.length} ${falta.length===1?'pendência':'pendências'} nesta ficha</b> (use Editar para completar)</summary><ul>${falta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
+ return`${ro?'':lookBar(look)}<div class="pm" data-wkc="${esc([...ord.map(x=>'Classes:'+x),...ord.map(x=>CR.subOf(b,x)).filter(Boolean).map(x=>'Subclasses:'+x),b.race?'Raças:'+b.race:''].filter(Boolean).join(' '))}" data-look="${look.theme}" style="--acc:${look.color}">${title}${aviso}${head}${tabs}<div class="pm-pane">${body}</div></div>`};
 
 /* ---------- eventos ---------- */
 /* host (do index.html): get(owner,id) → {char, ro}; save(owner,char); roll(expr,rótulo,nome); say(texto); redraw() */

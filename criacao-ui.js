@@ -50,7 +50,7 @@ function draw(){if(!host)return;
  ${st.restored?`<div class="cw-note">Continuei de onde você parou neste aparelho. <button class="sm s" data-cr="discard">Descartar e recomeçar</button></div>`:''}
  <div class="cw-grid"><nav class="cw-nav" aria-label="Passos da criação">${nav}</nav><div class="cw-main"><section class="cw-pane">${PANE[st.step](d,pend).replace('</h2>',()=>`</h2><p class="cw-why">${STEPWHY[st.step]||''}</p>`)}</section>
  ${(pend[st.step]||[]).length&&st.step!=='resumo'?`<div class="cw-pl"><b>Falta neste passo</b><ul>${pend[st.step].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- <div class="cw-foot">${i>0?`<button data-cr="step" data-v="${vis[i-1][0]}">‹ ${vis[i-1][1]}</button>`:'<span></span>'}<button class="s" data-cr="cancel">Cancelar</button>${i<vis.length-1?`<button class="p" data-cr="step" data-v="${vis[i+1][0]}">${vis[i+1][1]} ›</button>`:''}</div></div></div></div>`;
+ <div class="cw-foot">${i>0?`<button data-cr="step" data-v="${vis[i-1][0]}">‹ ${vis[i-1][1]}</button>`:'<span></span>'}<button class="s" data-cr="cancel">Cancelar</button>${st.step!=='resumo'?`<button data-cr="save">Salvar${nPend(pend)?` <small class="cw-np">⚠ ${nPend(pend)} ${nPend(pend)===1?'pendência':'pendências'}</small>`:''}</button>`:''}${i<vis.length-1?`<button class="p" data-cr="step" data-v="${vis[i+1][0]}">${vis[i+1][1]} ›</button>`:''}</div></div></div></div>`;
  if(window.CRhydrate)CRhydrate(host);
  scrollTo(0,y);if(focus){const e=host.querySelector(`[data-f="${focus.f}"]`);if(e){e.focus();try{if(focus.s!=null)e.setSelectionRange(focus.s,focus.s)}catch(_){}}}}
 CR.redraw=draw;
@@ -367,9 +367,10 @@ PANE.detalhes=d=>{const bg=CR.bg(st.b.bg);const AL=['Leal e bom','Neutro e bom',
  ${box('Personalidade',`<div class="fields"><label>Tendência${sel('det.align',AL.map(a=>[a,a]),'Escolha')}</label><label>Fé ou divindade${inp('det.faith')}</label><label class="full">Traços de personalidade${area('det.pers')}</label><label class="full">Ideais${area('det.ideal')}</label><label class="full">Vínculos${area('det.bond')}</label><label class="full">Defeitos${area('det.flaw')}</label></div>${bg?txt(bg.md,bg.lib,'Ver o texto do antecedente'):''}`)}
  ${box('História',area('det.story','De onde veio, o que busca, quem deixou para trás…'))}`};
 
+const nPend=pend=>Object.values(pend).reduce((n,v)=>n+v.length,0);
 PANE.resumo=(d,pend)=>{const all=Object.entries(pend).filter(([,v])=>v.length);const vis=new Map(STEPS);
- return`<h2>Resumo</h2>${all.length?`<div class="cw-pl"><b>Antes de salvar, falta:</b>${all.map(([k,v])=>`<div><button class="sm s" data-cr="step" data-v="${k}">${esc(vis.get(k))} ›</button><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="cw-ok">Tudo certo. A ficha segue as regras de 2024 e as Regras da Casa.</div>'}
- <div class="row"><button class="p" data-cr="save"${all.length?' disabled':''}>${st.ctx.cur?'Salvar alterações':st.ctx.kind==='npc'?'Criar NPC':'Criar personagem'}</button></div>
+ return`<h2>Resumo</h2>${all.length?`<div class="cw-pl"><b>Pendências (você pode salvar assim e completar depois):</b>${all.map(([k,v])=>`<div><button class="sm s" data-cr="step" data-v="${k}">${esc(vis.get(k))} ›</button><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="cw-ok">Tudo certo. A ficha segue as regras de 2024 e as Regras da Casa.</div>'}
+ <div class="row"><button class="p" data-cr="save">${st.ctx.cur?'Salvar alterações':st.ctx.kind==='npc'?'Criar NPC':'Criar personagem'}${all.length?' (com pendências)':''}</button></div>
  ${CR.sheetHtml?CR.sheetHtml({...st.b},d,{preview:1,img:st.prev?`<img src="${esc(st.prev)}" alt="">`:st.ctx.img}):''}`};
 
 /* ---------- eventos ---------- */
