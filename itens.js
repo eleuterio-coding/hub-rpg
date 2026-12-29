@@ -46,6 +46,11 @@ function posse(b){const nomes=consigo(b);const w=new Set(),a=new Set();
  for(const n of nomes){const k=chave(n);const s=singular(k);const wi=W.get(k)||W.get(s);if(wi)w.add(wi);
   /* "Foco Druídico (Bordão)" também é a arma */
   const par=norm((String(n).match(/\(([^)]*)\)/)||[])[1]||'');if(/^(foco|focus|druidic focus|arcane focus)/.test(k)&&W.get(par))w.add(W.get(par));const ai=A.get(k)||A.get(s);if(ai)a.add(ai)}
+ /* item mágico: a arma, armadura ou escudo de base também passa a ser do personagem (pedido do Rafael, 2026-12-29) */
+ const lib=new Map(((CR.magic&&CR.magic())||[]).map(m=>[norm(m.n),m]));
+ for(const n of nomes){const q=semQtd(n),m=lib.get(norm(q))||lib.get(semSufixo(q));if(!m)continue;
+  if(m.fixed)(m.kind==='w'?w:a).add(m.fixed);
+  for(const p of(String(q).match(/\(([^)]*)\)/g)||[]).join(',').replace(/[()]/g,',').split(',')){const k=norm(p);if(!k)continue;if(m.kind==='w'&&W.get(k))w.add(W.get(k));if(m.kind==='a'&&A.get(k))a.add(A.get(k))}}
  return{w,a,nomes}}
 CR.posse=posse;
 /* regras do próprio personagem: restrição do item (classe, raça, conjurador) e treino com a peça */

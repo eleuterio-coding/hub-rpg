@@ -415,7 +415,10 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
  if(a==='unbuy'){const i=+el.dataset.i;const x=b.eq.buy[i];if(x.q>1)x.q--;else b.eq.buy.splice(i,1);return after()}
  if(a==='magadd'){const x=CR.magic().find(y=>y.id===b.eq.magSel);if(!x)return;const r=+el.dataset.r,base=el.dataset.base||'',cost=+el.dataset.cost;const o=x.opts.find(y=>y.r===r);if(!o||cost>CR.derive(b).gold.total)return;
   const bn=base?((x.kind==='w'?CR.weapons():CR.armors()).find(y=>y.id===base)||{}).n:'';const n=x.n+(bn||x.opts.length>1?' ('+[bn,x.opts.length>1?o.rar:''].filter(Boolean).join(', ')+')':'');
-  b.eq.magic=b.eq.magic||[];const ex=b.eq.magic.find(y=>y.k===x.id&&y.n===n);if(ex)ex.q=(ex.q||1)+1;else b.eq.magic.push({k:x.id,n,cost,q:1});return after()}
+  b.eq.magic=b.eq.magic||[];const ex=b.eq.magic.find(y=>y.k===x.id&&y.n===n);if(ex)ex.q=(ex.q||1)+1;else b.eq.magic.push({k:x.id,n,cost,q:1});
+  /* a peça de base já entra em uso quando há vaga */
+  const bid=base||x.fixed;if(bid&&x.kind==='w'){if(!(b.eq.weapons||[]).includes(bid))b.eq.weapons=[...(b.eq.weapons||[]),bid]}else if(bid&&x.kind==='a'){const a=CR.armors().find(y=>y.id===bid);const vaga=a&&a.k==='S'?'shield':'armor';if(a&&!b.eq[vaga])b.eq[vaga]=bid}
+  return after()}
  if(a==='magrm'){const i=+el.dataset.i;const x=b.eq.magic[i];if(x.q>1)x.q--;else b.eq.magic.splice(i,1);return after()}
  if(a==='imgdel'){st.imgDel=el.checked;if(el.checked){st.file=null;st.prev=''}return}
  if(a==='save'){el.disabled=true;const key=st.key;try{const d=CR.derive(b);await st.ctx.save({b:JSON.parse(JSON.stringify(b)),d,file:st.file,imgDel:!!st.imgDel});CR.dropDraft(key);st=null}catch(e){console.error(e);el.disabled=false}return}
