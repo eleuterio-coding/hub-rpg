@@ -1073,6 +1073,8 @@ window.I18N_EN={
 "Visão geral da campanha, do grupo e da mesa em tempo real.": "Overview of the campaign, the party and the table in real time.",
 "Visível": "Visible",
 "Visível a todos": "Visible to everyone",
+"Visível aos participantes": "Visible to participants",
+"Participantes": "Participants",
 "Visível aos jogadores": "Visible to players",
 "Você": "You",
 "Você ainda não tem personagens para editar.": "You have no characters to edit yet.",

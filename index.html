@@ -680,26 +680,27 @@ button[data-cr="save"]:hover,button[data-a="sksave"]:hover,button[data-a="cbedit
 .pm-desc{margin:2px 0 8px;font-size:13px;line-height:1.45;color:var(--mute);font-weight:400}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=0b7ca109b0"></script>
-<script src="i18n.js?v=0b7ca109b0"></script>
-<script src="qrcode.js?v=0b7ca109b0"></script>
-<script src="regras.js?v=0b7ca109b0"></script>
-<script src="importar.js?v=0b7ca109b0"></script>
-<script src="criacao-dados.js?v=0b7ca109b0"></script>
-<script src="criacao.js?v=0b7ca109b0"></script>
-<script src="itens.js?v=0b7ca109b0"></script>
-<script src="acoes.js?v=0b7ca109b0"></script>
-<script src="criacao-ui.js?v=0b7ca109b0"></script>
-<script src="criacao-ficha.js?v=0b7ca109b0"></script>
-<script src="ataques.js?v=0b7ca109b0"></script>
-<script src="criacao-mesa.js?v=0b7ca109b0"></script>
-<script src="wiki.js?v=0b7ca109b0"></script>
-<script src="sidekick.js?v=0b7ca109b0"></script>
+<script src="i18n-en.js?v=fe92096910"></script>
+<script src="i18n.js?v=fe92096910"></script>
+<script src="qrcode.js?v=fe92096910"></script>
+<script src="regras.js?v=fe92096910"></script>
+<script src="importar.js?v=fe92096910"></script>
+<script src="criacao-dados.js?v=fe92096910"></script>
+<script src="criacao.js?v=fe92096910"></script>
+<script src="itens.js?v=fe92096910"></script>
+<script src="acoes.js?v=fe92096910"></script>
+<script src="criacao-ui.js?v=fe92096910"></script>
+<script src="criacao-ficha.js?v=fe92096910"></script>
+<script src="ataques.js?v=fe92096910"></script>
+<script src="criacao-mesa.js?v=fe92096910"></script>
+<script src="wiki.js?v=fe92096910"></script>
+<script src="sidekick.js?v=fe92096910"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=0b7ca109b0"></script>
-<script src="config.js?v=0b7ca109b0"></script>
+<script src="visibilidade.js?v=fe92096910"></script>
+<script src="forja-encontros.js?v=fe92096910"></script>
+<script src="config.js?v=fe92096910"></script>
 </head>
 <body>
 <div class="app">
@@ -752,7 +753,7 @@ const TYPES={
  lore:{n:'Regra ou documento',f:[['name','Título','text'],['summary','Texto','area'],['secret','Notas do mestre','area']]}
 };
 const S={db:null,user:null,me:null,gm:false,canW:null,preview:false,ok:false,
- gmI:{},access:{},hubNames:{},avs:{},userNames:{},pub:{},whAll:{},wh:{},chars:{},rolls:{},members:{},live:{},names:{},
+ gmI:{},access:{},hubNames:{},avs:{},userNames:{},pub:{},whAll:{},wh:{},chars:{},rolls:{},members:{},live:{},meuVivo:{},names:{},
  tab:'visao',camp:null,openEnc:null,dirty:false,localRolls:[],fl:{},layout:{}};
 try{S.camp=localStorage.getItem('rpg.camp')}catch(e){}
 const CFG=window.HUB_CONFIG||{};
@@ -773,16 +774,19 @@ function syncReveal(){
  for(const pid of players())wh[pid]={};
  for(const[id,it]of Object.entries(S.gmI)){
   if(it.type==='pack'){const p=IMP.project(id,it);if(p.all)want[id]=p.all;for(const[pid,d]of Object.entries(p.by))if(wh[pid])wh[pid][id+'_w']=d;continue}
-  if(it.reveal==='all')want[id]=proj(it);
-  else if(Array.isArray(it.reveal))for(const pid of it.reveal){(wh[pid]||(wh[pid]={}))[id]=proj(it)}
+  const q=VIS.publico(S.gmI,S.chars,players(),id,it);
+  if(q==='all')want[id]=proj(it);
+  else for(const pid of q){(wh[pid]||(wh[pid]={}))[id]=proj(it)}
  }
+ syncLive(wh);
  for(const[id,p]of Object.entries(want))if(!S.pub[id]||stable(S.pub[id])!==stable(p)){S.pub[id]=p;put('hub_pub/'+id,p)}
  for(const id of Object.keys(S.pub))if(!want[id]){delete S.pub[id];put('hub_pub/'+id,null)}
  for(const[pid,items]of Object.entries(wh)){const cur=(S.whAll[pid]||{}).items||{};if(stable(cur)!==stable(items)){S.whAll[pid]={items};put('hub_whispers/'+pid,{items})}}
 }
 const players=()=>Object.keys(S.access).filter(id=>S.access[id]==='player');
 const asGM=()=>S.gm&&!S.preview;
-function items(){if(asGM())return S.gmI;if(S.gm)return S.pub;return{...S.pub,...S.wh}}
+/* a visão "Jogador" do mestre mostra o que um participante vê */
+function items(){if(asGM())return S.gmI;if(S.gm)return{...S.pub,...Object.fromEntries(Object.entries(S.gmI).filter(([,i])=>i.reveal==='all'&&VIS.PART.includes(i.type)).map(([k,i])=>[k,proj(i)]))};return{...S.pub,...S.wh}}
 function list(type,camp=S.camp){return Object.entries(items()).filter(([,i])=>i.type===type&&(type==='campaign'||type==='lib'||i.campaign===camp)).map(([id,i])=>({id,...i})).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name))}
 function allChars(){const out=[];for(const[o,d]of Object.entries(S.chars))for(const c of d.list||[])out.push({...c,owner:o});return out}
 const nm=id=>S.names[id]||(id===S.me?'Você':'Jogador');
@@ -830,9 +834,9 @@ function delImg(id,n){for(let i=0;i<(n||0);i++)S.db.doc('hub_img/'+id+'_'+i).del
 function loadImg(id,n){return IMG[id]||(IMG[id]=Promise.all([...Array(n)].map((_,i)=>S.db.doc('hub_img/'+id+'_'+i).get().then(s=>{if(!s.exists)throw 0;return s.data().data}))).then(a=>a.join('')).catch(e=>{delete IMG[id];throw e}))}
 function hydrate(root){for(const el of root.querySelectorAll('img[data-img]:not([src])')){const id=el.dataset.img,n=+el.dataset.n;if(!id||!n)continue;loadImg(id,n).then(u=>{if(u.startsWith('data:image/'))el.src=u}).catch(()=>el.remove())}}
 const imgTag=(it,cls)=>it&&it.img&&it.imgN?`<img class="${cls}" data-img="${h(it.img)}" data-n="${h(it.imgN)}" alt="${h(it.name||'')}" data-a="zoom" loading="lazy">`:'';
-function imgAllow(it){return it.reveal==='all'?'all':Array.isArray(it.reveal)&&it.reveal.length?it.reveal.slice().sort():'none'}
+function imgAllow(id,it){const q=VIS.publico(S.gmI,S.chars,players(),id,it);return q==='all'?'all':q.length?q.sort():'none'}
 function syncImgs(){
- for(const[id,it]of Object.entries(S.gmI)){if(!it.img)continue;const want=imgAllow(it);if(stable(want)===stable(it.imgAllow))continue;
+ for(const[id,it]of Object.entries(S.gmI)){if(!it.img)continue;const want=imgAllow(id,it);if(stable(want)===stable(it.imgAllow))continue;
   const n={...it,imgAllow:want};S.gmI[id]=n;put('hub_gm/'+id,n);for(let i=0;i<it.imgN;i++)S.db.doc('hub_img/'+it.img+'_'+i).update({allow:want}).catch(()=>{})}}
 function imgField(cur,label){return`<div class="full"><label>${label}<input type="file" accept="image/*" id="imgIn"></label>${cur&&cur.img?`<div class="row" style="margin-top:6px">${imgTag(cur,'thumb')}<label class="cb"><input type="checkbox" id="imgDel"> Remover imagem</label></div>`:''}<p class="note">A imagem é reduzida e comprimida antes de enviar e fica guardada dentro da mesa, com a mesma visibilidade do item.</p></div>`}
 async function takeImg(cur,allow,owner,max){
@@ -941,7 +945,7 @@ function toggleVis(id){const it=flipVis(S.gmI[id]);S.gmI[id]=it;put('hub_gm/'+id
 const eyeHtml=(on,some,attrs)=>`<button type="button" class="sm eyeb${on?' on':''}" ${attrs} aria-pressed="${on}" title="${on?'Os jogadores veem este card. Clique para esconder.':'Os jogadores não veem este card. Clique para mostrar.'}">${ic('eye')}${on?(some?'Só alguns':'Visível'):'Oculto'}</button>`;
 const eyeBtn=it=>asGM()?eyeHtml(isShown(it),Array.isArray(it.reveal),`data-a="rev" data-id="${h(it.id)}"`):'';
 const cbEye=e=>eyeHtml(e.cbHide===false,false,`data-a="cbvis" data-id="${h(e.id)}"`);
-function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="pill vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="pill wh">Só: ${h(r.map(nm).join(', '))}</span>`;return'<span class="pill hid">Oculto</span>'}
+function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="pill vis">Visível aos participantes</span>';if(Array.isArray(r)&&r.length)return`<span class="pill wh">Só: ${h(r.map(nm).join(', '))}</span>`;return'<span class="pill hid">Oculto</span>'}
 const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
 const advName=id=>(items()[id]||{}).name||'';
 const campName=id=>(items()[id]||{}).name||'';
@@ -1342,7 +1346,7 @@ async function impGo(btn){const m=S.imp;if(!m||S.impBusy)return;S.impBusy=true;b
  if(ok){S.imp=null;close();toast(plural(m.n,'item gravado','itens gravados')+(m.cat==='Maldições'?'. Os novos estão ocultos dos jogadores.':'. Os novos já aparecem para os jogadores.'))}else{btn.disabled=false;btn.textContent='Tentar de novo'}}
 function impGest(cat,k){const l=impItems(cat).map(IMP.loc).sort((a,b)=>a.name.localeCompare(b.name,'pt')),ms=players();
  open(`<h2>Itens importados: ${h(catN(cat))}</h2><form id="impf" data-v="${h(cat)}" onsubmit="return false"><label class="cb"><input type="checkbox" id="impAll"> Marcar todos</label><div class="impg">${l.map(x=>`<label class="cb"><input type="checkbox" name="ik" value="${h(x.k)}"${x.k===k?' checked':''}><span>${h(x.name)}</span>${impVis(x)}</label>`).join('')}</div>
- <b>Quem pode ver os marcados</b><div class="row"><label class="cb"><input type="radio" name="rv" value="none" checked> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"> Todos os jogadores</label><label class="cb"><input type="radio" name="rv" value="some"${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
+ <b>Quem pode ver os marcados</b><div class="row"><label class="cb"><input type="radio" name="rv" value="none" checked> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"> Participantes</label><label class="cb"><input type="radio" name="rv" value="some"${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
  ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}<div class="row"><label class="nsel"><select id="impDst" aria-label="Mover marcados para o módulo"><option value="">Mover marcados para…</option>${LIBCATS.map(c=>c[0]).filter(c=>c!==cat&&IMP.on(c)).sort((a,b)=>libN(a).localeCompare(libN(b),'pt')).map(c=>`<option value="${h(c)}">${h(catN(c))}</option>`).join('')}</select></label><button type="button" data-a="impmove">Mover</button></div></form><div class="row"><button class="p" data-a="impvis">Aplicar aos marcados</button><button data-a="close">Fechar</button><span style="flex:1"></span><button class="s" data-a="impdel">Excluir marcados</button></div>`)}
 async function impEdit(btn,del){const fm=$('#impf'),cat=fm.dataset.v,ks=new Set([...fm.querySelectorAll('input[name=ik]:checked')].map(x=>x.value));if(S.impBusy)return;if(!ks.size){toast('Marque pelo menos um item.');return}
  let rv=fm.querySelector('input[name=rv]:checked').value;if(!del&&rv==='some'){rv=[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value);if(!rv.length){toast('Escolha pelo menos um jogador.');return}}
@@ -1850,7 +1854,7 @@ function itemForm(id,type,extra){
   if(kind==='check')return`<label class="cb full"><input type="checkbox" name="${k}"${v?' checked':''}> ${l}</label>`;
   if(kind==='stats'){const s=it.stats||{};return`<div class="full"><label>Ficha</label><div class="fields">${[['ca','CA'],['hp','PV'],['init','Bônus de iniciativa']].map(([a,b])=>`<label>${b}<input type="number" name="st_${a}" value="${h(s[a])}"></label>`).join('')}${ATTR.map(a=>`<label>${a}<input type="number" name="st_${a}" value="${h(s[a]??10)}"></label>`).join('')}<label class="full">Ataques e habilidades<input name="st_atk" value="${h(s.atk)}" placeholder="Espada +4 (1d8+2)"></label></div></div>`}
  }
- const revHtml=`<div class="full"><label>Quem pode ver</label><div class="row"><label class="cb"><input type="radio" name="rv" value="none"${!rv||rv==='none'?' checked':''}> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"${rv==='all'?' checked':''}> Todos os jogadores</label><label class="cb"><input type="radio" name="rv" value="some"${Array.isArray(rv)?' checked':''}${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
+ const revHtml=`<div class="full"><label>Quem pode ver</label><div class="row"><label class="cb"><input type="radio" name="rv" value="none"${!rv||rv==='none'?' checked':''}> Só o mestre</label><label class="cb"><input type="radio" name="rv" value="all"${rv==='all'?' checked':''}> Participantes</label><label class="cb"><input type="radio" name="rv" value="some"${Array.isArray(rv)?' checked':''}${ms.length?'':' disabled'}> Jogadores escolhidos</label></div>
  ${ms.length?`<div class="row">${ms.map(p=>`<label class="cb"><input type="checkbox" name="rvp" value="${h(p)}"${Array.isArray(rv)&&rv.includes(p)?' checked':''}> ${h(nm(p))}</label>`).join('')}</div>`:'<p class="note">Jogadores aparecem aqui depois de entrarem na mesa.</p>'}<p class="note">As notas do mestre nunca são liberadas.</p></div>`;
  open(`<h2>${id?'Editar':'Novo'}: ${t.n}</h2><form id="itf" class="fields">${f}${imgField(id?it:null,it.type==='npc'?'Retrato':it.type==='place'?'Imagem ou mapa':it.type==='lib'?'Imagem (opcional)':'Imagem')}${revHtml}</form><div class="row"><button class="p" data-a="saveit">Salvar</button><button data-a="close">Cancelar</button><span style="flex:1"></span>${id?`<button class="s" data-a="delit">Excluir</button>`:''}</div>`)}
 async function saveItem(){
@@ -1901,11 +1905,12 @@ function setCharHp(owner,cid,fn){const d=S.chars[owner];if(!d)return;const was=d
 
 /* ---------- combate ---------- */
 function saveEnc(id,e){S.gmI[id]=e;put('hub_gm/'+id,e);if(e.active)pushLive(id,e);render()}
-function pushLive(id,e){
+function combatSnap(id,e){
  const cb=sorted(e);const vis=cb.filter(x=>!x.hid);const cur=cb[e.turn];
  const list=vis.map(x=>{const o={k:x.k,n:x.n,i:+x.init||0,c:x.c||''};if(x.k==='pc'){o.ch=x.ch;o.o=x.ow}else if(e.showHp){o.hp=x.hp;o.max=x.max}else o.hl=hpLabel(x.hp,x.max);return o});
  const combat=e.active&&(e.cbHide===false||(e.cbHide==null&&e.reveal==='all'))?{enc:id,camp:e.campaign,name:e.name,round:e.round||1,turn:cur&&!cur.hid?vis.indexOf(cur):-1,list}:null;
- S.live={...S.live,combat};put('hub_live/state',S.live)}
+ return combat}
+function pushLive(){syncReveal()}
 function encAct(a,el){
  const id=S.openEnc,e={...S.gmI[id]};e.cbt=(e.cbt||[]).map(x=>({...x}));const find=x=>e.cbt.find(z=>z.id===x);
  const ord=()=>e.cbt.reduce((m,x)=>Math.max(m,x.o||0),0)+1;
@@ -1922,7 +1927,7 @@ function encAct(a,el){
   x.hp=a==='dmg'?x.hp-v:Math.min(x.max,x.hp+v)}
  if(a==='start'){e.done=false;e.active=true;e.round=1;e.turn=0}
  if(a==='next'){const n=e.cbt.length;if(!n)return;e.turn=(e.turn||0)+1;if(e.turn>=n){e.turn=0;e.round=(e.round||1)+1}}
- if(a==='end'){e.active=false;e.done=true;S.gmI[id]=e;put('hub_gm/'+id,e);S.live={...S.live,combat:null};put('hub_live/state',S.live);render();return}
+ if(a==='end'){e.active=false;e.done=true;S.gmI[id]=e;put('hub_gm/'+id,e);syncReveal();render();return}
  saveEnc(id,e)}
 function encField(el){
  const id=S.openEnc,e={...S.gmI[id]};e.cbt=(e.cbt||[]).map(x=>({...x}));const x=e.cbt.find(z=>z.id===el.dataset.x);if(!x)return;
@@ -1943,11 +1948,21 @@ function cbGet(id){const e=S.gmI[id];return e&&e.fight?JSON.parse(JSON.stringify
 function cbSave(id,f,keepCur){const e={...S.gmI[id]};const curId=keepCur!==undefined?keepCur:((e.fight?.list||[])[e.fight?.turn||0]||{}).id;
  f.list=f.list||[];delete f.log;if(!f.started)f.turn=0;else if(curId){const i=f.list.findIndex(x=>x.id===curId);if(i>=0)f.turn=i}if(!(f.turn<f.list.length))f.turn=0;
  e.fight=f;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);cbPush(id);renderNow()}
-function cbPush(id){const e=S.gmI[id];if(!e)return;const f=e.fight;
- if(!f||!f.on||e.cbHide!==false){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
- if(e.sourceId==='forja-da-furia:main'&&(!f.list.length||f.list.some(x=>x.pending))){if(S.live.fight?.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
+function fightSnap(id,e){const f=e.fight;
+ if(!f||!f.on||e.cbHide!==false)return null;
+ if(e.sourceId==='forja-da-furia:main'&&(!f.list.length||f.list.some(x=>x.pending)))return null;
  const list=f.list.map(x=>{const o={id:x.id,k:x.k,n:x.n,i:+x.init||0,cd:(x.conds||[]).map(c=>({n:c.n,r:c.r||0}))};if(x.k==='pc'){o.o=x.ow;o.ch=x.ch}else if(e.showHp){o.hp=+x.hp||0;o.max=+x.max||0}else o.b=cbBand(x.hp,x.max);return o});
- S.live={...S.live,fight:{enc:id,name:e.name||'Combate',round:f.round||1,turn:f.turn||0,showHp:!!e.showHp,list}};put('hub_live/state',S.live)}
+ return{enc:id,name:e.name||'Combate',round:f.round||1,turn:f.turn||0,showHp:!!e.showHp,list}}
+function cbPush(){syncReveal()}
+/* o combate ao vivo também vai só para os participantes, junto do que é de cada jogador */
+function putLive(){put('hub_live/state',{...S.live,combat:null,fight:null})}
+function syncLive(wh){
+ const vivos=Object.entries(S.gmI).filter(([,e])=>e.type==='encounter').map(([id,e])=>({id,e,combat:e.active?combatSnap(id,e):null,fight:fightSnap(id,e)})).filter(x=>x.combat||x.fight);
+ const de=(pid,k)=>(vivos.find(x=>x[k]&&(Array.isArray(x.e.reveal)?x.e.reveal.includes(pid):VIS.participa(S.gmI,S.chars,pid,x.id,x.e)))||{})[k]||null;
+ for(const pid of Object.keys(wh)){const combat=de(pid,'combat'),fight=de(pid,'fight');if(combat||fight)wh[pid]._live={type:'_live',combat,fight}}
+ S.live={...S.live,combat:(vivos.find(x=>x.combat)||{}).combat||null,fight:(vivos.find(x=>x.fight)||{}).fight||null};
+ if(S.liveSujo){S.liveSujo=false;putLive()}
+}
 function cbStats(ref){const[t,id]=String(ref||'').split(':');const it=S.gmI[id]||{};const st=it.stats||{};
  const o={hp:+st.hp||10,ca:+st.ca||10,ib:st.init!=null&&st.init!==''?+st.init||0:(st.DES?mod(st.DES):0),atk:st.atk||''};for(const a of ATTR)if(st[a]!=null&&st[a]!=='')o[a]=+st[a];return{base:String(it.name||(t==='mon'?'Monstro':'NPC')).replace(/\s*\([^)]*\)\s*$/,'')||it.name,src:t==='mon'?'Monstro da Biblioteca':'NPC',...o}}
 function cbFoes(e){const out=[];for(const f of e.foes||[]){const pending=e.sourceId==='forja-da-furia:main'&&!f.ref;const s=pending?{base:f.name||'Criatura',hp:0,ca:0,ib:0,atk:''}:cbStats(f.ref);const q=Math.max(1,+f.q||1);
@@ -2028,7 +2043,7 @@ function cbAct(a,el){
  if(a==='cbeditgo'){ffSaveStats(id,f,find(el.dataset.x));return}
  if(a==='cbsel'){S.cbSel=el.dataset.x;renderNow();return}
  if(a==='cbreset'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: resetar';return}for(const x of f.list){x.conds=[];if(x.k!=='pc')x.hp=x.max}f.round=1;f.turn=0;f.turns=0;f.started=false;f.on=true;cbSave(id,f,null);toast('Combate resetado: rodada 1, inimigos com PV cheio e sem condições.');return}
- if(a==='cbdel'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: excluir combate';return}const n={...S.gmI[id],upd:Date.now()};delete n.fight;if(n.status==='Em andamento')n.status='Planejada';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}S.cbSel=null;toast('Combate excluído. O encontro continua em Encontros.');location.hash='#combates';return}
+ if(a==='cbdel'){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Confirmar: excluir combate';return}const n={...S.gmI[id],upd:Date.now()};delete n.fight;if(n.status==='Em andamento')n.status='Planejada';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};putLive()}S.cbSel=null;toast('Combate excluído. O encontro continua em Encontros.');location.hash='#combates';return}
  if(a==='cbfoes'){const has=f.list.some(x=>x.src==='enc');if(has&&el.dataset.c!=='1'){el.dataset.c='1';el.lastChild.textContent='Já trazidos. Trazer de novo?';return}const add=cbFoes(e);f.list.push(...add);cbSave(id,f);toast(plural(add.length,'inimigo trazido','inimigos trazidos')+' do encontro.');return}
  if(a==='cbpcs'){cbPcsPage();return}
  if(a==='cbone'){cbOnePage();return}
@@ -2062,7 +2077,7 @@ function cbAct(a,el){
 const TYN={campaign:['Campanhas','castle'],adventure:['Aventuras','map'],session:['Sessões','cal'],encounter:['Encontros','swords'],place:['Locais importantes','pin'],faction:['Facções','flag'],npc:['NPCs','mask'],lib:['Biblioteca','lib'],lore:['Biblioteca','lib']};
 
 function pCamps(id){const cs=allChars().filter(c=>c.owner===id);return[...new Set(cs.map(c=>c.campaign).filter(c=>c&&S.gmI[c]))].map(c=>campName(c))}
-function seenBy(id){return Object.entries(S.gmI).filter(([,i])=>TYN[i.type]&&(i.reveal==='all'||(Array.isArray(i.reveal)&&i.reveal.includes(id)))).map(([k,i])=>({id:k,...i}))}
+function seenBy(id){return Object.entries(S.gmI).filter(([k,i])=>{if(!TYN[i.type])return false;const q=VIS.publico(S.gmI,S.chars,players(),k,i);return q==='all'||q.includes(id)}).map(([k,i])=>({id:k,...i}))}
 function nUsuarios(){
  const ps=players().sort((a,b)=>String(nm(a)).localeCompare(nm(b)));
  if(S.did)return nJogador(S.did);
@@ -2171,7 +2186,7 @@ document.addEventListener('click',ev=>{
  else if(a==='go'){location.hash=el.dataset.t}
  else if(a==='zoom'&&el.src){open(`<img id="zoom" alt=""><div class="row"><button data-a="close">Fechar</button></div>`);$('#zoom').src=el.src}
  else if(a==='saveit')saveItem();
- else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.fight&&kill.includes(S.live.fight.enc)){S.live={...S.live,fight:null};put('hub_live/state',S.live)}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();if(S.did&&kill.includes(S.did))location.hash='#'+S.tab;render()}
+ else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};putLive()}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};putLive()}if(S.live.fight&&kill.includes(S.live.fight.enc)){S.live={...S.live,fight:null};putLive()}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();if(S.did&&kill.includes(S.did))location.hash='#'+S.tab;render()}
  else if(a==='rev'){toggleVis(el.dataset.id)}
  else if(a==='scvis'){const id=el.dataset.id,n={...S.gmI[id]};n.scenes=(n.scenes||[]).map((x,i)=>i===+el.dataset.i?{...x,vis:!x.vis}:x);S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();render()}
  else if(a==='newc')charForm(S.me);
@@ -2195,8 +2210,8 @@ document.addEventListener('click',ev=>{
  else if(a==='approve'){S.access[el.dataset.id]='player';setAccess(el.dataset.id,true);syncReveal();render();toast('Jogador aprovado.')}
  else if(a==='unseen'){const id=el.dataset.id,p=el.dataset.p,n={...S.gmI[id]};n.reveal=(Array.isArray(n.reveal)?n.reveal:[]).filter(x=>x!==p);if(!n.reveal.length)n.reveal='none';S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();renderNow();toast('Ocultado deste jogador.')}
  else if(a==='kick'){ev.stopPropagation();if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent=S.access[el.dataset.id]?'Confirmar remoção':'Confirmar';return}const back=el.dataset.back;const id=el.dataset.id;delete S.members[id];put('hub_members/'+id,null);if(S.access[id]){delete S.access[id];setAccess(id,false)}impForget(id);for(const[iid,it]of Object.entries(S.gmI))if(Array.isArray(it.reveal)&&it.reveal.includes(id)){const n={...it,reveal:it.reveal.filter(x=>x!==id)};if(!n.reveal.length)n.reveal='none';S.gmI[iid]=n;put('hub_gm/'+iid,n)}syncReveal();toast('Jogador removido da mesa.');if(back||S.tab==='jogadores'&&S.did)location.hash='#jogadores';else renderNow()}
- else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};put('hub_live/state',S.live);toast('Mensagem enviada.');render()}
- else if(a==='msgclr'){S.live={...S.live,msg:''};put('hub_live/state',S.live);render()}
+ else if(a==='msg'){S.live={...S.live,msg:$('#msgIn').value.trim()};putLive();toast('Mensagem enviada.');render()}
+ else if(a==='msgclr'){S.live={...S.live,msg:''};putLive();render()}
  else if(a==='openenc'){S.openEnc=S.openEnc===el.dataset.id?null:el.dataset.id;render()}
  else if(['addnpc','addpc','addx','rollall','rm','dmg','heal','start','next','end'].includes(a))encAct(a,el);
  else if(a==='view'){fl().view=el.dataset.v;fl().pg=1;renderNow()}
@@ -2310,6 +2325,9 @@ addEventListener('hashchange',route);route();
 /* ---------- conexão (Firebase) ---------- */
 let nameTimer;
 function wantNames(){clearTimeout(nameTimer);nameTimer=setTimeout(()=>{for(const[k,v]of Object.entries(S.hubNames))if(v)S.names[k]=v;for(const[k,v]of Object.entries(S.members))if(!S.names[k]&&v.name)S.names[k]=v.name;render()},50)}
+/* o mestre redistribui quando a mesa abre e a cada mudança (ex.: personagem ligado a uma campanha) */
+const CHEGOU=new Set();let syncT;
+function chegou(k,s){if(!S.gm)return;if(!s.metadata.fromCache)CHEGOU.add(k);if(CHEGOU.size<5)return;clearTimeout(syncT);syncT=setTimeout(syncReveal,400)}
 function sub(q,fn){return q.onSnapshot(s=>{fn(s);if(!s.metadata.fromCache)clearTimeout(S.lt);wantNames();render()},e=>{clearTimeout(S.lt);if(e&&e.code==='permission-denied')toast('As regras do Firestore não liberaram esses dados. Confira se publicou o firestore.rules do repositório.');render()})}
 const toMap=s=>{const o={};for(const d of s.docs)o[d.id]=d.data();return o};
 const back=()=>location.href.split('#')[0];
@@ -2373,19 +2391,19 @@ async function start(user){
  db.collection('hub_names').onSnapshot(s=>{S.hubNames={};S.avs={};for(const d of s.docs){const v=d.data();S.hubNames[d.id]=v.name||'';if(v.av&&v.avN)S.avs[d.id]={img:v.av,imgN:v.avN}}
   if(!s.metadata.fromCache&&!(S.me in S.hubNames)&&!S.nameSent){S.nameSent=true;db.doc('hub_names/'+S.me).set({name:myName}).catch(()=>{})}
   wantNames()},()=>{});
- sub(db.collection('hub_pub'),s=>S.pub=toMap(s));
- sub(db.collection('hub_chars'),s=>{const m={};for(const d of s.docs)m[d.id]={list:nomesAtuais(d.data().list||[])};S.chars=m});
+ sub(db.collection('hub_pub'),s=>{S.pub=toMap(s);chegou('pub',s)});
+ sub(db.collection('hub_chars'),s=>{const m={};for(const d of s.docs)m[d.id]={list:nomesAtuais(d.data().list||[])};S.chars=m;chegou('chars',s)});
  sub(db.collection('hub_rolls'),s=>S.rolls=toMap(s));
- sub(db.doc('hub_live/state'),s=>S.live=s.exists?{...s.data()}:{});
+ sub(db.doc('hub_live/state'),s=>{const d=s.exists?{...s.data()}:{};if(S.gm&&(d.combat||d.fight))S.liveSujo=true;S.live={...d,...(S.gm?{combat:S.live.combat,fight:S.live.fight}:S.meuVivo)}});
  sub(db.doc('hub_live/layout'),s=>S.layout=s.exists?{...s.data()}:{});
  db.doc('hub_prefs/'+S.me).get().then(s=>{PREF=s.exists?{...PREF0,...s.data()}:{...PREF0};try{localStorage.setItem('rpg.prefs',JSON.stringify(PREF))}catch(e){}applyPrefs();renderNow()}).catch(()=>{});
  if(S.gm){
-  sub(db.collection('hub_gm'),s=>S.gmI=toMap(s));sub(db.collection('hub_whispers'),s=>S.whAll=toMap(s));
-  sub(db.collection('hub_access'),s=>{S.access={};for(const d of s.docs)S.access[d.id]=d.data().role||'player'});
+  sub(db.collection('hub_gm'),s=>{S.gmI=toMap(s);chegou('gm',s)});sub(db.collection('hub_whispers'),s=>{S.whAll=toMap(s);chegou('wh',s)});
+  sub(db.collection('hub_access'),s=>{S.access={};for(const d of s.docs)S.access[d.id]=d.data().role||'player';chegou('access',s)});
   sub(db.collection('hub_members'),s=>S.members=toMap(s));
   sub(db.doc('hub_config/signup'),s=>S.signup=!s.exists||s.data().open!==false);
   sub(db.collection('hub_charlog').orderBy('at','desc').limit(500),s=>S.clog=s.docs.map(d=>({id:d.id,...d.data()})));
- }else sub(db.doc('hub_whispers/'+S.me),s=>S.wh=s.exists?{...(s.data().items||{})}:{});
+ }else sub(db.doc('hub_whispers/'+S.me),s=>{const{_live,...resto}=(s.exists&&s.data().items)||{};S.wh=resto;S.meuVivo={combat:(_live||{}).combat||null,fight:(_live||{}).fight||null};Object.assign(S.live,S.meuVivo)});
  render();
 }
 document.addEventListener('click',async ev=>{
