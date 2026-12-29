@@ -19,7 +19,7 @@ function buildIndex(list){const by=new Map(),first=new Map();
  return{by,first}}
 const upper=c=>c!==c.toLowerCase();
 /* acha as citações num texto: [{i,len,e}]. whole = o texto é o conteúdo inteiro de uma célula ou destaque */
-function find(text,ix,whole){const out=[],re=/[\p{L}\p{N}]+/gu,words=[];let m;
+function find(text,ix,whole,ficha){const out=[],re=/[\p{L}\p{N}]+/gu,words=[];let m;
  while((m=re.exec(text)))words.push([m.index,m[0]]);
  for(let w=0;w<words.length;w++){const[i,word]=words[w];if(!upper(word[0]))continue;
   const cands=ix.first.get(norm(word));if(!cands)continue;
@@ -29,8 +29,10 @@ function find(text,ix,whole){const out=[],re=/[\p{L}\p{N}]+/gu,words=[];let m;
    const caps=(all[0].name.match(/(?<![\p{L}])\p{Lu}/gu)||[]).length,has=(got.match(/(?<![\p{L}])\p{Lu}/gu)||[]).length;if(has<caps)continue;
    const prev=norm((text.slice(Math.max(0,i-30),i).match(/([\p{L}]+)[\s:*"“]*$/u)||[])[1]||''),cue=PISTA[prev];
    const solo=!/\s/.test(all[0].name),isWhole=whole&&text.trim()===got;
-   let e=cue&&all.find(x=>x.cat===cue&&x.auto!==false);
-   if(!e)e=all.find(x=>x.auto!==false&&(!solo||isWhole||x.solo));
+   /* na ficha os textos curtos são nomes de coisas do jogo: vale palavra sozinha e também armas e itens */
+   const vale=x=>x.auto!==false||(ficha&&x.cat!=='Monstros'&&!x.term);
+   let e=cue&&all.find(x=>x.cat===cue&&vale(x));
+   if(!e)e=all.find(x=>vale(x)&&(!solo||isWhole||x.solo||ficha));
    if(!e||(!cue&&all.some(x=>x.term)))continue;
    out.push({i,len,e});while(w+1<words.length&&words[w+1][0]<i+len)w++;break}}
  return out}
@@ -57,9 +59,15 @@ function run(){queued=false;if(!H)return;const body=document.body;obs.disconnect
   /* 1. [[Nome]] em qualquer texto da tela */
   const man=texts(body,n=>n.nodeValue.includes('[[')&&!n.parentElement.closest('textarea,input,script,style,[contenteditable],code,pre'));
   const auto=[...body.querySelectorAll('.rgmd:not([data-wk])')];
-  if(!man.length&&!auto.length)return;
+  /* a ficha do personagem inteira é wiki (pedido do Rafael, 2026-12-28) */
+  const fichas=[...body.querySelectorAll('.pm,.cs')].filter(x=>!x.parentElement.closest('.pm'));
+  if(!man.length&&!auto.length&&!fichas.length)return;
   const ix=index();
   for(const n of man){const inA=n.parentElement.closest('a,button,option');swap(n,manual(n.nodeValue,ix).map(p=>typeof p==='string'?p:inA?p.label:link(p.e,p.label)))}
+  const FORA='a,button,textarea,input,select,option,script,style,h1,h2,h3,th,label,[contenteditable],.rgmd,.pm-head .pm-conc';
+  for(const box of fichas)for(const n of texts(box,n=>n.nodeValue.trim().length>2&&!n.parentElement.closest(FORA))){const t=n.nodeValue;
+   const hits=find(t,ix,true,t.trim().length<=140);if(!hits.length)continue;const parts=[];let pos=0;
+   for(const h of hits){const l=link(h.e,t.slice(h.i,h.i+h.len));l.target='_blank';parts.push(t.slice(pos,h.i),l);pos=h.i+h.len}parts.push(t.slice(pos));swap(n,parts)}
   /* 2. citações automáticas, só nos textos da Biblioteca: cada assunto vira link uma vez por bloco */
   const here=decodeURIComponent(location.hash);
   for(const box of auto){box.dataset.wk='1';const seen=new Set(box.closest('a')?null:[...box.querySelectorAll('a')].map(a=>decodeURIComponent(a.getAttribute('href')||'')));if(box.closest('a'))continue;seen.add(here);
