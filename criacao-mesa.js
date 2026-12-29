@@ -92,8 +92,8 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  void ord;return''};
 
 /* ---------- tela ---------- */
-const TABS=[['combate','Combate'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['caracteristicas','Características'],['notas','Notas']];
-const ui={tab:'combate',lvl:''};
+const TABS=[['combate','Combate'],['ataques','Ataques'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['caracteristicas','Características'],['notas','Notas']];
+const ui={tab:'combate',lvl:'',atk:{}};
 CR.playUi=ui;
 const dots=(act,key,max,used,label)=>`<span class="pm-dots">${Array.from({length:max},(_,i)=>`<button class="pm-dot${i<used?' on':''}" data-m="${act}" data-arg="${key}:${i+1}" aria-pressed="${i<used}" aria-label="${esc(label)} ${i+1}"></button>`).join('')}</span>`;
 const counter=(r,used,ro)=>r.max>12?`<div class="pm-res"><span>${esc(r.n)}</span><b>${r.max-used}<small>/${r.max}</small></b>${ro?'':`<input type="number" min="1" value="1" data-v="${r.k}" aria-label="Quantidade de ${esc(r.n)}"><button class="sm" data-m="spend" data-arg="${r.k}">Gastar</button><button class="sm" data-m="regain" data-arg="${r.k}">+</button>`}</div>`
@@ -132,6 +132,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
    return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(free.length?`<ul class="pm-ul">${free.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(sps.length?sps.map(spRow).join(''):''))};
   const other=res.filter(r=>!r.act);
   body=box('Ataques',table)+`<div class="pm-cols">${col('A','Ação')}${col('B','Ação bônus')}${col('R','Reação')}</div>`+box('Outros recursos',other.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))}
+ else if(tab==='ataques'){if(ui.atk.quem!==c.id)ui.atk={quem:c.id};body=CR.atkHtml(b,d,{st:ui.atk,pen,book})}
  else if(tab==='magias'){
   const slot=[...d.slots.sl.map((n,i)=>n?`<div class="pm-res"><span>${i+1}º círculo</span>${dots('slot',String(i+1),n,p.slots[i+1]||0,'Espaço gasto de '+(i+1)+'º círculo')}<small>${n-(p.slots[i+1]||0)} livres</small></div>`:''),d.slots.pact?`<div class="pm-res"><span>Pacto (${d.slots.pact.c}º círculo)</span>${dots('slot','pact',d.slots.pact.n,p.slots.pact||0,'Espaço de pacto gasto')}<small>${d.slots.pact.n-(p.slots.pact||0)} livres</small></div>`:''].join('');
   const lvls=[...new Set(book.map(x=>x.c))].sort((a,z)=>a-z);const f=ui.lvl;
@@ -157,6 +158,7 @@ function ctx(el){const root=el.closest('[data-play]');if(!root||!CR.playHost)ret
 function run(el,act,arg,val){const k=ctx(el);if(!k)return;const H=CR.playHost;const c=k.char;const d=CR.derive(c.b);
  if(act==='tab'){ui.tab=arg;return H.redraw()}
  if(act==='lvl'){ui.lvl=arg;return H.redraw()}
+ if(CR.atkAct&&CR.atkAct(ui.atk,act,arg,val))return H.redraw();/* só na tela: quem só lê também usa */
  if(k.ro)return;
  if(act==='roll'){const m=+val||0;return H.roll('1d20'+(m<0?m:'+'+m),arg,c.name)}
  if(act==='dmgroll'){return H.roll(String(val).replace(/\s/g,''),arg,c.name)}
@@ -183,6 +185,7 @@ const css=`.pm{display:flex;flex-direction:column;gap:12px;min-width:0}
 .pm-exh{display:inline-flex;gap:6px;align-items:center}.pm-warn{color:#ffb3b8;font-size:13.5px}
 .pm-chip{min-height:30px;padding:2px 10px;font-size:13px;border-radius:99px}.pm-chip.on,.pm-tabs button.on{background:color-mix(in srgb,var(--blue) 24%,transparent);border-color:var(--blue);color:#fff}
 .pm-tag{border:1px solid var(--blue);border-radius:99px;padding:2px 10px;display:inline-flex;gap:6px;align-items:center}.pm-tag button{background:none;border:0;min-height:0;padding:0 2px}
+.pm-atk{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pm-atk>div{border:var(--bd);border-radius:8px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:space-between}.pm-atk b{font-size:20px}.pm-atkin{display:flex;flex-wrap:wrap;gap:8px}.pm-atkin label{display:flex;flex-direction:column;gap:4px;font-size:13px}.pm-atkin input{width:110px}
 .pm-tabs{display:flex;gap:6px;overflow-x:auto}.pm-tabs button{white-space:nowrap}.pm-pane{display:flex;flex-direction:column;gap:12px;min-width:0}
 .pm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start}
 .pm-res{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pm-res>span:first-child{flex:1 1 130px}.pm-res input{width:64px}
