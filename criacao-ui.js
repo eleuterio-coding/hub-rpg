@@ -357,8 +357,8 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
   ${sm.opts.length>1?`<label>Versão (raridade)<select data-f="eq.magRar" data-redraw="1"><option value="">Escolha a raridade…</option>${sm.opts.map(y=>`<option value="${y.r}"${o&&y.r===o.r?' selected':''}>${esc(y.rar)} · ${fmtPO(y.cost)}</option>`).join('')}</select></label>`:''}
   ${needB?`<label>Peça base<select data-f="eq.magBase" data-redraw="1"><option value="">Escolha a peça…</option>${az(pool,y=>y.n).map(y=>`<option value="${esc(y.id)}"${y.id===b.eq.magBase?' selected':''}>${esc(y.n)} · ${fmtPO(y.cost)}</option>`).join('')}</select></label>`:''}
   ${!sm.opts.length?'<p class="cw-hint">Artefatos não têm preço e não estão à venda.</p>':o&&(!needB||base)?`<p>Preço: <b>${fmtPO(cost)}</b>${cost>gd.total?' <span class="cw-bad">Ouro insuficiente.</span>':''}</p><button type="button" class="p sm" data-cr="magadd" data-r="${o.r}" data-base="${needB?esc(base.id):''}" data-cost="${cost}"${cost>gd.total?' disabled':''}>Comprar</button>`:''}`}
- h+=box('Itens mágicos',mag.length?`<label>Todos os itens, por raridade<select data-f="eq.magSel" data-redraw="1"><option value="">Escolha um item…</option>${[...new Set(mag.map(x=>x.rar))].map(r=>`<optgroup label="${esc(r)}">${mag.filter(x=>x.rar===r).map(x=>`<option value="${esc(x.id)}"${x.id===b.eq.magSel?' selected':''}>${esc(x.n)} · ${esc(x.tipo+(x.base?' ('+x.base+')':''))}${x.opts.length===1?' · '+fmtPO(x.opts[0].cost):''}${x.res?' · '+esc(x.res):''}</option>`).join('')}</optgroup>`).join('')}</select></label>${buyM}
-  ${(b.eq.magic||[]).length?`<h4>Comprados</h4><div class="cw-spl">${b.eq.magic.map((x,i)=>`<div class="cw-spr"><button class="sm" data-cr="magrm" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO((x.cost||0)*(x.q||1))}</small></div>`).join('')}</div>`:''}`:'<p class="cw-hint">Não há itens mágicos na Biblioteca.</p>');
+ h+=box('Itens mágicos',mag.length?`<label>Todos os itens, por raridade<select data-f="eq.magSel" data-redraw="1"><option value="">Escolha um item…</option>${[...new Set(mag.map(x=>x.rar))].map(r=>`<optgroup label="${esc(r)}">${az(mag.filter(x=>x.rar===r),x=>x.n).map(x=>`<option value="${esc(x.id)}"${x.id===b.eq.magSel?' selected':''}>${esc(x.n)} · ${esc(x.tipo+(x.base?' ('+x.base+')':''))}${x.opts.length===1?' · '+fmtPO(x.opts[0].cost):''}${x.res?' · '+esc(x.res):''}</option>`).join('')}</optgroup>`).join('')}</select></label>${buyM}
+  ${(b.eq.magic||[]).length?`<h4>Comprados</h4><div class="cw-spl">${az(b.eq.magic.map((x,i)=>[x,i]),e=>e[0].n).map(([x,i])=>`<div class="cw-spr"><button class="sm" data-cr="magrm" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO((x.cost||0)*(x.q||1))}</small></div>`).join('')}</div>`:''}`:'<p class="cw-hint">Não há itens mágicos na Biblioteca.</p>');
  const P=d.P;const ms=CR.masteries(b);
  const pos=st.ctx.kind!=='npc'&&CR.posse?CR.posse(b):null;const semA=id=>!!pos&&!pos.a.has(id),semW=id=>!!pos&&!pos.w.has(id);
  /* arma que não está mais com o personagem não ocupa vaga na lista */
@@ -376,7 +376,8 @@ PANE.detalhes=d=>{const bg=CR.bg(st.b.bg);const AL=['Leal e bom','Neutro e bom',
 
 /* busca da loja: primeiro o que começa com as letras, depois o começo de palavra, o meio do nome e por último o grupo */
 const buscaLoja=(cat,q)=>{q=norm(q);const peso=x=>{const n=norm(x.n);return n.startsWith(q)?0:n.split(/[^a-z0-9]+/).some(p=>p.startsWith(q))?1:n.includes(q)?2:norm(x.grp).includes(q)?3:9};
- return az(cat.filter(x=>peso(x)<9),x=>x.n).sort((a,b)=>peso(a)-peso(b))};
+ /* em ordem alfabética; se há nomes com palavra começando pelas letras, só eles (pedido do Rafael) */
+ const achou=cat.filter(x=>peso(x)<9),inicio=achou.filter(x=>peso(x)<2);return az(inicio.length?inicio:achou,x=>x.n)};
 CR.buscaLoja=buscaLoja;
 const nPend=pend=>Object.values(pend).reduce((n,v)=>n+v.length,0);
 PANE.resumo=(d,pend)=>{const all=Object.entries(pend).filter(([,v])=>v.length);const vis=new Map(STEPS);
