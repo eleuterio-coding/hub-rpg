@@ -176,7 +176,7 @@ CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,gr
  for(const x of items('advgear'))add('e-'+x.k,EN()?enName(x):x.name,goldEn(enF(x,'Custo')),G('Adventuring gear','Equipamento de aventura'));
  /* pedido do Rafael (2026-12-29) */
  add('e-holy-symbol',G('Holy Symbol','Símbolo Sagrado'),5,G('Adventuring gear','Equipamento de aventura'));
- const t=RAW.rtools;if(t)for(const x of (EN()?t.en:t.pt).items||[])add('f-'+eslug(x),x.item,GOLD(x.cost),/Instrument/.test(x.group)?G('Musical instruments','Instrumentos musicais'):G('Tools','Ferramentas'));
+ const t=RAW.rtools;if(t)for(const x of (EN()?t.en:t.pt).items||[])add('f-'+eslug(x),x.item,GOLD(x.cost),G('Tools','Ferramentas'));
  for(const w of WEAP)add('w-'+w.id,CR.wN(w),w.cost,G('Weapons','Armas'));for(const a of ARM)add('a-'+a.id,CR.wN(a),a.cost,G('Armor and shields','Armaduras e escudos'));
  for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
  return out});
