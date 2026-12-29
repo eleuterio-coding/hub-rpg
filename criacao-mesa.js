@@ -101,12 +101,21 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  if(act==='body'){const v=String(val||'').slice(0,120);/* o mesmo item não ocupa dois espaços */
   const atual=CR.magicFx(b).espacos;if(v)for(const k in atual)if(k!==arg&&atual[k]===v)p.body[k]='';p.body[arg]=v;sincroniza(c);return''}
  if(act==='itemadd'){const n=String(val||'').trim().slice(0,100);if(n)p.items.push({n,eq:false});return''}
+ /* item encontrado na aventura: entra na mochila sem custar ouro; se já houver, soma a quantidade */
+ if(act==='itemfound'){const n=String(val||'').trim().slice(0,100);const q=Math.max(1,Math.min(999,Math.floor(+arg)||1));if(!n)return'Escolha um item na lista.';
+  const re=/\s*×\s*(\d+)\s*$/;const it=p.items.find(i=>i.n.replace(re,'').toLowerCase()===n.toLowerCase());
+  if(it){const tem=+((it.n.match(re)||[])[1]||1);it.n=n+' ×'+(tem+q)}else p.items.push({n:n+(q>1?' ×'+q:''),eq:false});return n+' foi para a mochila.'}
  if(act==='itemdel'){p.items.splice(+arg,1);return''}
  if(act==='itemeq'){const it=p.items[+arg];if(it)it.eq=!it.eq;return''}
  if(act==='notes'){p.notes=String(val||'').slice(0,20000);return''}
  void ord;return''};
 
 /* ---------- tela ---------- */
+/* todo o equipamento que se pode encontrar, por tipo (sem preço: não desconta ouro) */
+function achados(){const g=new Map();const add=(grp,n)=>{if(!g.has(grp))g.set(grp,[]);g.get(grp).push(n)};
+ for(const x of(CR.gear&&CR.gear())||[])add(x.grp,x.n);for(const x of(CR.magic&&CR.magic())||[])add('Itens mágicos',x.n);
+ if(!g.size)return'';
+ return`<p class="pm-hint">Encontrou algo na aventura? Escolha na lista; não desconta ouro.</p><div class="pm-add pm-found"><select data-v="found" aria-label="Item encontrado"><option value="">Escolha um item…</option>${[...g].map(([k,l])=>`<optgroup label="${esc(k)}">${[...new Set(l)].sort((a,z)=>a.localeCompare(z)).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select><input type="number" data-v="foundq" min="1" max="999" value="1" aria-label="Quantidade"><button class="sm" data-m="itemfound">Adicionar</button></div>`}
 const TABS=[['combate','Combate'],['ataques','Ataques'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['caracteristicas','Características'],['notas','Notas']];
 const ui={tab:'combate',lvl:'',atk:{}};
 CR.playUi=ui;
@@ -179,7 +188,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
   const li=eq=>p.items.map((it,i)=>({it,i})).filter(x=>!!x.it.eq===eq).map(({it,i})=>`<div class="pm-item"><span>${esc(it.n)}</span>${ro?'':`<button class="sm" data-m="itemeq" data-arg="${i}">${eq?'Guardar':'Equipar'}</button><button class="sm s" data-m="itemdel" data-arg="${i}" aria-label="Remover ${esc(it.n)}">✕</button>`}</div>`).join('')||'<p class="pm-hint">Nada aqui.</p>';
   body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização. A lista mostra o que o personagem pode usar pela raça e classe; só dá para escolher o que ele tem.</p><div class="pm-body">${BODY.map(([k,n])=>{const cur=d.magic.espacos[k]||'';const cabe=sl=>sl&&(sl==='ring'?/^ring/.test(k):sl===k);const meus=d.magic.lista.filter(x=>cabe(x.slot));const op=meus.filter(x=>CR.magicPode(b,x.m));const proibido=meus.filter(x=>!CR.magicPode(b,x.m));
     const tenho=new Set(meus.map(x=>x.m.id));const falta=((CR.magic&&CR.magic())||[]).filter(x=>!tenho.has(x.id)&&cabe(CR.magicSlot(x.id,x.kind))&&CR.magicPode(b,x)).sort((a,c)=>a.n.localeCompare(c.n));
-    return`<label>${n}<select data-mc="body" data-arg="${k}"${dis}><option value="">—</option>${op.map(x=>`<option value="${esc(x.n)}"${x.n===cur?' selected':''}>${esc(x.n)}</option>`).join('')}${proibido.length?`<optgroup label="Não pode usar">${proibido.map(x=>`<option disabled>${esc(x.n)}${x.m.res?' (só '+esc(x.m.res)+')':''}</option>`).join('')}</optgroup>`:''}${falta.length?`<optgroup label="Não possui">${falta.map(x=>`<option disabled>${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select></label>`}).join('')}</div>${d.magic.nomes.length?`<p class="pm-hint">Já somados na ficha: ${d.magic.nomes.map(esc).join(', ')}.</p>`:''}`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
+    return`<label>${n}<select data-mc="body" data-arg="${k}"${dis}><option value="">—</option>${op.map(x=>`<option value="${esc(x.n)}"${x.n===cur?' selected':''}>${esc(x.n)}</option>`).join('')}${proibido.length?`<optgroup label="Não pode usar">${proibido.map(x=>`<option disabled>${esc(x.n)}${x.m.res?' (só '+esc(x.m.res)+')':''}</option>`).join('')}</optgroup>`:''}${falta.length?`<optgroup label="Não possui">${falta.map(x=>`<option disabled>${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select></label>`}).join('')}</div>${d.magic.nomes.length?`<p class="pm-hint">Já somados na ficha: ${d.magic.nomes.map(esc).join(', ')}.</p>`:''}`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'+achados()))}</div>`}
  else if(tab==='caracteristicas'){body=opts.full||'<p class="pm-hint">Nada aqui.</p>'}
  else{
   body=box('Notas',`<textarea rows="12" data-mc="notes"${dis} aria-label="Notas">${esc(p.notes||'')}</textarea>`)}
@@ -202,6 +211,7 @@ function run(el,act,arg,val){const k=ctx(el);if(!k)return;const H=CR.playHost;co
  if(act==='dmg'||act==='heal'||act==='temp'){const x=inp('hp');val=x&&x.value;if(!+val)return H.say('Digite a quantidade de PV.')}
  if(act==='spend'||act==='regain'){const x=inp(arg);val=(act==='spend'?1:-1)*Math.max(1,+(x&&x.value)||1);act='use'}
  if(act==='itemadd'){const x=inp('item');val=x&&x.value}
+ if(act==='itemfound'){const x=inp('found'),q=inp('foundq');val=x&&x.value;arg=q&&q.value}
  if(act==='lr'&&!confirm('Fazer um descanso longo?'))return;
  if(act==='itemdel'&&!confirm('Remover este item?'))return;
  const msg=CR.playApply(c,d,act,arg,val);H.save(k.o,c);
@@ -258,6 +268,7 @@ const css=`.pm{display:flex;flex-direction:column;gap:12px;min-width:0}
 .pm[data-look] h1,.pm[data-look] h2:not(.pm-title h2),.pm[data-look] h4,.pm[data-look] summary,.pm[data-look] b{color:inherit}
 .pm[data-look=cristal] .pm-title h2{color:#fff}.pm[data-look=grimorio] .pm-title h2{color:var(--blue2)}
 .pm[data-look] .pm-warn{color:#c0262f}
-@media(max-width:600px){.pm[data-look]{padding:8px}}`;
+@media(max-width:600px){.pm[data-look]{padding:8px}}
+.pm-found{flex-wrap:wrap}.pm-found select{flex:1 1 180px;min-width:0}.pm-found input{flex:0 0 70px;width:70px}`;
 if(typeof document!=='undefined'&&document.head){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}
 })();
