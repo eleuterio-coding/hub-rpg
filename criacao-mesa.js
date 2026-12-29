@@ -132,7 +132,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
    return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(free.length?`<ul class="pm-ul">${free.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(sps.length?sps.map(spRow).join(''):''))};
   const other=res.filter(r=>!r.act);
   body=box('Ataques',table)+`<div class="pm-cols">${col('A','Ação')}${col('B','Ação bônus')}${col('R','Reação')}</div>`+box('Outros recursos',other.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))}
- else if(tab==='ataques'){if(ui.atk.quem!==c.id)ui.atk={quem:c.id};body=CR.atkHtml(b,d,{st:ui.atk,pen,book})}
+ else if(tab==='ataques'){if(ui.atk.quem!==c.id)ui.atk={quem:c.id};body=CR.atkHtml(b,d,{st:ui.atk,pen,book,items:p.items})}
  else if(tab==='magias'){
   const slot=[...d.slots.sl.map((n,i)=>n?`<div class="pm-res"><span>${i+1}º círculo</span>${dots('slot',String(i+1),n,p.slots[i+1]||0,'Espaço gasto de '+(i+1)+'º círculo')}<small>${n-(p.slots[i+1]||0)} livres</small></div>`:''),d.slots.pact?`<div class="pm-res"><span>Pacto (${d.slots.pact.c}º círculo)</span>${dots('slot','pact',d.slots.pact.n,p.slots.pact||0,'Espaço de pacto gasto')}<small>${d.slots.pact.n-(p.slots.pact||0)} livres</small></div>`:''].join('');
   const lvls=[...new Set(book.map(x=>x.c))].sort((a,z)=>a-z);const f=ui.lvl;

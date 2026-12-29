@@ -129,10 +129,34 @@ const SPNOVO={genasi:['Genasi','Os genasi são a prole de gênios e mortais e ca
 if(typeof window!=='undefined')window.RGsp={SPPAI,SPNOVO};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+/* Armas como wiki (pedido do Rafael, 2026-12-28): cada arma das tabelas tem a própria página */
+const PROPS=[['Acuidade','Finesse','Use Força ou Destreza no ataque e no dano (o mesmo nos dois).','Use Strength or Dexterity for the attack and damage rolls (the same for both).'],
+ ['Alcance','Reach','Aumenta em 1,5 m o alcance ao atacar e ao fazer Ataques de Oportunidade.','Adds 5 feet to your reach when you attack and for Opportunity Attacks.'],
+ ['Arremesso','Thrown','Pode ser arremessada para um ataque à distância; usa o mesmo atributo do ataque corpo a corpo.','Can be thrown to make a ranged attack, using the same ability as for a melee attack.'],
+ ['Duas Mãos','Two-Handed','Exige as duas mãos para atacar.','Requires two hands to attack with.'],
+ ['Leve','Light','Depois de atacar com ela na ação Atacar, você pode fazer um ataque extra com outra arma Leve como Ação Bônus, sem somar o modificador ao dano (a menos que seja negativo).','After attacking with it in the Attack action, you can make one extra attack with a different Light weapon as a Bonus Action, without adding your modifier to the damage unless it is negative.'],
+ ['Munição','Ammunition','Só ataca à distância com munição; cada ataque gasta uma peça. Além do alcance normal há Desvantagem.','You need ammunition to make a ranged attack; each attack expends one piece. Beyond normal range you have Disadvantage.'],
+ ['Pesada','Heavy','Desvantagem nos ataques se a sua Força (corpo a corpo) ou Destreza (à distância) for menor que 13.','Disadvantage on attack rolls if your Strength (melee) or Dexterity (ranged) is below 13.'],
+ ['Recarga','Loading','Só dispara uma munição por ação, Ação Bônus ou Reação.','You can fire only one piece of ammunition per action, Bonus Action, or Reaction.'],
+ ['Versátil','Versatile','Usada com as duas mãos, causa o dano indicado entre parênteses.','Used with two hands, it deals the damage shown in parentheses.']];
+const slugA=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const nomeArma=c=>c.replace(/\[\[|\]\]|\*+/g,'').trim();
+function armaRows(){const out=[];for(const x of extra('Armas')){let cols=null,tipo='';for(const l of String(x.text||'').split('\n')){const h=l.match(/^#{2,4}\s+(.+)$/);if(h){tipo=h[1].trim();continue}
+   if(!/^\s*\|/.test(l)){cols=null;continue}if(isSep(l))continue;const c=l.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim());
+   if(/^(Nome|Name)$/i.test(c[0])){cols=c.some(v=>/^(Maestria|Mastery)$/i.test(v))?c:null;continue}
+   if(cols&&c[0]){const nome=nomeArma(c[0]).replace(/\s*\*$/,'');out.push({id:'arma-'+slugA(nome),name:nome,grupo:[x.name,tipo].filter(Boolean).join(' · '),f:cols.slice(1).map((k,i)=>[k,c[i+1]||''])})}}}
+ return out.sort((a,b)=>a.name.localeCompare(b.name,'pt'))}
+/* na tabela, o nome da arma vira link para a página dela */
+const ligaArmas=md=>{let on=false;return String(md).split('\n').map(l=>{if(!/^\s*\|/.test(l)){on=false;return l}if(isSep(l))return l;const m=l.match(/^(\s*\|\s*)([^|]*?)(\s*\|.*)$/);if(!m)return l;
+  if(/^(Nome|Name)$/i.test(m[2])){on=/Maestria|Mastery/i.test(l);return l}return on&&m[2]?`${m[1]}[[${nomeArma(m[2]).replace(/\s*\*$/,'')}]]${/\*$/.test(m[2])?' \\*':''}${m[3]}`:l}).join('\n')};
+function armaEntry(a){const v=re=>(a.f.find(p=>re.test(p[0]))||[])[1]||'';const en=EN(),ms=v(/^(Maestria|Mastery)$/i),pr=v(/^(Propriedades|Properties)$/i);
+ const props=PROPS.filter(p=>norm(pr).includes(norm(p[en?1:0]))).map(p=>`**${p[en?1:0]}.** ${p[en?3:2]}`);
+ const mm=get(MAST,IMPF),e=mm&&(mm.entries||[]).find(m=>norm(m.name).trim()===norm(ms).trim());
+ const txt=e?e.md.split(/\n\n\*\*(?:Armas|Weapons):\*\*/)[0]:'';
+ return{...a,md:[props.length?`### ${en?'Properties':'Propriedades'}\n\n${props.join('\n\n')}`:'',ms?`### ${en?'Mastery':'Maestria'}: [[${ms}]]\n\n${txt}`:''].filter(Boolean).join('\n\n')||a.grupo,heads:[]}}
 /* dentro de cada maestria, as armas que a têm (pedido do Rafael, 2026-12-28) */
-function armasDaMaestria(e){const C=typeof window!=='undefined'&&window.CR,D=typeof window!=='undefined'&&window.CRD;if(!C||!C.weapons||!D)return[];
- const n=norm(String(e.name).replace(/\(.*?\)/g,'')).trim(),id=String(e.id).slice(IID.length);
- return C.weapons().filter(w=>{const k=norm(w.mastery||'');return k&&(n===k||n===norm(D.MASTERY[w.mastery]||'')||id===k)}).map(w=>w.n).sort((a,b)=>a.localeCompare(b,'pt'))}
+function armasDaMaestria(e){const n=norm(String(e.name).replace(/\(.*?\)/g,'')).trim();
+ return armaRows().filter(a=>norm((a.f.find(p=>/^(Maestria|Mastery)$/i.test(p[0]))||[])[1]||'').trim()===n).map(a=>'[['+a.name+']]')}
 function comArmas(e){const a=armasDaMaestria(e);if(!a.length)return e;const t=`**${EN()?'Weapons':'Armas'}:** ${a.join(', ')}.`;return{...e,md:e.md+'\n\n'+t,fn:e.fn+'\n\n'+t}}
 /* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
 const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),fs=p.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]?/g)||[p];let f=fs[0].trim();for(let i=1;i<fs.length&&(f.length<45||/(cargas|charges)\.$/.test(f));i++)f=(/(cargas|charges)\.$/.test(f)?'':f+' ')+fs[i].trim();return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
@@ -182,7 +206,7 @@ function get(cat,file){
    const use=[['c0','Tipo de Criatura'],['c1','Tamanho'],['c2','Deslocamento'],['c3','Visão no Escuro'],['c4','Traços'],...(entries.some(e=>e.c5)?[['c5','Tipos']]:[])];
    return{entries,facts:()=>[],list:{title:'Itens importados',cols:use}}}
   if(cat==='Armas'){const rk=n=>{const i=[/simples|simple/i,/marcia|martial/i,/muni|ammunition/i].findIndex(r=>r.test(n));return i<0?9:i};
-   return{entries:ex.map(impEntry).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
+   return{entries:ex.map(impEntry).map(e=>({...e,md:ligaArmas(e.md)})).sort((a,b)=>rk(a.name)-rk(b.name)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',full:true}}}
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   /* Itens Mágicos: uma tabela com tipo e raridade, com filtro pelos dois (pedido do Rafael, 2026-12-27) */
   if(cat==='Itens Mágicos'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'',RAR=[['Comum','Common',/(^|[^a-z])comum\b|(^|[^a-z])common\b/i],['Incomum','Uncommon',/incomum|uncommon/i],['Raro','Rare',/(?<!muito )(?<!very )\b(raro|rare)\b/i],['Muito Raro','Very Rare',/muito raro|very rare/i],['Lendário','Legendary',/lend[aá]rio|legendary/i],['Artefato','Artifact',/artefato|artifact/i],['Varia','Varies',/varia|varies/i]],rn=r=>r[EN()?1:0];
@@ -317,6 +341,7 @@ function catView(cat,f){
  const eo=m0.enOnly&&!(window.I18N&&window.I18N.en)?'<p class="rgnote">O texto deste módulo só existe em inglês, por isso é igual nas duas versões.</p>':'';
  return`<div class="rg">${sovereign(cat)}${eo}${html}</div>`}
 function getEntry(cat,key){const i=key.indexOf('~');if(i<0)return null;const file=key.slice(0,i),id=key.slice(i+1);if(!fids(cat).includes(file))return null;need(file);const m=get(cat,file);if(!m)return{file,id,loading:ST[file]==='load'};
+ if(cat==='Armas'&&id.startsWith('arma-')){const l=armaRows(),a=l.find(e=>e.id===id);if(!a)return{file,id,m,missing:true};const es=l.map(armaEntry);return{file,id,m:{entries:es,facts:x=>x.f.filter(p=>p[1]&&p[1]!=='—')},x:es.find(e=>e.id===id)}}
  if(id==='_intro')return{file,id,m,x:{name:m.introTitle||'Introdução',intro:true}};const x=(m.entries||[]).find(e=>String(e.id)===id);return x?{file,id,m,x}:{file,id,m,missing:true}}
 function entryName(cat,key){const e=getEntry(cat,key);return e&&e.x?e.x.name:e&&e.loading?'…':'Não encontrado'}
 /* Classes: lista de magias montada na hora, a partir da linha de classes de cada magia (pedido do Rafael, 2026-12-27) */
@@ -353,7 +378,8 @@ document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset&&el.dat
 let wkv=0;
 const WKCAT=['Regras','Idiomas','Ferramentas','Equipamentos de Aventura','Regras da Casa'];
 function wkList(){const out=[];wkv=0;for(const cat of WKCAT)for(const[file]of files(cat)){need(file);const m=DATA[file];if(!m)continue;wkv++;
- for(const x of m.entries||[]){const cond=file==='regras-srd'&&/^(Condição|Condition)$/.test(x.tp||'');out.push({name:x.name,cat,href:href(cat,file,x.id),auto:file==='regras-srd'?cond:file!=='regras-da-casa',solo:cond,term:file==='regras-srd'&&!cond})}}return out}
+ for(const x of m.entries||[]){const cond=file==='regras-srd'&&/^(Condição|Condition)$/.test(x.tp||'');out.push({name:x.name,cat,href:href(cat,file,x.id),auto:file==='regras-srd'?cond:file!=='regras-da-casa',solo:cond,term:file==='regras-srd'&&!cond})}}
+ for(const a of armaRows())out.push({name:a.name,cat:'Armas',href:href('Armas',IMPF,a.id),auto:false});return out}
 const wkHref=(cat,k)=>{const f=files(cat).map(x=>x[0]).find(x=>MERGE.includes(x))||IMPF;return href(cat,f,IID+k)};
 window.RG={wkList,wkHref,wkVersion:()=>WKCAT.reduce((n,c)=>n+files(c).filter(x=>DATA[x[0]]).length,0),rows,noUA,sovereign,CATS,catView,entryView,entryName,count,countTxt,md,has:c=>fids(c).length>0,names:c=>files(c).flatMap(x=>DATA[x[0]]?DATA[x[0]].entries.map(e=>e.name):[]),loaded:c=>files(c).every(x=>DATA[x[0]]),impKey:k=>{const i=k.indexOf('~');return i>0&&k.slice(i+1).startsWith(IID)?k.slice(i+1+IID.length):''},_A:A,_DATA:DATA};
 })();
