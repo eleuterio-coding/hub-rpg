@@ -87,10 +87,10 @@
   },
   {
    "id": "pouch",
-   "item": "Bolsa",
+   "item": "Algibeira",
    "weight": "0,5 kg",
    "cost": "5 PP",
-   "function": "Uma Bolsa comporta até 2,7 kg dentro de 0,005 m³."
+   "function": "Uma Algibeira comporta até 2,7 kg dentro de 0,005 m³."
   },
   {
    "id": "component-pouch",
