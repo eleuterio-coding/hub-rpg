@@ -129,6 +129,11 @@ const SPNOVO={genasi:['Genasi','Os genasi são a prole de gênios e mortais e ca
 if(typeof window!=='undefined')window.RGsp={SPPAI,SPNOVO};
 const LONG=80;const lb=k=>window.IMP?window.IMP.label(k):k;
 function impEntry(x){const v=k=>{const p=x.f.find(q=>norm(q[0])===k);return p?p[1]:''};return{id:IID+x.k,name:x.name,rule:!x.f.length,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1]),md:[x.text,...x.f.filter(p=>p[1].length>LONG).map(p=>`**${lb(p[0])}.** ${p[1]}`)].filter(Boolean).join('\n\n'),fn:x.text,weight:v('peso')||'—',cost:v('custo')||'—',facts:x.f.filter(p=>p[1].length<=LONG)}}
+/* dentro de cada maestria, as armas que a têm (pedido do Rafael, 2026-12-28) */
+function armasDaMaestria(e){const C=typeof window!=='undefined'&&window.CR,D=typeof window!=='undefined'&&window.CRD;if(!C||!C.weapons||!D)return[];
+ const n=norm(String(e.name).replace(/\(.*?\)/g,'')).trim(),id=String(e.id).slice(IID.length);
+ return C.weapons().filter(w=>{const k=norm(w.mastery||'');return k&&(n===k||n===norm(D.MASTERY[w.mastery]||'')||id===k)}).map(w=>w.n).sort((a,b)=>a.localeCompare(b,'pt'))}
+function comArmas(e){const a=armasDaMaestria(e);if(!a.length)return e;const t=`**${EN()?'Weapons':'Armas'}:** ${a.join(', ')}.`;return{...e,md:e.md+'\n\n'+t,fn:e.fn+'\n\n'+t}}
 /* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
 const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),fs=p.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]?/g)||[p];let f=fs[0].trim();for(let i=1;i<fs.length&&(f.length<45||/(cargas|charges)\.$/.test(f));i++)f=(/(cargas|charges)\.$/.test(f)?'':f+' ')+fs[i].trim();return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
 function get(cat,file){
@@ -142,7 +147,7 @@ function get(cat,file){
   if(cat==='Montarias e Veículos'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/outros animais|other animals/i,/arreio|tack|tra[cç][aã]o|drawn/i,/^selas?|saddle/i,/barda|barding/i,/aqu[aá]tic|a[eé]reo|waterborne|airborne/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,notes:true,group:x=>x.grupo}}}
   /* Maestrias de Arma: só a lista aberta, numa tabela, com as maestrias de escudo num grupo (pedido do Rafael, 2026-12-23) */
-  if(cat===MAST)return{entries:ex.map(impEntry).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',mast:true}};
+  if(cat===MAST)return{entries:ex.map(impEntry).map(comArmas).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',mast:true}};
   /* Raças: uma tabela com todas; as colunas saem do próprio texto, nas duas línguas (pedido do Rafael, 2026-12-23) */
   if(cat==='Raças'){
    const tira=s=>s.replace(/^[ \t]*\*{0,2}(Group|Grupo):.*$/m,'').trim();
