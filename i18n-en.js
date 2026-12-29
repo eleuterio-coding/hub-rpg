@@ -106,6 +106,7 @@ window.I18N_EN={
 "Arcos de história, com ou sem campanha": "Story arcs, with or without a campaign",
 "Armadilha": "Trap",
 "Armaduras": "Armor",
+"Armaduras e escudos": "Armor and shields",
 "Armas": "Weapons",
 "Armas marciais": "Martial weapons",
 "Armas que o personagem usa (aparecem como ataques)": "Weapons the character uses (they show as attacks)",

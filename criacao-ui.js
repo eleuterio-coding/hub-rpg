@@ -343,11 +343,14 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
  if(c0){const c=C[c0];h+=box(`Classe: ${esc(nm(c))}`,one(`cc.${c0}.pack`,Object.entries(c.eq).map(([k,o])=>[k,`(${k}) ${[...eqItems(o),fmtPO(o.gp)].join(', ')}`])))}
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqAShow||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));
  const gd=d.gold;h+=box('Ouro (Regra da Casa 07)',`<dl class="cw-dl"><dt>Ouro da classe</dt><dd>${fmtPO(gd.cls)}</dd><dt>Ouro do antecedente</dt><dd>${fmtPO(gd.bg)}</dd><dt>Riqueza adicional do nível ${d.lvl}</dt><dd>${d.lvl>=2?`${fmtPO(HOUSE.wealth[d.lvl])} × ${HOUSE.bands[gd.band].toFixed(2).replace('.',',')} (faixa ${esc(gd.band)}) = ${fmtPO(gd.extra)}`:'Nenhuma no nível 1'}</dd><dt>Compras</dt><dd>− ${fmtPO(gd.spent)}</dd>${gd.adj?`<dt>Ajuste do Mestre</dt><dd>${gd.adj<0?'− ':'+ '}${fmtPO(Math.abs(gd.adj))}</dd>`:''}<dt>Saldo</dt><dd><b class="${gd.total<0?'cw-bad':''}">${fmtPO(gd.total)}</b></dd></dl>${H['07']?`<a href="${H['07'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}`);
- const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
+ const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras e escudos'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
  /* armas e armaduras também vêm na lista geral da loja: cada nome aparece uma vez só (pedido do Rafael) */
  const unicos=[...new Map(cat.slice().reverse().map(x=>[norm(x.n),x])).values()];
- const found=q?buscaLoja(unicos,q).slice(0,40):[];
+ /* loja por categoria, sem precisar buscar (pedido do Rafael) */
+ const cats=az([...new Set(unicos.map(x=>x.grp))],x=>x);
+ const found=q?buscaLoja(unicos,q).slice(0,40):az(unicos.filter(x=>x.grp===st.q.buycat),x=>x.n);
  h+=box('Comprar itens',`<div class="cw-spf"><input data-q="buyq" value="${esc(st.q.buyq||'')}" placeholder="Buscar arma, armadura ou equipamento…" aria-label="Buscar item para comprar"></div>
+  <div class="row" role="group" aria-label="Categorias da loja">${cats.map(c=>`<button type="button" class="sm${!q&&c===st.q.buycat?' p':' s'}" data-cr="buycat" data-v="${esc(c)}" aria-pressed="${!q&&c===st.q.buycat}">${esc(c)}</button>`).join('')}</div>
   ${found.length?`<div class="cw-spl">${found.map(x=>`<div class="cw-spr"><button class="sm" data-cr="buy" data-v="${esc(x.k)}"${x.cost>gd.total?' disabled':''} aria-label="Comprar ${esc(x.n)}">+</button><span>${esc(x.n)}</span><small>${esc(x.grp)} · ${fmtPO(x.cost)}</small></div>`).join('')}</div>`:q?'<p class="cw-hint">Nada encontrado.</p>':''}
   ${(b.eq.buy||[]).length?`<h4>Comprados</h4><div class="cw-spl">${az(b.eq.buy.map((x,i)=>[x,i]),e=>e[0].n).map(([x,i])=>`<div class="cw-spr"><button class="sm" data-cr="unbuy" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO(x.cost*(x.q||1))}</small></div>`).join('')}</div>`:''}`);
  const mag=CR.magic();const sm=mag.find(x=>x.id===b.eq.magSel);const meta=x=>[x.tipo+(x.base?' ('+x.base+')':''),x.rar,x.res].filter(Boolean).join(' · ');
@@ -400,6 +403,7 @@ document.addEventListener('click',async ev=>{if(!host||!host.contains(ev.target)
  if(a==='race'){if(b.race!==v){b.race=v;b.sub='';b.rc={}}st.q.pickRace=0;return after()}
  if(a==='cls0'){const old=(b.levels[0]||{}).c;b.levels=b.levels.map((l,i)=>i===0||l.c===old||!l.c?{...l,c:v}:l);st.q.pickClass=0;return after()}
  if(a==='bg'){if(b.bg!==v){const bg=CR.bg(v);b.bg=v;b.bc={pack:(b.bc||{}).pack,feat:bg&&bg.feat?{...bg.feat}:undefined}}st.q.pickBg=0;return after()}
+ if(a==='buycat'){st.q.buycat=st.q.buycat===v?'':v;st.q.buyq='';return draw()}
  if(a==='repick'){st.q[{race:'pickRace',cls:'pickClass',bg:'pickBg'}[v]]=1;return draw()}
  if(a==='base'){const k=el.dataset.k;b.base[k]=Math.max(8,Math.min(18,(+b.base[k]||10)+(+v)));return after()}
  if(a==='rollhp'){const i=+el.dataset.i,dd=+el.dataset.d;b.levels[i].hp=1+Math.floor(rand()*dd);return after()}
