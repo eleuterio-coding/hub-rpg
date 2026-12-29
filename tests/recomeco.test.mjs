@@ -49,7 +49,7 @@ test('a criação calcula um guerreiro de nível 5 sem depender da rede',()=>{
 });
 
 test('criação: o motor oferece tudo o que as telas chamam', () => {
-  const src = ['index.html', 'criacao-ui.js', 'criacao-ficha.js', 'criacao-mesa.js'].map(f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n');
+  const src = ['index.html', 'criacao-ui.js', 'criacao-ficha.js', 'criacao-mesa.js', 'ataques.js'].map(f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n');
   const all = src + readFileSync(new URL('../criacao.js', import.meta.url), 'utf8');
   const used = new Set([...all.matchAll(/\bCR\.([A-Za-z_]\w*)/g)].map(m => m[1]));
   for (const n of used) assert.ok(new RegExp(`CR\\.${n}\\s*=(?!=)|[{,]\\s*${n}\\s*[:,}]`).test(all), 'CR.' + n + ' não está definido');
