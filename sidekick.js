@@ -33,7 +33,10 @@ const pcs=()=>allChars().filter(c=>!c.sk).sort((a,b)=>String(a.name).localeCompa
 const sks=()=>allChars().filter(c=>c.sk).sort((a,b)=>String(a.name).localeCompare(b.name));
 const keyOf=c=>c.owner+'~'+c.id;
 const pcLabel=c=>(c.name||'Sem nome')+' ('+(c.owner===S.gmUid?'Mestre':nm(c.owner))+')';
-const pcOpts=cur=>'<option value="">Nenhum (fica com o mestre)</option>'+pcs().map(c=>`<option value="${h(keyOf(c))}"${keyOf(c)===cur?' selected':''}>${h(pcLabel(c))}</option>`).join('');
+/* o jogador cria e edita os sidekicks dos próprios personagens; o mestre, qualquer um (pedido do Rafael, 2026-12-29) */
+const meus=()=>asGM()?pcs():pcs().filter(c=>c.owner===S.me);
+const pode=c=>asGM()||(!!S.canW&&c.owner===S.me);
+const pcOpts=cur=>(asGM()?'<option value="">Nenhum (fica com o mestre)</option>':'')+meus().map(c=>`<option value="${h(keyOf(c))}"${keyOf(c)===cur?' selected':''}>${h(pcLabel(c))}</option>`).join('');
 
 /* grava o sidekick no documento do dono do personagem ligado (assim o jogador o vê e controla) */
 function store(rec,oldOwner){const pc=rec.pc?findChar(rec.pc):null,owner=pc?pc.owner:(S.gmUid||S.me);
@@ -42,7 +45,9 @@ function store(rec,oldOwner){const pc=rec.pc?findChar(rec.pc):null,owner=pc?pc.o
  if(oldOwner&&oldOwner!==owner){const old=((S.chars[oldOwner]||{}).list||[]).filter(x=>x.id!==rec.id);S.chars[oldOwner]={list:old};put('hub_chars/'+oldOwner,{list:old})}
  return owner}
 
-function form(key){if(!asGM())return;const cur=key?findChar(key):null,ms=monsters();
+function form(key){const cur=key?findChar(key):null;if(cur?!pode(cur):!(asGM()||S.canW))return;
+ if(!asGM()&&!meus().length){toast('Crie primeiro um personagem para ligar o sidekick a ele.');return}
+ const ms=monsters(),pcIni=cur?cur.pc:asGM()?'':keyOf(meus()[0]);
  S.skform={key:key||''};
  if(!ms.length){toast('Nenhum monstro de ND até ½ na Biblioteca. Abra a Biblioteca uma vez e tente de novo.');return}
  const sk=cur?cur.sk:{cls:'warrior',role:'mage',mon:''};
@@ -51,8 +56,8 @@ function form(key){if(!asGM())return;const cur=key?findChar(key):null,ms=monster
  <label class="full">Nome<input name="name" value="${h(cur?cur.name:'')}"></label>
  <label>Classe<select name="cls">${Object.entries(CLS).map(([k,v])=>`<option value="${k}"${k===sk.cls?' selected':''}>${v}</option>`).join('')}</select></label>
  <label>Papel do Conjurador<select name="role">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${k===sk.role?' selected':''}>${v}</option>`).join('')}</select></label>
- <label class="full">Personagem jogador<select name="pc">${pcOpts(cur?cur.pc:'')}</select></label>
- <label>Nível<input type="number" name="level" min="1" max="20" value="${h(cur?cur.level:1)}"></label></form>
+ <label class="full">Personagem jogador<select name="pc">${pcOpts(pcIni)}</select></label>
+ <label>Nível<input type="number" name="level" min="1" max="20" value="${h(cur?cur.level:asGM()?1:avgLevel(allChars(),findChar(pcIni)))}"${asGM()?'':' readonly'}></label></form>
  <p class="note" id="skPv" style="margin:0"></p>
  <div class="row"><button class="p" data-a="sksave">Salvar</button><button data-a="close">Cancelar</button>${cur?'<button class="s" data-a="skdel">Excluir</button>':''}</div>`);
  preview()}
@@ -63,12 +68,15 @@ function preview(){const f=$('#skf'),out=$('#skPv');if(!f||!out)return;const m=m
 function save(){const f=$('#skf');if(!f)return;const v=k=>f.elements[k].value,m=monsters().find(x=>x.k===v('mon'));
  if(!m){toast('Escolha a criatura.');return}const cls=v('cls');
  if(cls!=='warrior'&&!speaks(m.text)){toast('Especialista e Conjurador precisam falar um idioma.');return}
- const cur=S.skform.key?findChar(S.skform.key):null,level=Math.min(20,Math.max(1,+v('level')||1)),a=parseAttrs(m.text),pv=parsePV(fv(m,'PV','HP')),hpMax=hpAt(pv,a.CON,level);
+ const cur=S.skform.key?findChar(S.skform.key):null;if(cur&&!pode(cur))return;
+ const meu=meus().find(c=>keyOf(c)===v('pc'));if(!asGM()&&!meu){toast('Escolha um personagem seu.');return}
+ /* o nível do sidekick do jogador segue o nível médio do grupo */
+ const level=Math.min(20,Math.max(1,asGM()?+v('level')||1:avgLevel(allChars(),meu))),a=parseAttrs(m.text),pv=parsePV(fv(m,'PV','HP')),hpMax=hpAt(pv,a.CON,level);
  const rec={...(cur||{}),id:cur?cur.id:uid(),name:v('name').trim()||m.name,race:m.name,cls:CLS[cls]+(cls==='caster'?` (${ROLE[v('role')]})`:''),level,pc:v('pc'),
   sk:{cls,role:v('role'),mon:m.k},...a,hpMax,hp:cur?Math.max(0,Math.min(hpMax,(+cur.hp||0)+hpMax-(+cur.hpMax||0))):hpMax,
   ca:parseInt(fv(m,'CA','AC'),10)||10,initB:0,skills:line(m.text,'Perícias|Skills'),inv:(cur||{}).inv||'',concept:'Sidekick',notes:(cur||{}).notes||'',status:(cur||{}).status||'Ativo',star:!!(cur||{}).star,upd:Date.now()};
  const owner=store(rec,cur&&cur.owner);close();toast(cur?'Sidekick salvo.':'Sidekick criado.');location.hash='#personagens/ver/'+owner+'~'+rec.id;render()}
-function remove(el){const cur=findChar(S.skform.key);if(!cur)return;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return}
+function remove(el){const cur=findChar(S.skform.key);if(!cur||!pode(cur))return;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return}
  const lst=((S.chars[cur.owner]||{}).list||[]).filter(x=>x.id!==cur.id);S.chars[cur.owner]={list:lst};put('hub_chars/'+cur.owner,{list:lst});close();toast('Sidekick excluído.');location.hash='#personagens/sidekicks';render()}
 function link(key,pcKey){const c=findChar(key);if(!c||!asGM())return;const pc=pcKey?findChar(pcKey):null;const rec={...c,pc:pcKey};
  if(!pc)for(const k of LINKS)rec[k]='';store(rec,c.owner);toast(pc?'Sidekick vinculado.':'Vínculo retirado.');renderNow()}
@@ -87,7 +95,7 @@ window.skSheet=c=>{
  const re={expert:/expert|especialista/i,caster:/spellcaster|conjurador/i,warrior:/warrior|combatente/i}[c.sk.cls];
  const rule=(window.RGextra?window.RGextra('Regras'):[]).find(x=>/sidekick/i.test(x.k+' '+x.name)&&re.test(x.k+' '+x.name));
  const feats=rule?String(rule.text).split(/\n(?=#{2,4} )/).filter(p=>{const q=p.match(/^#{2,4} (?:Level|N[ií]vel) (\d+)/);return q&&+q[1]<=c.level}):[];
- return`<section class="ngrp"><h2>Sidekick</h2><div class="box nkvs"><div class="nkv"><small>Personagem jogador</small><span>${pc?h(pc.name):'Nenhum'}</span></div><div class="nkv"><small>Bônus de Proficiência</small><span>+${prof(c.level)}</span></div></div>${asGM()?`<div class="row"><button data-a="skedit" data-v="${h(keyOf(c))}">Editar Sidekick</button></div>`:''}</section>
+ return`<section class="ngrp"><h2>Sidekick</h2><div class="box nkvs"><div class="nkv"><small>Personagem jogador</small><span>${pc?h(pc.name):'Nenhum'}</span></div><div class="nkv"><small>Bônus de Proficiência</small><span>+${prof(c.level)}</span></div></div>${pode(c)?`<div class="row"><button data-a="skedit" data-v="${h(keyOf(c))}">Editar Sidekick</button></div>`:''}</section>
  <section class="ngrp"><h2>Características de ${h(c.cls)}</h2><div class="box rgmd">${feats.length?RG.md(feats.join('\n\n')):'<p>O texto das regras de sidekick ainda não foi importado na Biblioteca.</p>'}</div></section>
  ${m?`<section class="ngrp"><h2>Criatura: ${h(m.name)}</h2><div class="box rgmd">${RG.md(m.text)}</div></section>`:''}`};
 window.skForm=form;

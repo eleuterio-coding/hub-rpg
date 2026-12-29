@@ -26,6 +26,8 @@ window.I18N_EN={
 "Escolha a criatura.": "Choose the creature.",
 "Especialista e Conjurador precisam falar um idioma.": "Expert and Spellcaster must be able to speak a language.",
 "Nenhum monstro de ND até ½ na Biblioteca. Abra a Biblioteca uma vez e tente de novo.": "No monster of CR ½ or lower in the Library. Open the Library once and try again.",
+"Crie primeiro um personagem para ligar o sidekick a ele.": "Create a character first so the sidekick can be linked to it.",
+"Escolha um personagem seu.": "Choose one of your characters.",
 "O texto das regras de sidekick ainda não foi importado na Biblioteca.": "The sidekick rules text has not been imported into the Library yet.",
 "(ainda não liberada no seu nível)": "(not unlocked at your level yet)",
 "+ Encontro nesta sessão": "+ Encounter in this session",
