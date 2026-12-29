@@ -765,7 +765,7 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='bl
 
 /* ---------- visibilidade ---------- */
 const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-function proj(it){const p={kind:it.kind||'',interests:it.interests||'',members:it.members||[],pcs:it.pcs||[],npcs:it.npcs||[],etype:it.etype||'',local:it.local||'',result:it.result||'',setting:it.setting||'',time:it.time||'',end:it.end||'',scenes:(it.scenes||[]).map(x=>({n:x.n||'',d:!!x.d})),created:it.created||0,done:!!it.done,type:it.type,name:it.name||'',campaign:it.campaign||'',adventure:it.adventure||'',session:it.session||'',summary:it.summary||'',status:it.status||'',date:it.date||'',role:it.role||'',order:it.order||0,race:it.race||'',faction:it.faction||'',cat:it.cat||'',mod:it.mod||'',upd:it.upd||0};if(it.img){p.img=it.img;p.imgN=it.imgN}if(it.type==='npc'&&it.showStats)p.stats=it.stats||{};return p}
+function proj(it){const p={kind:it.kind||'',interests:it.interests||'',members:it.members||[],pcs:it.pcs||[],npcs:it.npcs||[],etype:it.etype||'',local:it.local||'',result:it.result||'',setting:it.setting||'',time:it.time||'',end:it.end||'',scenes:(it.scenes||[]).filter(x=>x.vis).map(x=>({n:x.n||'',d:!!x.d})),created:it.created||0,done:!!it.done,type:it.type,name:it.name||'',campaign:it.campaign||'',adventure:it.adventure||'',session:it.session||'',summary:it.summary||'',status:it.status||'',date:it.date||'',role:it.role||'',order:it.order||0,race:it.race||'',faction:it.faction||'',cat:it.cat||'',mod:it.mod||'',upd:it.upd||0};if(it.img){p.img=it.img;p.imgN=it.imgN}if(it.type==='npc'&&it.showStats)p.stats=it.stats||{};return p}
 function syncReveal(){
  if(!S.gm)return;
  syncImgs();
@@ -940,7 +940,7 @@ function flipVis(it){const n={...it};if(isShown(n)){if(Array.isArray(n.reveal))n
 function toggleVis(id){const it=flipVis(S.gmI[id]);S.gmI[id]=it;put('hub_gm/'+id,it);syncReveal();render();toast(isShown(it)?'Card visível para os jogadores.':'Card escondido dos jogadores.')}
 const eyeHtml=(on,some,attrs)=>`<button type="button" class="sm eyeb${on?' on':''}" ${attrs} aria-pressed="${on}" title="${on?'Os jogadores veem este card. Clique para esconder.':'Os jogadores não veem este card. Clique para mostrar.'}">${ic('eye')}${on?(some?'Só alguns':'Visível'):'Oculto'}</button>`;
 const eyeBtn=it=>asGM()?eyeHtml(isShown(it),Array.isArray(it.reveal),`data-a="rev" data-id="${h(it.id)}"`):'';
-const cbEye=e=>eyeHtml(!e.cbHide,false,`data-a="cbvis" data-id="${h(e.id)}"`);
+const cbEye=e=>eyeHtml(e.cbHide===false,false,`data-a="cbvis" data-id="${h(e.id)}"`);
 function visTag(it){if(!asGM())return'';const r=it.reveal;if(r==='all')return'<span class="pill vis">Visível a todos</span>';if(Array.isArray(r)&&r.length)return`<span class="pill wh">Só: ${h(r.map(nm).join(', '))}</span>`;return'<span class="pill hid">Oculto</span>'}
 const fmtDate=d=>{const[y,m,dd]=String(d).split('-');return dd?`${dd}/${m}/${y}`:d};
 const advName=id=>(items()[id]||{}).name||'';
@@ -1659,7 +1659,7 @@ function advNpcs(a){const ids=new Set([...(a.npcs||[]),...allOf('npc').filter(n=
 function sceneEditor(sid){const se=S.gmI[sid]&&{id:sid,...S.gmI[sid]};if(!se)return;S.form={scenes:sid};
  open(`<h2>Cenas: ${h(se.name||'Sessão')}</h2><p class="note" style="margin:0">Cada cena tem o que será narrado, suas anotações, o local, os NPCs e, se quiser, um encontro ligado.</p><div id="scl">${(se.scenes||[]).map((c,i)=>sceneRow(se,c,i)).join('')}</div><button type="button" data-a="scadd">+ Cena</button><div class="row"><button class="p" data-a="scsave">Salvar cenas</button><button data-a="close">Cancelar</button></div>`)}
 function sceneRow(se,c,i){c=c||{};const pl=allOf('place').filter(p=>!se.adventure||p.adventure===se.adventure),np=allOf('npc'),en=sesOf(se.id);
- return`<div class="box scn fields"><label class="full">Nome da cena<input name="s_n" value="${h(c.n||'')}" placeholder="Ex.: Chegada ao porto"></label>
+ return`<div class="box scn fields" data-vis="${c.vis?1:''}"><label class="full">Nome da cena<input name="s_n" value="${h(c.n||'')}" placeholder="Ex.: Chegada ao porto"></label>
  <label class="full">Narração (o que será narrado aos jogadores)<textarea name="s_nar">${h(c.nar||'')}</textarea></label>
  <label class="full">Anotações do mestre<textarea name="s_notes">${h(c.notes||'')}</textarea></label>
  <label>Local importante<select name="s_loc"><option value="">Nenhum (ou escreva ao lado)</option>${pl.map(p=>`<option value="${h(p.id)}"${p.id===c.loc?' selected':''}>${h(p.name)}</option>`).join('')}</select></label><label>Outro local<input name="s_locT" value="${h(c.locT||'')}" placeholder="Ex.: estrada para o norte"></label>
@@ -1667,10 +1667,10 @@ function sceneRow(se,c,i){c=c||{};const pl=allOf('place').filter(p=>!se.adventur
  <div class="full"><label>NPCs na cena</label>${np.length?`<div class="nchk">${np.map(n=>`<label class="cb"><input type="checkbox" name="s_npc" value="${h(n.id)}"${(c.npcs||[]).includes(n.id)?' checked':''}> ${h(n.name)}</label>`).join('')}</div>`:'<p class="note">Nenhum NPC criado ainda.</p>'}</div>
  <div class="full row"><span style="flex:1"></span><button type="button" class="sm" data-a="scdel">Remover cena</button></div></div>`}
 function saveScenes(){const sid=S.form.scenes,se=S.gmI[sid];if(!se)return;
- const sc=[...document.querySelectorAll('#scl .scn')].map(r=>({n:r.querySelector('[name=s_n]').value.trim(),nar:r.querySelector('[name=s_nar]').value,notes:r.querySelector('[name=s_notes]').value,loc:r.querySelector('[name=s_loc]').value,locT:r.querySelector('[name=s_locT]').value.trim(),enc:r.querySelector('[name=s_enc]').value,d:r.querySelector('[name=s_d]').checked,npcs:[...r.querySelectorAll('[name=s_npc]:checked')].map(x=>x.value)})).filter(x=>x.n);
+ const sc=[...document.querySelectorAll('#scl .scn')].map(r=>({n:r.querySelector('[name=s_n]').value.trim(),nar:r.querySelector('[name=s_nar]').value,notes:r.querySelector('[name=s_notes]').value,loc:r.querySelector('[name=s_loc]').value,locT:r.querySelector('[name=s_locT]').value.trim(),enc:r.querySelector('[name=s_enc]').value,d:r.querySelector('[name=s_d]').checked,vis:!!r.dataset.vis,npcs:[...r.querySelectorAll('[name=s_npc]:checked')].map(x=>x.value)})).filter(x=>x.n);
  const n={...se,scenes:sc,upd:Date.now()};S.gmI[sid]=n;put('hub_gm/'+sid,n);syncReveal();close();toast('Cenas salvas.')}
 function sceneCards(it,gm){const sc=it.scenes||[];return sc.map((c,i)=>{const loc=c.loc&&items()[c.loc]?`<a href="#aventuras/${h(c.loc)}">${h(items()[c.loc].name)}</a>`:h(c.locT||'');const en=c.enc&&items()[c.enc]?`<a href="#encontros/${h(c.enc)}">${h(items()[c.enc].name)}</a>`:'';const np=(c.npcs||[]).map(id=>items()[id]?h(items()[id].name):'').filter(Boolean).join(', ');
- return`<div class="box scard2"><label class="cb"><input type="checkbox" data-scene="${h(it.id)}" data-i="${i}"${c.d?' checked':''}${gm?'':' disabled'}> <b>${h(c.n)}</b></label>${gm&&(loc||np||en)?`<div class="nmetas">${loc?`<div>${ic('pin')}<small>Local</small><span>${loc}</span></div>`:''}${np?`<div>${ic('mask')}<small>NPCs</small><span>${np}</span></div>`:''}${en?`<div>${ic('swords')}<small>Encontro</small><span>${en}</span></div>`:''}</div>`:''}${gm&&c.nar?`<div class="nkv"><small>Narração</small><span>${h(c.nar)}</span></div>`:''}${gm&&c.notes?`<div class="nkv"><small>Anotações do mestre</small><span>${h(c.notes)}</span></div>`:''}</div>`}).join('')}
+ return`<div class="box scard2"><label class="cb"><input type="checkbox" data-scene="${h(it.id)}" data-i="${i}"${c.d?' checked':''}${gm?'':' disabled'}> <b>${h(c.n)}</b></label>${gm?eyeHtml(!!c.vis,false,`data-a="scvis" data-id="${h(it.id)}" data-i="${i}"`):''}${gm&&(loc||np||en)?`<div class="nmetas">${loc?`<div>${ic('pin')}<small>Local</small><span>${loc}</span></div>`:''}${np?`<div>${ic('mask')}<small>NPCs</small><span>${np}</span></div>`:''}${en?`<div>${ic('swords')}<small>Encontro</small><span>${en}</span></div>`:''}</div>`:''}${gm&&c.nar?`<div class="nkv"><small>Narração</small><span>${h(c.nar)}</span></div>`:''}${gm&&c.notes?`<div class="nkv"><small>Anotações do mestre</small><span>${h(c.notes)}</span></div>`:''}</div>`}).join('')}
 function miniRow(x,sub,right){return`<div class="nrow"${nClick(x)}>${nCov(x,'th')}<div class="nbody"><h3>${h(x.name||'Sem nome')}</h3><div class="nsub">${h(sub||'')}</div></div><div class="nright">${right||''}</div></div>`}
 /* ----- Personagens ----- */
 /* classe com nível: "Patrulheiro Lv. 4" (pedido do Rafael, 2026-12-28); fichas antigas e manuais são ajustadas na exibição */
@@ -1904,7 +1904,7 @@ function saveEnc(id,e){S.gmI[id]=e;put('hub_gm/'+id,e);if(e.active)pushLive(id,e
 function pushLive(id,e){
  const cb=sorted(e);const vis=cb.filter(x=>!x.hid);const cur=cb[e.turn];
  const list=vis.map(x=>{const o={k:x.k,n:x.n,i:+x.init||0,c:x.c||''};if(x.k==='pc'){o.ch=x.ch;o.o=x.ow}else if(e.showHp){o.hp=x.hp;o.max=x.max}else o.hl=hpLabel(x.hp,x.max);return o});
- const combat=e.active?{enc:id,camp:e.campaign,name:e.name,round:e.round||1,turn:cur&&!cur.hid?vis.indexOf(cur):-1,list}:null;
+ const combat=e.active&&(e.cbHide===false||(e.cbHide==null&&e.reveal==='all'))?{enc:id,camp:e.campaign,name:e.name,round:e.round||1,turn:cur&&!cur.hid?vis.indexOf(cur):-1,list}:null;
  S.live={...S.live,combat};put('hub_live/state',S.live)}
 function encAct(a,el){
  const id=S.openEnc,e={...S.gmI[id]};e.cbt=(e.cbt||[]).map(x=>({...x}));const find=x=>e.cbt.find(z=>z.id===x);
@@ -1944,7 +1944,7 @@ function cbSave(id,f,keepCur){const e={...S.gmI[id]};const curId=keepCur!==undef
  f.list=f.list||[];delete f.log;if(!f.started)f.turn=0;else if(curId){const i=f.list.findIndex(x=>x.id===curId);if(i>=0)f.turn=i}if(!(f.turn<f.list.length))f.turn=0;
  e.fight=f;e.upd=Date.now();S.gmI[id]=e;put('hub_gm/'+id,e);cbPush(id);renderNow()}
 function cbPush(id){const e=S.gmI[id];if(!e)return;const f=e.fight;
- if(!f||!f.on||e.cbHide){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
+ if(!f||!f.on||e.cbHide!==false){if(S.live.fight&&S.live.fight.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
  if(e.sourceId==='forja-da-furia:main'&&(!f.list.length||f.list.some(x=>x.pending))){if(S.live.fight?.enc===id){S.live={...S.live,fight:null};put('hub_live/state',S.live)}return}
  const list=f.list.map(x=>{const o={id:x.id,k:x.k,n:x.n,i:+x.init||0,cd:(x.conds||[]).map(c=>({n:c.n,r:c.r||0}))};if(x.k==='pc'){o.o=x.ow;o.ch=x.ch}else if(e.showHp){o.hp=+x.hp||0;o.max=+x.max||0}else o.b=cbBand(x.hp,x.max);return o});
  S.live={...S.live,fight:{enc:id,name:e.name||'Combate',round:f.round||1,turn:f.turn||0,showHp:!!e.showHp,list}};put('hub_live/state',S.live)}
@@ -2022,7 +2022,7 @@ document.addEventListener('keydown',ev=>{const hd=ev.target.closest&&ev.target.c
  if(ev.key==='ArrowUp'&&row.previousElementSibling)wrap.insertBefore(row,row.previousElementSibling);else if(ev.key==='ArrowDown'&&row.nextElementSibling)wrap.insertBefore(row.nextElementSibling,row);cbOrder([...wrap.children].map(r=>r.dataset.row));setTimeout(()=>document.querySelector(`[data-drag="${k}"]`)?.focus(),0)});
 function cbAct(a,el){
  if(a==='cbopen'){cbStart(el.dataset.id);return}
- if(a==='cbvis'){const k=el.dataset.id,n={...S.gmI[k],cbHide:!S.gmI[k].cbHide,upd:Date.now()};S.gmI[k]=n;put('hub_gm/'+k,n);cbPush(k);renderNow();toast(n.cbHide?'Combate escondido dos jogadores.':'Combate visível para os jogadores.');return}
+ if(a==='cbvis'){const k=el.dataset.id,n={...S.gmI[k],cbHide:S.gmI[k].cbHide===false,upd:Date.now()};S.gmI[k]=n;put('hub_gm/'+k,n);cbPush(k);renderNow();toast(n.cbHide?'Combate escondido dos jogadores.':'Combate visível para os jogadores.');return}
  const id=S.did;const f=cbGet(id);if(!f)return;const find=x=>f.list.find(z=>z.id===x);const e=S.gmI[id];
  if(a==='cbedit'){ffEditPage(find(el.dataset.x));return}
  if(a==='cbeditgo'){ffSaveStats(id,f,find(el.dataset.x));return}
@@ -2173,6 +2173,7 @@ document.addEventListener('click',ev=>{
  else if(a==='saveit')saveItem();
  else if(a==='delit'){if(!S.form.del){S.form.del=true;const ty=S.gmI[S.form.id]?.type;el.textContent=ty==='campaign'?'Confirmar: apaga a campanha e tudo dentro dela':ty==='session'?'Confirmar: apaga a sessão e os encontros dela':'Confirmar exclusão';return}const id=S.form.id;const old=S.gmI[id];const kill=[id,...(old&&old.type==='campaign'?Object.keys(S.gmI).filter(k=>S.gmI[k].campaign===id):[]),...(old&&old.type==='session'?Object.keys(S.gmI).filter(k=>S.gmI[k].type==='encounter'&&S.gmI[k].session===id):[])];for(const k of kill){const o=S.gmI[k];if(o&&o.img)delImg(o.img,o.imgN);delete S.gmI[k];put('hub_gm/'+k,null)}if(old&&old.type==='campaign'&&S.live.combat&&S.live.combat.camp===id){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.combat&&kill.includes(S.live.combat.enc)){S.live={...S.live,combat:null};put('hub_live/state',S.live)}if(S.live.fight&&kill.includes(S.live.fight.enc)){S.live={...S.live,fight:null};put('hub_live/state',S.live)}if(kill.includes(S.openEnc))S.openEnc=null;syncReveal();close();if(S.did&&kill.includes(S.did))location.hash='#'+S.tab;render()}
  else if(a==='rev'){toggleVis(el.dataset.id)}
+ else if(a==='scvis'){const id=el.dataset.id,n={...S.gmI[id]};n.scenes=(n.scenes||[]).map((x,i)=>i===+el.dataset.i?{...x,vis:!x.vis}:x);S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();render()}
  else if(a==='newc')charForm(S.me);
  else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
