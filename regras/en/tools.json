@@ -222,6 +222,86 @@
    "weight": "1 lb.",
    "cost": "25 GP",
    "utilize": "Pick a lock (DC 15), or disarm a trap (DC 15)"
+  },
+  {
+   "item": "Bagpipes",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "6 lb.",
+   "cost": "30 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Drum",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "3 lb.",
+   "cost": "6 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Dulcimer",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "10 lb.",
+   "cost": "25 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Flute",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "1 lb.",
+   "cost": "2 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Horn",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "2 lb.",
+   "cost": "3 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Lute",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "2 lb.",
+   "cost": "35 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Lyre",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "2 lb.",
+   "cost": "30 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Pan Flute",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "2 lb.",
+   "cost": "12 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Shawm",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "1 lb.",
+   "cost": "2 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
+  },
+  {
+   "item": "Viol",
+   "group": "Musical Instruments",
+   "ability": "Charisma",
+   "weight": "1 lb.",
+   "cost": "30 GP",
+   "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)"
   }
  ]
 }

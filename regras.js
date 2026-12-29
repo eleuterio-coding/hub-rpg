@@ -107,7 +107,7 @@ A.idiomas=d=>({note:d.note,entries:d.items.map(x=>({id:x.id||norm(x.item),name:x
 /* despesas do SRD 5.2.1, uma página por assunto */
 A.despesas=d=>({attribution:d.attribution,entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,md:x.text,heads:[...x.text.matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])}))});
 /* ferramentas do SRD 5.2.1: as regras primeiro, depois as de artesão e as outras, em ordem alfabética */
-A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":EN()?"Artisan's Tools":'Ferramentas de Artesão','Other Tools':EN()?'Other Tools':'Outras Ferramentas'};return{attribution:d.attribution,
+A.ferramentas=d=>{const L={Rules:'Regras',"Artisan's Tools":EN()?"Artisan's Tools":'Ferramentas de Artesão','Other Tools':EN()?'Other Tools':'Outras Ferramentas','Musical Instruments':EN()?'Musical Instruments':'Instrumentos Musicais'};return{attribution:d.attribution,
  entries:d.items.map(x=>({id:x.id||norm(x.item).replace(/[^a-z0-9]+/g,'-'),name:x.item,grp:L[x.group],ab:x.ability||'',weight:x.weight||'',cost:x.cost||'',ut:x.utilize||'',md:x.text||(EN()?[['Utilize',x.utilize],['Craft',x.craft],['Variants',x.variants]]:[['Utilizar',x.utilize],['Fabricar',x.craft],['Variantes',x.variants]]).filter(p=>p[1]).map(p=>`**${p[0]}.** ${p[1]}`).join('\n\n'),heads:[...(x.text||'').matchAll(/^#{1,6}[ \t]+(.+)$/gm)].map(m=>m[1])})),
  facts:x=>x.ab?[['Tipo',x.grp],['Atributo',x.ab],['Peso',x.weight],['Custo',x.cost]]:[],
  list:{cls:'tool',cards:true,group:x=>x.grp,cols:[['ab','Atributo'],['weight','Peso'],['cost','Custo'],['ut','Utilizar']]}}};
@@ -116,7 +116,7 @@ const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|lite
 function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
  if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',25,'item','itens']],'Idiomas':[['idiomas',19,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',9,'regra','regras']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',35,'item','itens']],'Idiomas':[['idiomas',19,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',9,'regra','regras']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';

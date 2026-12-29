@@ -104,7 +104,7 @@
    "item": "Caixa de Isca",
    "weight": "0,5 kg",
    "cost": "5 PP",
-   "function": "Uma Caixa de Isca é um pequeno recipiente com pederneira, fuzil e isca (geralmente pano seco embebido em óleo leve) usados para acender um fogo. Usar a Caixa de Isca para acender uma Vela, Lâmpada, Lanterna ou Tocha — ou qualquer outra coisa com combustível exposto — requer uma Ação Bônus. Acender qualquer outro fogo leva 1 minuto."
+   "function": "Uma Caixa de Isca é um pequeno recipiente com pederneira, isqueiro e isca (geralmente pano seco embebido em óleo leve) usados para acender um fogo. Usar a Caixa de Isca para acender uma Vela, Lâmpada, Lanterna ou Tocha — ou qualquer outra coisa com combustível exposto — requer uma Ação Bônus. Acender qualquer outro fogo leva 1 minuto."
   },
   {
    "id": "ink-pen",

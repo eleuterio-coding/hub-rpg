@@ -247,6 +247,96 @@
    "utilize": "Discernir se alguém está trapaceando (CD 10) ou vencer o jogo (CD 20)",
    "variants": "Dados (1 PP), xadrez de dragão (1 PO), cartas de baralho (5 PP), ante dos três dragões (1 PO)",
    "id": "gaming-set"
+  },
+  {
+   "item": "Gaita de foles",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "2,7 kg",
+   "cost": "30 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "bagpipes"
+  },
+  {
+   "item": "Tambor",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "1,4 kg",
+   "cost": "6 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "drum"
+  },
+  {
+   "item": "Saltério / Dulcimer",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "4,5 kg",
+   "cost": "25 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "dulcimer"
+  },
+  {
+   "item": "Flauta",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,5 kg",
+   "cost": "2 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "flute"
+  },
+  {
+   "item": "Trompa / Corneta",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,9 kg",
+   "cost": "3 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "horn"
+  },
+  {
+   "item": "Alaúde",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,9 kg",
+   "cost": "35 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "lute"
+  },
+  {
+   "item": "Lira",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,9 kg",
+   "cost": "30 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "lyre"
+  },
+  {
+   "item": "Flauta de Pã",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,9 kg",
+   "cost": "12 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "pan-flute"
+  },
+  {
+   "item": "Charamela",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,5 kg",
+   "cost": "2 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "shawm"
+  },
+  {
+   "item": "Viola / Rabeca",
+   "group": "Musical Instruments",
+   "ability": "Carisma",
+   "weight": "0,5 kg",
+   "cost": "30 PO",
+   "utilize": "Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)",
+   "id": "viol"
   }
  ]
 }
