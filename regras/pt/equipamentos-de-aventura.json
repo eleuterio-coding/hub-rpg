@@ -101,10 +101,10 @@
   },
   {
    "id": "tinderbox",
-   "item": "Caixa de Fogo",
+   "item": "Pederneira e Isqueiro",
    "weight": "0,5 kg",
    "cost": "5 PP",
-   "function": "Uma Caixa de Fogo é um pequeno recipiente com pederneira, fuzil e isca (geralmente pano seco embebido em óleo leve) usados para acender um fogo. Usá-la para acender uma Vela, Lâmpada, Lanterna ou Tocha — ou qualquer outra coisa com combustível exposto — requer uma Ação Bônus. Acender qualquer outro fogo leva 1 minuto."
+   "function": "Pederneira e Isqueiro é um pequeno recipiente com pederneira, fuzil e isca (geralmente pano seco embebido em óleo leve) usados para acender um fogo. Usar o conjunto para acender uma Vela, Lâmpada, Lanterna ou Tocha — ou qualquer outra coisa com combustível exposto — requer uma Ação Bônus. Acender qualquer outro fogo leva 1 minuto."
   },
   {
    "id": "ink-pen",
@@ -370,49 +370,49 @@
    "item": "Pacote de Artista",
    "weight": "26,5 kg",
    "cost": "40 PO",
-   "function": "Um Pacote de Artista contém os seguintes itens: Mochila, Saco de Dormir, Sino, Lanterna Olho de Boi, 3 Fantasias, Espelho, 8 cantis de Óleo, 9 dias de Rações, Caixa de Fogo e Odre."
+   "function": "Um Pacote de Artista contém os seguintes itens: Mochila, Saco de Dormir, Sino, Lanterna Olho de Boi, 3 Fantasias, Espelho, 8 cantis de Óleo, 9 dias de Rações, Pederneira e Isqueiro e Odre."
   },
   {
    "id": "burglar-s-pack",
    "item": "Pacote de Assaltante",
    "weight": "19,1 kg",
    "cost": "16 PO",
-   "function": "Um Pacote de Assaltante contém os seguintes itens: Mochila, Esferas de Metal, Sino, 10 Velas, Pé de Cabra, Lanterna Coberta, 7 cantis de Óleo, 5 dias de Rações, Corda, Caixa de Fogo e Odre."
+   "function": "Um Pacote de Assaltante contém os seguintes itens: Mochila, Esferas de Metal, Sino, 10 Velas, Pé de Cabra, Lanterna Coberta, 7 cantis de Óleo, 5 dias de Rações, Corda, Pederneira e Isqueiro e Odre."
   },
   {
    "id": "diplomat-s-pack",
    "item": "Pacote de Diplomata",
    "weight": "17,7 kg",
    "cost": "39 PO",
-   "function": "Um Pacote de Diplomata contém os seguintes itens: Baú, Roupas Finas, Tinta, 5 Canetas-tinteiro, Lâmpada, 2 Estojos de Mapas ou Pergaminhos, 4 cantis de Óleo, 5 folhas de Papel, 5 folhas de Pergaminho, Perfume e Caixa de Fogo."
+   "function": "Um Pacote de Diplomata contém os seguintes itens: Baú, Roupas Finas, Tinta, 5 Canetas-tinteiro, Lâmpada, 2 Estojos de Mapas ou Pergaminhos, 4 cantis de Óleo, 5 folhas de Papel, 5 folhas de Pergaminho, Perfume e Pederneira e Isqueiro."
   },
   {
    "id": "scholar-s-pack",
    "item": "Pacote de Estudioso",
    "weight": "10 kg",
    "cost": "40 PO",
-   "function": "Um Pacote de Estudioso contém os seguintes itens: Mochila, Livro, Tinta, Caneta-tinteiro, Lâmpada, 10 cantis de Óleo, 10 folhas de Pergaminho e Caixa de Fogo."
+   "function": "Um Pacote de Estudioso contém os seguintes itens: Mochila, Livro, Tinta, Caneta-tinteiro, Lâmpada, 10 cantis de Óleo, 10 folhas de Pergaminho e Pederneira e Isqueiro."
   },
   {
    "id": "explorer-s-pack",
    "item": "Pacote de Explorador",
    "weight": "24,9 kg",
    "cost": "10 PO",
-   "function": "Um Pacote de Explorador contém os seguintes itens: Mochila, Saco de Dormir, 2 cantis de Óleo, 10 dias de Rações, Corda, Caixa de Fogo, 10 Tochas e Odre."
+   "function": "Um Pacote de Explorador contém os seguintes itens: Mochila, Saco de Dormir, 2 cantis de Óleo, 10 dias de Rações, Corda, Pederneira e Isqueiro, 10 Tochas e Odre."
   },
   {
    "id": "dungeoneer-s-pack",
    "item": "Pacote de Explorador de Masmorras",
    "weight": "24,9 kg",
    "cost": "12 PO",
-   "function": "Um Pacote de Explorador de Masmorras contém os seguintes itens: Mochila, Estrepes, Pé de Cabra, 2 cantis de Óleo, 10 dias de Rações, Corda, Caixa de Fogo, 10 Tochas e Odre."
+   "function": "Um Pacote de Explorador de Masmorras contém os seguintes itens: Mochila, Estrepes, Pé de Cabra, 2 cantis de Óleo, 10 dias de Rações, Corda, Pederneira e Isqueiro, 10 Tochas e Odre."
   },
   {
    "id": "priest-s-pack",
    "item": "Pacote de Sacerdote",
    "weight": "13,2 kg",
    "cost": "33 PO",
-   "function": "Um Pacote de Sacerdote contém os seguintes itens: Mochila, Cobertor, Água Benta, Lâmpada, 7 dias de Rações, Manto e Caixa de Fogo."
+   "function": "Um Pacote de Sacerdote contém os seguintes itens: Mochila, Cobertor, Água Benta, Lâmpada, 7 dias de Rações, Manto e Pederneira e Isqueiro."
   },
   {
    "id": "pot-iron",
