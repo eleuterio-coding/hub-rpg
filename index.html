@@ -680,26 +680,26 @@ button[data-cr="save"]:hover,button[data-a="sksave"]:hover,button[data-a="cbedit
 .pm-desc{margin:2px 0 8px;font-size:13px;line-height:1.45;color:var(--mute);font-weight:400}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="i18n-en.js?v=4b6e658112"></script>
-<script src="i18n.js?v=4b6e658112"></script>
-<script src="qrcode.js?v=4b6e658112"></script>
-<script src="regras.js?v=4b6e658112"></script>
-<script src="importar.js?v=4b6e658112"></script>
-<script src="criacao-dados.js?v=4b6e658112"></script>
-<script src="criacao.js?v=4b6e658112"></script>
-<script src="itens.js?v=4b6e658112"></script>
-<script src="acoes.js?v=4b6e658112"></script>
-<script src="criacao-ui.js?v=4b6e658112"></script>
-<script src="criacao-ficha.js?v=4b6e658112"></script>
-<script src="ataques.js?v=4b6e658112"></script>
-<script src="criacao-mesa.js?v=4b6e658112"></script>
-<script src="wiki.js?v=4b6e658112"></script>
-<script src="sidekick.js?v=4b6e658112"></script>
+<script src="i18n-en.js?v=2279c6bfce"></script>
+<script src="i18n.js?v=2279c6bfce"></script>
+<script src="qrcode.js?v=2279c6bfce"></script>
+<script src="regras.js?v=2279c6bfce"></script>
+<script src="importar.js?v=2279c6bfce"></script>
+<script src="criacao-dados.js?v=2279c6bfce"></script>
+<script src="criacao.js?v=2279c6bfce"></script>
+<script src="itens.js?v=2279c6bfce"></script>
+<script src="acoes.js?v=2279c6bfce"></script>
+<script src="criacao-ui.js?v=2279c6bfce"></script>
+<script src="criacao-ficha.js?v=2279c6bfce"></script>
+<script src="ataques.js?v=2279c6bfce"></script>
+<script src="criacao-mesa.js?v=2279c6bfce"></script>
+<script src="wiki.js?v=2279c6bfce"></script>
+<script src="sidekick.js?v=2279c6bfce"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="forja-encontros.js?v=4b6e658112"></script>
-<script src="config.js?v=4b6e658112"></script>
+<script src="forja-encontros.js?v=2279c6bfce"></script>
+<script src="config.js?v=2279c6bfce"></script>
 </head>
 <body>
 <div class="app">
@@ -1579,18 +1579,13 @@ function crSheet(b,kind){if(!window.CR||!CR.sheetHtml)return'';const need=CR.MOD
 /* o mestre define o ouro do personagem quando quiser (pedido do Rafael, 2026-12-28) */
 function goldOf(c){const k=(c.play||{}).coins;if(k)return Math.round(((+k.pl||0)*10+(+k.po||0)+(+k.pp||0)/10+(+k.pc||0)/100)*100)/100;
  if(!isV2(c))return+c.gold||0;const need=window.CR&&CR.MODS.all;if(!need||CR.failed(need)||!CR.need(need))return null;try{return CR.derive(c.b).gold.total}catch(e){console.error(e);return null}}
-function gmGold(c){if(!asGM())return'';const v=goldOf(c);if(v==null)return'';const adj=isV2(c)?+((c.b.eq||{}).goldAdj)||0:0;
- const campo=(id,rot,val,act,btn,dica)=>`<label for="${id}">${rot}</label><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><input id="${id}" type="number" step="0.01" value="${val}" style="width:160px"><span>PO</span><button class="p" data-a="${act}" data-o="${h(c.owner)}" data-id="${h(c.id)}">${btn}</button></div><p class="note" style="margin:6px 0 14px">${dica}</p>`;
- return`<section class="ngrp"><h2>Ouro</h2><div class="box">${campo('gmg','Ouro do personagem',v,'setgold','Definir ouro','Substitui o saldo. Não conta como ajuste do mestre.')}${campo('gma','Ajuste do mestre','','addgold','Aplicar ajuste',`Soma ao saldo (use um valor negativo para tirar). Ajuste acumulado: ${String(adj).replace('.',',')} PO.`)}<p class="note" style="margin:0">Só o mestre vê estes campos.</p></div></section>`}
-const moedas=v=>{const n=Math.max(0,Math.round(v*100));return{pl:0,po:Math.floor(n/100),pp:Math.floor(n%100/10),pc:n%10}};
-/* definir substitui o saldo; ajustar soma ao saldo e fica registrado como ajuste do mestre */
-function gmOuro(el,ajuste){if(!asGM())return;const{o,id}=el.dataset;const raw=$(ajuste?'#gma':'#gmg').value;const v=Math.round(+raw*100)/100;if(raw===''||!Number.isFinite(v)||(ajuste?!v:v<0))return toast('Informe um valor de ouro.');
- const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const c=copy(lst[i]);const atual=goldOf(c);if(atual==null)return toast('Aguarde as regras carregarem.');
- const total=ajuste?Math.round((atual+v)*100)/100:v;if(total<0)return toast('O personagem não tem tanto ouro.');
- if(isV2(c)){if(goldOf({...c,play:null})==null)return toast('Aguarde as regras carregarem.');const eq=c.b.eq=c.b.eq||{};
-  if(ajuste)eq.goldAdj=Math.round(((+eq.goldAdj||0)+v)*100)/100;else{eq.goldSet={v,spent:CR.derive(c.b).gold.spent};eq.goldAdj=0;eq.goldUse=0}
-  c.play={...(c.play||{}),coins:moedas(total)}}
- else c.gold=total;
+function gmGold(c){if(!asGM())return'';const v=goldOf(c);if(v==null)return'';
+ return`<section class="ngrp"><h2>Ouro</h2><div class="box"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><input id="gmg" type="number" min="0" step="0.01" value="${v}" aria-label="Ouro em PO" style="width:160px"><span>PO</span><button class="p" data-a="setgold" data-o="${h(c.owner)}" data-id="${h(c.id)}">Definir ouro</button></div><p class="note" style="margin:6px 0 0">Só o mestre vê este campo.</p></div></section>`}
+function gmSetGold(el){if(!asGM())return;const{o,id}=el.dataset;const raw=$('#gmg').value;const v=Math.round(+raw*100)/100;if(raw===''||!(v>=0))return toast('Informe um valor de ouro.');
+ const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const c=copy(lst[i]);
+ if(isV2(c)){if(goldOf({...c,play:null})==null)return toast('Aguarde as regras carregarem.');const g=CR.derive(c.b).gold;c.b.eq=c.b.eq||{};c.b.eq.goldAdj=Math.round((v-(g.total-g.adj))*100)/100;
+  const cents=Math.round(v*100);c.play={...(c.play||{}),coins:{pl:0,po:Math.floor(cents/100),pp:Math.floor(cents%100/10),pc:cents%10}}}
+ else c.gold=v;
  c.upd=Date.now();lst[i]=c;S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});toast('Ouro atualizado.');renderNow()}
 /* o mestre atribui o personagem a um jogador no bloco Vínculo (pedido do Rafael, 2026-12-29) */
 const gmId=()=>S.gmUid||S.me;
@@ -2182,7 +2177,7 @@ document.addEventListener('click',ev=>{
  else if(a==='editc')editChar(el.dataset.o,el.dataset.id);
  else if(a==='savec')saveChar(false);
  else if(a==='clogseen')clogMark(el.dataset.v);
- else if(a==='setgold')gmOuro(el);else if(a==='addgold')gmOuro(el,true);
+ else if(a==='setgold')gmSetGold(el);
  else if(a==='delv'){const{o,id}=el.dataset;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Confirmar exclusão';return}const lst=((S.chars[o]||{}).list||[]).slice();const i=lst.findIndex(x=>x.id===id);if(i<0)return;const[old]=lst.splice(i,1);S.chars[o]={list:lst};put('hub_chars/'+o,{list:lst});logChange(o,old,null);toast('Personagem excluído.');location.hash='#personagens'}
  else if(a==='delc'){if(!S.cform.del){S.cform.del=true;el.textContent='Confirmar exclusão';return}saveChar(true)}
  else if(a==='hp')setCharHp(el.dataset.o,el.dataset.id,(hp,max)=>Math.min(max,hp+(+el.dataset.v)));
