@@ -30,19 +30,22 @@ function espaco(k,kind){
  return kind==='a'?'torso':''}
 
 /* o que o personagem tem consigo: kit inicial, compras e o que está no inventário da ficha.
-   eq.inv = inventário da mesa; eq.seen = o que veio da criação (o que sumiu do inventário foi removido). */
+   eq.inv = inventário da mesa; eq.seen = o que veio da criação (para não contar de novo o que foi devolvido). */
 const semQtd=n=>String(n||'').replace(/\s*×\s*\d+\s*$/,'').trim();
 function consigo(b){const eq=b.eq||{};const criacao=CR.eqList?CR.eqList(b):[...(eq.buy||[]),...(eq.magic||[])].map(x=>x.n);
- const inv=(eq.inv||null),seen=eq.seen||[];const tem=new Set((inv||[]).map(n=>norm(semQtd(n))));
- const removido=new Set(seen.filter(n=>!tem.has(norm(semQtd(n)))).map(n=>norm(semQtd(n))));if(!inv)removido.clear();
- const daCriacao=new Set(seen.map(n=>norm(semQtd(n))));
- return[...criacao.filter(n=>!removido.has(norm(semQtd(n)))),...(inv||[]).filter(n=>!daCriacao.has(norm(semQtd(n))))]}
+ const daCriacao=new Set([...(eq.seen||[]),...criacao].map(n=>norm(semQtd(n))));
+ /* tudo o que veio de classe, antecedente e compra vale; o inventário soma o que foi achado na aventura */
+ return[...criacao,...(eq.inv||[]).filter(n=>!daCriacao.has(norm(semQtd(n))))]}
 const chave=n=>norm(semQtd(n).replace(/\([^)]*\)/g,'').replace(/\s\+\d+$/,'').replace(/^\d+\s*[x×]?\s+/,''));
 const singular=k=>k.split(' ').map(p=>p.replace(/s$/,'')).join(' ');
 function posse(b){const nomes=consigo(b);const w=new Set(),a=new Set();
  const mapa=lista=>{const m=new Map();for(const x of lista||[])for(const t of[x.n,x.pt,x.en])if(t)m.set(norm(t),x.id);return m};
- const W=mapa(CR.weapons&&CR.weapons()),A=mapa(CR.armors&&CR.armors());for(const t of['escudo','shield'])A.set(t,'escudo-padrao');
- for(const n of nomes){const k=chave(n);const s=singular(k);const wi=W.get(k)||W.get(s);if(wi)w.add(wi);const ai=A.get(k)||A.get(s);if(ai)a.add(ai)}
+ const W=mapa(CR.weapons&&CR.weapons()),A=mapa(CR.armors&&CR.armors());for(const t of['escudo','shield','escudo padrao'])A.set(t,'escudo-padrao');
+ /* o que foi comprado vale pelo código da compra */
+ for(const x of(b.eq||{}).buy||[]){const[t,id]=String(x.k||'').split(':');if(t==='w'&&id)w.add(id);if(t==='a'&&id)a.add(id)}
+ for(const n of nomes){const k=chave(n);const s=singular(k);const wi=W.get(k)||W.get(s);if(wi)w.add(wi);
+  /* "Foco Druídico (Bordão)" também é a arma */
+  const par=norm((String(n).match(/\(([^)]*)\)/)||[])[1]||'');if(/^(foco|focus|druidic focus|arcane focus)/.test(k)&&W.get(par))w.add(W.get(par));const ai=A.get(k)||A.get(s);if(ai)a.add(ai)}
  return{w,a,nomes}}
 CR.posse=posse;
 /* regras do próprio personagem: restrição do item (classe, raça, conjurador) e treino com a peça */

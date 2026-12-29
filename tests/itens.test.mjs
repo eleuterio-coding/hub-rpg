@@ -17,9 +17,9 @@ test('só conta o que o personagem tem consigo',()=>{
  window.CR.eqList=b=>[...((b.eq||{}).buy||[]),...((b.eq||{}).magic||[])].map(x=>x.n);
  const b={eq:{weapons:['longsword'],buy:[{n:'Cota de Talas'}],magic:[{k:'cloak-of-protection',n:'Manto de Proteção'}]}};
  let p=window.CR.posse(b);assert.ok(p.a.has('splint'));assert.ok(!p.w.has('longsword'));
- /* removido do inventário deixa de contar; achado na aventura passa a contar */
+ /* o que veio da criação vale mesmo apagado do inventário; o achado na aventura soma */
  b.eq.seen=['Cota de Talas','Manto de Proteção'];b.eq.inv=['Azagaia ×6'];
- p=window.CR.posse(b);assert.ok(!p.a.has('splint'));assert.ok(p.w.has('javelin'));assert.equal(fx(b).ac.length,0)});
+ p=window.CR.posse(b);assert.ok(p.a.has('splint'));assert.ok(p.w.has('javelin'));assert.equal(fx(b).ac.length,1)});
 test('restrição de classe: item que o personagem não pode usar não conta',()=>{
  const C=window.CR;C.clsMap=b=>({ord:b.cl});C.subOf=()=>'';C.profsOf=()=>({arm:new Set(['L'])});C.eqList=b=>((b.eq||{}).magic||[]).map(x=>x.n);
  const mago={id:'hat-of-wizardry',res:'Mago',kind:''};assert.equal(C.magicPode({cl:['paladin'],eq:{}},mago),false);assert.equal(C.magicPode({cl:['wizard'],eq:{}},mago),true);

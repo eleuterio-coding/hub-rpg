@@ -1,0 +1,27 @@
+/* Ação, Ação bônus e Reação que vêm de talentos, classe, subclasse e raça (pedido do Rafael, 2026-12-28).
+   Lê o texto de cada característica (português ou inglês). Testado em tests/acoes.test.mjs. */
+(function(){
+'use strict';
+const CR=window.CR;
+const USO='(?:como|com|usar?|use|usa|gast[a-z]+|realiz[a-z]+|as|take|takes|using|expend)\\s+(?:um |uma |sua |seu |a |an |your )?';
+const RE={R:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:rea[çc][ãa]o|reaction)(?!\\p{L})','iu'),
+ B:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:a[çc][ãa]o b[ôo]nus|bonus action)(?!\\p{L})','iu'),
+ A:new RegExp('(?:^|[^\\p{L}])'+USO+'(?:a[çc][ãa]o m[áa]gica|ação de magia|magic action)(?!\\p{L})','iu')};
+/* o texto não usa a palavra, mas a característica dá o ataque de reação */
+const FIXOS={sentinel:['R']};
+const tipos=t=>{const s=String(t||'').replace(/\*+|\[|\]\([^)]*\)/g,'');return['A','B','R'].filter(k=>RE[k].test(s))};
+/* traços de um texto longo: cada parágrafo que começa com **Nome.** ou título */
+const tracos=md=>String(md||'').split(/\n(?=\s*(?:#{2,6}\s|\*\*|_\*\*|\*\*\*))/).map(p=>{const m=p.match(/^\s*(?:#{2,6}\s+|[_*]{2,3})([^*\n_]+?)[.:]?(?:[_*]{2,3}|\n)/);return m?[m[1].trim(),p]:null}).filter(Boolean);
+function acoes(b){const out={A:[],B:[],R:[]};const add=(k,n,de)=>{if(!out[k].some(x=>x.n===n))out[k].push({n,de})};
+ const ver=(n,t,de,fixo)=>{for(const k of new Set([...tipos(t),...(fixo||[])]))add(k,n,de)};
+ const F=CR.feats?CR.feats():{};
+ for(const fo of CR.featsOf?CR.featsOf(b):[]){const f=F[fo.f.id];if(f)ver(f.name,f.md,'talento',FIXOS[fo.f.id])}
+ const cl=CR.classes?CR.classes():{};
+ for(const t of CR.timeline?CR.timeline(b):[]){if(!t.c)continue;
+  for(const s of((cl[t.c]||{}).secs||[]).filter(s=>s.lv===t.k))if(!/Subclass|Subclasse|Spellcasting|Conjuração/.test(s.n))ver(CR.featureN(s.n),s.md,'classe');
+  const sub=CR.subOf(b,t.c);const sx=sub&&CR.subclasses(t.c).find(y=>y.id===sub);
+  if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))ver(CR.featureN(f.n),f.md,sx.name)}
+ const r=CR.speciesOf&&CR.speciesOf(b);if(r)for(const[n,t]of tracos(r.md))ver(n,t,'raça');
+ return out}
+CR.acoes=acoes;CR.acoes.tipos=tipos;
+})();

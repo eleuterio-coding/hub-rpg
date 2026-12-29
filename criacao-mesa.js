@@ -115,6 +115,9 @@ function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body
 CR.acertaMochila=function(c,antigo){const p=c.play;if(!p||!p.items)return;const lista=CR.eqList(c.b,CR.derive(c.b));const antes=antigo?CR.eqList(antigo,CR.derive(antigo)):p.seen||[];
  p.items=p.items.filter(i=>!(antes.includes(i.n)&&!lista.includes(i.n)));const tem=new Set(p.items.map(i=>i.n));
  for(const n of lista)if(!antes.includes(n)&&!tem.has(n))p.items.push({n,eq:false});
+ /* o que está marcado em Em Uso precisa estar no inventário */
+ const pos=CR.posse&&CR.posse(c.b);const eq=c.b.eq||{};const uso=[...(eq.weapons||[]).map(id=>(CR.weapons().find(w=>w.id===id)||{}).n),...[eq.armor,eq.shield].map(id=>id&&(CR.armors().find(a=>a.id===id)||{}).n)].filter(Boolean);
+ if(pos)for(const u of uso){const n=lista.find(x=>x.toLowerCase().startsWith(u.toLowerCase()));if(n&&!p.items.some(i=>i.n===n))p.items.push({n,eq:true})}
  p.seen=lista.slice();sincroniza(c)};
 CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.derive(b),p=state(c,d),ro=!!opts.ro;sincroniza(c);d=CR.derive(b);p=state(c,d);c.ca=d.ac;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
  const pen=-2*p.exh;const sp=Math.max(0,d.sp-1.5*p.exh);const lvC=CR.casterLevel(b);const SP=CR.spells().o;const book=CR.spellBook(b,d);
@@ -142,6 +145,8 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
    const sps=book.filter(x=>timeKind((SP[x.id]||{}).time||'')===k);
    if(k==='A')free.unshift('Atacar, Disparada, Desengajar, Esquivar, Ajudar, Esconder-se, Preparar, Procurar, Usar objeto');
    if(k==='R')free.unshift('Ataque de oportunidade');
+   /* talentos, classe, subclasse e raça que usam essa ação */
+   for(const x of(CR.acoes?CR.acoes(b)[k]:[]))if(!free.some(f=>f.startsWith(x.n))&&!rs.some(r=>r.n===x.n))free.push(x.n+' ('+x.de+')');
    return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(free.length?`<ul class="pm-ul">${free.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(sps.length?sps.map(spRow).join(''):''))};
   const other=res.filter(r=>!r.act);
   body=box('Ataques',table)+`<div class="pm-cols">${col('A','Ação')}${col('B','Ação bônus')}${col('R','Reação')}</div>`+box('Outros recursos',other.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))}

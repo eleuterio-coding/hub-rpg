@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const window={CR:{featureN:n=>n,feats:()=>({sentinel:{name:'Sentinela',md:'Você pode fazer um Ataque de Oportunidade.'},interception:{name:'Interceptação',md:'Você pode usar sua Reação para reduzir o dano.'},x:{name:'X',md:'A magia e a Reação usadas são desperdiçadas.'}}),
+ featsOf:()=>[{f:{id:'sentinel'}},{f:{id:'interception'}},{f:{id:'x'}}],speciesOf:()=>({md:'texto\n**Resistência da Pedra.** Quando sofrer dano, pode usar uma Reação.\n**Passo.** Como uma Ação Bônus, você se teletransporta.'})}};
+vm.runInContext(readFileSync(new URL('../acoes.js',import.meta.url),'utf8'),vm.createContext({window}));
+test('talentos e raça aparecem na coluna certa',()=>{const a=window.CR.acoes({});assert.deepEqual([...a.R.map(x=>x.n)],['Sentinela','Interceptação','Resistência da Pedra']);assert.deepEqual([...a.B.map(x=>x.n)],['Passo'])});
+test('inglês também é reconhecido',()=>{assert.deepEqual([...window.CR.acoes.tipos('As a Bonus Action, you can; or take a Reaction.')],['B','R'])});
