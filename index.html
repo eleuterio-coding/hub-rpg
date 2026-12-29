@@ -674,6 +674,9 @@ a.fnode:hover{border-color:var(--blue2);background:color-mix(in srgb,var(--blue)
 .fvt button{display:inline-flex;align-items:center;gap:6px;width:auto!important;padding:0 12px}
 
 .nbdg{margin-left:auto;min-width:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px/20px var(--sans);font-style:normal;text-align:center}
+/* botões de salvar sempre em verde (pedido do Rafael) */
+button[data-cr="save"],button[data-a="sksave"],button[data-a="cbeditgo"],button[data-a="scsave"],button[data-a="saveit"],button[data-a="savec"],button[data-a="pname"],button[data-a="saveav"],button[data-a="savename"]{background:#238a57!important;border-color:#238a57!important;color:#fff!important}
+button[data-cr="save"]:hover,button[data-a="sksave"]:hover,button[data-a="cbeditgo"]:hover,button[data-a="scsave"]:hover,button[data-a="saveit"]:hover,button[data-a="savec"]:hover,button[data-a="pname"]:hover,button[data-a="saveav"]:hover,button[data-a="savename"]:hover{background:#2ea56a!important;border-color:#2ea56a!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="i18n-en.js?v=74ec392e8f"></script>
