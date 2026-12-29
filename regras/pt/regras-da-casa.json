@@ -1092,6 +1092,22 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "Só existe a Peça de Ouro (PO), sempre em número inteiro."
+  },
+  {
+   "numero": "12",
+   "nome_original": "Aluguel de Montarias e Veículos",
+   "modulos_hub_relacionados": [
+    "Montarias e Veículos"
+   ],
+   "texto_original_integral": "### Valor do aluguel\n\n- O aluguel de uma montaria ou de um veículo custa sempre metade do preço de compra, arredondado para cima.\n- Exemplos: Cavalo de Montaria (75 PO) aluga por 38 PO; Carroça (15 PO) por 8 PO; Barco a Remo (50 PO) por 25 PO.\n- Vale para montarias, veículos puxados e veículos aéreos e aquáticos. Não vale para selas, bardas, ração e estábulo.",
+   "subtopicos": [
+    {
+     "titulo": "Valor do aluguel",
+     "conteudo_original_integral": "- O aluguel de uma montaria ou de um veículo custa sempre metade do preço de compra, arredondado para cima.\n- Exemplos: Cavalo de Montaria (75 PO) aluga por 38 PO; Carroça (15 PO) por 8 PO; Barco a Remo (50 PO) por 25 PO.\n- Vale para montarias, veículos puxados e veículos aéreos e aquáticos. Não vale para selas, bardas, ração e estábulo."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "Alugar custa metade do preço de compra, arredondado para cima."
   }
  ],
  "anexos": []

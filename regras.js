@@ -116,7 +116,7 @@ const UNIT=/(?<![\d.,])(\d+)([.,])(\d{2,})(?=\s*(?:kg|km|cm|m³|m|l|litros?|lite
 function round(v){if(typeof v==='string')return v.replace(UNIT,(m,i,s,d)=>{if(d.length===3&&i!=='0'&&i.length<4&&d.endsWith('00'))return m;const n=+(i+'.'+d),r=Math.round(n*10)/10||Math.round(n*100)/100;return String(r).replace('.',EN()?'.':',')});
  if(Array.isArray(v))return v.map(round);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,round(x)]));return v}
 /* categoria da Biblioteca → arquivos; contagem para os cartões */
-const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',35,'item','itens']],'Idiomas':[['idiomas',19,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',11,'regra','regras']]};
+const CATS={'Equipamentos de Aventura':[['equipamentos-de-aventura',82,'item','itens']],'Comércio e Despesas':[['despesas',35,'item','itens']],'Ferramentas':[['ferramentas',35,'item','itens']],'Idiomas':[['idiomas',19,'idioma','idiomas']],'Regras':[['regras-srd',180,'regra','regras']],'Regras da Casa':[['regras-da-casa',12,'regra','regras']]};
 const files=cat=>CATS[cat]||[];
 /* itens importados pelo mestre (Firestore): entram na tabela dos Equipamentos de Aventura; nos outros módulos, num bloco próprio */
 const MAST='Maestrias de Arma',MERGE=['equipamentos-de-aventura','regras-srd'],IMPF='_imp',IID='imp-';
@@ -174,7 +174,9 @@ function get(cat,file){
    return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,group:x=>x.grupo}}}
   /* Montarias e Veículos: tudo nas tabelas, um grupo por Tipo, com as regras do grupo logo abaixo (pedido do Rafael, 2026-12-23) */
   if(cat==='Montarias e Veículos'){const tp=x=>(x.f.find(p=>p[0]==='Tipo')||[])[1]||'',rk=t=>{const i=[/outros animais|other animals/i,/arreio|tack|tra[cç][aã]o|drawn/i,/^selas?|saddle/i,/barda|barding/i,/aqu[aá]tic|a[eé]reo|waterborne|airborne/i].findIndex(r=>r.test(t));return i<0?9:i},use=cols.filter(c=>c[1]!=='Tipo');
-   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use,cards:true,notes:true,group:x=>x.grupo}}}
+   return{entries:ex.map(x=>{const e=impEntry(x);for(const[id,k]of use){const p=x.f.find(q=>norm(q[0])===norm(k));e[id]=p?p[1]:''}e.grupo=e.rule?'Regras':tp(x)||'Itens';
+     /* aluguel: Regra da Casa 12 (pedido do Rafael, 2026-12-29) */
+     const pr=x.f.find(p=>/^(custo|cost|pre[çc]o|price)$/i.test(p[0].trim())),al=pr&&window.PO?window.PO.aluguel(x.name,tp(x),pr[1],EN()):'';if(al){e.alg=al;e.facts=[...(e.facts||x.f),['Aluguel',al]]}return e}).sort((a,b)=>a.rule-b.rule||rk(a.grupo)-rk(b.grupo)||a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',cols:use.flatMap(c=>/^(custo|cost|pre[çc]o|price)$/i.test(c[1].trim())?[c,['alg','Aluguel']]:[c]),cards:true,notes:true,group:x=>x.grupo}}}
   /* Maestrias de Arma: só a lista aberta, numa tabela, com as maestrias de escudo num grupo (pedido do Rafael, 2026-12-23) */
   if(cat===MAST)return{entries:ex.map(impEntry).map(comArmas).sort((a,b)=>a.name.localeCompare(b.name,'pt')),facts:x=>x.facts,list:{title:'Itens importados',mast:true}};
   /* Raças: uma tabela com todas; as colunas saem do próprio texto, nas duas línguas (pedido do Rafael, 2026-12-23) */

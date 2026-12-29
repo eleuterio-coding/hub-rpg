@@ -1092,6 +1092,22 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "Only the Gold Piece (GP) exists, always in whole numbers."
+  },
+  {
+   "numero": "12",
+   "nome_original": "Mount and Vehicle Rental",
+   "modulos_hub_relacionados": [
+    "Montarias e Veículos"
+   ],
+   "texto_original_integral": "### Rental price\n\n- Renting a mount or a vehicle always costs half its purchase price, rounded up.\n- Examples: a Riding Horse (75 GP) rents for 38 GP; a Cart (15 GP) for 8 GP; a Rowboat (50 GP) for 25 GP.\n- It applies to mounts, drawn vehicles, and airborne and waterborne vehicles. It does not apply to saddles, barding, feed, or stabling.",
+   "subtopicos": [
+    {
+     "titulo": "Rental price",
+     "conteudo_original_integral": "- Renting a mount or a vehicle always costs half its purchase price, rounded up.\n- Examples: a Riding Horse (75 GP) rents for 38 GP; a Cart (15 GP) for 8 GP; a Rowboat (50 GP) for 25 GP.\n- It applies to mounts, drawn vehicles, and airborne and waterborne vehicles. It does not apply to saddles, barding, feed, or stabling."
+    }
+   ],
+   "tabelas_estruturadas": [],
+   "resumo": "Renting costs half the purchase price, rounded up."
   }
  ],
  "anexos": []

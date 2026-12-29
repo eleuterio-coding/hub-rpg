@@ -40,7 +40,10 @@ function deep(o,en){if(typeof o==='string')return txt(o,en);if(Array.isArray(o))
 /* "1 PO por 20" vale 0,05 por unidade */
 function valor(s){const m=String(s||'').match(/(\d[\d.,]*)\s*(PO|GP)(?:\s+(?:por|per)\s+(\d[\d.,]*))?/i);if(!m)return 0;
  const n=x=>+x.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.');return n(m[1])/(m[3]?n(m[3]):1)}
-const api={lote,txt,deep,valor};
+/* Regra da Casa 12: aluguel é metade do preço de compra, arredondado para cima. Arreios, selas, bardas, ração e estábulo não se alugam. */
+function aluguel(nome,tipo,custo,en){if(!/animais|animals|a[eé]reos|aqu[aá]ticos|airborne|waterborne|puxados|drawn/i.test(tipo)||/por dia|per day/i.test(nome))return'';
+ const v=valor(custo);return v>0?fmt(Math.ceil(r4(v/2)),en)+(en?' GP':' PO'):''}
+const api={lote,txt,deep,valor,aluguel};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.PO=api;
 })();
