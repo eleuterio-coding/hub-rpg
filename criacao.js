@@ -434,7 +434,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  /* armadura e escudo mágicos possuídos: usa a melhor combinação */
  let mArm=null;for(const x of mfx.armaduras){const base=CR.armors().find(a=>a.id===x.base&&a.k!=='S')||worn;if(!base)continue;const val=a=>a.ac+(a.dex===99?M.DES:Math.min(M.DES,a.dex));if(!worn||val(base)+x.bonus>val(worn)+(mArm?mArm.bonus:0)){worn=base;mArm=x}}
  const mSh=mfx.escudos.slice().sort((a,c)=>c.bonus-a.bonus)[0];
- const shield=!!(eq.shield&&(tenhoA(eq.shield)||tenhoA('escudo-padrao')))||!!mSh;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
+ const shield=!!(eq.shield&&tenhoA(eq.shield))||!!mSh;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
  const opts=[];
  if(worn)opts.push([worn.ac+(worn.dex===99?M.DES:Math.min(M.DES,worn.dex)),worn.n]);
  else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);if(m.barbarian)opts.push([10+M.DES+M.CON,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.barbarian,g)+')']);if(m.monk&&!shield)opts.push([10+M.DES+M.SAB,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.monk,g)+')']);
