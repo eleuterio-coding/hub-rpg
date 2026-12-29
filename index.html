@@ -1189,9 +1189,13 @@ function nSessoes(){
 const MASC={'Planejada':'Planejado','Em andamento':'Em andamento','Concluída':'Concluído','Pausada':'Pausado','Cancelada':'Cancelado'};
 const encSt=e=>e.status||(e.active?'Em andamento':e.done?'Concluída':'Planejada');
 const encTag=e=>`<span class="ntag ${ST_CLS(encSt(e))}">${MASC[encSt(e)]}</span>`;
+/* status do encontro: o mestre troca direto na lista e na página (pedido do Rafael) */
+const encStSel=e=>{if(!asGM())return encTag(e);const s=encSt(e);return`<label class="stsel ${s==='Em andamento'?'on':s==='Concluída'?'done':'next'}" data-a="stnada"><select data-st="${h(e.id)}" aria-label="Status de ${h(e.name||'encontro')}">${STATUS.map(x=>`<option value="${x}"${x===s?' selected':''}>${MASC[x]}</option>`).join('')}</select></label>`};
+/* concluído e em andamento precisam bater com as marcas usadas no progresso da sessão e no combate ao vivo */
+const comStatus=(e,status)=>{const n={...e,status,done:status==='Concluída'};if(status!=='Em andamento')n.active=false;if(status==='Concluída'&&n.fight&&n.fight.on)n.fight={...n.fight,on:false};return n};
 const encWhere=e=>[e.session?advName(e.session)||'Sessão':'Sem sessão',e.adventure?advName(e.adventure):''].filter(Boolean).join(' · ');
 const etTag=e=>e.etype?`<span class="ntag et">${h(e.etype)}</span>`:'';
-function encRow(e){return`<div class="nrow"${nClick(e)}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}</div></div><div class="nright">${etTag(e)}${encTag(e)}${eyeBtn(e)}</div></div>`}
+function encRow(e){return`<div class="nrow"${nClick(e)}>${nCov(e,'th')}<div class="nbody"><h3>${h(e.name||'Sem nome')}</h3><div class="nsub">${h(encWhere(e))}</div></div><div class="nright">${etTag(e)}${encStSel(e)}${eyeBtn(e)}</div></div>`}
 let FF_importing=false;
 function ffPanel(){
  if(!asGM())return '';
@@ -1281,7 +1285,7 @@ function nEncontros(){
  const all=base.sort((a,b)=>String(sd(a)).localeCompare(String(sd(b)))||(a.order||0)-(b.order||0));
  const ft=all.find(e=>encSt(e)==='Em andamento')||all.find(e=>encSt(e)==='Planejada'&&(items()[e.session]||{}).status!=='Concluída')||all.find(e=>encSt(e)==='Planejada');
  const rest=all.filter(e=>e!==ft);
- const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${encSt(ft)==='Em andamento'?'Encontro em andamento':'Próximo encontro'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(encWhere(ft))}</div></div><div class="nright">${etTag(ft)}${encTag(ft)}${eyeBtn(ft)}</div></div>`:'';
+ const feat=ft?`<div class="nrow nnext"${nClick(ft)}>${nCov(ft,'thb')}<div class="nbody"><div class="nlab">${encSt(ft)==='Em andamento'?'Encontro em andamento':'Próximo encontro'}</div><h2>${h(ft.name||'Sem nome')}</h2><div class="nsub">${h(encWhere(ft))}</div></div><div class="nright">${etTag(ft)}${encStSel(ft)}${eyeBtn(ft)}</div></div>`:'';
  const lab={'Em andamento':'Em andamento','Planejada':'Próximos','Concluída':'Concluídos'};
  const grpL=GRP.map(([v])=>{let l=rest.filter(x=>encSt(x)===v);if(v==='Concluída')l=l.reverse();return l.length?`<section class="ngrp"><h2>${lab[v]}</h2><div class="nlist">${l.map(encRow).join('')}</div></section>`:''}).join('');
  return`<div class="vstack npg">${nHead('Encontros','Cada encontro acontece dentro de uma sessão',['encounter','Novo encontro'])}
@@ -1366,7 +1370,7 @@ function nDetail(){
  const it={id:S.did,...(items()[S.did]||{})};
  if(!it.type||TAB_OF[it.type]!==S.tab)return`<div class="vstack npg"><div class="empty">Este item não existe ou não está liberado para você. <a href="#${S.tab}">Voltar</a></div></div>`;
  const gm=asGM(),lk=(id,tab)=>id&&items()[id]?`<a href="#${tab}/${h(id)}">${h(items()[id].name||'Sem nome')}</a>`:'';
- const st=it.type==='encounter'?encTag(it):stTag(it.status);
+ const st=it.type==='encounter'?encStSel(it):stTag(it.status);
  const meta=[];
  if(it.setting)meta.push(['pin','Cenário',h(it.setting)]);
  if(it.type!=='campaign')meta.push(['castle','Campanha',lk(it.campaign,'campanhas')||'Nenhuma']);
@@ -1863,6 +1867,7 @@ async function saveItem(){
  if(type==='lib')it.campaign='';else if((type==='place'||type==='faction')){const ad=S.gmI[it.adventure];it.campaign=ad?ad.campaign||'':(old.campaign||'')}else if(type!=='campaign'&&!t.f.some(x=>x[2]==='camp'))it.campaign=old.campaign||S.camp;
  if(type==='session'&&it.adventure&&S.gmI[it.adventure])it.campaign=S.gmI[it.adventure].campaign||'';
  if(type==='encounter'){const se=S.gmI[it.session];if(!se){toast('Escolha a sessão deste encontro.');return}it.campaign=se.campaign||'';it.adventure=se.adventure||''}
+ if(type==='encounter')Object.assign(it,comStatus(it,it.status));
  it.upd=Date.now();
  const rv=fm.querySelector('input[name=rv]:checked')?.value||'none';
  it.reveal=rv==='some'?[...fm.querySelectorAll('input[name=rvp]:checked')].map(x=>x.value):rv;
@@ -2263,7 +2268,7 @@ document.addEventListener('input',ev=>{const el=ev.target;if(el.closest&&el.clos
  if(el.id==='gq')$('#gres').innerHTML=searchRes(el.value)});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.closest&&el.closest('#crw'))return;
  if(el.name==='etype'&&el.closest('#itf')){for(const x of $('#itf').querySelectorAll('[data-ty]'))x.hidden=!x.dataset.ty.split('|').includes(el.value);return}
- if(el.dataset.st){const id=el.dataset.st,n={...S.gmI[id],status:el.value,upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();el.blur();renderNow();toast('Status: '+el.value);return}
+ if(el.dataset.st){const id=el.dataset.st,enc=S.gmI[id].type==='encounter',n={...(enc?comStatus(S.gmI[id],el.value):{...S.gmI[id],status:el.value}),upd:Date.now()};S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();el.blur();renderNow();toast('Status: '+(enc?MASC[el.value]:el.value));return}
  if(el.dataset.scene){const id=el.dataset.scene,n={...S.gmI[id]};n.scenes=(n.scenes||[]).map((x,i)=>i===+el.dataset.i?{...x,d:el.checked}:x);S.gmI[id]=n;put('hub_gm/'+id,n);syncReveal();render();return}
  if(el.id==='lnkAll'){for(const x of document.querySelectorAll('input[name=lnk]'))x.checked=el.checked;return}
  if(el.dataset.f){const k=el.dataset.f;if(k==='camp'&&['visao','campanhas'].includes(S.tab)){S.camp=el.value;S.openEnc=null;try{localStorage.setItem('rpg.camp',S.camp)}catch(e){}}else{const f=fl();f[k]=el.value;f.pg=1;if(k==='camp')f.adv=''}el.blur();renderNow();return}
