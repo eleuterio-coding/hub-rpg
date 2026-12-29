@@ -159,10 +159,8 @@ function armasDaMaestria(e){const n=norm(String(e.name).replace(/\(.*?\)/g,'')).
  return armaRows().filter(a=>norm((a.f.find(p=>/^(Maestria|Mastery)$/i.test(p[0]))||[])[1]||'').trim()===n).map(a=>'[['+a.name+']]')}
 function comArmas(e){const a=armasDaMaestria(e);if(!a.length)return e;const t=`**${EN()?'Weapons':'Armas'}:** ${a.join(', ')}.`;return{...e,md:e.md+'\n\n'+t,fn:e.fn+'\n\n'+t}}
 /* preço do item mágico: a mesma conta da criação (CR.magic), mais o da peça base (pedido do Rafael, 2026-12-28) */
-function precos(){const C=typeof window!=='undefined'&&window.CR,out={};if(!C||!C.magic)return out;const en=EN(),po=en?' GP':' PO',n=v=>v.toLocaleString(en?'en-US':'pt-BR');
- for(const m of C.magic()){const pool=m.kind==='w'?C.weapons():m.kind==='a'?C.armors():[],base=pool.find(p=>p.id===m.fixed);
-  out[m.id]=m.opts.length?m.opts.map(o=>n(o.cost+(base?+base.cost||0:0))).join(' / ')+po+(m.kind&&!base?(m.kind==='w'?(en?' + weapon':' + arma'):(en?' + armor':' + armadura')):''):(en?'Priceless':'Sem preço')}
- return out}
+function precoMagico(x){const C=typeof window!=='undefined'&&window.CR;if(!C||!C.magicPrice)return'';const m=C.magicPrice(x),en=EN(),po=en?' GP':' PO',n=v=>v.toLocaleString(en?'en-US':'pt-BR');
+ return m.opts.length?m.opts.map(o=>n(o.cost+m.base)).join(' / ')+po+(m.kind&&!m.fixed?(m.kind==='w'?(en?' + weapon':' + arma'):(en?' + armor':' + armadura')):''):(en?'Priceless':'Sem preço')}
 /* descrição breve para a tabela: a primeira frase do primeiro parágrafo */
 const resumo=t=>{const p=(String(t||'').split(/\n+/).map(s=>s.trim()).find(s=>s&&!/^(#|\||>|[*-]\s)/.test(s))||'').replace(/\*+/g,''),fs=p.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]?/g)||[p];let f=fs[0].trim();for(let i=1;i<fs.length&&(f.length<45||/(cargas|charges)\.$/.test(f));i++)f=(/(cargas|charges)\.$/.test(f)?'':f+' ')+fs[i].trim();return f.length>110?f.slice(0,108).replace(/\s+\S*$/,'')+'…':f};
 function get(cat,file){
@@ -215,7 +213,7 @@ function get(cat,file){
   const use=cols.filter(c=>!(cat==='Subclasses'&&c[1]==='Classe')&&!ex.some(x=>x.f.some(p=>norm(p[0])===norm(c[1])&&p[1].length>LONG))).slice(0,8);const mix=ex.some(x=>x.f.length)&&ex.some(x=>!x.f.length);
   /* Itens Mágicos: uma tabela com tipo e raridade, com filtro pelos dois (pedido do Rafael, 2026-12-27) */
   if(cat==='Itens Mágicos'){const g=(x,k)=>(x.f.find(p=>p[0]===k)||[])[1]||'',RAR=[['Comum','Common',/(^|[^a-z])comum\b|(^|[^a-z])common\b/i],['Incomum','Uncommon',/incomum|uncommon/i],['Raro','Rare',/(?<!muito )(?<!very )\b(raro|rare)\b/i],['Muito Raro','Very Rare',/muito raro|very rare/i],['Lendário','Legendary',/lend[aá]rio|legendary/i],['Artefato','Artifact',/artefato|artifact/i],['Varia','Varies',/varia|varies/i]],rn=r=>r[EN()?1:0];
-   const PR=precos();const entries=ex.map(x=>{const r=g(x,'Raridade'),preco=PR[x.k]||'';return{...impEntry(x),rule:false,preco,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:preco?[...x.f,['Preço',preco]]:x.f,resumo:resumo(x.text)}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+   const entries=ex.map(x=>{const r=g(x,'Raridade'),preco=precoMagico(x);return{...impEntry(x),rule:false,preco,tipo:g(x,'Tipo'),raridade:r,rar:RAR.filter(y=>y[2].test(r)).map(rn),facts:preco?[...x.f,['Preço',preco]]:x.f,resumo:resumo(x.text)}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
    return{entries,facts:x=>x.facts,list:{title:'Itens importados',cls:'mag',cols:[['resumo','Descrição'],['tipo','Tipo'],['raridade','Raridade'],['preco','Preço']],filters:[['rar','Raridade',RAR.map(rn).filter(n=>entries.some(e=>e.rar.includes(n)))],['tipo','Tipo',[...new Set(entries.map(e=>e.tipo).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'))]]}}}
   /* Monstros: tabela com tipo, ND, CA e PV; filtros por tipo e por ND (pedido do Rafael, 2026-12-27) */
   if(cat==='Monstros'){const g=(x,a,b)=>(x.f.find(p=>p[0]===a||p[0]===b)||[])[1]||'',cr=v=>v.includes('/')?1/(+v.split('/')[1]||1):+v,uniq=a=>[...new Set(a.filter(Boolean))];

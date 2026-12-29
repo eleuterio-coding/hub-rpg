@@ -181,12 +181,15 @@ CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,gr
 /* itens mágicos liberados, por raridade, com os atributos básicos (pedido do Rafael, 2026-12-28) */
 const MPRECO=[100,400,4000,40000,200000];
 const MRARO=[['Comum','Common'],['Incomum','Uncommon'],['Raro','Rare'],['Muito Raro','Very Rare'],['Lendário','Legendary'],['Artefato','Artifact'],['Varia','Varies']];
-CR.magic=()=>memo('magic',()=>{const g=(x,k)=>(EN()&&enF(x,k))||fv(x.f,k);const rank=r=>{const v=norm(fv(r,'Raridade'));const i=MRARO.findIndex(p=>v===norm(p[0])||v===norm(p[1]));return i<0?MRARO.length-1:i};
- /* valor por raridade (regras base); consumível custa metade; arma ou armadura soma o preço da peça base */
+/* preço de um item mágico, também usado na Biblioteca (não depende das regras de criação carregadas) */
+CR.magicPrice=x=>{/* valor por raridade (regras base); consumível custa metade; arma ou armadura soma o preço da peça base */
  const tiers=v=>{const t=norm(v);const has=[[/(^|[^a-z])(comum|common)\b/,0],[/incomum|uncommon/,1],[/(?<!muito )(?<!very )\b(raro|rare)\b/,2],[/muito raro|very rare/,3],[/lendario|legendary/,4]].filter(p=>p[0].test(t)).map(p=>p[1]);return has.length?has:/artefato|artifact/.test(t)?[]:[0,1,2,3,4]};
- return items('magic').map(x=>{const r=rank(x.f);const ty=norm(fv(x.f,'Tipo')),bs=norm(fv(x.f,'Base'));const half=/pocao|potion|pergaminho|scroll/.test(ty)||/municao|ammunition/.test(bs+' '+norm(x.name+' '+enName(x)));
-  const kind=half?'':/^(arma|weapon)$/.test(ty)?'w':/^(armadura|armor)$/.test(ty)?'a':'';const pool=kind==='w'?WEAP:kind==='a'?ARM:[];const fixed=pool.find(y=>[norm(y.en),norm(CR.wN(y))].includes(bs));
-  return{opts:tiers(fv(x.f,'Raridade')).map(i=>({r:i,rar:MRARO[i][EN()?1:0],cost:MPRECO[i]*(half?.5:1)})),kind,fixed:fixed?fixed.id:'',id:x.k,n:EN()?enName(x):x.name,tipo:g(x,'Tipo'),base:g(x,'Base'),res:g(x,'Restrição'),r,rar:MRARO[r][EN()?1:0],md:EN()?enText(x):x.text,lib:lib('Itens Mágicos',x.k)}}).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,'pt'))});
+ const ty=norm(fv(x.f,'Tipo')),bs=norm(fv(x.f,'Base'));const half=/pocao|potion|pergaminho|scroll/.test(ty)||/municao|ammunition/.test(bs+' '+norm(x.name+' '+enName(x)));
+ const kind=half?'':/^(arma|weapon)$/.test(ty)?'w':/^(armadura|armor)$/.test(ty)?'a':'';const pool=kind==='w'?WEAP:kind==='a'?ARM:[];const fixed=pool.find(y=>[norm(y.en),norm(CR.wN(y))].includes(bs));
+ return{kind,fixed:fixed?fixed.id:'',base:fixed?+fixed.cost||0:0,opts:tiers(fv(x.f,'Raridade')).map(i=>({r:i,cost:MPRECO[i]*(half?.5:1)}))}};
+CR.magic=()=>memo('magic',()=>{const g=(x,k)=>(EN()&&enF(x,k))||fv(x.f,k);const rank=r=>{const v=norm(fv(r,'Raridade'));const i=MRARO.findIndex(p=>v===norm(p[0])||v===norm(p[1]));return i<0?MRARO.length-1:i};
+ return items('magic').map(x=>{const r=rank(x.f),P=CR.magicPrice(x);
+  return{opts:P.opts.map(o=>({r:o.r,rar:MRARO[o.r][EN()?1:0],cost:o.cost})),kind:P.kind,fixed:P.fixed,id:x.k,n:EN()?enName(x):x.name,tipo:g(x,'Tipo'),base:g(x,'Base'),res:g(x,'Restrição'),r,rar:MRARO[r][EN()?1:0],md:EN()?enText(x):x.text,lib:lib('Itens Mágicos',x.k)}}).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,'pt'))});
 CR.house=()=>memo('house',()=>{const r=RAW.house;if(!r)return{};const o={};const hl=id=>`#biblioteca/${encodeURIComponent('Regras da Casa')}/${encodeURIComponent('regras-da-casa~'+id)}`;
  (r.conjuntos_de_regras||[]).forEach((c,i)=>{o[c.numero]={n:cap(c.nome_original),md:c.texto_original_integral,lib:hl('C'+i)}});return o});
 
