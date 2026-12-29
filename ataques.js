@@ -13,6 +13,8 @@ const media=(n,f)=>n*(f+1)/2;
 function mediaSelvagem(n,f){let ac=0,prev=0,m=0;for(const[s,p]of[...dist(n,f)].sort((a,b)=>a[0]-b[0])){ac+=p;const q=ac*ac;m+=s*(q-prev);prev=q}return m}
 /* dice: [{n,f,weapon}] */
 function dano(dice,flat,opt){const x=opt&&opt.crit?2:1;return dice.reduce((a,d)=>a+(opt&&opt.savage&&d.weapon?mediaSelvagem(d.n*x,d.f):media(d.n*x,d.f)),0)+flat}
+/* dano máximo: todos os dados no maior valor (o crítico dobra os dados) */
+const maximo=(dice,flat,crit)=>dice.reduce((a,d)=>a+d.n*d.f*(crit?2:1),0)+flat;
 const expr=(dice,flat,crit)=>dice.map(d=>(d.n*(crit?2:1))+'d'+d.f).join('+')+(flat?(flat>0?'+':'')+flat:'');
 /* adv: 0 normal, 1 vantagem, -1 desvantagem; dados = 3 com Precisão Élfica */
 function chance(bonus,ca,adv,dados){const p=Math.min(.95,Math.max(.05,(21-(ca-bonus))/20));const k=dados||2;
@@ -36,7 +38,7 @@ function dadosMagia(s,circ,slot,nivel){let n=s.n,vezes=1;
  else if(s.up&&slot>s.up.de)n+=s.up.n*(slot-s.up.de);
  return{n,f:s.f,vezes}}
 
-CR.atkCalc={dist,media,mediaSelvagem,dano,expr,chance,media_turno,lerMagia,dadosMagia};
+CR.atkCalc={maximo,dist,media,mediaSelvagem,dano,expr,chance,media_turno,lerMagia,dadosMagia};
 
 /* ---------- tela ---------- */
 const E=v=>CR.esc?CR.esc(v):String(v);
@@ -71,7 +73,8 @@ function calcular(w,ex,st,d,feats){const dice=w.dice.map(x=>({...x})),area=[];le
  const sel=feats.has('savage-attacker')&&dice.some(x=>x.weapon);const dados=feats.has('elven-accuracy')&&(d.M.DES>=d.M.FOR||w.rng)?3:2;
  const ch=chance(bonus,+st.ca||15,st.adv||0,dados);
  const normal=dano(dice,flat,{savage:sel})+dano(area,0),crit=dano(dice,flat,{savage:sel,crit:1})+dano(area,0);
- return{bonus,dice,flat,area,normal,crit,ch,esp:media_turno(ch,normal,crit)}}
+ const max=maximo(dice,flat)+maximo(area,0),maxCrit=maximo(dice,flat,1)+maximo(area,0);
+ return{bonus,dice,flat,area,normal,crit,max,maxCrit,ch,esp:media_turno(ch,normal,crit)}}
 
 const chip=(on,act,arg,txt,dis)=>`<button class="pm-chip${on?' on':''}" data-m="${act}" data-arg="${E(arg)}" aria-pressed="${!!on}"${dis?' disabled':''}>${E(txt)}</button>`;
 
@@ -87,11 +90,12 @@ CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;st.on=st.on||{};const book
   <div><small>Dano</small><button class="pm-roll" data-m="dmgroll" data-arg="${E('Dano: '+w.n)}" data-val="${expr(r.dice,r.flat,st.crit)||r.flat}">${E(rot(r.dice,r.flat,st.crit)||String(r.flat))}</button></div>
   ${r.area.length?`<div><small>Área (salvaguarda para metade)</small><button class="pm-roll" data-m="dmgroll" data-arg="Dano em área" data-val="${expr(r.area,0)}">${rot(r.area,0)}</button></div>`:''}
   <div><small>${st.crit?'Média do crítico':'Média ao acertar'}</small><b>${num(st.crit?r.crit:r.normal)}</b></div>
+  <div><small>${st.crit?'Máximo no crítico':'Dano máximo'}</small><b>${st.crit?r.maxCrit:r.max}</b></div>
   <div><small>Chance contra CA ${E(+st.ca||15)}</small><b>${Math.round(r.ch.p*100)}%</b></div>
   <div><small>Média esperada</small><b>${num(r.esp)}</b></div></div>`;
  /* combinações prontas: vai somando uma opção de cada vez */
  const ordem=['marca','hex','golpe','colosso','furtivo','furia','duelismo','pesada','radiantes','saraivada','destruicao'];const acc=[];
- const linha=list=>{const c=calcular(w,list,sc,d,feats);return`<tr><td>${E(list.length?'+ '+list.map(e=>e.n).join(' + '):w.n)}</td><td>${sg(c.bonus)}</td><td>${E(rot(c.dice,c.flat)||String(c.flat))}${c.area.length?' + área '+rot(c.area,0):''}</td><td>${num(c.normal)}</td><td>${num(c.esp)}</td></tr>`};
+ const linha=list=>{const c=calcular(w,list,sc,d,feats);return`<tr><td>${E(list.length?'+ '+list.map(e=>e.n).join(' + '):w.n)}</td><td>${sg(c.bonus)}</td><td>${E(rot(c.dice,c.flat)||String(c.flat))}${c.area.length?' + área '+rot(c.area,0):''}</td><td>${num(c.normal)}</td><td>${num(c.esp)}</td><td>${c.max}</td><td>${c.maxCrit}</td></tr>`};
  let rows=linha([]);for(const k of ordem){const e=X.find(x=>x.k===k);if(e){acc.push(e);rows+=linha(acc.slice())}}
  /* magias de dano */
  const en={};for(const x of(CR.raw('spells')||[]))en[x.k]=(x.en&&x.en.text)||x.text;const SP=CR.spells().o;const seen=new Set();const slot=st.slot||1;
@@ -100,7 +104,7 @@ CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;st.on=st.on||{};const book
   if(x.id==='magic-missile')q.vezes=Math.max(x.c,slot)+2;if(x.id==='scorching-ray')q.vezes=Math.max(x.c,slot)+1;const dn=[{n:q.n,f:q.f}];const fx=mod+(s.fixo||0);const q2=(q.vezes>1?q.vezes+' × ':'')+rot(dn,fx);
   const soma=x.id==='hunters-mark'||x.id==='hex'||x.id==='divine-smite';const como=soma?'Soma ao ataque com arma':x.id==='magic-missile'?'Acerta sempre':s.ataque?'Ataque '+sg(sp.atk+pen):s.save?'Salvaguarda de '+CR.abN(s.save)+' CD '+sp.dc+(s.metade?' (metade se passar)':''):'Sem rolagem de ataque';
   const tempo=(SP[x.id]||{}).time||'';
-  return`<tr><td><a href="${x.lib}" target="_blank" rel="noopener">${E(x.n)}</a><br><small>${x.c?x.c+'º círculo':'Truque'} · ${E(tempo)}</small></td><td>${E(como)}</td><td><button class="pm-roll" data-m="dmgroll" data-arg="${E('Dano: '+x.n)}" data-val="${expr(dn,fx)}">${q2}</button> ${TY[s.ty]||s.ty}</td><td>${num((media(q.n,q.f)+fx)*q.vezes)}</td></tr>`}).join('');
+  return`<tr><td><a href="${x.lib}" target="_blank" rel="noopener">${E(x.n)}</a><br><small>${x.c?x.c+'º círculo':'Truque'} · ${E(tempo)}</small></td><td>${E(como)}</td><td><button class="pm-roll" data-m="dmgroll" data-arg="${E('Dano: '+x.n)}" data-val="${expr(dn,fx)}">${q2}</button> ${TY[s.ty]||s.ty}</td><td>${num((media(q.n,q.f)+fx)*q.vezes)}</td><td>${maximo(dn,fx)*q.vezes}</td></tr>`}).join('');
  const tb=(head,body)=>`<div class="pm-scroll"><table class="rgt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
  const box=(t,body)=>`<section class="pm-box"><h3>${t}</h3>${body}</section>`;
  return box('Calculadora de ataque',`<div class="pm-filter">${W.map(x=>chip(x.k===w.k,'atkw',x.k,x.n)).join('')}</div>
@@ -108,8 +112,8 @@ CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;st.on=st.on||{};const book
    <div class="pm-filter">${chip(st.adv===1,'atkadv','1','Vantagem')}${chip(st.adv===-1,'atkadv','-1','Desvantagem')}${chip(st.crit,'atkcrit','1','Crítico')}</div>
    <div class="pm-atkin"><label>CA do alvo<input type="number" data-mc="atkv" data-arg="ca" value="${E(st.ca||15)}"></label><label>Bônus extra no acerto<input type="number" data-mc="atkv" data-arg="hit" value="${E(st.hit||0)}"></label><label>Bônus extra no dano<input type="number" data-mc="atkv" data-arg="dmg" value="${E(st.dmg||0)}"></label>${maxSlot>1?`<label>Círculo do espaço<input type="number" min="1" max="${maxSlot}" data-mc="atkv" data-arg="slot" value="${slot}"></label>`:''}</div>
    ${res}${on.length?`<p class="pm-hint">${on.map(e=>E(e.n+': '+e.custo)).join(' · ')}</p>`:''}${avisos.map(a=>`<div class="pm-warn">${E(a)}</div>`).join('')}`)
-  +box('Combinações',tb(['Combinação','Acerto','Dano','Média','Esperado'],rows))
-  +box('Magias de dano',mag?tb(['Magia','Como acerta','Dano','Média'],mag):'<p class="pm-hint">Nenhuma magia de dano.</p>')};
+  +box('Combinações',tb(['Combinação','Acerto','Dano','Média','Esperado','Máximo','Máx. crítico'],rows))
+  +box('Magias de dano',mag?tb(['Magia','Como acerta','Dano','Média','Máximo'],mag):'<p class="pm-hint">Nenhuma magia de dano.</p>')};
 
 /* cliques e campos da aba; devolve true se tratou */
 CR.atkAct=function(st,act,arg,val){st.on=st.on||{};
