@@ -84,7 +84,8 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  if(act==='color'){const v=String(arg||val||'');if(/^#[0-9a-f]{6}$/i.test(v))p.look={...(p.look||{}),color:v.toLowerCase()};return''}
  if(act==='concdel'){p.conc=p.conc.filter(x=>x!==arg);return''}
  if(act==='coin'){p.coins[arg]=num;return''}
- if(act==='body'){p.body[arg]=String(val||'').slice(0,80);return''}
+ if(act==='body'){const v=String(val||'').slice(0,120);/* o mesmo item não ocupa dois espaços */
+  const atual=CR.magicFx(b).espacos;if(v)for(const k in atual)if(k!==arg&&atual[k]===v)p.body[k]='';p.body[arg]=v;sincroniza(c);return''}
  if(act==='itemadd'){const n=String(val||'').trim().slice(0,100);if(n)p.items.push({n,eq:false});return''}
  if(act==='itemdel'){p.items.splice(+arg,1);return''}
  if(act==='itemeq'){const it=p.items[+arg];if(it)it.eq=!it.eq;return''}
@@ -103,7 +104,9 @@ const rollB=(label,mod,dis)=>`<button class="pm-roll" data-m="roll" data-arg="${
 const timeKind=t=>/b[ôo]nus|bonus/i.test(t)?'B':/rea[çc][ãa]o|reaction/i.test(t)?'R':/^(1 )?(a[çc][ãa]o|action)|^a[çc][ãa]o|1 action/i.test(t)?'A':'O';
 
 /* opts: {ro, full(html), rolls} */
-CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,d),ro=!!opts.ro;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
+/* o que a ficha muda (espaços e inventário) entra na conta do personagem */
+function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n)}
+CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.derive(b),p=state(c,d),ro=!!opts.ro;sincroniza(c);d=CR.derive(b);p=state(c,d);c.ca=d.ac;const res=CR.resources(b,d);const{m,ord}=CR.clsMap(b);
  const pen=-2*p.exh;const sp=Math.max(0,d.sp-1.5*p.exh);const lvC=CR.casterLevel(b);const SP=CR.spells().o;const book=CR.spellBook(b,d);
  const dis=ro?' disabled':'';
  const hdTxt=ord.map(x=>`${m[x]-(p.hdUsed[x]||0)}/${m[x]} d${C[x].hd}`).join(' · ');
@@ -145,7 +148,7 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b,d=CR.derive(b),p=state(c,
  else if(tab==='inventario'){
   const coins=[['pl','PL'],['po','PO'],['pp','PP'],['pc','PC']].map(([k,n])=>`<label>${n}<input type="number" min="0" value="${p.coins[k]||0}" data-mc="coin" data-arg="${k}"${dis}></label>`).join('');
   const li=eq=>p.items.map((it,i)=>({it,i})).filter(x=>!!x.it.eq===eq).map(({it,i})=>`<div class="pm-item"><span>${esc(it.n)}</span>${ro?'':`<button class="sm" data-m="itemeq" data-arg="${i}">${eq?'Guardar':'Equipar'}</button><button class="sm s" data-m="itemdel" data-arg="${i}" aria-label="Remover ${esc(it.n)}">✕</button>`}</div>`).join('')||'<p class="pm-hint">Nada aqui.</p>';
-  body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização.</p><div class="pm-body">${BODY.map(([k,n])=>`<label>${n}<input value="${esc(p.body[k]||'')}" data-mc="body" data-arg="${k}" placeholder="—"${dis}></label>`).join('')}</div>`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
+  body=box('Moedas',`<div class="pm-coins">${coins}</div>`)+box('Espaços de itens mágicos',`<p class="pm-hint">Um item por espaço (dois anéis). Não há sintonização. A lista só tem os itens do personagem.</p><div class="pm-body">${BODY.map(([k,n])=>{const cur=d.magic.espacos[k]||'';const op=d.magic.lista.filter(x=>x.slot&&(x.slot==='ring'?/^ring/.test(k):x.slot===k));return`<label>${n}<select data-mc="body" data-arg="${k}"${dis||(!op.length?' disabled':'')}><option value="">—</option>${op.map(x=>`<option value="${esc(x.n)}"${x.n===cur?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`}).join('')}</div>${d.magic.nomes.length?`<p class="pm-hint">Já somados na ficha: ${d.magic.nomes.map(esc).join(', ')}.</p>`:''}`)+`<div class="pm-cols">${box('Equipado',li(true))}${box('Mochila',li(false)+(ro?'':'<div class="pm-add"><input data-v="item" placeholder="Novo item" aria-label="Novo item"><button class="sm" data-m="itemadd" data-arg="item">Adicionar</button></div>'))}</div>`}
  else if(tab==='caracteristicas'){body=opts.full||'<p class="pm-hint">Nada aqui.</p>'}
  else{
   body=box('Notas',`<textarea rows="12" data-mc="notes"${dis} aria-label="Notas">${esc(p.notes||'')}</textarea>`)}

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const window={CR:{magic:()=>[{id:'cloak-of-protection',n:'Manto de Proteção',kind:''},{id:'ring-of-protection',n:'Anel de Proteção',kind:''},{id:'gauntlets-of-ogre-power',n:'Manoplas de Força do Ogro',kind:''}]}};
+vm.runInContext(readFileSync(new URL('../itens.js',import.meta.url),'utf8'),vm.createContext({window,console}));
+const fx=b=>window.CR.magicFx(b);
+test('manto comprado veste sozinho e soma CA e salvaguardas',()=>{const e=fx({eq:{magic:[{k:'cloak-of-protection',n:'Manto de Proteção'}]}});
+ assert.equal(e.espacos.shoulders,'Manto de Proteção');assert.equal(e.ac[0][0],1);assert.equal(e.save,1)});
+test('espaço deixado vazio pelo jogador não conta',()=>{const e=fx({eq:{body:{shoulders:''},magic:[{k:'cloak-of-protection',n:'Manto de Proteção'}]}});assert.equal(e.ac.length,0);assert.equal(e.save,0)});
+test('item escrito no inventário e força fixa',()=>{const e=fx({eq:{inv:['Manoplas de Força do Ogro','Corda','Anel de Proteção']}});assert.equal(e.fixa.FOR,19);assert.equal(e.espacos.ring1,'Anel de Proteção');assert.equal(e.lista.length,2)});
+test('arma e escudo mágicos pela raridade',()=>{const e=fx({eq:{magic:[{k:'shield-1-2-or-3',n:'Escudo +1, +2 ou +3 (Muito Raro)'},{k:'wand-of-the-war-mage-1-2-or-3',n:'Varinha (Raro)'}]}});assert.equal(e.escudos[0].bonus,3);assert.equal(e.magiaAtk,2)});

@@ -402,7 +402,11 @@ CR.masteries=b=>{const s=new Set();for(const[j,l]of lcAll(b))if(j<(b.levels||[])
 
 /* ficha calculada */
 CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=(b.levels||[]).filter(l=>l&&C[l.c]).length;const{r,s}=race(b);const bg=CR.bg(b.bg);
- const ab=abAt(b,lvl);const M={};for(const k of AB)M[k]=mod(ab[k]);const pb=2+Math.floor((Math.max(1,lvl)-1)/4);const P=profs(b);const fos=featsOf(b);const has=id=>fos.some(f=>f.f.id===id);
+ const ab=abAt(b,lvl);
+ /* itens mágicos: atributos entram antes de qualquer conta */
+ const mfx=CR.magicFx?CR.magicFx(b):{ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,natacao:0,arcoDano:0,lista:[],espacos:{}};
+ for(const k in mfx.soma)ab[k]=Math.min(Math.max(20,ab[k]),ab[k]+mfx.soma[k]);for(const k in mfx.fixa)ab[k]=Math.max(ab[k],mfx.fixa[k]);
+ const M={};for(const k of AB)M[k]=mod(ab[k]);const pb=2+Math.floor((Math.max(1,lvl)-1)/4);const P=profs(b);const fos=featsOf(b);const has=id=>fos.some(f=>f.f.id===id);
  const raceN=s&&!s.std&&R[b.race].subName!==0?CR.nm(s,g):r?CR.nm(r,g):'';
  const clsN=ord.map(c=>({c,n:CR.nm(C[c],g),lv:m[c],sub:CR.subName(c,subOf(b,c))}));
  const bgN=bg?CR.bgName(b.bg,g):'';
@@ -421,7 +425,11 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
   if(row.c==='sorcerer'){nsor++;if(drac)soma(row,CR.subName('sorcerer','sorcerer-draconic-sorcery'),nsor===3?3:nsor>3?1:0)}}
  for(const[n,v]of tot)extra.push(`+${v} (${n})`);
  /* CA */
- const eq=b.eq||{};const worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');const shield=!!eq.shield;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
+ const eq=b.eq||{};let worn=CR.armors().find(a=>a.id===eq.armor&&a.k!=='S');
+ /* armadura e escudo mágicos possuídos: usa a melhor combinação */
+ let mArm=null;for(const x of mfx.armaduras){const base=CR.armors().find(a=>a.id===x.base&&a.k!=='S')||worn;if(!base)continue;const val=a=>a.ac+(a.dex===99?M.DES:Math.min(M.DES,a.dex));if(!worn||val(base)+x.bonus>val(worn)+(mArm?mArm.bonus:0)){worn=base;mArm=x}}
+ const mSh=mfx.escudos.slice().sort((a,c)=>c.bonus-a.bonus)[0];
+ const shield=!!eq.shield||!!mSh;const shd=shield&&(CR.armors().find(a=>a.id===eq.shield)||CR.armors().find(a=>a.id==='escudo-padrao'));
  const opts=[];
  if(worn)opts.push([worn.ac+(worn.dex===99?M.DES:Math.min(M.DES,worn.dex)),worn.n]);
  else{opts.push([10+M.DES,EN()?'Unarmored':'Sem armadura']);if(m.barbarian)opts.push([10+M.DES+M.CON,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.barbarian,g)+')']);if(m.monk&&!shield)opts.push([10+M.DES+M.SAB,CR.featureN('Unarmored Defense')+' ('+CR.nm(C.monk,g)+')']);
@@ -431,25 +439,31 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  opts.sort((a,c)=>c[0]-a[0]);let ac=opts[0][0],acW=opts[0][1];if(shield){ac+=shd?shd.ac:2;acW+=shd?' + '+shd.n.toLowerCase():EN()?' + shield':' + escudo'}
  if(r&&r.acBonus){ac+=r.acBonus;acW+=' + '+CR.nm(r,g)}
  if(worn&&has('defense')){ac+=1;acW+=' + '+featName('defense')}
+ /* itens mágicos */
+ if(mArm){ac+=mArm.bonus;acW+=' + '+mArm.n}if(mSh){ac+=mSh.bonus;acW+=' + '+mSh.n}
+ for(const[v,n]of mfx.ac){ac+=v;acW+=' + '+n}if(!worn&&!shield)for(const[v,n]of mfx.acSemArmadura){ac+=v;acW+=' + '+n}
  /* deslocamento */
  let sp=(s&&s.sp)||(r&&r.sp)||9;if(m.monk>=2&&!worn&&!shield)sp+=m.monk>=18?9:m.monk>=14?7.5:m.monk>=10?6:m.monk>=6?4.5:3;if(m.barbarian>=5&&!(worn&&worn.k==='H'))sp+=3;
  if(worn&&worn.str&&ab.FOR<worn.str)sp=Math.max(0,sp-3);
- const fly=r&&r.fly&&!(worn&&(worn.k==='M'||worn.k==='H'))?r.fly:0,swim=(r&&r.swim)||0,climb=(r&&r.climb)||0;
+ if(mfx.spMin)sp=Math.max(sp,mfx.spMin);
+ const fly=Math.max(r&&r.fly&&!(worn&&(worn.k==='M'||worn.k==='H'))?r.fly:0,mfx.voo?sp:0),swim=Math.max((r&&r.swim)||0,mfx.natacao>1?mfx.natacao:mfx.natacao?sp:0),climb=Math.max((r&&r.climb)||0,mfx.escalada?sp:0);
  /* perícias */
  const jack=m.bard>=2;const wisB=Math.max(1,M.SAB);const ordB={};for(const[,l]of lcAll(b)){if(l.order==='thaumaturge'){ordB.arca=1;ordB.reli=1}if(l.order==='magician'){ordB.arca=1;ordB.natu=1}}
- const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:jack?Math.floor(pb/2):0)+(ordB[k]?wisB:0)}});
- const saves=AB.map(k=>({k,p:P.sv.has(k),v:M[k]+(P.sv.has(k)?pb:0)}));
+ const skills=ALLSK.map(k=>{const a=SK[k][1];const p=P.sk[k]?1:0,e=P.ex[k]&&p?1:0;return{k,n:CR.skN(k),a,p,e,src:P.src[k]||'',v:M[a]+(e?2*pb:p?pb:jack?Math.floor(pb/2):0)+(ordB[k]?wisB:0)+mfx.check}});
+ const saves=AB.map(k=>({k,p:P.sv.has(k),v:M[k]+(P.sv.has(k)?pb:0)+mfx.save}));
  const passive=10+skills.find(x=>x.k==='perc').v;
  /* Perseguidor Sombrio 3+: soma Sabedoria à iniciativa e ganha 18 m de visão no escuro (soma se já tiver) */
  const gloom=m.ranger>=3&&subOf(b,'ranger')==='ranger-gloom-stalker';
- const init=M.DES+(has('alert')?pb:0)+(gloom?M.SAB:0);
+ const init=M.DES+(has('alert')?pb:0)+(gloom?M.SAB:0)+mfx.check;
  /* ataques */
  const ms=CR.masteries(b);
- const atk=(eq.weapons||[]).map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
+ const armasM=new Map(mfx.armas.map(x=>[x.base,x]));
+ const atk=[...new Set([...(eq.weapons||[]),...armasM.keys()])].map(id=>CR.weapons().find(w=>w.id===id)).filter(Boolean).map(w=>{const fin=/Finesse/.test(w.props);const am=w.rng?M.DES:fin?Math.max(M.FOR,M.DES):M.FOR;const prof=wProf(P,w);
+  const mg=armasM.get(w.id),mb=mg?mg.bonus:0,dano=am+mb+(w.rng&&/^(longbow|shortbow)$/.test(w.id)?mfx.arcoDano:0);
   /* estilo Arqueria: +2 no ataque com arma à distância */
-  return{n:w.n,id:w.id,bonus:am+(prof?pb:0)+(w.rng&&has('archery')?2:0),prof,dmg:`${w.dmg}${am?sg(am):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
+  return{n:mg?mg.n:w.n,id:w.id,bonus:am+(prof?pb:0)+(w.rng&&has('archery')?2:0)+mb,prof,dmg:`${w.dmg}${dano?sg(dano):''}`,ty:CR.dtyN(w.ty),props:CR.propN(w.props),mastery:ms.has(w.id)?CR.mastN(w.mastery):''}});
  /* magia */
- const cs=casts(b);const spc=cs.map(k=>{const a=k.cast.ab;return{c:k.c,n:CR.nm(C[k.c],g),ab:a,dc:8+pb+M[a],atk:pb+M[a]}});
+ const cs=casts(b);const spc=cs.map(k=>{const a=k.cast.ab;return{c:k.c,n:CR.nm(C[k.c],g),ab:a,dc:8+pb+M[a]+mfx.magiaCd,atk:pb+M[a]+mfx.magiaAtk}});
  const raceSp=[];const rsp=[...((r&&r.spells)||[]),...((s&&s.spells)||[])];const rab=(r&&r.spAb)||(b.rc||{}).spAb||'';
  for(const[l,id]of rsp)if(Math.max(1,lvl)>=l)raceSp.push({id,lv:l,ab:rab});
  const sl=slots(b);const sps=RAW.spells?spellState(b):[];
@@ -460,7 +474,7 @@ CR.derive=function(b){b=b||{};const g=b.g||'m';const{m,ord}=clsMap(b);const lvl=
  const spent=[...(eq.buy||[]),...(eq.magic||[])].reduce((a,x)=>a+(+x.cost||0)*(+x.q||1),0);
  const gold={cls:goldC,bg:goldB,extra:extraW,band,spent,adj:+eq.goldAdj||0,total:Math.round((goldC+goldB+extraW-spent+(+eq.goldAdj||0))*100)/100};
  const sz=(b.rc||{}).size||((r&&r.sz)==='P'&&!(r.grow&&lvl>=r.grow)?'P':'M');const size=r?(EN()?{M:'Medium',P:'Small'}:{M:'Médio',P:'Pequeno'})[sz]:'';
- return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:((s&&s.dv)||(r&&r.dv)||0)+(gloom?60:0),worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
+ return{g,lvl,ab,M,pb,P,raceN,clsN,bgN,clsTxt:clsN.map(x=>x.n+' Lv. '+x.lv).join(' / '),hp:Math.max(1,hp),hpRows,hpExtra:extra,ac,acW,sp,fly,swim,climb,skills,saves,passive,init,atk,spc,raceSp,slots:sl,spells:sps,gold,size,dv:((s&&s.dv)||(r&&r.dv)||0)+(gloom?60:0)+mfx.dv,magic:mfx,worn,shield,hd:ord.map(c=>m[c]+'d'+C[c].hd).join(' + ')}};
 
 /* pendências: o que falta em cada passo */
 CR.pending=function(b){const P={};const add=(st,msg)=>(P[st]=P[st]||[]).push(msg);const d=CR.derive(b);const{r,s}=race(b);const bg=CR.bg(b.bg);const{ord}=clsMap(b);const cc=b.cc||{},rc=b.rc||{},bc=b.bc||{};

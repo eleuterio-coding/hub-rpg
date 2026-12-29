@@ -1,0 +1,64 @@
+/* Efeitos dos itens mágicos na ficha (pedido do Rafael, 2026-12-28). Não há sintonização:
+   vale o que o personagem possui e está usando (um item por espaço). Puro; testado em tests/itens.test.mjs. */
+(function(){
+'use strict';
+const CR=window.CR=window.CR||{};
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const semSufixo=n=>norm(String(n||'').replace(/\s*\([^)]*\)\s*$/,''));
+const RARO=n=>{const t=norm((String(n).match(/\(([^)]*)\)\s*$/)||[])[1]||'');return/lendario|legendary/.test(t)?4:/muito raro|very rare/.test(t)?3:/incomum|uncommon/.test(t)?1:/raro|rare/.test(t)?2:0};
+
+/* números que entram sozinhos na ficha; o resto continua sendo lido na página do item */
+const FX={
+ 'cloak-of-protection':{ac:1,save:1},'ring-of-protection':{ac:1,save:1},'rod-of-alertness':{ac:1,save:1},'scarab-of-protection':{ac:1},
+ 'stone-of-good-luck-luckstone':{save:1,check:1},'robe-of-stars':{save:1},
+ 'bracers-of-defense':{acSemArmadura:2},'bracers-of-archery':{arcoDano:2},
+ 'gauntlets-of-ogre-power':{fixa:{FOR:19}},'amulet-of-health':{fixa:{CON:19}},'headband-of-intellect':{fixa:{INT:19}},
+ 'belt-of-giant-strength':{fixaRar:{FOR:[21,21,21,23,27]}},'belt-of-dwarvenkind':{soma:{CON:2}},
+ 'goggles-of-night':{dv:18},'boots-of-striding-and-springing':{spMin:9},'winged-boots':{voo:1},
+ 'ring-of-swimming':{natacao:12},'cloak-of-the-manta-ray':{natacao:18},'gloves-of-swimming-and-climbing':{escalada:1,natacao:1},'slippers-of-spider-climbing':{escalada:1},
+ 'dwarven-plate':{armadura:2},'demon-armor':{armadura:1},'dragon-scale-mail':{armadura:1},'elven-chain':{armadura:1},'glamoured-studded-leather':{armadura:1},'efreeti-chain':{armadura:3},'tramontane-armor':{armadura:1},'salubrious-armor':{armadura:1},
+ 'armor-1-2-or-3':{armaduraRar:[0,0,1,2,3]},'shield-1-2-or-3':{escudoRar:[0,1,2,3,3]},'shield-of-the-cavalier':{escudo:2},
+ 'wand-of-the-war-mage-1-2-or-3':{magiaAtkRar:[1,1,2,3,3]},'rod-of-the-pact-keeper':{magiaAtkRar:[1,1,2,3,3],magiaCdRar:[1,1,2,3,3]},
+ 'weapon-1-2-or-3':{armaRar:[1,1,2,3,3]}};
+
+/* espaço do corpo que cada item ocupa; sem espaço = basta carregar */
+function espaco(k,kind){
+ if(kind==='w'||/^(shield|wand|rod|staff|stone|ioun|potion|scroll)/.test(k)||/-shield$|ammunition/.test(k))return'';
+ if(/^ring-/.test(k))return'ring';if(/^(cloak|mantle|cape)|-cloak$/.test(k))return'shoulders';if(/^robe/.test(k))return'body';
+ if(/^(amulet|necklace|periapt|talisman|brooch|scarab|medallion)/.test(k))return'neck';if(/^(boots|slippers)|-boots$/.test(k))return'feet';if(/^(gloves|gauntlets)/.test(k))return'hands';
+ if(/^bracers/.test(k))return'arms';if(/^belt/.test(k))return'waist';if(/^(goggles|eyes|lenses|mask)/.test(k))return'face';if(/^(headband|helm|hat|circlet|crown|cap-)/.test(k))return'head';
+ return kind==='a'?'torso':''}
+
+/* o que o personagem possui: comprados (eq.magic) e nomes de itens mágicos escritos no inventário (eq.inv) */
+function possuidos(b){const eq=b.eq||{};const lib=(CR.magic?CR.magic():[])||[];const porNome=new Map(lib.map(m=>[norm(m.n),m]));const porK=new Map(lib.map(m=>[m.id,m]));
+ const out=[];const add=(k,n)=>{if(out.some(x=>norm(x.n)===norm(n)))return;const m=porK.get(k)||{};const fx=FX[k]||{};const kind=fx.armaRar?'w':fx.armadura||fx.armaduraRar?'a':m.kind||'';out.push({k,n,m,fx,kind,slot:espaco(k,kind)})};
+ for(const x of eq.magic||[])add(x.k,x.n);
+ for(const n of eq.inv||[]){const m=porNome.get(norm(n))||porNome.get(semSufixo(n));if(m)add(m.id,n)}
+ return out}
+
+/* espaço → nome do item. body[s] '' = o jogador deixou vazio; sem valor = veste sozinho o que couber */
+function vestidos(b,lista){const body=(b.eq||{}).body||{};const S={};const tem=n=>lista.find(x=>norm(x.n)===norm(n));
+ const SLOTS=['head','face','neck','shoulders','torso','body','arms','hands','ring1','ring2','waist','feet'];
+ for(const s of SLOTS)if(body[s]&&tem(body[s]))S[s]=tem(body[s]).n;
+ for(const x of lista){if(!x.slot||Object.values(S).some(n=>norm(n)===norm(x.n)))continue;
+  const livre=(x.slot==='ring'?['ring1','ring2']:[x.slot]).find(s=>S[s]==null&&body[s]==null);if(livre)S[livre]=x.n}
+ return S}
+
+function efeitos(b){const lista=possuidos(b),S=vestidos(b,lista);const usando=Object.values(S).map(norm);
+ const ativos=lista.filter(x=>!x.slot||usando.includes(norm(x.n)));
+ const e={lista,espacos:S,ac:[],acSemArmadura:[],save:0,check:0,fixa:{},soma:{},armas:[],armaduras:[],escudos:[],magiaAtk:0,magiaCd:0,dv:0,spMin:0,voo:false,natacao:0,escalada:false,arcoDano:0,nomes:[]};
+ const max=(o,k,v)=>{o[k]=Math.max(o[k]||0,v)};
+ for(const x of ativos){const f=x.fx,r=RARO(x.n);
+  if(f.ac)e.ac.push([f.ac,x.n]);if(f.acSemArmadura)e.acSemArmadura.push([f.acSemArmadura,x.n]);
+  e.save+=f.save||0;e.check+=f.check||0;
+  for(const k in f.fixa||{})max(e.fixa,k,f.fixa[k]);for(const k in f.fixaRar||{})max(e.fixa,k,f.fixaRar[k][r]);for(const k in f.soma||{})max(e.soma,k,f.soma[k]);
+  e.dv+=f.dv||0;e.spMin=Math.max(e.spMin,f.spMin||0);if(f.voo)e.voo=true;if(f.natacao)e.natacao=Math.max(e.natacao,f.natacao);if(f.escalada)e.escalada=true;e.arcoDano=Math.max(e.arcoDano,f.arcoDano||0);
+  if(f.magiaAtkRar)e.magiaAtk=Math.max(e.magiaAtk,f.magiaAtkRar[r]);if(f.magiaCdRar)e.magiaCd=Math.max(e.magiaCd,f.magiaCdRar[r]);
+  const base=x.m.fixed||(()=>{const s=norm((String(x.n).match(/\(([^)]*)\)\s*$/)||[])[1]||'').split(',')[0].trim();const p=x.kind==='w'?CR.weapons&&CR.weapons():x.kind==='a'?CR.armors&&CR.armors():[];return((p||[]).find(y=>norm(y.n)===s)||{}).id||''})();
+  if(x.kind==='w'&&base){const t=String(x.m.md||'').match(/\+\s?([123]) (?:nas jogadas de ataque e de dano|bonus to attack rolls and damage)/i);e.armas.push({base,n:x.n,bonus:f.armaRar?f.armaRar[r]:t?+t[1]:0})}
+  if(f.armadura||f.armaduraRar)e.armaduras.push({base,n:x.n,bonus:f.armadura||f.armaduraRar[r]});
+  if(f.escudo||f.escudoRar)e.escudos.push({n:x.n,bonus:f.escudo||f.escudoRar[r]});
+  if(Object.keys(f).length)e.nomes.push(x.n)}
+ return e}
+CR.magicFx=efeitos;
+})();
