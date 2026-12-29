@@ -7,3 +7,4 @@ const window={CR:{featureN:n=>n,feats:()=>({sentinel:{name:'Sentinela',md:'Você
 vm.runInContext(readFileSync(new URL('../acoes.js',import.meta.url),'utf8'),vm.createContext({window}));
 test('talentos e raça aparecem na coluna certa',()=>{const a=window.CR.acoes({});assert.deepEqual([...a.R.map(x=>x.n)],['Sentinela','Interceptação','Resistência da Pedra']);assert.deepEqual([...a.B.map(x=>x.n)],['Passo'])});
 test('inglês também é reconhecido',()=>{assert.deepEqual([...window.CR.acoes.tipos('As a Bonus Action, you can; or take a Reaction.')],['B','R'])});
+test('cada ação vem com a descrição',()=>{const d=window.CR.acoes({}).R;assert.match(d[0].d,/Ataque de Oportunidade/);assert.equal(d[2].d,'Quando sofrer dano, pode usar uma Reação.')});

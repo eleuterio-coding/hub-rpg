@@ -12,8 +12,13 @@ const FIXOS={sentinel:['R']};
 const tipos=t=>{const s=String(t||'').replace(/\*+|\[|\]\([^)]*\)/g,'');return['A','B','R'].filter(k=>RE[k].test(s))};
 /* traços de um texto longo: cada parágrafo que começa com **Nome.** ou título */
 const tracos=md=>String(md||'').split(/\n(?=\s*(?:#{2,6}\s|\*\*|_\*\*|\*\*\*))/).map(p=>{const m=p.match(/^\s*(?:#{2,6}\s+|[_*]{2,3})([^*\n_]+?)[.:]?(?:[_*]{2,3}|\n)/);return m?[m[1].trim(),p]:null}).filter(Boolean);
-function acoes(b){const out={A:[],B:[],R:[]};const add=(k,n,de)=>{if(!out[k].some(x=>x.n===n))out[k].push({n,de})};
- const ver=(n,t,de,fixo)=>{for(const k of new Set([...tipos(t),...(fixo||[])]))add(k,n,de)};
+/* descrição: os trechos que falam daquela ação (ou o texto todo, se ele não usa a palavra) */
+const limpa=t=>String(t||'').replace(/\[\[|\]\]/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#>`]+/g,'').replace(/\|/g,' ').replace(/\s+/g,' ').trim();
+function descricao(n,t,k){const par=String(t||'').split(/\n+/).filter(p=>limpa(p)&&!/^(pré-requisito|prerequisite|talento |\S+ feat|categoria|fonte)/i.test(limpa(p)));
+ let d=par.filter(p=>RE[k].test(p.replace(/\*+/g,'')));if(!d.length)d=par.filter(p=>/oportunidade|opportunity/i.test(p));if(!d.length)d=par;
+ let s=d.map(limpa).join(' ');if(s.startsWith(n))s=s.slice(n.length).replace(/^[.:\s]+/,'');return s}
+function acoes(b){const out={A:[],B:[],R:[]};const add=(k,n,de,t)=>{if(!out[k].some(x=>x.n===n))out[k].push({n,de,d:descricao(n,t,k)})};
+ const ver=(n,t,de,fixo)=>{for(const k of new Set([...tipos(t),...(fixo||[])]))add(k,n,de,t)};
  const F=CR.feats?CR.feats():{};
  for(const fo of CR.featsOf?CR.featsOf(b):[]){const f=F[fo.f.id];if(f)ver(f.name,f.md,'talento',FIXOS[fo.f.id])}
  const cl=CR.classes?CR.classes():{};
@@ -23,5 +28,5 @@ function acoes(b){const out={A:[],B:[],R:[]};const add=(k,n,de)=>{if(!out[k].som
   if(sx)for(const f of sx.secs.filter(f=>f.lv===t.k))ver(CR.featureN(f.n),f.md,sx.name)}
  const r=CR.speciesOf&&CR.speciesOf(b);if(r)for(const[n,t]of tracos(r.md))ver(n,t,'raça');
  return out}
-CR.acoes=acoes;CR.acoes.tipos=tipos;
+CR.acoes=acoes;CR.acoes.descricao=descricao;CR.acoes.limpa=limpa;CR.acoes.tipos=tipos;
 })();

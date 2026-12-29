@@ -43,6 +43,12 @@ CR.resources=(b,d)=>{const out=[];const{m}=CR.clsMap(b);const M=d.M,pb=d.pb;cons
  if(CR.featsOf(b).some(f=>f.f.id==='lucky'))add('lucky','Pontos de sorte',pb,0,'');
  return out};
 const FREE={rogue:[[2,'B','Ação ardilosa (Disparada, Desengajar ou Esconder-se)'],[3,'B','Mira firme'],[5,'R','Esquiva sobrenatural']],monk:[[1,'B','Golpe desarmado (Artes marciais)'],[3,'R','Desviar ataques'],[4,'R','Queda lenta']],fighter:[],barbarian:[],ranger:[],paladin:[],bard:[[7,'R','Contraencanto']]};
+/* descrição do que todo personagem ou a classe já tem (usada quando o texto da Biblioteca não vem junto) */
+const DESC={'Ataque de oportunidade':'Quando uma criatura que você vê sai do seu alcance usando a ação, ação bônus, reação ou deslocamento dela, você pode usar sua Reação para fazer um ataque corpo a corpo com arma ou um Golpe Desarmado contra ela.',
+ 'Esquiva sobrenatural':'Quando um atacante que você vê acerta você com um ataque, use sua Reação para reduzir o dano pela metade.',
+ 'Desviar ataques':'Quando um ataque acerta você causando dano concussão, perfurante ou cortante, use sua Reação para reduzir o dano em 1d10 + seu modificador de Destreza + seu nível de Monge.',
+ 'Queda lenta':'Ao cair, use sua Reação para reduzir o dano da queda em cinco vezes o seu nível de Monge.',
+ 'Contraencanto':'Quando você ou uma criatura a até 9 m falha em uma salvaguarda contra ficar Amedrontado ou Enfeitiçado, use sua Reação para que a salvaguarda seja refeita com Vantagem.'};
 const CONDS=['Agarrado','Amedrontado','Atordoado','Caído','Cego','Contido','Enfeitiçado','Envenenado','Incapacitado','Inconsciente','Invisível','Paralisado','Petrificado','Surdo'];
 const BODY=[['head','Cabeça'],['face','Rosto'],['neck','Garganta'],['shoulders','Ombros'],['torso','Torso'],['body','Corpo'],['arms','Braços'],['hands','Mãos'],['ring1','Anel 1'],['ring2','Anel 2'],['waist','Cintura'],['feet','Pés']];
 
@@ -145,9 +151,15 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
    const sps=book.filter(x=>timeKind((SP[x.id]||{}).time||'')===k);
    if(k==='A')free.unshift('Atacar, Disparada, Desengajar, Esquivar, Ajudar, Esconder-se, Preparar, Procurar, Usar objeto');
    if(k==='R')free.unshift('Ataque de oportunidade');
-   /* talentos, classe, subclasse e raça que usam essa ação */
-   for(const x of(CR.acoes?CR.acoes(b)[k]:[]))if(!free.some(f=>f.startsWith(x.n))&&!rs.some(r=>r.n===x.n))free.push(x.n+' ('+x.de+')');
-   return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(free.length?`<ul class="pm-ul">${free.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(sps.length?sps.map(spRow).join(''):''))};
+   /* talentos, classe, subclasse e raça que usam essa ação, cada um com a sua descrição */
+   const ac=CR.acoes?CR.acoes(b)[k]:[];const usado=new Set();
+   const item=(n,de,d)=>`<li><b>${esc(n)}</b>${de?` <small>(${esc(de)})</small>`:''}${d?`<p class="pm-desc">${esc(d)}</p>`:''}</li>`;
+   const lis=free.map(x=>{const y=ac.find(a=>x.startsWith(a.n));if(y)usado.add(y.n);const fixo=DESC[x];return item(x,'',fixo||(y&&y.d)||'')});
+   for(const x of ac)if(!usado.has(x.n)&&!rs.some(r=>r.n===x.n))lis.push(item(x.n,x.de,x.d));
+   /* recursos com usos e magias dessa ação também explicados */
+   const recD=k==='R'?rs.map(r=>{const y=ac.find(a=>a.n===r.n);return y?item(r.n,'',y.d):''}).join(''):'';
+   const magia=x=>{const md=(SP[x.id]||{}).md;return k==='R'&&md&&CR.acoes?`<p class="pm-desc">${esc(CR.acoes.limpa(String(md).split(/\n\n+/).filter(p=>!/^\*[^*]+\*$/.test(p.trim())&&!/^\*\*(Tempo|Alcance|Componentes|Duração|Casting|Range|Components|Duration)/.test(p.trim())).join('\n')))}</p>`:''};
+   return box(title,(rs.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))+(lis.length||recD?`<ul class="pm-ul">${lis.join('')}${recD}</ul>`:'')+(sps.length?sps.map(x=>spRow(x)+magia(x)).join(''):''))};
   const other=res.filter(r=>!r.act);
   body=box('Ataques',table)+`<div class="pm-cols">${col('A','Ação')}${col('B','Ação bônus')}${col('R','Reação')}</div>`+box('Outros recursos',other.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))}
  else if(tab==='ataques'){if(ui.atk.quem!==c.id)ui.atk={quem:c.id};body=CR.atkHtml(b,d,{st:ui.atk,pen,book,items:p.items})}
