@@ -76,7 +76,8 @@ function calcular(w,ex,st,d,feats){const dice=w.dice.map(x=>({...x})),area=[];le
 const chip=(on,act,arg,txt,dis)=>`<button class="pm-chip${on?' on':''}" data-m="${act}" data-arg="${E(arg)}" aria-pressed="${!!on}"${dis?' disabled':''}>${E(txt)}</button>`;
 
 CR.atkHtml=function(b,d,o){const st=o.st,pen=o.pen||0;st.on=st.on||{};const book=o.book||CR.spellBook(b,d);const feats=new Set(CR.featsOf(b).map(f=>f.f.id));
- const W=armas(b,d);const w=W.find(x=>x.k===st.w)||W[0];st.w=w.k;const X=extras(b,d,book).filter(e=>!e.so||e.so(w));const on=X.filter(e=>st.on[e.k]);
+ const W=armas(b,d);/* sem escolha, abre na arma de maior média */
+ const w=W.find(x=>x.k===st.w)||W.filter(x=>!x.segundo).sort((a,c)=>calcular(c,[],{pen},d,feats).esp-calcular(a,[],{pen},d,feats).esp)[0];st.w=w.k;const X=extras(b,d,book).filter(e=>!e.so||e.so(w));const on=X.filter(e=>st.on[e.k]);
  const sc={...st,pen};const r=calcular(w,on,sc,d,feats);const maxSlot=Math.max(1,d.slots.sl.length,d.slots.pact?d.slots.pact.c:0);
  const avisos=[];const bonus=on.filter(e=>e.bonus);
  if(bonus.length>1)avisos.push(`Usam a ação bônus: ${bonus.map(e=>e.n).join(', ')}. Só uma por turno; a marca precisa estar ativa de um turno anterior.`);
