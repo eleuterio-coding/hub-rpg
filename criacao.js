@@ -172,9 +172,9 @@ CR.armors=()=>ARM.map(a=>({...a,n:CR.wN(a)}));
 /* loja: tudo o que tem preço na Biblioteca, agrupado por categoria */
 CR.gear=()=>memo('gear',()=>{const out=[],seen=new Set();const add=(id,n,cost,grp)=>{if(n&&cost&&!seen.has(norm(n))){seen.add(norm(n));out.push({id,n,cost,grp})}};
  const G=(g,pt)=>EN()?g:pt;
- const r=RAW.rgear;if(r)for(const x of (EN()?r.en:r.pt).items||[])add('e-'+x.id,x.item,GOLD(x.cost),G('Adventuring gear','Equipamento de aventura'));
+ const r=RAW.rgear;if(r)for(const x of (EN()?r.en:r.pt).items||[])add('e-'+eslug(x),x.item,GOLD(x.cost),G('Adventuring gear','Equipamento de aventura'));
  for(const x of items('advgear'))add('e-'+x.k,EN()?enName(x):x.name,goldEn(enF(x,'Custo')),G('Adventuring gear','Equipamento de aventura'));
- const t=RAW.rtools;if(t)for(const x of (EN()?t.en:t.pt).items||[])add('f-'+x.id,x.item,GOLD(x.cost),G('Tools','Ferramentas'));
+ const t=RAW.rtools;if(t)for(const x of (EN()?t.en:t.pt).items||[])add('f-'+eslug(x),x.item,GOLD(x.cost),G('Tools','Ferramentas'));
  for(const w of WEAP)add('w-'+w.id,CR.wN(w),w.cost,G('Weapons','Armas'));for(const a of ARM)add('a-'+a.id,CR.wN(a),a.cost,G('Armor and shields','Armaduras e escudos'));
  for(const[f,g,pt]of[['poisons','Poisons','Venenos'],['mounts','Mounts and vehicles','Montarias e veículos']])for(const x of items(f)){const v=((x.en&&x.en.f)||[]).map(p=>p[1]).find(v=>/^[\d,.]+ (GP|SP|CP)$/i.test(v));add(f[0]+'-'+x.k,EN()?enName(x):x.name,goldEn(v),G(g,pt))}
  return out});

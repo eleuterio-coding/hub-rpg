@@ -330,7 +330,7 @@ function spellPicker(b,g,d){const{o}=CR.spells();const q=norm(st.q['sq:'+g.key]|
  const taken=CR.spellTaken(d.spells,g);
  let ids=Object.keys(o).filter(id=>!g.picks.includes(id)&&!taken.has(id)&&CR.spellOk(b,g,id));
  const circles=[...new Set(ids.map(id=>o[id].c))].sort((a,c)=>a-c);
- let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+schN(x.school)).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);
+ let l=ids.map(id=>o[id]).filter(x=>(!q||norm(x.n+' '+schN(x.school)).includes(q))&&(fc===''||String(x.c)===fc)).sort((a,c)=>(q?norm(c.n).startsWith(q)-norm(a.n).startsWith(q):0)||a.c-c.c||a.n.localeCompare(c.n));const tot=l.length;l=l.slice(0,120);
  return`<div class="cw-spf"><input data-q="sq:${esc(g.key)}" value="${esc(st.q['sq:'+g.key]||'')}" placeholder="Buscar magia…" aria-label="Buscar magia">${circles.length>1?`<select data-q="sc:${esc(g.key)}" data-redraw="1" aria-label="Círculo"><option value="">Todos os círculos</option>${circles.map(c=>`<option value="${c}"${String(c)===fc?' selected':''}>${lvTxt(c)}</option>`).join('')}</select>`:''}</div>
  <div class="cw-spl">${l.map(x=>`<div class="cw-spr"><button class="sm" data-cr="spadd" data-g="${esc(g.key)}" data-v="${esc(x.id)}" aria-label="Escolher ${esc(x.n)}">+</button>${x.lib?`<a href="${x.lib}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}<small>${lvTxt(x.c)} · ${esc(schN(x.school))}</small></div>`).join('')||'<p class="cw-hint">Nenhuma magia encontrada.</p>'}${tot>120?`<p class="cw-hint">Mostrando 120 de ${tot}. Use a busca para achar outras.</p>`:''}</div>`}
 
@@ -342,7 +342,7 @@ PANE.equipamento=d=>{const b=st.b;const{ord}=CR.clsMap(b);const c0=ord[0];const 
  if(bg)h+=box(`Antecedente: ${esc(d.bgN)}`,one('bc.pack',[['A',`(A) ${bg.eqAShow||fmtPO(bg.goldA)}`],['B',`(B) ${fmtPO(HOUSE.bgGold)}`]]));
  const gd=d.gold;h+=box('Ouro (Regra da Casa 07)',`<dl class="cw-dl"><dt>Ouro da classe</dt><dd>${fmtPO(gd.cls)}</dd><dt>Ouro do antecedente</dt><dd>${fmtPO(gd.bg)}</dd><dt>Riqueza adicional do nível ${d.lvl}</dt><dd>${d.lvl>=2?`${fmtPO(HOUSE.wealth[d.lvl])} × ${HOUSE.bands[gd.band].toFixed(2).replace('.',',')} (faixa ${esc(gd.band)}) = ${fmtPO(gd.extra)}`:'Nenhuma no nível 1'}</dd><dt>Compras</dt><dd>− ${fmtPO(gd.spent)}</dd>${gd.adj?`<dt>Ajuste do Mestre</dt><dd>${gd.adj<0?'− ':'+ '}${fmtPO(Math.abs(gd.adj))}</dd>`:''}<dt>Saldo</dt><dd><b class="${gd.total<0?'cw-bad':''}">${fmtPO(gd.total)}</b></dd></dl>${H['07']?`<a href="${H['07'].lib}" target="_blank" rel="noopener">Ler a regra ↗</a>`:''}`);
  const q=norm(st.q.buyq||'');const cat=[...CR.weapons().map(w=>({k:'w:'+w.id,n:w.n,cost:w.cost,grp:'Armas'})),...CR.armors().map(a=>({k:'a:'+a.id,n:a.n,cost:a.cost,grp:'Armaduras'})),...CR.gear().map(x=>({k:'g:'+x.id,n:x.n,cost:x.cost,grp:x.grp}))];
- const found=q?az(cat.filter(x=>norm(x.n+' '+x.grp).includes(q)),x=>x.n).slice(0,40):[];
+ const found=q?buscaLoja(cat,q).slice(0,40):[];
  h+=box('Comprar itens',`<div class="cw-spf"><input data-q="buyq" value="${esc(st.q.buyq||'')}" placeholder="Buscar arma, armadura ou equipamento…" aria-label="Buscar item para comprar"></div>
   ${found.length?`<div class="cw-spl">${found.map(x=>`<div class="cw-spr"><button class="sm" data-cr="buy" data-v="${esc(x.k)}"${x.cost>gd.total?' disabled':''} aria-label="Comprar ${esc(x.n)}">+</button><span>${esc(x.n)}</span><small>${esc(x.grp)} · ${fmtPO(x.cost)}</small></div>`).join('')}</div>`:q?'<p class="cw-hint">Nada encontrado.</p>':''}
   ${(b.eq.buy||[]).length?`<h4>Comprados</h4><div class="cw-spl">${az(b.eq.buy.map((x,i)=>[x,i]),e=>e[0].n).map(([x,i])=>`<div class="cw-spr"><button class="sm" data-cr="unbuy" data-i="${i}" aria-label="Devolver ${esc(x.n)}">−</button><span>${esc(x.n)}${x.q>1?' ×'+x.q:''}</span><small>${fmtPO(x.cost*(x.q||1))}</small></div>`).join('')}</div>`:''}`);
@@ -368,6 +368,10 @@ PANE.detalhes=d=>{const bg=CR.bg(st.b.bg);const AL=['Leal e bom','Neutro e bom',
  ${box('Personalidade',`<div class="fields"><label>Tendência${sel('det.align',AL.map(a=>[a,a]),'Escolha')}</label><label>Fé ou divindade${inp('det.faith')}</label><label class="full">Traços de personalidade${area('det.pers')}</label><label class="full">Ideais${area('det.ideal')}</label><label class="full">Vínculos${area('det.bond')}</label><label class="full">Defeitos${area('det.flaw')}</label></div>${bg?txt(bg.md,bg.lib,'Ver o texto do antecedente'):''}`)}
  ${box('História',area('det.story','De onde veio, o que busca, quem deixou para trás…'))}`};
 
+/* busca da loja: primeiro o que começa com as letras, depois o começo de palavra, o meio do nome e por último o grupo */
+const buscaLoja=(cat,q)=>{q=norm(q);const peso=x=>{const n=norm(x.n);return n.startsWith(q)?0:n.split(/[^a-z0-9]+/).some(p=>p.startsWith(q))?1:n.includes(q)?2:norm(x.grp).includes(q)?3:9};
+ return az(cat.filter(x=>peso(x)<9),x=>x.n).sort((a,b)=>peso(a)-peso(b))};
+CR.buscaLoja=buscaLoja;
 const nPend=pend=>Object.values(pend).reduce((n,v)=>n+v.length,0);
 PANE.resumo=(d,pend)=>{const all=Object.entries(pend).filter(([,v])=>v.length);const vis=new Map(STEPS);
  return`<h2>Resumo</h2>${all.length?`<div class="cw-pl"><b>Pendências (você pode salvar assim e completar depois):</b>${all.map(([k,v])=>`<div><button class="sm s" data-cr="step" data-v="${k}">${esc(vis.get(k))} ›</button><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="cw-ok">Tudo certo. A ficha segue as regras de 2024 e as Regras da Casa.</div>'}
