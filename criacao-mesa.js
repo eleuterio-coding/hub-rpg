@@ -61,13 +61,20 @@ CR.lookOf=c=>{const l=((c||{}).play||{}).look||{};const t=LOOKS.find(x=>x[0]===l
 const lookBar=(look)=>`<div class="pm-lookbar"><span>Visual</span>${LOOKS.map(([k,n,t])=>`<button class="pm-look pm-look-${k}${look.theme===k?' on':''}" data-m="look" data-arg="${k}" aria-pressed="${look.theme===k}" title="${t}"><i></i>${n}</button>`).join('')}<span>Cor</span>${COLORS.map(([v,n])=>`<button class="pm-sw${look.color===v?' on':''}" data-m="color" data-arg="${v}" style="--sw:${v}" aria-label="Cor ${n}" title="${n}" aria-pressed="${look.color===v}"></button>`).join('')}<input type="color" class="pm-pick" value="${look.color}" data-mc="color" aria-label="Outra cor" title="Outra cor"></div>`;
 
 /* ---------- estado ---------- */
+/* as moedas da ficha valem sempre o saldo do personagem (ouro inicial, compras, devoluções e ajustes) */
+const emPC=k=>Math.round((+k.pl||0)*1000+(+k.po||0)*100+(+k.pp||0)*10+(+k.pc||0));
+function acertaMoedas(p,total){const alvo=Math.max(0,Math.round(total*100));if(p.coins&&emPC(p.coins)===alvo)return;
+ const pl=Math.min(+(p.coins||{}).pl||0,Math.floor(alvo/1000)),r=alvo-pl*1000;p.coins={pl,po:Math.floor(r/100),pp:Math.floor(r%100/10),pc:r%10}}
 /* nomes que só diferem em maiúsculas são o mesmo item */
 const low=n=>String(n).toLowerCase();
-function mescla(p,lista,antes){const a=new Set(antes.map(low)),l=new Set(lista.map(low));
- p.items=p.items.filter(i=>!(a.has(low(i.n))&&!l.has(low(i.n))));const tem=new Set(p.items.map(i=>low(i.n)));
- for(const n of lista)if(!a.has(low(n))&&!tem.has(low(n))){p.items.push({n,eq:false});tem.add(low(n))}}
+function mescla(p,lista,antes){const conta=l=>l.reduce((m,n)=>m.set(low(n),(m.get(low(n))||0)+1),new Map());const a=conta(antes),l=conta(lista);
+ const base=n=>low(n).replace(/\s*×\s*\d+$/,''),uso=new Set();
+ p.items=p.items.filter(i=>{const sai=a.has(low(i.n))&&!l.has(low(i.n));if(sai&&i.eq)uso.add(base(i.n));return!sai});
+ const tem=new Set(p.items.map(i=>low(i.n))),vez=new Map();
+ for(const n of lista){const k=low(n),v=(vez.get(k)||0)+1;vez.set(k,v);const ja=a.get(k)||0;
+  if(v>ja&&(ja>0||!tem.has(k))){p.items.push({n,eq:uso.has(base(n))});tem.add(k)}}}
 function state(c,d){const p=c.play=c.play||{};p.used=p.used||{};p.slots=p.slots||{};p.hdUsed=p.hdUsed||{};p.cond=p.cond||[];p.conc=p.conc||[];p.ds=p.ds||{s:0,f:0};p.body=p.body||{};p.temp=+p.temp||0;p.exh=+p.exh||0;
- if(!p.coins)p.coins={pl:0,po:Math.floor(d.gold.total),pp:Math.round(d.gold.total*10)%10,pc:Math.round(d.gold.total*100)%10};
+ acertaMoedas(p,d.gold.total);
  const lista=CR.eqList(c.b,d);
  if(!p.items){p.items=lista.map(n=>({n,eq:false}));p.seen=lista.slice()}
  /* compras e devoluções feitas depois na criação entram e saem do inventário */
@@ -97,7 +104,8 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
  if(act==='look'){if(LOOKS.some(x=>x[0]===arg))p.look={...(p.look||{}),theme:arg};return''}
  if(act==='color'){const v=String(arg||val||'');if(/^#[0-9a-f]{6}$/i.test(v))p.look={...(p.look||{}),color:v.toLowerCase()};return''}
  if(act==='concdel'){p.conc=p.conc.filter(x=>x!==arg);return''}
- if(act==='coin'){p.coins[arg]=num;return''}
+ /* moeda mexida na mesa vira ajuste do saldo, para a compra seguinte partir do valor certo */
+ if(act==='coin'){const antes=emPC(p.coins);p.coins[arg]=Math.max(0,num);b.eq=b.eq||{};b.eq.goldAdj=Math.round((+b.eq.goldAdj||0)*100+emPC(p.coins)-antes)/100;return''}
  if(act==='body'){const v=String(val||'').slice(0,120);/* o mesmo item não ocupa dois espaços */
   const atual=CR.magicFx(b).espacos;if(v)for(const k in atual)if(k!==arg&&atual[k]===v)p.body[k]='';p.body[arg]=v;sincroniza(c);return''}
  if(act==='itemadd'){const n=String(val||'').trim().slice(0,100);if(n)p.items.push({n,eq:false});return''}
@@ -106,16 +114,29 @@ CR.playApply=function(c,d,act,arg,val){const p=state(c,d),b=c.b;const res=CR.res
   const re=/\s*×\s*(\d+)\s*$/;const it=p.items.find(i=>i.n.replace(re,'').toLowerCase()===n.toLowerCase());
   if(it){const tem=+((it.n.match(re)||[])[1]||1);it.n=n+' ×'+(tem+q)}else p.items.push({n:n+(q>1?' ×'+q:''),eq:false});return n+' foi para a mochila.'}
  if(act==='itemdel'){p.items.splice(+arg,1);return''}
+ /* compra feita direto na ficha: entra nas compras do personagem e desconta o ouro */
+ if(act==='itembuy'){const n=String(val||'').trim();const q=Math.max(1,Math.min(999,Math.floor(+arg)||1));if(!n)return'Escolha um item na lista.';
+  const g=((CR.gear&&CR.gear())||[]).find(x=>x.n===n);const m=!g&&((CR.magic&&CR.magic())||[]).find(x=>x.n===n);
+  if(m&&(m.opts.length!==1||m.kind))return'Este item tem versões: compre em Editar, na parte de equipamento.';
+  if(!g&&!m)return'Escolha um item na lista.';
+  const custo=g?+g.cost:+m.opts[0].cost,total=Math.round(custo*q*100)/100,saldo=CR.derive(b).gold.total;
+  if(total>saldo)return`Ouro insuficiente: custa ${CR.fmtPO(total)} e há ${CR.fmtPO(saldo)}.`;
+  const eq=b.eq=b.eq||{},onde=g?'buy':'magic';eq[onde]=eq[onde]||[];
+  const k=g?g.id.replace(/^([wa])-/,'$1:').replace(/^(?![wa]:)/,'g:'):m.id;const ex=eq[onde].find(y=>y.k===k&&y.n===n);if(ex)ex.q=(ex.q||1)+q;else eq[onde].push({k,n,cost:custo,q});
+  const[t,id]=k.split(':');if(t==='w'&&!(eq.weapons||[]).includes(id))eq.weapons=[...(eq.weapons||[]),id];
+  if(t==='a'){const x=CR.armors().find(y=>y.id===id);const vaga=x&&x.k==='S'?'shield':'armor';if(x&&!eq[vaga])eq[vaga]=id}
+  const lista=CR.eqList(b,CR.derive(b));mescla(p,lista,p.seen||[]);p.seen=lista.slice();sincroniza(c);acertaMoedas(p,CR.derive(b).gold.total);
+  return`Comprado: ${n}${q>1?' ×'+q:''} por ${CR.fmtPO(total)}.`}
  if(act==='itemeq'){const it=p.items[+arg];if(it)it.eq=!it.eq;return''}
  if(act==='notes'){p.notes=String(val||'').slice(0,20000);return''}
  void ord;return''};
 
 /* ---------- tela ---------- */
 /* todo o equipamento que se pode encontrar, por tipo (sem preço: não desconta ouro) */
-function achados(){const g=new Map();const add=(grp,n)=>{if(!g.has(grp))g.set(grp,[]);g.get(grp).push(n)};
- for(const x of(CR.gear&&CR.gear())||[])add(x.grp,x.n);for(const x of(CR.magic&&CR.magic())||[])add('Itens mágicos',x.n);
+function achados(){const g=new Map();const add=(grp,n,cost)=>{if(!g.has(grp))g.set(grp,new Map());g.get(grp).set(n,cost)};
+ for(const x of(CR.gear&&CR.gear())||[])add(x.grp,x.n,x.cost);for(const x of(CR.magic&&CR.magic())||[])add('Itens mágicos',x.n,x.opts.length===1&&!x.kind?x.opts[0].cost:null);
  if(!g.size)return'';
- return`<p class="pm-hint">Encontrou algo na aventura? Escolha na lista; não desconta ouro.</p><div class="pm-add pm-found"><select data-v="found" aria-label="Item encontrado"><option value="">Escolha um item…</option>${[...g].map(([k,l])=>`<optgroup label="${esc(k)}">${[...new Set(l)].sort((a,z)=>a.localeCompare(z)).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select><input type="number" data-v="foundq" min="1" max="999" value="1" aria-label="Quantidade"><button class="sm" data-m="itemfound">Adicionar</button></div>`}
+ return`<p class="pm-hint">Comprar desconta o ouro. Encontrei coloca na mochila sem custo.</p><div class="pm-add pm-found"><select data-v="found" aria-label="Item encontrado"><option value="">Escolha um item…</option>${[...g].map(([k,l])=>`<optgroup label="${esc(k)}">${[...l].sort((a,z)=>a[0].localeCompare(z[0])).map(([n,c])=>`<option value="${esc(n)}">${esc(n)}${c?' — '+esc(CR.fmtPO(c)):''}</option>`).join('')}</optgroup>`).join('')}</select><input type="number" data-v="foundq" min="1" max="999" value="1" aria-label="Quantidade"><button class="sm" data-m="itembuy">Comprar</button><button class="sm s" data-m="itemfound">Encontrei</button></div>`}
 const TABS=[['combate','Combate'],['ataques','Ataques'],['magias','Magias'],['pericias','Perícias e atributos'],['inventario','Inventário'],['caracteristicas','Características'],['notas','Notas']];
 const ui={tab:'combate',lvl:'',atk:{}};
 CR.playUi=ui;
@@ -130,7 +151,7 @@ const timeKind=t=>/b[ôo]nus|bonus/i.test(t)?'B':/rea[çc][ãa]o|reaction/i.test
 /* o que a ficha muda (espaços e inventário) entra na conta do personagem */
 function sincroniza(c){const b=c.b,p=c.play;if(!p)return;b.eq=b.eq||{};if(p.body)b.eq.body=p.body;if(p.items)b.eq.inv=p.items.map(i=>i.n);if(p.seen)b.eq.seen=p.seen.slice()}
 /* ao salvar na criação: o que foi comprado entra no inventário e o que foi devolvido sai, mesmo que a ficha não tenha sido aberta */
-CR.acertaMochila=function(c,antigo){const p=c.play;if(!p||!p.items)return;const lista=CR.eqList(c.b,CR.derive(c.b));const antes=antigo?CR.eqList(antigo,CR.derive(antigo)):p.seen||[];
+CR.acertaMochila=function(c,antigo){const p=c.play;if(!p)return;if(p.coins)acertaMoedas(p,CR.derive(c.b).gold.total);if(!p.items)return;const lista=CR.eqList(c.b,CR.derive(c.b));const antes=antigo?CR.eqList(antigo,CR.derive(antigo)):p.seen||[];
  mescla(p,lista,antes);
  /* o que está marcado em Em Uso precisa estar no inventário */
  const pos=CR.posse&&CR.posse(c.b);const eq=c.b.eq||{};const uso=[...(eq.weapons||[]).map(id=>(CR.weapons().find(w=>w.id===id)||{}).n),...[eq.armor,eq.shield].map(id=>id&&(CR.armors().find(a=>a.id===id)||{}).n)].filter(Boolean);
@@ -211,7 +232,7 @@ function run(el,act,arg,val){const k=ctx(el);if(!k)return;const H=CR.playHost;co
  if(act==='dmg'||act==='heal'||act==='temp'){const x=inp('hp');val=x&&x.value;if(!+val)return H.say('Digite a quantidade de PV.')}
  if(act==='spend'||act==='regain'){const x=inp(arg);val=(act==='spend'?1:-1)*Math.max(1,+(x&&x.value)||1);act='use'}
  if(act==='itemadd'){const x=inp('item');val=x&&x.value}
- if(act==='itemfound'){const x=inp('found'),q=inp('foundq');val=x&&x.value;arg=q&&q.value}
+ if(act==='itemfound'||act==='itembuy'){const x=inp('found'),q=inp('foundq');val=x&&x.value;arg=q&&q.value}
  if(act==='lr'&&!confirm('Fazer um descanso longo?'))return;
  if(act==='itemdel'&&!confirm('Remover este item?'))return;
  const msg=CR.playApply(c,d,act,arg,val);H.save(k.o,c);

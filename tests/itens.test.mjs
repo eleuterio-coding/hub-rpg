@@ -30,6 +30,6 @@ test('item apagado e recomprado na criação volta ao inventário',()=>{
  const w={CR:{eqList:b=>b.eq.buy.map(x=>x.n),derive:()=>({})}};const src=readFileSync(new URL('../criacao-mesa.js',import.meta.url),'utf8');
  const sinc=src.match(/function sincroniza\(c\)\{.*\}/)[0],fn=src.match(/CR\.acertaMochila=function[\s\S]*?sincroniza\(c\)\};/)[0];
  const mesc=src.slice(src.indexOf('const low='),src.indexOf('function state('));
- vm.runInContext(mesc+sinc+';'+fn,vm.createContext({CR:w.CR}));
+ vm.runInContext(mesc+sinc+';'+fn,vm.createContext({CR:w.CR,acertaMoedas:()=>{}}));
  const c={b:{eq:{buy:[{n:'Mochila'}]}},play:{items:[],seen:['Mochila']}};
  w.CR.acertaMochila(c,{eq:{buy:[]}});assert.equal(c.play.items.map(i=>i.n).join(),'Mochila')});
