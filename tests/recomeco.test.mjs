@@ -17,7 +17,7 @@ test('só há os arquivos dos sete módulos com conteúdo',()=>{
  assert.deepEqual(readdirSync(new URL('regras/',root)).sort(),['README.md','en','pt']);
 });
 test('Regras da Casa abre em português e em inglês',()=>{
- for(const[a,f,n]of[['regras-da-casa','pt/regras-da-casa',13],['regras-da-casa','en/house-rules',13]])assert.equal(RG._A[a](json(rd(`regras/${f}.json`))).entries.length,n,f);
+ for(const[a,f,n]of[['regras-da-casa','pt/regras-da-casa',12],['regras-da-casa','en/house-rules',12]])assert.equal(RG._A[a](json(rd(`regras/${f}.json`))).entries.length,n,f);
 });
 test('Equipamentos de Aventura: mesmo texto em inglês nas duas versões, em metros',()=>{
  const c=createContext({window:{},localStorage:{getItem:()=>'pt'}});runInContext(rd('i18n.js'),c);

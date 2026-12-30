@@ -1108,38 +1108,6 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "Alugar custa metade do preço de compra, arredondado para cima."
-  },
-  {
-   "numero": "13",
-   "nome_original": "Seguir a Trilha",
-   "modulos_hub_relacionados": [
-    "Regras"
-   ],
-   "texto_original_integral": "### Quando usar\n\n- Use quando achar um caminho ou alguém for uma viagem, e não um teste só: seguir rastros, cruzar um ermo ou encontrar um lugar escondido.\n\n### Papéis\n\n- Guia: segue a trilha (Sabedoria, Sobrevivência). É o único que soma marcas.\n- Batedor: lê sinais (Inteligência, Investigação). Sucesso dá vantagem ao Guia na etapa.\n- Vigia: cuida do perigo (Sabedoria, Percepção). Sucesso evita uma Emboscada.\n- Caçador: busca água e comida (Sabedoria, Sobrevivência). Sucesso evita o Cansaço.\n- Cada personagem tem um papel. Sozinho, o personagem é só o Guia.\n\n### Trilha\n\n- Dificuldade: CD 10 com rastro fresco ou chão macio; CD 15 no comum; CD 20 em pedra, chuva forte ou rastro antigo.\n- Tamanho: curta pede 2 marcas; média, 3; longa, 4.\n- Cada etapa é um teste do Guia. Sucesso vale 1 marca; sucesso por 5 ou mais vale 2.\n- Falha não soma marca e traz um evento.\n\n### Eventos (1d6)\n\n- 1, Emboscada: algo ataca o grupo.\n- 2, Trilha falsa: perde 1 marca.\n- 3, Tempo ruim: a próxima etapa tem CD +2.\n- 4, Cansaço: cada um faz salvaguarda de Constituição CD 12 ou ganha 1 nível de Exaustão.\n- 5, Outro rastro: o grupo descobre uma pista sobre outra criatura.\n- 6, Ajuda inesperada: vantagem na próxima etapa.\n\n### Chegada\n\n- Juntou as marcas antes de 3 falhas: o grupo chega sem ser notado.\n- Na terceira falha o grupo chega mesmo assim, mas tarde: quem está lá já está preparado.",
-   "subtopicos": [
-    {
-     "titulo": "Quando usar",
-     "conteudo_original_integral": "- Use quando achar um caminho ou alguém for uma viagem, e não um teste só: seguir rastros, cruzar um ermo ou encontrar um lugar escondido."
-    },
-    {
-     "titulo": "Papéis",
-     "conteudo_original_integral": "- Guia: segue a trilha (Sabedoria, Sobrevivência). É o único que soma marcas.\n- Batedor: lê sinais (Inteligência, Investigação). Sucesso dá vantagem ao Guia na etapa.\n- Vigia: cuida do perigo (Sabedoria, Percepção). Sucesso evita uma Emboscada.\n- Caçador: busca água e comida (Sabedoria, Sobrevivência). Sucesso evita o Cansaço.\n- Cada personagem tem um papel. Sozinho, o personagem é só o Guia."
-    },
-    {
-     "titulo": "Trilha",
-     "conteudo_original_integral": "- Dificuldade: CD 10 com rastro fresco ou chão macio; CD 15 no comum; CD 20 em pedra, chuva forte ou rastro antigo.\n- Tamanho: curta pede 2 marcas; média, 3; longa, 4.\n- Cada etapa é um teste do Guia. Sucesso vale 1 marca; sucesso por 5 ou mais vale 2.\n- Falha não soma marca e traz um evento."
-    },
-    {
-     "titulo": "Eventos (1d6)",
-     "conteudo_original_integral": "- 1, Emboscada: algo ataca o grupo.\n- 2, Trilha falsa: perde 1 marca.\n- 3, Tempo ruim: a próxima etapa tem CD +2.\n- 4, Cansaço: cada um faz salvaguarda de Constituição CD 12 ou ganha 1 nível de Exaustão.\n- 5, Outro rastro: o grupo descobre uma pista sobre outra criatura.\n- 6, Ajuda inesperada: vantagem na próxima etapa."
-    },
-    {
-     "titulo": "Chegada",
-     "conteudo_original_integral": "- Juntou as marcas antes de 3 falhas: o grupo chega sem ser notado.\n- Na terceira falha o grupo chega mesmo assim, mas tarde: quem está lá já está preparado."
-    }
-   ],
-   "tabelas_estruturadas": [],
-   "resumo": "Rastrear vira uma viagem em etapas, com papéis, marcas e eventos."
   }
  ],
  "anexos": []

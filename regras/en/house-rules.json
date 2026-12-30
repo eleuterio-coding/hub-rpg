@@ -1108,38 +1108,6 @@
    ],
    "tabelas_estruturadas": [],
    "resumo": "Renting costs half the purchase price, rounded up."
-  },
-  {
-   "numero": "13",
-   "nome_original": "Following the Trail",
-   "modulos_hub_relacionados": [
-    "Regras"
-   ],
-   "texto_original_integral": "### When to use it\n\n- Use it when finding a way or someone is a journey, not a single check: following tracks, crossing wild land, or finding a hidden place.\n\n### Roles\n\n- Guide: follows the trail (Wisdom, Survival). The only one who earns marks.\n- Scout: reads signs (Intelligence, Investigation). A success gives the Guide advantage on that leg.\n- Look-out: watches for danger (Wisdom, Perception). A success avoids an Ambush.\n- Hunter: finds food and water (Wisdom, Survival). A success avoids Weariness.\n- Each character takes one role. A character alone is only the Guide.\n\n### The trail\n\n- Difficulty: DC 10 for fresh tracks or soft ground; DC 15 normally; DC 20 on stone, in heavy rain, or for old tracks.\n- Length: a short trail needs 2 marks; medium, 3; long, 4.\n- Each leg is one Guide check. A success is 1 mark; a success by 5 or more is 2.\n- A failure earns no mark and brings an event.\n\n### Events (1d6)\n\n- 1, Ambush: something attacks the group.\n- 2, False trail: lose 1 mark.\n- 3, Bad weather: the next leg is DC +2.\n- 4, Weariness: each makes a DC 12 Constitution saving throw or gains 1 Exhaustion level.\n- 5, Other tracks: the group finds a clue about another creature.\n- 6, Unexpected help: advantage on the next leg.\n\n### Arrival\n\n- Get the marks before 3 failures: the group arrives unnoticed.\n- On the third failure the group still arrives, but late: whoever is there is ready.",
-   "subtopicos": [
-    {
-     "titulo": "When to use it",
-     "conteudo_original_integral": "- Use it when finding a way or someone is a journey, not a single check: following tracks, crossing wild land, or finding a hidden place."
-    },
-    {
-     "titulo": "Roles",
-     "conteudo_original_integral": "- Guide: follows the trail (Wisdom, Survival). The only one who earns marks.\n- Scout: reads signs (Intelligence, Investigation). A success gives the Guide advantage on that leg.\n- Look-out: watches for danger (Wisdom, Perception). A success avoids an Ambush.\n- Hunter: finds food and water (Wisdom, Survival). A success avoids Weariness.\n- Each character takes one role. A character alone is only the Guide."
-    },
-    {
-     "titulo": "The trail",
-     "conteudo_original_integral": "- Difficulty: DC 10 for fresh tracks or soft ground; DC 15 normally; DC 20 on stone, in heavy rain, or for old tracks.\n- Length: a short trail needs 2 marks; medium, 3; long, 4.\n- Each leg is one Guide check. A success is 1 mark; a success by 5 or more is 2.\n- A failure earns no mark and brings an event."
-    },
-    {
-     "titulo": "Events (1d6)",
-     "conteudo_original_integral": "- 1, Ambush: something attacks the group.\n- 2, False trail: lose 1 mark.\n- 3, Bad weather: the next leg is DC +2.\n- 4, Weariness: each makes a DC 12 Constitution saving throw or gains 1 Exhaustion level.\n- 5, Other tracks: the group finds a clue about another creature.\n- 6, Unexpected help: advantage on the next leg."
-    },
-    {
-     "titulo": "Arrival",
-     "conteudo_original_integral": "- Get the marks before 3 failures: the group arrives unnoticed.\n- On the third failure the group still arrives, but late: whoever is there is ready."
-    }
-   ],
-   "tabelas_estruturadas": [],
-   "resumo": "Tracking becomes a journey in legs, with roles, marks, and events."
   }
  ],
  "anexos": []
