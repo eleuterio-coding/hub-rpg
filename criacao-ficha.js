@@ -62,7 +62,7 @@ CR.sheetHtml=function(b,d,o){o=o||{};d=d||CR.derive(b);const det=b.det||{};const
  const pers=[['Aparência',det.looks],['Traços de personalidade',det.pers],['Ideais',det.ideal],['Vínculos',det.bond],['Defeitos',det.flaw],['História',det.story]].filter(x=>x[1]);
  return`<div class="cs">${o.nohead?'':head}<div class="cs-stats">${stats.map(([k,v,s])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b>${s?`<span>${esc(s)}</span>`:''}</div>`).join('')}</div>
  <div class="cs-cols"><section class="ngrp"><h2>Atributos</h2><div class="box">${abil}</div></section><section class="ngrp"><h2>Perícias</h2><div class="box">${skills}</div></section></div>
- <section class="ngrp"><h2>Ataques</h2><div class="box">${atk}</div></section>${spells}${traits}
+ <section class="ngrp"><h2>Ataques</h2><div class="box">${atk}</div></section>${spells}${b.ring?`<section class="ngrp"><h2>Anel de Armazenamento de Magias</h2><div class="box">${b.ring.length?`<ul class="cw-ul">${b.ring.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Nenhuma magia guardada.</p>'}</div></section>`:''}${traits}
  <div class="cs-cols"><section class="ngrp"><h2>Proficiências e idiomas</h2><div class="box">${prof}</div></section><section class="ngrp"><h2>Equipamento</h2><div class="box">${inv}</div></section></div>
  ${looks.length>30||pers.length?`<section class="ngrp"><h2>Detalhes</h2><div class="box">${looks}${pers.map(([k,v])=>`<h4 class="cs-h4">${esc(k)}</h4><p class="cs-pre">${esc(v)}</p>`).join('')}</div></section>`:''}</div>`};
 const armTxt=set=>CR.armTxt([...set].join(''));const wpnTxt=w=>CR.wpnTxt(w);
@@ -123,6 +123,8 @@ CR.pdf=async function(b,imgData,look){await loadPdfLib();const need=CR.MODS.all;
  const cl=CR.classes();for(const t of CR.timeline(b)){if(!t.c)continue;const x=cl[t.c]||{};for(const f of(x.secs||[]).filter(f=>f.lv===t.k&&!/^(Ability Score Improvement|Epic Boon)$|Subclass( Feature)?$/.test(f.n)))it.push([`${CR.featureN(f.n)} (${CR.nm(C[t.c],b.g)} Lv. ${t.k})`,plain(f.md).slice(0,900)]);
   const sub=CR.subOf(b,t.c);const sxx=sub&&CR.subclasses(t.c).find(z=>z.id===sub);if(sxx)for(const f of sxx.secs.filter(f=>f.lv===t.k))it.push([`${CR.featureN(f.n)} (${sxx.name})`,plain(f.md).slice(0,900)])}
  y=flow(it,y);
+ /* anel de armazenar magias */
+ if(b.ring){y+=2;T('Anel de Armazenamento de Magias',M,y,{s:10,b:1});y+=5;for(const l of(b.ring.length?b.ring:['Nenhuma magia guardada.'])){T(l,M,y,{s:8.5,w:W-2*M});y+=4.2}}
  /* magias */
  const sb=spellBook(b,d);if(sb.length||d.spc.length){y=newPage('Magias');let line2=d.spc.map(s=>`${s.n}: CD ${s.dc}, ataque ${sg(s.atk)} (${ABN[s.ab]})`).join('   ');T(line2,M,y,{s:9,w:W-2*M});y+=6;
   if(d.slots.sl.length){T('Espaços de magia: '+d.slots.sl.map((n,i)=>`${i+1}º ${n}`).join(' · '),M,y,{s:9});y+=5}if(d.slots.pact){T(`Magia de pacto: ${d.slots.pact.n} ${d.slots.pact.n===1?'espaço':'espaços'} de ${d.slots.pact.c}º círculo`,M,y,{s:9});y+=5}

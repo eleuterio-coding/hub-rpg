@@ -101,6 +101,12 @@ CR.playApply=function(c,d,act,arg,val,gm){const p=state(c,d),b=c.b;const res=CR.
  if(act==='hd'){const cl=arg;const left=m[cl]-(p.hdUsed[cl]||0);if(left<1)return'Sem dados de vida desse tipo.';p.hdUsed[cl]=(p.hdUsed[cl]||0)+1;const die=C[cl].hd;const roll=num||1+Math.floor(Math.random()*die);const got=Math.max(1,roll+d.M.CON);c.hp=Math.min(d.hp,c.hp+got);return`Dado de vida d${die}: ${roll} ${sg(d.M.CON)} = ${got} PV recuperados.`}
  if(act==='sr'){for(const r of res){if(r.sr==='all')delete p.used[r.k];else if(r.sr===1&&p.used[r.k])p.used[r.k]--}delete p.slots.pact;return'Descanso curto: recursos e espaços de pacto recuperados. Gaste dados de vida para curar.'}
  if(act==='lr'){if(c.hp<1)return'É preciso ter ao menos 1 PV para começar um descanso longo.';p.used={};p.slots={};p.hdUsed={};c.hp=d.hp;p.temp=0;p.ds={s:0,f:0};p.exh=Math.max(0,p.exh-1);p.conc=[];if(b.race==='human')p.insp=true;return'Descanso longo: PV, dados de vida, espaços e recursos recuperados.'}
+ /* anel de armazenar magias */
+ if(act==='ringadd')return CR.ring.guardar(c,d,p,val||{},CR.spells().o);
+ if(act==='ringdel'){(p.ring||[]).splice(+arg,1);return''}
+ if(act==='ringcast'){const x=(p.ring||[])[+arg];if(!x||!CR.ring.emUso(p,d))return'Equipe o anel para conjurar.';p.ring.splice(+arg,1);
+  const s=CR.spells().o[x.id]||{};const aviso=`${x.n} conjurada pelo anel (${x.lv}º círculo${x.dc?', CD '+x.dc:''}).`;
+  if(s.conc&&!p.conc.includes(x.id)){const m2=CR.playApply(c,d,'concadd',x.id,null,gm);return m2?aviso+' '+m2:aviso}return aviso}
  if(act==='cond'){const i=p.cond.indexOf(arg);if(i<0)p.cond.push(arg);else p.cond.splice(i,1);if(['Incapacitado','Atordoado','Inconsciente','Paralisado','Petrificado'].includes(arg)&&i<0&&p.conc.length){p.conc=[];return'Incapacitado: a concentração termina.'}return''}
  if(act==='exh'){p.exh=Math.max(0,Math.min(6,p.exh+(+val||0)));return p.exh===6?'Exaustão 6: o personagem morre.':''}
  if(act==='ds'){const[k,i]=arg.split(':');p.ds[k]=p.ds[k]===+i?+i-1:+i;return p.ds.s>=3?'Estabilizado.':p.ds.f>=3?'Três falhas: o personagem morre.':''}
@@ -204,10 +210,11 @@ CR.playHtml=function(c,opts){opts=opts||{};const b=c.b;sincroniza(c);let d=CR.de
   body=box('Ataques',table)+`<div class="pm-cols">${col('A','Ação')}${col('B','Ação bônus')}${col('R','Reação')}</div>`+box('Outros recursos',other.map(r=>counter(r,p.used[r.k]||0,ro)).join(''))}
  else if(tab==='ataques'){if(ui.atk.quem!==c.id)ui.atk={quem:c.id};body=CR.atkHtml(b,d,{st:ui.atk,pen,book,items:p.items.filter(i=>!i.achado)})}
  else if(tab==='magias'){
+  const anel=CR.ring.html(c,d,p,ro,SP),temAnel=anel?box('Anel de Armazenamento de Magias',anel):'';
   const slot=[...d.slots.sl.map((n,i)=>n?`<div class="pm-res"><span>${i+1}º círculo</span>${dots('slot',String(i+1),n,p.slots[i+1]||0,'Espaço gasto de '+(i+1)+'º círculo')}<small>${n-(p.slots[i+1]||0)} livres</small></div>`:''),d.slots.pact?`<div class="pm-res"><span>Pacto (${d.slots.pact.c}º círculo)</span>${dots('slot','pact',d.slots.pact.n,p.slots.pact||0,'Espaço de pacto gasto')}<small>${d.slots.pact.n-(p.slots.pact||0)} livres</small></div>`:''].join('');
   const lvls=[...new Set(book.map(x=>x.c))].sort((a,z)=>a-z);const f=ui.lvl;
   const list=book.filter(x=>f===''||x.c===+f);
-  body=(d.spc.length||book.length)?box('Concentração Expandida',`<p class="pm-hint">Nível de conjurador ${lvC}. ${RULE(lvC)} Cada categoria além da primeira soma 2 à CD do teste.</p>`)+box('Espaços de magia',slot)+box('Magias',`<div class="pm-filter">${['',...lvls].map(l=>`<button class="pm-chip${String(f)===String(l)?' on':''}" data-m="lvl" data-arg="${l}">${l===''?'Todas':l===0?'Truques':l+'º'}</button>`).join('')}</div>${list.map(spRow).join('')||'<p class="pm-hint">Nenhuma magia escolhida.</p>'}`):'<p class="pm-hint">Este personagem não conjura magias.</p>'}
+  body=temAnel+((d.spc.length||book.length)?box('Concentração Expandida',`<p class="pm-hint">Nível de conjurador ${lvC}. ${RULE(lvC)} Cada categoria além da primeira soma 2 à CD do teste.</p>`)+box('Espaços de magia',slot)+box('Magias',`<div class="pm-filter">${['',...lvls].map(l=>`<button class="pm-chip${String(f)===String(l)?' on':''}" data-m="lvl" data-arg="${l}">${l===''?'Todas':l===0?'Truques':l+'º'}</button>`).join('')}</div>${list.map(spRow).join('')||'<p class="pm-hint">Nenhuma magia escolhida.</p>'}`):temAnel?'':'<p class="pm-hint">Este personagem não conjura magias.</p>')}
  else if(tab==='pericias'){
   const ab=AB.map(k=>{const s=d.saves.find(x=>x.k===k);return`<div class="pm-ab"><small>${esc(CR.abN(k))}</small><b>${d.ab[k]}</b><span>Teste ${rollB('Teste de '+CR.abN(k),d.M[k]+pen)}</span><span class="${s.p?'p':''}">Salvaguarda ${rollB('Salvaguarda de '+CR.abN(k),s.v+pen)}</span></div>`}).join('');
   const sk=d.skills.map(s=>`<div class="pm-sk"><i class="${s.e?'e':s.p?'p':''}" title="${s.e?'Especialização':s.p?'Proficiente':'Sem proficiência'}"></i><span>${esc(s.n)} <small>${esc(CR.abN(s.a))}</small></span>${rollB(s.n,s.v+pen)}</div>`).join('');
@@ -240,6 +247,7 @@ function run(el,act,arg,val){const k=ctx(el);if(!k)return;const H=CR.playHost;co
  if(act==='dmg'||act==='heal'||act==='temp'){const x=inp('hp');val=x&&x.value;if(!+val)return H.say('Digite a quantidade de PV.')}
  if(act==='spend'||act==='regain'){const x=inp(arg);val=(act==='spend'?1:-1)*Math.max(1,+(x&&x.value)||1);act='use'}
  if(act==='itemadd'){const x=inp('item');val=x&&x.value}
+ if(act==='ringadd'){const g=v=>(inp(v)||{}).value;const s=inp('ringslot');val={id:g('ringspell'),lv:g('ringlv'),who:g('ringwho'),dc:g('ringdc'),atk:g('ringatk'),slot:!!(s&&s.checked)}}
  if(act==='itemfound'||act==='itembuy'){const x=inp('found'),q=inp('foundq');val=x&&x.value;arg=q&&q.value}
  if(act==='lr'&&!confirm('Fazer um descanso longo?'))return;
  if(act==='itemdel'&&!confirm('Remover este item?'))return;
